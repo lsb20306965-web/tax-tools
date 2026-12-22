@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli</title>
+<meta name="description" content="Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli">
+<meta property="og:description" content="€110,000 revenue? See what a German Freiberufler actually keeps in 2026 — EÜR profit, income tax, Soli and take-home, free and offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli">
+<meta name="twitter:description" content="€110,000 revenue? See what a German Freiberufler actually keeps in 2026 — EÜR profit, income tax, Soli and take-home, free and offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/german-freiberufler-lite.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/german-freiberufler-lite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7igqw8L3RleHQ+PC9zdmc+">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 German Freiberufler Tax Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/", "description": "Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">2026 German rules</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · GERMANY</div>
+      <h1 id="pageTitle">Freiberufler in Germany?<br>See what you actually <em>take home</em>.</h1>
+      <p class="lede">Enter your revenue, business expenses and health cover. This free calculator runs the 2026 § 32a tariff, Solidaritätszuschlag and the EÜR profit to give your yearly take-home as a sole Freiberufler.</p>
+    </section>
+
+    <section id="calc" aria-label="Free German Freiberufler calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">YOUR YEAR · 2026</div>
+          <label class="field" for="revenue">
+            <span class="field-label">Annual revenue <span class="unit">net of VAT · EUR</span></span>
+            <span class="input-wrap"><span class="prefix">€</span><input id="revenue" name="revenue" type="number" inputmode="decimal" min="0" max="10000000" step="1000" value="110000"></span>
+          </label>
+          <label class="field" for="expenses">
+            <span class="field-label">Business expenses <span class="unit">net · EUR</span></span>
+            <span class="input-wrap"><span class="prefix">€</span><input id="expenses" name="expenses" type="number" inputmode="decimal" min="0" max="10000000" step="500" value="16000"></span>
+          </label>
+          <label class="field" for="premiums">
+            <span class="field-label">Health + long-term care insurance <span class="unit">KV + PV · per year</span></span>
+            <span class="input-wrap"><span class="prefix">€</span><input id="premiums" name="premiums" type="number" inputmode="decimal" min="0" max="1000000" step="100" value="7920"></span>
+          </label>
+          <p class="hint">Basic health cover only, treated as fully deductible under § 10 EStG. The free calculator fixes the rest of the inputs at one common set-up (listed in the fine print below).</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">YOUR YEAR · 2026</div>
+          <div class="result-line">Your yearly take-home</div>
+          <div class="result-big" id="takeHomeBig">€60,524</div>
+          <div class="result-sub" id="takeHomeSub">after €25,556 income tax + Soli and €7,920 health &amp; care premiums</div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">EÜR profit</span>
+              <span class="mini-value" id="profitVal">€94,000</span>
+              <span class="mini-sub">revenue minus expenses</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Income tax + Soli</span>
+              <span class="mini-value" id="taxVal">€25,556</span>
+              <span class="mini-sub">2026 § 32a tariff</span>
+            </div>
+          </div>
+          <p class="explain" id="explain">EÜR profit €94,000 − €7,956 Vorsorge and allowances = zvE €86,044. The 2026 tariff gives €25,002 Einkommensteuer, plus €554 Solidaritätszuschlag.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">You have the take-home. The full simulator walks the whole tax chain.</h2>
+      <p class="section-note">Same engine, every input unlocked: joint filing, church tax, Kleinunternehmer, Vorsorge caps, other income and a what-if box.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE VERSION LEAVES OUT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>The full deduction chain — zvE after Vorsorge caps (€2,800 / €30,826), Sonderausgaben-Pauschbetrag and § 10 EStG limits</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Joint filing (Splitting), church tax 8% / 9% and the Soli Milderungszone in detail</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>§ 19 UStG Kleinunternehmer checks (€25,000 / €100,000) and 19% / 7% VAT with input VAT on gross or net expenses</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Other income, pension and other Vorsorge contributions, other special expenses</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>“What if profit were €10,000 higher?”, marginal and effective rates, two charts, monthly take-home, CSV and print</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Kleinunternehmer &amp; VAT check</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Splitting &amp; church tax</span><span class="t-bar" style="--w:68%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>What-if profit +€10,000</span><span class="t-bar" style="--w:48%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">No numbers are hidden behind a blur here — the locked lines are simply not part of the free version. The full simulator calculates each of them for your exact figures.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL SIMULATOR · ONE-OFF</div>
+          <div class="price-row">
+            <span class="price">€24</span>
+            <span class="price-meta">EUR · instant download<br>offline HTML file + 7-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free calculator, plus:</li>
+            <li>The full Einkommensteuer chain: zvE, § 32a tariff, Soli and church tax, joint filing</li>
+            <li>Kleinunternehmer and VAT checks, input VAT, expense gross or net</li>
+            <li>What-if box, marginal and effective rates, charts, monthly take-home</li>
+            <li>CSV export and printable summary · 2026 rules verified against the statute · works with no internet connection</li>
+          </ul>
+          <div class="pending-row"><span class="pending-tag">LAUNCHING SOON</span><span>Gumroad listing in final review</span></div>
+          <!-- GUMROAD_PLACEHOLDER: when the listing is live, replace the href of the button below with the Gumroad product URL, remove the cta-pending class, and delete this comment plus the .pending-row block. -->
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=german-freiberufler-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=german-freiberufler-lite-upgrade-card" rel="noopener">Full simulator — €24 · launching soon<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store for now. This page's link will be swapped for the product page the day the listing goes live.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>Single filer; 2026 § 32a EStG tariff; no church tax; no joint filing (Splitting).</li>
+          <li>Standard VAT (19%) on a net basis; the small-business (Kleinunternehmer) rule is not applied in this free view.</li>
+          <li>Health and long-term care premiums you enter are treated as fully deductible basic cover (KV + PV); no pension or other Vorsorge contributions, no other special expenses and no other income.</li>
+          <li>The €36 Sonderausgaben-Pauschbetrag applies automatically.</li>
+          <li>EÜR profit is revenue minus expenses on a cash basis; VAT is a pass-through and is not part of profit.</li>
+        </ul>
+        <p class="disclaimer">Estimates only, not formal tax advice. German tax rules and rates can change. Check your own figure with a qualified Steuerberater before filing or making decisions.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · German Freiberufler · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=german-freiberufler-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=german-freiberufler-lite-footer-link" rel="noopener">Full simulator · €24 (soon)</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ==================================================================
+     2026 German tax parameters — verified 22 December 2026
+     - § 32a Abs. 1 EStG 2026 (Grundfreibetrag 12,348; zones 2-5)
+     - § 32a Abs. 5 EStG (Splitting: twice the tax on half the joint zvE)
+     - §§ 3, 4 SolzG 1995 (5.5% / 11.9% cap; Freigrenzen 20,350 / 40,700)
+     - § 51a EStG, state church-tax rates 8% (BY, BW) / 9% (others)
+     - § 19 UStG (25,000 prior year / 100,000 current year; 25,000 start-up)
+     - § 10 EStG (basic KV/PV in full; other Vorsorge 2,800/person;
+       Altersvorsorge 30,826/person = 24.7% x 124,800)
+     - § 10c EStG (Sonderausgaben-Pauschbetrag 36 / 72)
+     ================================================================== */
+  var TAX2026 = {
+    year: 2026,
+    grundfreibetrag: 12348,
+    zone2Low: 12349, zone2High: 17799,
+    zone3Low: 17800, zone3High: 69878,
+    zone4Low: 69879, zone4High: 277825,
+    zone5Low: 277826,
+    zone2K: 914.51, zone2C: 1400,
+    zone3K: 173.10, zone3C: 2397, zone3Const: 1034.87,
+    zone4Rate: 0.42, zone4Const: 11135.63,
+    zone5Rate: 0.45, zone5Const: 19470.38,
+    soliRate: 0.055,
+    soliMilderung: 0.119,
+    soliFreigrenzeSingle: 20350,
+    soliFreigrenzeJoint: 40700,
+    kleinPriorLimit: 25000,
+    kleinCurrentLimit: 100000,
+    kleinStartLimit: 25000,
+    vorsorgeOtherCap: 2800,
+    pensionCap: 30826,
+    saPauschbetrag: 36,
+    stdVat: 19,
+    reducedVat: 7
+  };
+
+  var DEFAULTS = {
+    filing: 'single',
+    spouseIncome: 0,
+    churchRate: 0,
+    vatMode: 'std19',
+    priorYear: 0,
+    firstYear: false,
+    revenue: 110000,
+    expenses: 16000,
+    expenseBasis: 'net',
+    expenseVatRate: 19,
+    healthKv: 6600,
+    carePv: 1320,
+    pension: 0,
+    otherVorsorge: 0,
+    otherSpecial: 0,
+    otherIncome: 0
+  };
+
+  /* ---------------------------------------------------------------- helpers */
+  function num(v, fallback) {
+    if (v === '' || v === null || v === undefined) return fallback;
+    var x = Number(v);
+    return isFinite(x) ? x : fallback;
+  }
+  function clamp0(x) { return x > 0 ? x : 0; }
+  function round2(x) { return Math.floor(x * 100 + 0.5 + 1e-9) / 100; }
+  function trunc2(x) { return Math.floor(x * 100 + 1e-9) / 100; }
+  function floorEuro(x) { return Math.floor(x + 1e-9); }
+
+  function eur(value, decimals) {
+    var d = decimals === undefined ? 0 : decimals;
+    var neg = value < -1e-9;
+    var abs = Math.abs(value);
+    var s = abs.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (neg ? '\u2212' : '') + '€' + s;
+  }
+  function eur0(value) { return eur(value, 0); }
+  function eur2(value) { return eur(value, 2); }
+  function pct(value, d) { return (value).toFixed(d === undefined ? 1 : d) + '%'; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------------------------------------------------------------- § 32a EStG 2026 */
+  function tariff2026(zve) {
+    var x = floorEuro(zve);
+    if (x <= TAX2026.grundfreibetrag) return 0;
+    var est;
+    if (x <= TAX2026.zone2High) {
+      var y = (x - TAX2026.grundfreibetrag) / 10000;
+      est = (TAX2026.zone2K * y + TAX2026.zone2C) * y;
+    } else if (x <= TAX2026.zone3High) {
+      var z = (x - TAX2026.zone2High) / 10000;
+      est = (TAX2026.zone3K * z + TAX2026.zone3C) * z + TAX2026.zone3Const;
+    } else if (x <= TAX2026.zone4High) {
+      est = TAX2026.zone4Rate * x - TAX2026.zone4Const;
+    } else {
+      est = TAX2026.zone5Rate * x - TAX2026.zone5Const;
+    }
+    return floorEuro(est);
+  }
+
+  function tariffMarginal(zve) {
+    var x = floorEuro(zve);
+    if (x <= TAX2026.grundfreibetrag) return 0;
+    if (x <= TAX2026.zone2High) {
+      var y = (x - TAX2026.grundfreibetrag) / 10000;
+      return (2 * TAX2026.zone2K * y + TAX2026.zone2C) / 10000;
+    }
+    if (x <= TAX2026.zone3High) {
+      var z = (x - TAX2026.zone2High) / 10000;
+      return (2 * TAX2026.zone3K * z + TAX2026.zone3C) / 10000;
+    }
+    if (x <= TAX2026.zone4High) return TAX2026.zone4Rate;
+    return TAX2026.zone5Rate;
+  }
+
+  function soliCalc(est, joint) {
+    var fg = joint ? TAX2026.soliFreigrenzeJoint : TAX2026.soliFreigrenzeSingle;
+    if (est <= fg) return { amount: 0, zone: 'none', freigrenze: fg, capUsed: false };
+    var full = est * TAX2026.soliRate;
+    var cap = (est - fg) * TAX2026.soliMilderung;
+    if (full <= cap + 1e-9) return { amount: trunc2(full), zone: 'full', freigrenze: fg, capUsed: false };
+    return { amount: trunc2(cap), zone: 'milderung', freigrenze: fg, capUsed: true };
+  }
+
+  /* ---------------------------------------------------------------- main model */
+  function calc(raw) {
+    var inp = raw || {};
+    var joint = inp.filing === 'joint';
+    var vatMode = inp.vatMode === 'std7' ? 'std7' : inp.vatMode === 'klein' ? 'klein' : 'std19';
+    var firstYear = !!inp.firstYear;
+    var revenue = clamp0(num(inp.revenue, DEFAULTS.revenue));
+    var expensesIn = clamp0(num(inp.expenses, DEFAULTS.expenses));
+    var priorYear = clamp0(num(inp.priorYear, 0));
+
+    /* --- VAT status and § 19 UStG eligibility --- */
+    var kleinEligible = null;
+    var kleinReasons = [];
+    var effMode = vatMode;
+    if (vatMode === 'klein') {
+      var curLimit = firstYear ? TAX2026.kleinStartLimit : TAX2026.kleinCurrentLimit;
+      if (priorYear > TAX2026.kleinPriorLimit) {
+        kleinReasons.push('prior-year revenue ' + eur0(priorYear) + ' is above €25,000');
+      }
+      if (revenue > curLimit) {
+        kleinReasons.push('current-year revenue ' + eur0(revenue) + ' is above ' + eur0(curLimit) +
+          (firstYear ? ' (start-up year limit)' : ''));
+      }
+      kleinEligible = kleinReasons.length === 0;
+      if (!kleinEligible) effMode = 'std19';
+    }
+    var vatRate = effMode === 'std19' ? TAX2026.stdVat : effMode === 'std7' ? TAX2026.reducedVat : 0;
+
+    var netRevenue, expensesNet, outputVat = 0, inputVat = 0;
+    netRevenue = round2(revenue);
+    if (effMode === 'klein') {
+      expensesNet = round2(expensesIn);
+    } else {
+      outputVat = round2(netRevenue * vatRate / 100);
+      if (inp.expenseBasis === 'gross') {
+        var er = num(inp.expenseVatRate, 19) === 7 ? 7 : 19;
+        expensesNet = round2(expensesIn * 100 / (100 + er));
+        inputVat = round2(expensesIn - expensesNet);
+      } else {
+        expensesNet = round2(expensesIn);
+        inputVat = 0;
+      }
+    }
+    var expensesGross = round2(expensesNet + inputVat);
+    var vatPayable = round2(outputVat - inputVat);
+    var clientCash = round2(netRevenue + outputVat);
+    var profit = round2(netRevenue - expensesNet);
+
+    /* --- deductions --- */
+    var healthKv = clamp0(num(inp.healthKv, 0));
+    var carePv = clamp0(num(inp.carePv, 0));
+    var otherVors = clamp0(num(inp.otherVorsorge, 0));
+    var pensionIn = clamp0(num(inp.pension, 0));
+    var otherSpecialIn = clamp0(num(inp.otherSpecial, 0));
+    var otherIncome = clamp0(num(inp.otherIncome, 0));
+    var spouseIncome = joint ? clamp0(num(inp.spouseIncome, 0)) : 0;
+
+    var basisHealth = round2(healthKv + carePv);
+    var otherCap = TAX2026.vorsorgeOtherCap * (joint ? 2 : 1);
+    var otherDeductible = round2(Math.max(0, Math.min(otherVors, otherCap - basisHealth)));
+    var pensionCap = TAX2026.pensionCap * (joint ? 2 : 1);
+    var pensionDeductible = round2(Math.min(pensionIn, pensionCap));
+    var saPausch = TAX2026.saPauschbetrag * (joint ? 2 : 1);
+    var specialLine = round2(Math.max(otherSpecialIn, saPausch));
+    var totalSonder = round2(basisHealth + otherDeductible + pensionDeductible + specialLine);
+
+    var totalIncome = round2(profit + otherIncome + spouseIncome);
+    var zvEraw = Math.max(0, round2(totalIncome - totalSonder));
+
+    /* --- income tax, Soli, church tax --- */
+    var est, halfZvE = null;
+    if (joint) {
+      var half = zvEraw / 2;
+      halfZvE = floorEuro(half);
+      est = 2 * tariff2026(half);
+    } else {
+      est = tariff2026(zvEraw);
+    }
+    var soli = soliCalc(est, joint);
+    var kstRate = num(inp.churchRate, 0) === 8 ? 8 : num(inp.churchRate, 0) === 9 ? 9 : 0;
+    var kst = round2(est * kstRate / 100);
+    var totalTax = round2(est + soli.amount + kst);
+
+    var tPrime = joint ? tariffMarginal(zvEraw / 2) : tariffMarginal(zvEraw);
+    var soliMarg = soli.zone === 'full' ? TAX2026.soliRate : soli.zone === 'milderung' ? TAX2026.soliMilderung : 0;
+    var marginalRate = tPrime * (1 + soliMarg + kstRate / 100) * 100;
+
+    /* --- cash available --- */
+    var vorsorgePaid = round2(healthKv + carePv + pensionIn + otherVors);
+    var takeHome = round2(profit + otherIncome + spouseIncome - totalTax - vorsorgePaid - otherSpecialIn);
+    var monthly = round2(takeHome / 12);
+    var effectiveRate = totalIncome > 0 ? (totalTax / totalIncome) * 100 : 0;
+    var burdenRate = totalIncome > 0 ? ((totalTax + vorsorgePaid) / totalIncome) * 100 : 0;
+    var cashBeforeTax = round2(profit + otherIncome + spouseIncome);
+
+    var zoneBase = floorEuro(joint ? zvEraw / 2 : zvEraw);
+    var zone = zoneBase <= TAX2026.grundfreibetrag ? 1 : zoneBase <= TAX2026.zone2High ? 2 :
+      zoneBase <= TAX2026.zone3High ? 3 : zoneBase <= TAX2026.zone4High ? 4 : 5;
+
+    return {
+      inputs: inp,
+      filing: joint ? 'joint' : 'single',
+      joint: joint,
+      year: TAX2026.year,
+      vat: {
+        mode: vatMode,
+        effectiveMode: effMode,
+        rate: vatRate,
+        kleinEligible: kleinEligible,
+        kleinReasons: kleinReasons,
+        priorYear: priorYear,
+        firstYear: firstYear,
+        currentLimit: firstYear ? TAX2026.kleinStartLimit : TAX2026.kleinCurrentLimit,
+        revenue: netRevenue,
+        expensesInput: round2(expensesIn),
+        expensesNet: expensesNet,
+        expensesGross: expensesGross,
+        outputVat: outputVat,
+        inputVat: inputVat,
+        vatPayable: vatPayable,
+        clientCash: clientCash
+      },
+      euer: {
+        revenue: netRevenue,
+        expenses: expensesNet,
+        profit: profit
+      },
+      deductions: {
+        healthKv: round2(healthKv),
+        carePv: round2(carePv),
+        basisHealth: basisHealth,
+        otherVorsorgePaid: round2(otherVors),
+        otherCap: otherCap,
+        otherVorsorgeDeductible: otherDeductible,
+        pensionPaid: round2(pensionIn),
+        pensionCap: pensionCap,
+        pensionDeductible: pensionDeductible,
+        otherSpecialPaid: round2(otherSpecialIn),
+        saPausch: saPausch,
+        specialLine: specialLine,
+        totalSonder: totalSonder,
+        vorsorgePaid: vorsorgePaid
+      },
+      income: {
+        profit: profit,
+        otherIncome: round2(otherIncome),
+        spouseIncome: round2(spouseIncome),
+        totalIncome: totalIncome,
+        cashBeforeTax: cashBeforeTax,
+        zvE: zvEraw,
+        zvEFloor: floorEuro(joint ? zvEraw / 2 : zvEraw),
+        halfZvE: halfZvE
+      },
+      tax: {
+        grundfreibetrag: TAX2026.grundfreibetrag,
+        tariffZone: zone,
+        est: est,
+        soli: soli.amount,
+        soliZone: soli.zone,
+        soliFreigrenze: soli.freigrenze,
+        kstRate: kstRate,
+        kst: kst,
+        total: totalTax,
+        marginalRate: marginalRate,
+        effectiveRate: effectiveRate,
+        burdenRate: burdenRate
+      },
+      cash: {
+        takeHomeAnnual: takeHome,
+        takeHomeMonthly: monthly,
+        monthlyAverage: monthly
+      }
+    };
+  }
+
+  /* ------------------------- free mini calculator ------------------------- */
+  function liteCalc(input) {
+    input = input || {};
+    var rev = clamp0(num(input.revenue, 0));
+    var exp = clamp0(num(input.expenses, 0));
+    var prem = clamp0(num(input.premiums, 0));
+    var r = calc({
+      filing: 'single', spouseIncome: 0, churchRate: 0, vatMode: 'std19', priorYear: 0, firstYear: false,
+      revenue: rev, expenses: exp, expenseBasis: 'net', expenseVatRate: 19,
+      healthKv: prem, carePv: 0, pension: 0, otherVorsorge: 0, otherSpecial: 0, otherIncome: 0
+    });
+    return {
+      revenue: rev, expenses: exp, premiums: prem,
+      profit: r.euer.profit, zvE: r.income.zvE, totalSonder: r.deductions.totalSonder,
+      est: r.tax.est, soli: r.tax.soli, totalTax: r.tax.total,
+      vorsorgePaid: r.deductions.vorsorgePaid, takeHome: r.cash.takeHomeAnnual
+    };
+  }
+
+  window.__LITE = {
+    id: 'german-freiberufler-lite',
+    calculate: function (input) {
+      var r = liteCalc(input);
+      return { profit: r.profit, zvE: r.zvE, totalSonder: r.totalSonder, est: r.est, soli: r.soli, totalTax: r.totalTax, vorsorgePaid: r.vorsorgePaid, takeHome: r.takeHome };
+    }
+  };
+
+  /* ------------------------- UI wiring ------------------------- */
+  function $(id) { return document.getElementById(id); }
+
+  var revEl = $('revenue'), expEl = $('expenses'), premEl = $('premiums');
+
+  function render() {
+    var rev = Math.min(10000000, Math.max(0, num(revEl.value, 0)));
+    var exp = Math.min(10000000, Math.max(0, num(expEl.value, 0)));
+    var prem = Math.min(1000000, Math.max(0, num(premEl.value, 0)));
+    var r = liteCalc({ revenue: rev, expenses: exp, premiums: prem });
+    $('takeHomeBig').textContent = eur0(r.takeHome);
+    $('takeHomeSub').textContent = 'after ' + eur0(r.totalTax) + ' income tax + Soli and ' + eur0(r.vorsorgePaid) + ' health & care premiums';
+    $('profitVal').textContent = eur0(r.profit);
+    $('taxVal').textContent = eur0(r.totalTax);
+    $('explain').textContent = 'EÜR profit ' + eur0(r.profit) + ' − ' + eur0(r.totalSonder) + ' Vorsorge and allowances = zvE ' + eur0(r.zvE) + '. The 2026 tariff gives ' + eur0(r.est) + ' Einkommensteuer, plus ' + eur0(r.soli) + ' Solidaritätszuschlag.';
+  }
+
+  revEl.addEventListener('input', render);
+  expEl.addEventListener('input', render);
+  premEl.addEventListener('input', render);
+  $('resetBtn').addEventListener('click', function () { revEl.value = '110000'; expEl.value = '16000'; premEl.value = '7920'; render(); });
+  render();
+})();
+
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source') || '';
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'german-freiberufler-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc || demo);
+      u.searchParams.set('utm_medium', inMed || 'free-calculator');
+      u.searchParams.set('utm_campaign', inCmp || 'lead-magnet-2026');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

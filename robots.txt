@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lsb20306965-web.github.io/tax-tools/sitemap.xml

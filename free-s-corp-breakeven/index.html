@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2026 US S-Corp Break-Even Mini Calculator</title>
+<meta name="description" content="Free 2026 federal calculator: enter your net profit to see whether an S-Corp beats a sole proprietor at a reasonable salary — savings and break-even profit in one number.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free 2026 US S-Corp Break-Even Mini Calculator">
+<meta property="og:description" content="$120,000 net profit? See whether an S-Corp beats a sole proprietor in 2026 — savings, take-home and break-even profit, free and offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free 2026 US S-Corp Break-Even Mini Calculator">
+<meta name="twitter:description" content="$120,000 net profit? See whether an S-Corp beats a sole proprietor in 2026 — savings, take-home and break-even profit, free and offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/free-s-corp-breakeven.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/free-s-corp-breakeven.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 US S-Corp Break-Even Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/", "description": "Free 2026 federal calculator: enter your net profit to see whether an S-Corp beats a sole proprietor at a reasonable salary — savings and break-even profit in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">2026 federal rules</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US S-CORP</div>
+      <h1 id="pageTitle">S-Corp or sole proprietor?<br>Find your <em>break-even</em> in one number.</h1>
+      <p class="lede">Type your net profit. This free calculator compares a sole proprietorship with an S-Corp at a reasonable salary, using 2026 federal rules, and tells you whether an S election pays off yet.</p>
+    </section>
+
+    <section id="calc" aria-label="Free S-Corp break-even calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">YOUR BUSINESS · 2026</div>
+          <label class="field" for="profit">
+            <span class="field-label">Annual net profit <span class="unit">before tax · USD</span></span>
+            <span class="input-wrap"><span class="prefix">$</span><input id="profit" name="profit" type="number" inputmode="decimal" min="0" max="5000000" step="1000" value="120000"></span>
+          </label>
+          <div class="chips" role="group" aria-label="Quick net profit presets">
+            <button type="button" class="chip" data-profit="60000">$60k</button>
+            <button type="button" class="chip" data-profit="100000">$100k</button>
+            <button type="button" class="chip" data-profit="150000">$150k</button>
+            <button type="button" class="chip" data-profit="250000">$250k</button>
+          </div>
+          <label class="field" for="status">
+            <span class="field-label">Filing status <span class="unit">spouse has no income</span></span>
+            <span class="input-wrap select-wrap"><select id="status" name="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select></span>
+          </label>
+          <label class="field" for="admin">
+            <span class="field-label">S-Corp running costs a year <span class="unit">payroll + Form 1120-S prep</span></span>
+            <span class="input-wrap"><span class="prefix">$</span><input id="admin" name="admin" type="number" inputmode="decimal" min="0" max="500000" step="100" value="1500"></span>
+          </label>
+          <label class="checkline" for="sstb">
+            <input type="checkbox" id="sstb" name="sstb">
+            <span>Specified service business (SSTB) — consulting, law, health, financial services, and similar. Only changes the QBI deduction above about $201,750 of taxable income (single).</span>
+          </label>
+          <p class="hint">The free calculator fixes the rest of the inputs at one common set-up (listed below): no state tax, standard deduction, no other income, and a reasonable-salary guardrail of the greater of $40,000 or 40% of profit.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">YOUR YEAR · 2026 · FEDERAL</div>
+          <div class="result-line" id="verdictLine">An S-Corp saves you, a year</div>
+          <div class="result-big tone-outside" id="verdictBig">+$6,126</div>
+          <div class="result-sub" id="verdictSub">at $120,000 net profit · single filer · $1,500 S-Corp running costs</div>
+          <div class="mini-grid">
+            <div class="mini mini-inside">
+              <span class="mini-label">Sole proprietor · take-home</span>
+              <span class="mini-value" id="soleVal">$91,538</span>
+              <span class="mini-sub" id="soleSub">after $28,462 federal tax</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">S-Corp · take-home</span>
+              <span class="mini-value" id="scorpVal">$97,664</span>
+              <span class="mini-sub" id="scorpSub">after $22,336 tax, FICA and costs</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label">Break-even net profit</span>
+            <span class="be-value" id="beValue">about $58,000</span>
+            <span class="be-sub" id="beSub">the lowest net profit where an S-Corp pulls ahead — you are past it at this profit</span>
+          </div>
+          <p class="explain" id="explain">S-Corp salary used: $48,000 — the greater of $40,000 or 40% of net profit, capped at net profit. After employer FICA, the remaining $66,828 is distributed without FICA, while the salary still pays employer and employee FICA.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">You have the break-even. The full simulator finds your best salary and your state.</h2>
+      <p class="section-note">Same engine, every input unlocked: all 50 states, the Reasonable Salary Optimizer, the full line-item ledger and the break-even curve from $40k to $350k.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE VERSION LEAVES OUT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>All 50 states + DC — state income tax brackets, state S-Corp fees (for example California's $800 minimum and 1.5% franchise tax) and the nine no-income-tax states</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The Reasonable Salary Optimizer — tests every salary from the guardrail up to 100% of profit for the best take-home</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Full line-item comparison — federal income tax, SE tax / FICA, state tax, S-Corp overhead and net take-home</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Break-even curve across $40k → $350k of net profit with an auto-optimized salary at every point</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>2026 Form 1040-ES quarterly calendar, safe-harbor rules and state set-aside</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Business-expense quick entry, CSV export and a print/PDF executive report</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>State income tax (50 states + DC)</span><span class="t-bar" style="--w:60%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Reasonable Salary Optimizer</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Form 1040-ES quarterly calendar</span><span class="t-bar" style="--w:46%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">No numbers are hidden behind a blur here — the locked lines are simply not part of the free version. The full simulator calculates each of them for your exact figures and state.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL SIMULATOR · ONE-OFF</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · instant download<br>offline HTML file + 2-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free calculator, plus:</li>
+            <li>All 50 states + DC, with state income tax and S-Corp entity fees</li>
+            <li>Reasonable Salary Optimizer and the full break-even curve</li>
+            <li>Side-by-side ledger for both routes and a business-expense quick entry</li>
+            <li>2026 Form 1040-ES quarterly calendar with safe-harbor rules</li>
+            <li>CSV export and a print/PDF executive report · works with no internet connection</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator?utm_source=free-s-corp-breakeven&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=free-s-corp-breakeven-upgrade-card" rel="noopener">Get the full simulator — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">One-off payment · no subscription · no account · English language.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>Tax year 2026, federal only. Single, married filing jointly (spouse has no income) or head of household; under 65; standard deduction only; no other income, itemized deductions, credits, retirement contributions or health insurance premiums.</li>
+          <li>Sole proprietor: self-employment tax on 92.35% of net profit — 12.4% Social Security on earnings up to $184,500, 2.9% Medicare and 0.9% additional Medicare above $200,000 ($250,000 married filing jointly) — plus the half-self-employment-tax deduction.</li>
+          <li>S-Corp: the salary is the greater of $40,000 or 40% of net profit, capped at net profit. Employer FICA (7.65%) and the S-Corp running costs you enter are deducted before tax; remaining profit is distributed and avoids FICA. No state taxes, state fees or state unemployment insurance.</li>
+          <li>QBI deduction (Sec. 199A): 20% of qualified business income, capped at 20% of taxable income, with the 2026 W-2 wage limit phased in above $201,750 single / $403,500 married filing jointly (50% of W-2 wages; no qualified property assumed), the specified-service (SSTB) phase-out when you tick the box, and the $400 minimum deduction when qualified business income is at least $1,000.</li>
+          <li>Rates checked against IRS Rev. Proc. 2025-32 and the Social Security Administration's 2026 wage base ($184,500).</li>
+        </ul>
+        <p class="disclaimer">Estimates only, not tax, legal or accounting advice. Confirm your numbers with a CPA or enrolled agent before electing S status (Form 2553) or setting payroll.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · US S-Corp break-even · 2026 federal</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator?utm_source=free-s-corp-breakeven&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=free-s-corp-breakeven-footer-link" rel="noopener">Full simulator · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     2026 federal parameters (IRS Rev. Proc. 2025-32; SSA 2026 wage base;
+     IRC § 199A as amended by the 2025 OBBBA; IRC § 3101(b)(2))
+     --------------------------------------------------------------- */
+  var SD = { single: 16100, mfj: 32200, hoh: 24150 };
+  var BRACKETS = {
+    single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+    mfj: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]],
+    hoh: [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]]
+  };
+  var QBI_THRESHOLD = { single: 201750, mfj: 403500, hoh: 201750 };
+  var QBI_RANGE = { single: 75000, mfj: 150000, hoh: 75000 };
+  var ADDL_MEDICARE = { single: 200000, mfj: 250000, hoh: 200000 };
+  var SS_WAGE_BASE = 184500;
+  var SALARY_FLOOR = 40000;
+  var SALARY_PCT = 0.40;
+  var STATUS_LABEL = { single: 'single filer', mfj: 'married filing jointly', hoh: 'head of household' };
+
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function toNum(v, fallback) { var x = typeof v === 'number' ? v : parseFloat(v); return isFinite(x) ? x : fallback; }
+
+  function bracketTax(ti, status) {
+    var tax = 0, lo = 0, bands = BRACKETS[status] || BRACKETS.single;
+    for (var i = 0; i < bands.length; i++) {
+      var hi = bands[i][0], rate = bands[i][1];
+      if (ti > lo) tax += (Math.min(ti, hi) - lo) * rate;
+      lo = hi;
+      if (ti <= hi) break;
+    }
+    return tax;
+  }
+
+  /* § 199A deduction: 20% of QBI capped at 20% of taxable income (before QBI),
+     W-2 wage limit phased in above the threshold, SSTB phase-out when flagged,
+     and the 2026 $400 minimum deduction where QBI is at least $1,000. */
+  function qbiDeduction(qbi, wages, tiBeforeQbi, status, sstb) {
+    qbi = Math.max(0, qbi); wages = Math.max(0, wages);
+    var ti = Math.max(0, tiBeforeQbi);
+    var cap = 0.20 * ti;
+    var th = QBI_THRESHOLD[status], rng = QBI_RANGE[status];
+    var ded;
+    if (ti <= th) {
+      ded = Math.min(0.20 * qbi, cap);
+    } else {
+      var phase = Math.min(1, (ti - th) / rng);
+      var q = qbi, w = wages;
+      if (sstb) { q = q * (1 - phase); w = w * (1 - phase); }
+      var tentative = 0.20 * Math.min(q, ti);
+      var wageLimit = 0.50 * w;
+      var allowed;
+      if (tentative <= wageLimit) allowed = tentative;
+      else allowed = tentative - (tentative - wageLimit) * phase;
+      ded = Math.max(0, Math.min(allowed, cap));
+      if (sstb && phase >= 1) ded = 0;
+    }
+    if (qbi >= 1000) ded = Math.max(ded, 400);
+    return ded;
+  }
+
+  function soleProp(profit, status, sstb) {
+    var p = Math.max(0, profit);
+    var seBase = 0.9235 * p;
+    var seTax = 0.124 * Math.min(seBase, SS_WAGE_BASE) + 0.029 * seBase + 0.009 * Math.max(0, seBase - ADDL_MEDICARE[status]);
+    var halfSe = seTax / 2;
+    var agi = p - halfSe;
+    var tiBefore = Math.max(0, agi - SD[status]);
+    var qbi = Math.max(0, p - halfSe);
+    var qbiDed = qbiDeduction(qbi, 0, tiBefore, status, sstb);
+    var taxable = Math.max(0, tiBefore - qbiDed);
+    var incomeTax = bracketTax(taxable, status);
+    var totalTax = seTax + incomeTax;
+    return { profit: p, seTax: seTax, halfSe: halfSe, agi: agi, qbi: qbi, qbiDed: qbiDed, taxable: taxable, incomeTax: incomeTax, totalTax: totalTax, takeHome: p - totalTax };
+  }
+
+  function sCorp(profit, status, sstb, admin) {
+    var p = Math.max(0, profit);
+    var salary = Math.min(p, Math.max(SALARY_FLOOR, SALARY_PCT * p));
+    var ssBase = Math.min(salary, SS_WAGE_BASE);
+    var erFica = 0.062 * ssBase + 0.0145 * salary;
+    var eeFica = 0.062 * ssBase + 0.0145 * salary + 0.009 * Math.max(0, salary - ADDL_MEDICARE[status]);
+    var ordinary = p - salary - erFica - admin;
+    var agi = salary + ordinary;
+    var tiBefore = Math.max(0, agi - SD[status]);
+    var qbi = Math.max(0, ordinary);
+    var qbiDed = qbiDeduction(qbi, salary, tiBefore, status, sstb);
+    var taxable = Math.max(0, tiBefore - qbiDed);
+    var incomeTax = bracketTax(taxable, status);
+    var totalCost = incomeTax + eeFica + erFica + admin;
+    return { profit: p, salary: salary, employerFica: erFica, employeeFica: eeFica, ordinary: ordinary, agi: agi, qbi: qbi, qbiDed: qbiDed, taxable: taxable, incomeTax: incomeTax, admin: admin, totalCost: totalCost, takeHome: p - totalCost };
+  }
+
+  function compare(profit, status, sstb, admin) {
+    var sole = soleProp(profit, status, sstb);
+    var sc = sCorp(profit, status, sstb, admin);
+    return { sole: sole, scorp: sc, savings: sc.takeHome - sole.takeHome };
+  }
+
+  function findBreakEven(status, sstb, admin) {
+    for (var p = 10000; p <= 400000; p += 1000) {
+      if (compare(p, status, sstb, admin).savings >= 0) return p;
+    }
+    return null;
+  }
+
+  function calcLite(input) {
+    input = input || {};
+    var profit = clamp(toNum(input.profit, 0), 0, 5000000);
+    var status = BRACKETS[input.status] ? input.status : 'single';
+    var sstb = !!input.sstb;
+    var admin = clamp(toNum(input.admin, 1500), 0, 500000);
+    var r = compare(profit, status, sstb, admin);
+    return {
+      profit: profit, status: status, sstb: sstb, admin: admin,
+      salary: r.scorp.salary, ordinary: r.scorp.ordinary,
+      soleTakeHome: r.sole.takeHome, scorpTakeHome: r.scorp.takeHome,
+      soleTax: r.sole.totalTax, scorpCost: r.scorp.totalCost,
+      savings: r.savings, breakEven: findBreakEven(status, sstb, admin)
+    };
+  }
+
+  window.__LITE = { id: 'free-s-corp-breakeven', calculate: calcLite };
+
+  /* ---------------- UI ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function fmt0(x) { var r = Math.round(x || 0); return (r < 0 ? '\u2212' : '') + '$' + Math.abs(r).toLocaleString('en-US'); }
+  function fmtSigned0(x) { var r = Math.round(x || 0); return (r > 0 ? '+' : (r < 0 ? '\u2212' : '')) + '$' + Math.abs(r).toLocaleString('en-US'); }
+
+  var profitEl = $('profit'), statusEl = $('status'), adminEl = $('admin'), sstbEl = $('sstb');
+  var chips = document.querySelectorAll('.chip[data-profit]');
+
+  function render() {
+    var profit = clamp(toNum(profitEl.value, 0), 0, 5000000);
+    var status = statusEl.value;
+    var admin = clamp(toNum(adminEl.value, 0), 0, 500000);
+    var sstb = sstbEl.checked;
+    var r = calcLite({ profit: profit, status: status, sstb: sstb, admin: admin });
+
+    var line = $('verdictLine'), big = $('verdictBig');
+    if (r.savings > 0.5) {
+      line.textContent = 'An S-Corp saves you, a year';
+      big.textContent = fmtSigned0(r.savings);
+      big.className = 'result-big tone-outside';
+    } else if (r.savings < -0.5) {
+      line.textContent = 'Stay a sole proprietor — an S-Corp would cost you, a year';
+      big.textContent = fmt0(-r.savings);
+      big.className = 'result-big tone-inside';
+    } else {
+      line.textContent = 'Dead even at this profit';
+      big.textContent = '$0';
+      big.className = 'result-big';
+    }
+    $('verdictSub').textContent = 'at ' + fmt0(profit) + ' net profit · ' + STATUS_LABEL[status] + ' · ' + fmt0(admin) + ' S-Corp running costs';
+    $('soleVal').textContent = fmt0(r.soleTakeHome);
+    $('scorpVal').textContent = fmt0(r.scorpTakeHome);
+    $('soleSub').textContent = 'after ' + fmt0(r.soleTax) + ' federal tax';
+    $('scorpSub').textContent = 'after ' + fmt0(r.scorpCost) + ' tax, FICA and costs';
+
+    if (r.breakEven === null) {
+      $('beValue').textContent = 'not below $400,000';
+      $('beSub').textContent = 'at this set-up an S-Corp does not pull ahead below $400,000 of net profit';
+    } else {
+      $('beValue').textContent = 'about ' + fmt0(r.breakEven);
+      $('beSub').textContent = 'the lowest net profit where an S-Corp pulls ahead — ' + (profit >= r.breakEven ? 'you are past it at this profit' : 'you are below it at this profit');
+    }
+
+    var ex = 'S-Corp salary used: ' + fmt0(r.salary) + ' — the greater of $40,000 or 40% of net profit, capped at net profit. ';
+    if (r.ordinary > 0) ex += 'After employer FICA, the remaining ' + fmt0(r.ordinary) + ' is distributed without FICA, while the salary still pays employer and employee FICA.';
+    else ex += 'At this profit the salary uses up the whole profit after employer FICA.';
+    $('explain').textContent = ex;
+
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', Number(chips[i].getAttribute('data-profit')) === profit);
+  }
+
+  profitEl.addEventListener('input', render);
+  statusEl.addEventListener('change', render);
+  adminEl.addEventListener('input', render);
+  sstbEl.addEventListener('change', render);
+  for (var ci = 0; ci < chips.length; ci++) chips[ci].addEventListener('click', function () { profitEl.value = this.getAttribute('data-profit'); render(); });
+  $('resetBtn').addEventListener('click', function () { profitEl.value = '120000'; statusEl.value = 'single'; adminEl.value = '1500'; sstbEl.checked = false; render(); });
+  render();
+})();
+
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source') || '';
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'free-s-corp-breakeven';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc || demo);
+      u.searchParams.set('utm_medium', inMed || 'free-calculator');
+      u.searchParams.set('utm_campaign', inCmp || 'lead-magnet-2026');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

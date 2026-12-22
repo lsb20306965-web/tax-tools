@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST</title>
+<meta name="description" content="Free 2026 calculator for Canadian freelancers: pick your province, enter revenue and expenses to see T2125 net income, CPP/CPP2, income tax and GST/HST take-home in one number.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST">
+<meta property="og:description" content="Self-employed in Canada? See what you keep after 2026 tax, CPP and GST/HST — free, four provinces, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST">
+<meta name="twitter:description" content="Self-employed in Canada? See what you keep after 2026 tax, CPP and GST/HST — free, four provinces, works offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/canada-t2125-lite.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/canada-t2125-lite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 Canada T2125, CPP/CPP2 & GST/HST Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/", "description": "Free 2026 calculator for Canadian freelancers: pick your province, enter revenue and expenses to see T2125 net income, CPP/CPP2, income tax and GST/HST take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">2026 Canada rates</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · CANADA</div>
+      <h1 id="pageTitle">Self-employed in Canada?<br>See what you keep after <em>tax, CPP and GST/HST</em>.</h1>
+      <p class="lede">Pick your province and type your revenue and expenses. This free calculator runs the 2026 T2125, CPP/CPP2 and federal + provincial tax to give your yearly take-home as a sole proprietor.</p>
+    </section>
+
+    <section id="calc" aria-label="Free Canada T2125 calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">YOUR BUSINESS · 2026</div>
+          <label class="field" for="province">
+            <span class="field-label">Province <span class="unit">where you live</span></span>
+            <span class="input-wrap select-wrap"><select id="province" name="province">
+              <option value="ON" selected>Ontario</option>
+              <option value="BC">British Columbia</option>
+              <option value="AB">Alberta</option>
+              <option value="QC">Quebec</option>
+            </select></span>
+          </label>
+          <label class="field" for="revenue">
+            <span class="field-label">Annual revenue <span class="unit">before sales tax · CAD</span></span>
+            <span class="input-wrap"><span class="prefix">$</span><input id="revenue" name="revenue" type="number" inputmode="decimal" min="0" max="10000000" step="1000" value="96000"></span>
+          </label>
+          <label class="field" for="expenses">
+            <span class="field-label">Business expenses <span class="unit">CAD</span></span>
+            <span class="input-wrap"><span class="prefix">$</span><input id="expenses" name="expenses" type="number" inputmode="decimal" min="0" max="10000000" step="500" value="16000"></span>
+          </label>
+          <p class="hint">The free calculator fixes the rest of the inputs at one common set-up (listed in the fine print below): no other income, GST/HST registered, and revenue minus expenses as your T2125 net income.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">YOUR YEAR · 2026</div>
+          <div class="result-line">Your yearly take-home</div>
+          <div class="result-big" id="takeHomeBig">$57,874</div>
+          <div class="result-sub" id="takeHomeSub">after $13,234 income tax and $8,893 CPP/CPP2</div>
+          <div class="mini-grid">
+            <div class="mini mini-inside">
+              <span class="mini-label">Income tax</span>
+              <span class="mini-value" id="taxVal">$13,234</span>
+              <span class="mini-sub" id="taxSub">federal + Ontario</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label" id="cppLabel">CPP/CPP2</span>
+              <span class="mini-value" id="cppVal">$8,893</span>
+              <span class="mini-sub">self-employed, both halves</span>
+            </div>
+          </div>
+          <p class="explain" id="explain">T2125 net income $80,000 (revenue − expenses) → $13,234 income tax and $8,893 CPP/CPP2. HST 13% on $96,000 revenue: $12,480 collected; input tax credits $2,080 → $10,400 to remit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">You have the take-home. The full simulator shows how every line is built.</h2>
+      <p class="section-note">Same engine, every input unlocked: the full T2125 ledger, CPP/CPP2 split, provincial detail, the GST/HST account and a sole proprietor vs CCPC comparison.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE VERSION LEAVES OUT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>T2125 net income with the arithmetic shown, and CPP/CPP2 split into the line 22200 deduction and the line 31000 credit</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Federal BPA phase-out and credits; Ontario surtax, tax reduction and health premium; B.C. tax reduction; Quebec workers deduction and abatement</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>GST/HST by province: $30,000 small-supplier threshold, input tax credits and net amount to remit</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Sole proprietor vs CCPC comparison — all salary, all dividends or a custom mix</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Marginal rate on the next $100, monthly set-aside, two charts, CSV export and printable summary</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>CPP/CPP2 line 22200 vs 31000</span><span class="t-bar" style="--w:60%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Sole proprietor vs CCPC</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Marginal rate on the next $100</span><span class="t-bar" style="--w:46%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">No numbers are hidden behind a blur here — the locked lines are simply not part of the free version. The full simulator calculates each of them for your exact figures.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL SIMULATOR · ONE-OFF</div>
+          <div class="price-row">
+            <span class="price">CA$32</span>
+            <span class="price-meta">CAD (about US$24) · instant download<br>offline HTML file + 7-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free calculator, plus:</li>
+            <li>Full T2125 ledger, CPP/CPP2 lines and provincial detail for Ontario, B.C., Alberta and Quebec</li>
+            <li>GST/HST threshold, input tax credits and net remittance</li>
+            <li>Sole proprietor vs CCPC comparison and the marginal-rate view</li>
+            <li>Monthly set-aside, two charts, CSV export and printable summary · 2026 rates verified · works offline</li>
+          </ul>
+          <div class="pending-row"><span class="pending-tag">LAUNCHING SOON</span><span>Gumroad listing in final review</span></div>
+          <!-- GUMROAD_PLACEHOLDER: when the listing is live, replace the href of the button below with the Gumroad product URL, remove the cta-pending class, and delete this comment plus the .pending-row block. -->
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=canada-t2125-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=canada-t2125-lite-upgrade-card" rel="noopener">Full simulator — CA$32 · launching soon<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store for now. This page's link will be swapped for the product page the day the listing goes live.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 tax year; sole proprietor resident in the province you pick; no other income; no spouse or dependants.</li>
+          <li>CPP/CPP2 for a self-employed person (QPP/QPP2 in Quebec): 11.9% (Quebec 12.6%) on pensionable earnings from $3,500 to $74,600, then 8% CPP2 on the band to $85,000.</li>
+          <li>GST/HST registered: you charge the 2026 rate for your province on the revenue and claim input tax credits on the expenses. British Columbia PST is not modelled; Quebec shows GST + QST.</li>
+          <li>Revenue minus expenses is your T2125 net income; no business-use-of-home, capital cost allowance or other adjustments.</li>
+          <li>Federal and provincial 2026 brackets, the $16,452 basic personal amount (phased down to $14,829) and the $30,000 small-supplier threshold are built in.</li>
+        </ul>
+        <p class="disclaimer">Estimates only, not formal tax advice. Canadian tax rules and rates can change. Check your own figure with a qualified accountant before filing or making decisions.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · Canada T2125, CPP/CPP2 &amp; GST/HST · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=canada-t2125-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=canada-t2125-lite-footer-link" rel="noopener">Full simulator · CA$32 (soon)</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ==================================================================
+     2026 Canada self-employed tax simulator
+     T2125 · CPP/CPP2 (QPP/QPP2) · federal + provincial tax · GST/HST
+     All figures verified against CRA, BC, Alberta and Québec 2026 sources.
+     ================================================================== */
+
+  var DEFAULTS = {
+    province: 'ON',
+    revenue: 96000,
+    expenses: 16000,
+    otherIncome: 0,
+    gstRegistered: true,
+    salaryShare: 50
+  };
+
+  var STUDY = {
+    year: 2026,
+    cpp: {
+      exemption: 3500,
+      ympe: 74600,
+      yampe: 85000,
+      // self-employed rates (both sides)
+      cppBase: 0.099, cppFirst: 0.02, cpp2: 0.08,
+      // employee / employer rates (each one side)
+      cppBaseSide: 0.0495, cppFirstSide: 0.01, cpp2Side: 0.04,
+      qppBase: 0.106, qppFirst: 0.02, qpp2: 0.08,
+      qppBaseSide: 0.053, qppFirstSide: 0.01, qpp2Side: 0.04
+    },
+    gstThreshold: 30000
+  };
+
+  var FED = {
+    brackets: [[58523, 0.14], [117045, 0.205], [181440, 0.26], [258482, 0.29], [1e15, 0.33]],
+    bpaMax: 16452,
+    bpaMin: 14829,
+    bpaPhaseStart: 181440,
+    bpaPhaseEnd: 258482,
+    creditRate: 0.14,
+    cea: 1501,
+    grossUp: 0.15,
+    dtcOther: 0.090301,
+    abatementQC: 0.165
+  };
+
+  var PROVINCES = {
+    ON: {
+      code: 'ON', name: 'Ontario', adj: 'Ontario',
+      brackets: [[53891, 0.0505], [107785, 0.0915], [150000, 0.1116], [220000, 0.1216], [1e15, 0.1316]],
+      bpa: 12989, creditRate: 0.0505,
+      surtax: [[5818, 0.20], [7446, 0.36]],
+      taxReductionBase: 300,
+      hasOHP: true,
+      dtcOther: 0.029863,
+      gst: { kind: 'HST', rate: 0.13, qst: 0, label: 'Ontario HST 13%' },
+      corpSmall: 0.027, corpGeneral: 0.115,
+      structure: '5.05%–13.16% + surtax + OHP · HST 13%'
+    },
+    BC: {
+      code: 'BC', name: 'British Columbia', adj: 'B.C.',
+      brackets: [[50363, 0.056], [100728, 0.077], [115648, 0.105], [140430, 0.1229], [190405, 0.147], [265545, 0.168], [1e15, 0.205]],
+      bpa: 13216, creditRate: 0.056,
+      reduction: { max: 690, threshold: 25570, rate: 0.0356 },
+      dtcOther: 0.0196,
+      gst: { kind: 'GST', rate: 0.05, qst: 0, label: 'BC GST 5% + 7% PST (PST not modelled)' },
+      corpSmall: 0.02, corpGeneral: 0.12,
+      structure: '5.60%–20.50% + tax reduction · GST 5% (+PST)'
+    },
+    AB: {
+      code: 'AB', name: 'Alberta', adj: 'Alberta',
+      brackets: [[61200, 0.08], [154259, 0.10], [185111, 0.12], [246813, 0.13], [370220, 0.14], [1e15, 0.15]],
+      bpa: 22769, creditRate: 0.08,
+      dtcOther: 0.0218,
+      gst: { kind: 'GST', rate: 0.05, qst: 0, label: 'Alberta GST 5% · no PST' },
+      corpSmall: 0.02, corpGeneral: 0.08,
+      structure: '8%–15% · GST 5% · no health premium'
+    },
+    QC: {
+      code: 'QC', name: 'Quebec', adj: 'Quebec',
+      brackets: [[54345, 0.14], [108680, 0.19], [132245, 0.24], [1e15, 0.2575]],
+      bpa: 18952, creditRate: 0.14,
+      workersDed: { rate: 0.06, max: 1450 },
+      qpp: true,
+      dtcOther: 0.0342,
+      gst: { kind: 'GST + QST', rate: 0.05, qst: 0.09975, label: 'Quebec GST 5% + QST 9.975%' },
+      corpSmall: 0.032, corpGeneral: 0.115,
+      structure: '14%–25.75% + workers ded. + abatement · GST+QST'
+    }
+  };
+  var PROV_ORDER = ['ON', 'BC', 'AB', 'QC'];
+
+  /* ---------------- helpers ---------------- */
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function toNum(v, fallback) {
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(n) ? n : fallback;
+  }
+  function round2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+  function bracketTax(ti, brackets) {
+    var tax = 0, lo = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      var hi = brackets[i][0], rate = brackets[i][1];
+      if (ti > lo) tax += (Math.min(ti, hi) - lo) * rate;
+      lo = hi;
+      if (ti <= hi) break;
+    }
+    return tax;
+  }
+
+  function fedBPA(netIncome) {
+    if (netIncome <= FED.bpaPhaseStart) return FED.bpaMax;
+    if (netIncome >= FED.bpaPhaseEnd) return FED.bpaMin;
+    return FED.bpaMax - (netIncome - FED.bpaPhaseStart) * (FED.bpaMax - FED.bpaMin) / (FED.bpaPhaseEnd - FED.bpaPhaseStart);
+  }
+
+  function ontarioHealthPremium(ti) {
+    if (ti <= 20000) return 0;
+    if (ti <= 36000) return Math.min(300, 0.06 * (ti - 20000));
+    if (ti <= 48000) return Math.min(450, 300 + 0.06 * (ti - 36000));
+    if (ti <= 72000) return Math.min(600, 450 + 0.25 * (ti - 48000));
+    if (ti <= 200000) return Math.min(750, 600 + 0.25 * (ti - 72000));
+    return Math.min(900, 750 + 0.25 * (ti - 200000));
+  }
+
+  /* ---------------- CPP / QPP ---------------- */
+  function selfEmployedContrib(profit, qc) {
+    var c = STUDY.cpp;
+    var baseRate = qc ? c.qppBase : c.cppBase;
+    var ce = clamp(Math.min(profit, c.ympe) - c.exemption, 0, c.ympe - c.exemption);
+    var ce2 = clamp(Math.min(profit, c.yampe) - c.ympe, 0, c.yampe - c.ympe);
+    var base = baseRate * ce;
+    var first = 0.02 * ce;
+    var second = 0.08 * ce2;
+    var total = base + first + second;
+    var creditAmount = base * 0.5;      // line 31000 (employee-equivalent base half)
+    var deduction = total - creditAmount; // line 22200
+    return { ce: ce, ce2: ce2, base: base, first: first, second: second, total: total, creditAmount: creditAmount, deduction: deduction };
+  }
+
+  function employmentContrib(salary, qc) {
+    var c = STUDY.cpp;
+    var baseSide = qc ? c.qppBaseSide : c.cppBaseSide;
+    var ce = clamp(Math.min(salary, c.ympe) - c.exemption, 0, c.ympe - c.exemption);
+    var ce2 = clamp(Math.min(salary, c.yampe) - c.ympe, 0, c.yampe - c.ympe);
+    var base = baseSide * ce;
+    var first = 0.01 * ce;
+    var second = 0.04 * ce2;
+    var total = base + first + second;
+    var creditAmount = base;           // line 30800
+    var deduction = first + second;    // line 22215
+    return { ce: ce, ce2: ce2, base: base, first: first, second: second, total: total, creditAmount: creditAmount, deduction: deduction, employer: total };
+  }
+
+  /* ---------------- personal tax (T1 + provincial / vieux Québec) ----------------
+     o = { prov, businessProfit, salary, grossedDiv, otherIncome }            */
+  function personalTax(o) {
+    var provCode = PROVINCES[o.prov] ? o.prov : 'ON';
+    var p = PROVINCES[provCode];
+    var qc = provCode === 'QC';
+    var businessProfit = Math.max(0, o.businessProfit || 0);
+    var salary = Math.max(0, o.salary || 0);
+    var grossedDiv = Math.max(0, o.grossedDiv || 0);
+    var otherIncome = Math.max(0, o.otherIncome || 0);
+
+    var se = selfEmployedContrib(businessProfit, qc);
+    var ee = employmentContrib(salary, qc);
+
+    var totalIncome = businessProfit + salary + otherIncome + grossedDiv;
+    var cppDeduction = se.deduction + ee.deduction;
+    var netIncome = Math.max(0, totalIncome - cppDeduction);
+    var taxableIncome = netIncome;
+
+    /* Federal */
+    var fedTax = bracketTax(taxableIncome, FED.brackets);
+    var bpa = fedBPA(netIncome);
+    var ceaAmount = salary > 0 ? Math.min(FED.cea, salary) : 0;
+    var cppCreditAmount = se.creditAmount + ee.creditAmount;
+    var fedCreditBase = bpa + cppCreditAmount + ceaAmount;
+    var fedCredits = fedCreditBase * FED.creditRate;
+    var fedBeforeDtc = Math.max(0, fedTax - fedCredits);
+    var fedDtc = FED.dtcOther * grossedDiv;
+    var fedBeforeAbatement = Math.max(0, fedBeforeDtc - fedDtc);
+    var abatement = qc ? FED.abatementQC * fedBeforeAbatement : 0;
+    var fedNet = fedBeforeAbatement - abatement;
+
+    /* Provincial / Quebec */
+    var provTax, provCredits, provBasic, provDtc, provTotal;
+    var surtax = 0, otr = 0, ohpAmt = 0, bcReduction = 0;
+    var workersDeduction = 0;
+    var qcTaxable = taxableIncome;
+    var afterDtc = 0, afterReduction = 0;
+
+    if (qc) {
+      workersDeduction = Math.min(p.workersDed.max, p.workersDed.rate * (businessProfit + salary));
+      qcTaxable = Math.max(0, netIncome - workersDeduction);
+      provTax = bracketTax(qcTaxable, p.brackets);
+      provCredits = (p.bpa + cppCreditAmount) * p.creditRate;
+      provBasic = Math.max(0, provTax - provCredits);
+      provDtc = p.dtcOther * grossedDiv;
+      provTotal = Math.max(0, provBasic - provDtc);
+      afterDtc = provTotal;
+      afterReduction = provTotal;
+    } else {
+      provTax = bracketTax(taxableIncome, p.brackets);
+      provCredits = (p.bpa + cppCreditAmount) * p.creditRate;
+      provBasic = Math.max(0, provTax - provCredits);
+      provDtc = p.dtcOther * grossedDiv;
+      if (provCode === 'ON') {
+        surtax = 0.20 * Math.max(0, provBasic - 5818) + 0.36 * Math.max(0, provBasic - 7446);
+        afterDtc = Math.max(0, provBasic + surtax - provDtc);
+        otr = Math.max(0, 2 * p.taxReductionBase - afterDtc);
+        afterReduction = Math.max(0, afterDtc - otr);
+        ohpAmt = ontarioHealthPremium(taxableIncome);
+        provTotal = afterReduction + ohpAmt;
+      } else if (provCode === 'BC') {
+        afterDtc = Math.max(0, provBasic - provDtc);
+        bcReduction = Math.max(0, Math.min(afterDtc, p.reduction.max - p.reduction.rate * Math.max(0, netIncome - p.reduction.threshold)));
+        afterReduction = Math.max(0, afterDtc - bcReduction);
+        provTotal = afterReduction;
+      } else { // AB
+        afterDtc = Math.max(0, provBasic - provDtc);
+        afterReduction = afterDtc;
+        provTotal = afterReduction;
+      }
+    }
+
+    var incomeTax = fedNet + provTotal;
+    var cppTotal = se.total + ee.total;
+    var dividendCash = grossedDiv / (1 + FED.grossUp);
+    var cashIncome = businessProfit + salary + otherIncome + dividendCash;
+    var takeHome = cashIncome - incomeTax - cppTotal;
+
+    return {
+      prov: provCode,
+      businessProfit: businessProfit, salary: salary, grossedDiv: grossedDiv, otherIncome: otherIncome,
+      se: se, ee: ee,
+      totalIncome: totalIncome, cppDeduction: cppDeduction, netIncome: netIncome, taxableIncome: taxableIncome,
+      federal: {
+        tax: fedTax, bpa: bpa, ceaAmount: ceaAmount, cppCreditAmount: cppCreditAmount, creditBase: fedCreditBase,
+        credits: fedCredits, beforeDtc: fedBeforeDtc, dtc: fedDtc, beforeAbatement: fedBeforeAbatement,
+        abatement: abatement, net: fedNet
+      },
+      provincial: {
+        taxable: qcTaxable, tax: provTax, credits: provCredits, basic: provBasic, surtax: surtax, dtc: provDtc,
+        afterDtc: afterDtc, otr: otr, bcReduction: bcReduction, ohp: ohpAmt, workersDeduction: workersDeduction,
+        afterReduction: afterReduction, total: provTotal
+      },
+      cppCreditAmount: cppCreditAmount,
+      incomeTax: incomeTax,
+      cppTotal: cppTotal,
+      dividendCash: dividendCash,
+      cashIncome: cashIncome,
+      takeHome: takeHome
+    };
+  }
+
+  /* ---------------- GST/HST ---------------- */
+  function gstCalc(revenue, expenses, provCode, registered) {
+    var g = PROVINCES[provCode].gst;
+    var qstRate = g.qst || 0;
+    var collected = revenue * g.rate;
+    var qstCollected = revenue * qstRate;
+    var itc = expenses * g.rate;
+    var qstItc = expenses * qstRate;
+    var net = (collected + qstCollected) - (itc + qstItc);
+    return {
+      registered: !!registered,
+      rate: g.rate, qstRate: qstRate, totalRate: g.rate + qstRate,
+      kind: g.kind, label: g.label,
+      collected: registered ? collected : 0,
+      qstCollected: registered ? qstCollected : 0,
+      itc: registered ? itc : 0,
+      qstItc: registered ? qstItc : 0,
+      net: registered ? net : 0,
+      invoiceTotal: revenue * (1 + g.rate + qstRate),
+      smallSupplier: revenue <= STUDY.gstThreshold,
+      threshold: STUDY.gstThreshold
+    };
+  }
+
+  /* ---------------- normalize + calculate ---------------- */
+  function normalize(inputs) {
+    var src = inputs || {};
+    var prov = PROVINCES[src.province] ? src.province : DEFAULTS.province;
+    return {
+      province: prov,
+      revenue: Math.max(0, toNum(src.revenue, DEFAULTS.revenue)),
+      expenses: Math.max(0, toNum(src.expenses, DEFAULTS.expenses)),
+      otherIncome: Math.max(0, toNum(src.otherIncome, DEFAULTS.otherIncome)),
+      gstRegistered: src.gstRegistered === undefined ? DEFAULTS.gstRegistered : !!src.gstRegistered,
+      salaryShare: clamp(toNum(src.salaryShare, DEFAULTS.salaryShare), 0, 100)
+    };
+  }
+
+  /* ------------------------- free mini calculator ------------------------- */
+  function calculateLite(inputs) {
+    var n = normalize(inputs);
+    var p = PROVINCES[n.province];
+    var profit = n.revenue - n.expenses;
+    var businessProfit = Math.max(0, profit);
+    var pt = personalTax({ prov: n.province, businessProfit: businessProfit, otherIncome: n.otherIncome });
+    var takeHome = profit + n.otherIncome - pt.incomeTax - pt.cppTotal;
+    var gst = gstCalc(n.revenue, n.expenses, n.province, n.gstRegistered);
+    return {
+      province: n.province, provinceName: p.name, provinceAdj: p.adj,
+      revenue: n.revenue, expenses: n.expenses, profit: profit,
+      incomeTax: pt.incomeTax, cppTotal: pt.cppTotal, takeHome: takeHome,
+      gstCollected: gst.collected + gst.qstCollected,
+      gstItc: gst.itc + gst.qstItc,
+      gstNet: gst.net, gstRate: gst.totalRate,
+      federalNet: pt.federal.net, provincialTotal: pt.provincial.total
+    };
+  }
+
+  window.__LITE = {
+    id: 'canada-t2125-lite',
+    calculate: function (input) {
+      input = input || {};
+      var r = calculateLite({ province: input.province, revenue: input.revenue, expenses: input.expenses, otherIncome: 0, gstRegistered: true, salaryShare: 50 });
+      return r;
+    }
+  };
+
+  /* ------------------------- UI wiring ------------------------- */
+  function $(id) { return document.getElementById(id); }
+  function fmt0(x) { var r = Math.round(x || 0); return (r < 0 ? '−' : '') + '$' + Math.abs(r).toLocaleString('en-CA'); }
+  var GST_TAG = { ON: 'HST 13%', BC: 'GST 5%', AB: 'GST 5%', QC: 'GST 5% + QST 9.975%' };
+
+  var provEl = $('province'), revEl = $('revenue'), expEl = $('expenses');
+
+  function render() {
+    var prov = PROVINCES[provEl.value] ? provEl.value : 'ON';
+    var rev = Math.min(10000000, Math.max(0, toNum(revEl.value, 0)));
+    var exp = Math.min(10000000, Math.max(0, toNum(expEl.value, 0)));
+    var r = calculateLite({ province: prov, revenue: rev, expenses: exp, otherIncome: 0, gstRegistered: true, salaryShare: 50 });
+    var cppLabel = prov === 'QC' ? 'QPP/QPP2' : 'CPP/CPP2';
+    $('takeHomeBig').textContent = fmt0(r.takeHome);
+    $('takeHomeSub').textContent = 'after ' + fmt0(r.incomeTax) + ' income tax and ' + fmt0(r.cppTotal) + ' ' + cppLabel;
+    $('taxVal').textContent = fmt0(r.incomeTax);
+    $('taxSub').textContent = 'federal + ' + r.provinceAdj;
+    $('cppLabel').textContent = cppLabel;
+    $('cppVal').textContent = fmt0(r.cppTotal);
+    $('explain').textContent = 'T2125 net income ' + fmt0(r.profit) + ' (revenue − expenses) → ' + fmt0(r.incomeTax) + ' income tax and ' + fmt0(r.cppTotal) + ' ' + cppLabel + '. ' + GST_TAG[prov] + ' on ' + fmt0(r.revenue) + ' revenue: ' + fmt0(r.gstCollected) + ' collected; input tax credits ' + fmt0(r.gstItc) + ' → ' + fmt0(r.gstNet) + ' to remit.';
+  }
+
+  provEl.addEventListener('change', render);
+  revEl.addEventListener('input', render);
+  expEl.addEventListener('input', render);
+  $('resetBtn').addEventListener('click', function () { provEl.value = 'ON'; revEl.value = '96000'; expEl.value = '16000'; render(); });
+  render();
+})();
+
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source') || '';
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'canada-t2125-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc || demo);
+      u.searchParams.set('utm_medium', inMed || 'free-calculator');
+      u.searchParams.set('utm_campaign', inCmp || 'lead-magnet-2026');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free EU VAT Reverse Charge Calculator 2026 — 27 Countries</title>
+<meta name="description" content="Free 2026 EU VAT calculator: pick your country, client and service to get the right VAT treatment, the VAT to charge and the invoice total in one line. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free EU VAT Reverse Charge Calculator 2026 — 27 Countries">
+<meta property="og:description" content="Cross-border invoice? Get the 2026 EU VAT treatment, the VAT to charge and the invoice total in one line — free, 27 countries, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free EU VAT Reverse Charge Calculator 2026 — 27 Countries">
+<meta name="twitter:description" content="Cross-border invoice? Get the 2026 EU VAT treatment, the VAT to charge and the invoice total in one line — free, 27 countries, works offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/eu-vat-lite.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/eu-vat-lite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7igqw8L3RleHQ+PC9zdmc+">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 EU VAT Reverse Charge & OSS Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/", "description": "Free 2026 EU VAT calculator: pick your country, client and service to get the right VAT treatment, the VAT to charge and the invoice total in one line. No sign-up, works offline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">2026 EU rules</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · EU VAT</div>
+      <h1 id="pageTitle">Cross-border invoice?<br>Get the VAT treatment <em>right in one line</em>.</h1>
+      <p class="lede">Pick where you and your client are. This free calculator applies the 2026 EU VAT rules on place of supply and tells you the treatment, the VAT to charge and the invoice total — for one invoice.</p>
+    </section>
+
+    <section id="calc" aria-label="Free EU VAT calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">ONE INVOICE · 2026 EU RULES</div>
+          <label class="field" for="home">
+            <span class="field-label">Your country <span class="unit">where you are established</span></span>
+            <span class="input-wrap select-wrap"><select id="home" name="home">
+<option value="AT">Austria</option>
+<option value="BE">Belgium</option>
+<option value="BG">Bulgaria</option>
+<option value="HR">Croatia</option>
+<option value="CY">Cyprus</option>
+<option value="CZ">Czechia</option>
+<option value="DK">Denmark</option>
+<option value="EE">Estonia</option>
+<option value="FI">Finland</option>
+<option value="FR">France</option>
+<option value="DE" selected>Germany</option>
+<option value="EL">Greece</option>
+<option value="HU">Hungary</option>
+<option value="IE">Ireland</option>
+<option value="IT">Italy</option>
+<option value="LV">Latvia</option>
+<option value="LT">Lithuania</option>
+<option value="LU">Luxembourg</option>
+<option value="MT">Malta</option>
+<option value="NL">Netherlands</option>
+<option value="PL">Poland</option>
+<option value="PT">Portugal</option>
+<option value="RO">Romania</option>
+<option value="SK">Slovakia</option>
+<option value="SI">Slovenia</option>
+<option value="ES">Spain</option>
+<option value="SE">Sweden</option>
+            </select></span>
+          </label>
+          <label class="field" for="client">
+            <span class="field-label">Your client</span>
+            <span class="input-wrap select-wrap"><select id="client" name="client">
+              <option value="eu_b2b" selected>Business in another EU country</option>
+              <option value="dom_b2b">Business in my country</option>
+              <option value="eu_b2c">Private client in another EU country</option>
+              <option value="dom_b2c">Private client in my country</option>
+              <option value="non_eu_b2b">Business outside the EU</option>
+              <option value="non_eu_b2c">Private client outside the EU</option>
+            </select></span>
+          </label>
+          <label class="field" for="clientCountry" id="clientCountryField">
+            <span class="field-label">Client's country <span class="unit">EU</span></span>
+            <span class="input-wrap select-wrap"><select id="clientCountry" name="clientCountry">
+<option value="AT">Austria</option>
+<option value="BE">Belgium</option>
+<option value="BG">Bulgaria</option>
+<option value="HR">Croatia</option>
+<option value="CY">Cyprus</option>
+<option value="CZ">Czechia</option>
+<option value="DK">Denmark</option>
+<option value="EE">Estonia</option>
+<option value="FI">Finland</option>
+<option value="FR" selected>France</option>
+<option value="EL">Greece</option>
+<option value="HU">Hungary</option>
+<option value="IE">Ireland</option>
+<option value="IT">Italy</option>
+<option value="LV">Latvia</option>
+<option value="LT">Lithuania</option>
+<option value="LU">Luxembourg</option>
+<option value="MT">Malta</option>
+<option value="NL">Netherlands</option>
+<option value="PL">Poland</option>
+<option value="PT">Portugal</option>
+<option value="RO">Romania</option>
+<option value="SK">Slovakia</option>
+<option value="SI">Slovenia</option>
+<option value="ES">Spain</option>
+<option value="SE">Sweden</option>
+            </select></span>
+          </label>
+          <label class="field" for="service">
+            <span class="field-label">Service supplied</span>
+            <span class="input-wrap select-wrap"><select id="service" name="service">
+              <option value="general" selected>General services (consulting, design, training…)</option>
+              <option value="digital">Digital / electronically supplied (SaaS, course, download)</option>
+            </select></span>
+          </label>
+          <label class="field" for="amount">
+            <span class="field-label">Invoice amount before VAT <span class="unit">EUR</span></span>
+            <span class="input-wrap"><span class="prefix">€</span><input id="amount" name="amount" type="number" inputmode="decimal" min="0" max="1000000" step="500" value="48000"></span>
+          </label>
+          <label class="checkline" id="art59Field" hidden for="art59">
+            <input type="checkbox" id="art59" name="art59" checked>
+            <span>General service is on the Article 59 export list (consulting, advertising, data processing, IP licensing and similar)</span>
+          </label>
+          <p class="hint">The €10,000 OSS threshold is tested against this invoice, assumed to be your only EU cross-border digital B2C supply this year.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">INVOICE TREATMENT · 2026</div>
+          <span class="badge badge-rc" id="badge">Reverse charge · 0%</span>
+          <div class="result-line">VAT to charge</div>
+          <div class="result-big" id="vatBig">€0</div>
+          <div class="result-sub" id="vatSub">Invoice total €48,000 · net €48,000</div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Place of supply</span>
+              <span class="mini-value" id="placeVal">France</span>
+              <span class="mini-sub" id="placeSub">where the client's business is</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Rule</span>
+              <span class="mini-value" id="ruleVal">Art. 44 + 196</span>
+              <span class="mini-sub">EU VAT Directive 2006/112/EC</span>
+            </div>
+          </div>
+          <p class="explain" id="explain">Cross-border B2B service: the place of supply is where your client's business is (France, Art. 44). Your client accounts for the VAT under the reverse charge (Art. 196) — invoice 0% VAT and add "Reverse charge" plus both VAT IDs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">One invoice is settled. The full calculator runs your whole year.</h2>
+      <p class="section-note">Same engine, every input unlocked: up to five extra client streams, the invoice wording in 27 languages, the annual VAT account and your real net income.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE VERSION LEAVES OUT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Copy-ready invoice wording for all 27 countries, with the article reference and both VAT IDs</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Up to five extra client streams on one annual VAT account</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Input VAT credit, net VAT payable or reclaimable, and net income after expenses and flat tax</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>27-country 2026 rate table and the four-way client comparison</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>OSS €10,000 and SME €100,000 thresholds, SME toggle, currency display, charts, CSV and print</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Invoice wording · 27 languages</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Annual VAT account</span><span class="t-bar" style="--w:52%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Net income after expenses</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">No numbers are hidden behind a blur here — the locked lines are simply not part of the free version. The full calculator works them out for your exact clients and costs.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL CALCULATOR · ONE-OFF</div>
+          <div class="price-row">
+            <span class="price">€22</span>
+            <span class="price-meta">EUR · instant download<br>offline HTML file + 7-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free calculator, plus:</li>
+            <li>Invoice wording in 27 languages and the full article reference</li>
+            <li>Up to five extra client streams, OSS and SME thresholds built in</li>
+            <li>Annual VAT account, net income, monthly take-home and retention</li>
+            <li>Two charts, side-by-side comparison, CSV export and printable summary</li>
+            <li>2026 rates checked against the European Commission · works with no internet connection</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/eu-vat-reverse-charge-calculator?utm_source=eu-vat-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=eu-vat-lite-upgrade-card" rel="noopener">Get the full calculator — €22<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">One-off payment · no subscription · no account · English language.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>One invoice, entered net of VAT. The €10,000 OSS threshold is tested against this invoice, assumed to be your only EU cross-border digital B2C supply this year.</li>
+          <li>You are established in the EU country you pick and are not using the small-business (SME) exemption.</li>
+          <li>Whenever you pick a B2B client, the client is a taxable business with a valid VAT ID on VIES.</li>
+          <li>For a non-EU private client, general services are treated as on the Article 59 export list unless you untick the box.</li>
+          <li>2026 standard VAT rates only — reduced, zero and parking rates and special regions are not modelled.</li>
+        </ul>
+        <p class="disclaimer">Estimates only, not formal tax advice. VAT rules and rates can change. Check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · EU VAT reverse charge &amp; OSS · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/eu-vat-reverse-charge-calculator?utm_source=eu-vat-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=eu-vat-lite-footer-link" rel="noopener">Full calculator · €22</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 EU membership and standard VAT rates (copied from the verified
+     full calculator, work/eu-vat-calculator — EC Your Europe table)
+     ------------------------------------------------------------------ */
+  var COUNTRIES = [
+    { code: 'AT', name: 'Austria', rate: 20 },
+    { code: 'BE', name: 'Belgium', rate: 21 },
+    { code: 'BG', name: 'Bulgaria', rate: 20 },
+    { code: 'HR', name: 'Croatia', rate: 25 },
+    { code: 'CY', name: 'Cyprus', rate: 19 },
+    { code: 'CZ', name: 'Czechia', rate: 21 },
+    { code: 'DK', name: 'Denmark', rate: 25 },
+    { code: 'EE', name: 'Estonia', rate: 24 },
+    { code: 'FI', name: 'Finland', rate: 25.5 },
+    { code: 'FR', name: 'France', rate: 20 },
+    { code: 'DE', name: 'Germany', rate: 19 },
+    { code: 'EL', name: 'Greece', rate: 24 },
+    { code: 'HU', name: 'Hungary', rate: 27 },
+    { code: 'IE', name: 'Ireland', rate: 23 },
+    { code: 'IT', name: 'Italy', rate: 22 },
+    { code: 'LV', name: 'Latvia', rate: 21 },
+    { code: 'LT', name: 'Lithuania', rate: 21 },
+    { code: 'LU', name: 'Luxembourg', rate: 17 },
+    { code: 'MT', name: 'Malta', rate: 18 },
+    { code: 'NL', name: 'Netherlands', rate: 21 },
+    { code: 'PL', name: 'Poland', rate: 23 },
+    { code: 'PT', name: 'Portugal', rate: 23 },
+    { code: 'RO', name: 'Romania', rate: 21 },
+    { code: 'SK', name: 'Slovakia', rate: 23 },
+    { code: 'SI', name: 'Slovenia', rate: 22 },
+    { code: 'ES', name: 'Spain', rate: 21 },
+    { code: 'SE', name: 'Sweden', rate: 25 }
+  ];
+  var COUNTRY_BY_CODE = {};
+  COUNTRIES.forEach(function (c) { COUNTRY_BY_CODE[c.code] = c; });
+
+  var CLIENT_TYPES = {
+    dom_b2b: { region: 'dom', b2b: true },
+    dom_b2c: { region: 'dom', b2b: false },
+    eu_b2b: { region: 'eu', b2b: true },
+    eu_b2c: { region: 'eu', b2b: false },
+    non_eu_b2b: { region: 'non_eu', b2b: true },
+    non_eu_b2c: { region: 'non_eu', b2b: false }
+  };
+
+  var OSS_THRESHOLD = 10000;
+
+  function toNum(v, fallback) { var x = typeof v === 'number' ? v : parseFloat(v); return isFinite(x) ? x : fallback; }
+  function isEU(code) { return !!COUNTRY_BY_CODE[code]; }
+  function rateOf(code) { return COUNTRY_BY_CODE[code] ? COUNTRY_BY_CODE[code].rate : 0; }
+  function countryName(code) { return COUNTRY_BY_CODE[code] ? COUNTRY_BY_CODE[code].name : String(code || ''); }
+  function firstOtherEU(home) {
+    for (var i = 0; i < COUNTRIES.length; i++) { if (COUNTRIES[i].code !== home) return COUNTRIES[i].code; }
+    return 'FR';
+  }
+  function clientRegion(client) { return CLIENT_TYPES[client] ? CLIENT_TYPES[client].region : 'eu'; }
+  function normClient(client) { return CLIENT_TYPES[client] ? client : 'eu_b2b'; }
+  function normClientCountry(client, country, home) {
+    var region = clientRegion(client);
+    if (region === 'dom') return home;
+    if (region === 'eu') {
+      if (isEU(country) && country !== home) return country;
+      return firstOtherEU(home);
+    }
+    return '';
+  }
+
+  /* VAT treatment of one stream (SME exemption off — single invoice). */
+  function classify(home, st, oss) {
+    var region = clientRegion(st.client);
+    var b2b = CLIENT_TYPES[st.client].b2b;
+    var homeRate = rateOf(home);
+    var clientRate = st.country ? rateOf(st.country) : 0;
+    function mk(code, rate, place, basisKey) { return { code: code, rate: rate, place: place, basisKey: basisKey }; }
+
+    if (b2b) {
+      if (region === 'dom') return mk('DOMESTIC', homeRate, home, 'dom_b2b');
+      if (region === 'eu') return mk('REVERSE_CHARGE', 0, st.country, 'eu_b2b');
+      return mk('OUTSIDE', 0, null, 'non_eu_b2b');
+    }
+    if (st.service === 'digital') {
+      if (region === 'dom') return mk('DOMESTIC', homeRate, home, 'dom_b2c');
+      if (region === 'eu') {
+        if (oss) return mk('OSS', clientRate, st.country, 'eu_b2c_oss');
+        return mk('DOMESTIC', homeRate, home, 'eu_b2c_below');
+      }
+      return mk('OUTSIDE', 0, null, 'non_eu_b2c_digital');
+    }
+    if (region === 'dom') return mk('DOMESTIC', homeRate, home, 'dom_b2c');
+    if (region === 'eu') return mk('DOMESTIC', homeRate, home, 'eu_b2c_general');
+    if (st.art59) return mk('OUTSIDE', 0, null, 'non_eu_b2c_art59');
+    return mk('DOMESTIC', homeRate, home, 'non_eu_b2c_art45');
+  }
+
+  function amountsOf(st, rate) {
+    var amt = st.amount || 0;
+    var vat = amt * rate / 100;
+    return { net: amt, vat: vat, gross: amt + vat };
+  }
+
+  function calcLite(input) {
+    input = input || {};
+    var home = isEU(input.home) ? input.home : 'DE';
+    var client = normClient(input.client);
+    var country = normClientCountry(client, input.clientCountry, home);
+    var service = input.service === 'digital' ? 'digital' : 'general';
+    var amount = Math.max(0, toNum(input.amount, 0));
+    var art59 = input.art59 === undefined ? true : !!input.art59;
+    var st = { client: client, country: country, service: service, amount: amount, basis: 'net', art59: art59 };
+    var oss = false, c, a;
+    for (var it = 0; it < 30; it++) {
+      c = classify(home, st, oss);
+      a = amountsOf(st, c.rate);
+      var euDig = (client === 'eu_b2c' && service === 'digital') ? a.net : 0;
+      var newOss = euDig > OSS_THRESHOLD;
+      if (newOss === oss) break;
+      oss = newOss;
+    }
+    return { home: home, client: client, country: country, service: service, code: c.code, rate: c.rate, place: c.place, basisKey: c.basisKey, net: a.net, vat: a.vat, gross: a.gross, oss: oss };
+  }
+
+  window.__LITE = {
+    id: 'eu-vat-lite',
+    calculate: function (input) {
+      var r = calcLite(input);
+      return { code: r.code, rate: r.rate, basisKey: r.basisKey, net: r.net, vat: r.vat, gross: r.gross, country: r.country };
+    }
+  };
+
+  /* ------------------------- wording ------------------------- */
+  var RULE = {
+    dom_b2b: 'Art. 44', dom_b2c: 'Art. 45', eu_b2b: 'Art. 44 + 196', eu_b2c_below: 'Art. 59c',
+    eu_b2c_oss: 'Art. 58–59c', eu_b2c_general: 'Art. 45', non_eu_b2b: 'Art. 44',
+    non_eu_b2c_digital: 'Art. 58', non_eu_b2c_art59: 'Art. 59', non_eu_b2c_art45: 'Art. 45'
+  };
+  var PLACE_SUB = {
+    dom_b2b: 'your home country', dom_b2c: 'your home country',
+    eu_b2b: "where the client's business is", eu_b2c_below: 'your home country',
+    eu_b2c_oss: 'where the client is', eu_b2c_general: 'your home country',
+    non_eu_b2b: "where the client's business is", non_eu_b2c_digital: 'where the client is',
+    non_eu_b2c_art59: 'outside the EU', non_eu_b2c_art45: 'your home country'
+  };
+
+  function explainFor(res) {
+    var h = countryName(res.home);
+    var c = res.country ? countryName(res.country) : '';
+    var r = res.rate;
+    switch (res.basisKey) {
+      case 'dom_b2b': return 'Domestic B2B service: the place of supply is in ' + h + ', so the standard rate (' + r + '%) applies.';
+      case 'dom_b2c': return 'Domestic B2C service: the place of supply is where you are established (' + h + '), so the standard rate (' + r + '%) applies (Art. 45).';
+      case 'eu_b2b': return 'Cross-border B2B service: the place of supply is where your client\'s business is (' + c + ', Art. 44). Your client accounts for the VAT under the reverse charge (Art. 196) — invoice 0% VAT and add "Reverse charge" plus both VAT IDs.';
+      case 'eu_b2c_below': return 'EU cross-border B2C digital service below the €10,000 OSS threshold: the place of supply stays in ' + h + ' and the standard rate (' + r + '%) applies (Art. 59c).';
+      case 'eu_b2c_oss': return 'EU cross-border B2C digital service over the €10,000 OSS threshold: charge your client\'s country rate (' + r + '%, ' + c + ') and declare it in a quarterly OSS return (Art. 58–59c).';
+      case 'eu_b2c_general': return 'EU cross-border B2C general service: the place of supply is where you are established (' + h + '), so the standard rate (' + r + '%) applies (Art. 45). OSS does not apply to general B2C services.';
+      case 'non_eu_b2b': return 'B2B service to a client outside the EU: the place of supply is where your client\'s business is (Art. 44) — outside the scope of EU VAT. Check the client\'s local reverse-charge rules.';
+      case 'non_eu_b2c_digital': return 'Digital service to a private client outside the EU: the place of supply is where the client is (Art. 58) — outside the scope of EU VAT.';
+      case 'non_eu_b2c_art59': return 'General service to a private client outside the EU, on the Article 59 export list: the place of supply is outside the EU — outside the scope of EU VAT.';
+      case 'non_eu_b2c_art45': return 'General service to a private client outside the EU, not on the Article 59 export list: the place of supply stays where you are established (' + h + '), so the standard rate (' + r + '%) applies (Art. 45).';
+    }
+    return '';
+  }
+
+  function badgeFor(res) {
+    if (res.code === 'REVERSE_CHARGE') return { text: 'Reverse charge · 0%', cls: 'badge badge-rc' };
+    if (res.code === 'OSS') return { text: 'EU OSS · ' + res.rate + '%', cls: 'badge badge-oss' };
+    if (res.code === 'OUTSIDE') return { text: 'Outside the scope of EU VAT · 0%', cls: 'badge badge-out' };
+    return { text: 'Charge domestic VAT · ' + res.rate + '%', cls: 'badge badge-dom' };
+  }
+
+  /* ------------------------- UI wiring ------------------------- */
+  function $(id) { return document.getElementById(id); }
+  function fmtEur(x) { var r = Math.round(x || 0); return (r < 0 ? '\u2212' : '') + '€' + Math.abs(r).toLocaleString('en-GB'); }
+
+  var homeEl = $('home'), clientEl = $('client'), ccEl = $('clientCountry'),
+      svcEl = $('service'), amountEl = $('amount'), art59El = $('art59');
+  var ccField = $('clientCountryField'), art59Field = $('art59Field');
+
+  function rebuildCountries() {
+    var home = homeEl.value;
+    var prev = ccEl.value;
+    ccEl.innerHTML = '';
+    for (var i = 0; i < COUNTRIES.length; i++) {
+      if (COUNTRIES[i].code === home) continue;
+      var o = document.createElement('option');
+      o.value = COUNTRIES[i].code;
+      o.textContent = COUNTRIES[i].name;
+      ccEl.appendChild(o);
+    }
+    if (prev && prev !== home && COUNTRY_BY_CODE[prev]) ccEl.value = prev;
+    else ccEl.value = firstOtherEU(home);
+  }
+
+  function render() {
+    var client = clientEl.value;
+    var isEuClient = client === 'eu_b2b' || client === 'eu_b2c';
+    ccField.hidden = !isEuClient;
+    art59Field.hidden = !(client === 'non_eu_b2c' && svcEl.value === 'general');
+    var res = calcLite({
+      home: homeEl.value, client: client, clientCountry: ccEl.value,
+      service: svcEl.value, amount: toNum(amountEl.value, 0), art59: art59El.checked
+    });
+    var b = badgeFor(res);
+    var badge = $('badge');
+    badge.textContent = b.text;
+    badge.className = b.cls;
+    $('vatBig').textContent = fmtEur(res.vat);
+    $('vatSub').textContent = 'Invoice total ' + fmtEur(res.gross) + ' · net ' + fmtEur(res.net);
+    $('placeVal').textContent = res.place ? countryName(res.place) : 'Outside the EU';
+    $('placeSub').textContent = PLACE_SUB[res.basisKey] || '';
+    $('ruleVal').textContent = RULE[res.basisKey] || '';
+    $('explain').textContent = explainFor(res);
+  }
+
+  homeEl.addEventListener('change', function () { rebuildCountries(); render(); });
+  clientEl.addEventListener('change', render);
+  ccEl.addEventListener('change', render);
+  svcEl.addEventListener('change', render);
+  amountEl.addEventListener('input', render);
+  art59El.addEventListener('change', render);
+  $('resetBtn').addEventListener('click', function () {
+    homeEl.value = 'DE'; rebuildCountries(); ccEl.value = 'FR';
+    clientEl.value = 'eu_b2b'; svcEl.value = 'general'; amountEl.value = '48000'; art59El.checked = true;
+    render();
+  });
+  render();
+})();
+
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source') || '';
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'eu-vat-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc || demo);
+      u.searchParams.set('utm_medium', inMed || 'free-calculator');
+      u.searchParams.set('utm_campaign', inCmp || 'lead-magnet-2026');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
