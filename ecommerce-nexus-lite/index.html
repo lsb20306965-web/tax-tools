@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars</title>
+<meta name="description" content="Free 2026 US economic nexus checker for online sellers: enter your sales and transactions into 15 major states and see which pass the threshold, how close the rest are, and where a registration review is due. Reflects the Illinois, Kentucky and Utah transaction-test repeals and the New York and Connecticut both-tests rule. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars">
+<meta property="og:description" content="Your sales and transactions by state → triggered, approaching or safe against the 2026 economic nexus thresholds, with progress bars, the registration warning and the estimated state-rate tax.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars">
+<meta name="twitter:description" content="Your sales and transactions by state → triggered, approaching or safe against the 2026 economic nexus thresholds, with progress bars, the registration warning and the estimated state-rate tax.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5OPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:820px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.result-wide{margin-top:20px}
+.state-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.state-top .hint{margin-top:0}
+.state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.st-card{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:14px 14px 12px;min-width:0}
+.st-card.is-trig{border-color:#B9D8D3;box-shadow:0 0 0 2px var(--outside-soft)}
+.st-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.st-name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.st-code{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-left:6px}
+.st-rule{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.st-rule b{color:var(--ink-2);font-weight:700}
+.st-inputs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.st-field{display:block;min-width:0}
+.st-field .lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-field .input-wrap input{padding:8px 8px;font-size:13px}
+.st-field .input-wrap .prefix{padding:0 7px;font-size:12px;min-width:24px}
+.st-field.is-off .input-wrap{background:var(--paper-3);border-style:dashed}
+.st-field.is-off .input-wrap input{color:var(--muted);opacity:.75}
+.nbar{height:9px;border-radius:5px;background:var(--paper-3);border:1px solid var(--rule-2);overflow:hidden;margin-top:11px}
+.nbar span{display:block;height:100%;width:0;background:var(--outside);border-radius:4px;transition:width .15s}
+.nbar span.is-app{background:var(--gold)}
+.nbar span.is-trig{background:var(--inside)}
+.st-status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.st-badge{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:4px 6px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.st-badge.is-safe{background:#fff;color:var(--ink-2)}
+.st-badge.is-app{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.st-badge.is-trig{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.st-rem{font:600 11.5px/1.3 var(--mono);color:var(--ink-2);text-align:right}
+.st-tax{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.st-tax b{color:var(--ink-2);font-family:var(--mono);font-weight:700}
+@media (max-width:860px){.state-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.st-inputs{grid-template-columns:1fr}.st-field .input-wrap input{padding:9px 8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "E-Commerce Economic Nexus Scanner — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/", "description": "Free 2026 US economic nexus scanner for 15 major states: sales and transaction thresholds with OR / AND logic, progress bars, registration warning and estimated state-rate tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the scanner</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · Economic nexus · 15 states · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · E-COMMERCE ECONOMIC NEXUS · 2026 THRESHOLDS</div>
+      <h1 id="pageTitle">You sold into a lot of states. <em>Which ones</em> want a registration?</h1>
+      <p class="lede">Enter what you sold into 15 major states this year and how many orders you shipped. Each state draws its own line — $100,000 in most and $500,000 in California, Texas and New York — and some still count transactions, some say OR, and New York and Connecticut say AND. This free scanner shows the progress toward every line, the states where a registration review is due, and the state-rate tax sitting behind them.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR SALES BY STATE → THE NEXUS LINE</div>
+      <h2 id="calcTitle">Type your sales and transactions. See which states you crossed.</h2>
+
+      <div class="card result result-wide" aria-live="polite">
+        <div class="card-label">2026 ECONOMIC NEXUS SCAN · 15 STATES · TRIGGERED, APPROACHING, SAFE</div>
+        <div class="badge badge-out" id="badge">—</div>
+        <div class="result-line" id="bigLine">STATES PAST THE 2026 NEXUS LINE</div>
+        <div class="result-big" id="bigCount">—</div>
+        <div class="result-sub" id="subCount"></div>
+        <div class="mini-grid">
+          <div class="mini mini-inside">
+            <span class="mini-label">Triggered · register review</span>
+            <span class="mini-value" id="vTriggered">—</span>
+            <span class="mini-sub" id="vTriggeredSub">—</span>
+          </div>
+          <div class="mini mini-gold">
+            <span class="mini-label">Approaching · 70% or more</span>
+            <span class="mini-value" id="vApproaching">—</span>
+            <span class="mini-sub" id="vApproachingSub">—</span>
+          </div>
+          <div class="mini mini-outside">
+            <span class="mini-label">Safe · below 70%</span>
+            <span class="mini-value" id="vSafe">—</span>
+            <span class="mini-sub" id="vSafeSub">—</span>
+          </div>
+          <div class="mini mini-neutral">
+            <span class="mini-label">Tracked sales · 15 states</span>
+            <span class="mini-value" id="vSales">—</span>
+            <span class="mini-sub" id="vSalesSub">—</span>
+          </div>
+          <div class="mini mini-inside">
+            <span class="mini-label">Est. state-rate tax · triggered</span>
+            <span class="mini-value" id="vTax">—</span>
+            <span class="mini-sub" id="vTaxSub">—</span>
+          </div>
+          <div class="mini mini-neutral">
+            <span class="mini-label">Closest safe state</span>
+            <span class="mini-value" id="vNearest">—</span>
+            <span class="mini-sub" id="vNearestSub">—</span>
+          </div>
+        </div>
+        <div class="be-box">
+          <span class="be-label" id="beLabel">REGISTRATION WARNING · WHAT TO DO NEXT</span>
+          <span class="be-value" id="beValue">—</span>
+          <span class="be-sub" id="beSub">—</span>
+        </div>
+        <p class="explain" id="resExplain"></p>
+      </div>
+
+      <div class="state-top">
+        <div class="chips" role="group" aria-label="Preset scenarios" id="presetChips">
+          <button type="button" class="chip is-active" data-preset="small">Small Shopify store</button>
+          <button type="button" class="chip" data-preset="growth">Growing multichannel seller</button>
+          <button type="button" class="chip" data-preset="fba">Amazon FBA / high volume</button>
+        </div>
+        <span class="hint">Presets fill all 15 states · edit any field to make it yours</span>
+      </div>
+      <div class="state-grid" id="stateGrid"></div>
+      <div class="form-foot" style="margin-top:14px">
+        <span>Updates as you type · nothing leaves your device</span>
+        <button type="button" class="ghost" id="resetBtn">Reset to empty</button>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">02 · THE 2026 RULES BEHIND THE BARS</div>
+      <h2 id="rulesTitle">Three kinds of threshold, two recent repeals, and two states that say AND.</h2>
+      <p class="section-note">Most states trigger on sales dollars alone. A handful trigger on sales OR a transaction count; New York and Connecticut require both. Illinois, Kentucky and Utah have removed their transaction tests, so a big order count with small sales no longer triggers them. The measurement period is not always the calendar year — check the table before you rely on a number.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 ECONOMIC NEXUS RULES · 15 STATES IN THIS SCANNER</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 economic nexus rules by state">
+            <thead><tr><th>State</th><th>Test</th><th>Threshold</th><th>Measurement period</th><th>Register after crossing</th><th>Marketplace sales</th><th>2026 change</th></tr></thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free 15-state scan. The full tracker covers all 51 jurisdictions with charts and CSV.</h2>
+      <p class="section-note">2026 US E-Commerce Multi-State Economic Nexus &amp; Sales Tax Tracker is a single offline HTML file: the same threshold engine across all 50 states and Washington, D.C., with filters, sort, search, inline charts, CSV import and export, state base and average rates, and a six-page quickstart guide.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL TRACKER ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>All 50 states plus Washington, D.C. — 51 jurisdictions with 2026 rules, including the four states with no sales tax and Alaska's local remote-seller code</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Every transaction-threshold repeal reflected: Illinois (1 January 2026), Kentucky (1 August 2026), Utah (1 July 2025), North Carolina and Wyoming (1 July 2024), South Dakota and Louisiana (2023), Indiana (1 January 2024) and the earlier repeals</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Both-tests states handled as written: New York $500,000 AND more than 100 sales (101+) over the preceding four sales tax quarters; Connecticut $100,000 AND 200 retail sales over the 12 months ending 30 September</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Two inline charts (top 10 states by tracked sales and status across all 51), filter by status, sort by risk, progress, sales, tax or name, and search by state</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV import with a 51-jurisdiction template and an option to add a second channel, CSV export, a print-ready summary, and state base plus average combined rates for every jurisdiction</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Six-page quickstart PDF guide with the full 2026 threshold and rate reference, scope notes and quick answers</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>All 51 jurisdictions</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Charts, filters &amp; CSV import</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Average combined rates</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 thresholds, OR / AND logic, measurement periods, registration timing and state base rates on this page match the full tracker. The other 36 jurisdictions, charts, CSV import and export and the PDF guide live only in the full version.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">2026 US E-COMMERCE MULTI-STATE ECONOMIC NEXUS &amp; SALES TAX TRACKER</div>
+          <div class="price-row">
+            <span class="price">$27</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free scan, plus:</li>
+            <li>All 51 jurisdictions, with every 2026 threshold change and both-tests state</li>
+            <li>Charts, filters, sort, search, CSV import / export, average combined rates and a print summary</li>
+            <li>Six-page quickstart PDF guide · works offline</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/ecommerce-economic-nexus-sales-tax-tracker?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=ecommerce-nexus-lite" rel="noopener">Get the full tracker — $27<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the product page on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Thresholds and logic are the 2026 state rules as compiled from the Sales Tax Institute chart (as of 1 August 2026), Avalara's state guide and state revenue departments. A state is triggered when sales reach the dollar threshold — or, where the state says OR, either test; where it says AND, both tests. New York's transaction test is more than 100 sales (101 or more); Connecticut's is 200 retail sales.</li>
+          <li>Progress is sales divided by the dollar threshold for a sales-only state; the higher of the two tests for an OR state; the lower for an AND state. Above 100% is triggered; 70% to 99.9% is approaching; below 70% is safe. An AND state is also approaching when either test is met.</li>
+          <li>Estimated state tax is tracked sales times the state base rate — a planning reference only. It leaves out local county, city and special district taxes, exemptions, product taxability and marketplace facilitator collection. Average combined rates are shown in the table for context.</li>
+          <li>Marketplace sales: where the table says included, marketplace sales count toward the seller's threshold; where it says excluded, they do not. Physical presence (an office, employee, representative or inventory, including third-party stock) creates nexus regardless of these thresholds and is not checked here.</li>
+          <li>Simplified branch: 15 states, one calendar of sales and transactions you enter, no CSV import, no second channel, no local rates and no filing or remittance dates beyond the registration timing shown. Confirm the current rule with the state revenue department or a sales tax professional before registering.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The nexus status, progress and state-rate tax use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · E-Commerce Economic Nexus Scanner · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/ecommerce-economic-nexus-sales-tax-tracker?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=ecommerce-nexus-lite" rel="noopener">Full tracker · $27</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 economic nexus data for 15 major states.
+     type: 'sales' = dollar threshold only; 'or' = sales OR transactions;
+           'and' = sales AND transactions.
+     ------------------------------------------------------------------ */
+  var STATES = [
+    { code: 'CA', name: 'California', type: 'sales', salesLimit: 500000, txnLimit: null, rate: 7.25, avg: 9.03, mkt: 'in',
+      measure: 'Preceding or current calendar year', change: 'Transaction threshold removed and $500,000 threshold set 25 Apr 2019',
+      register: 'The day you exceed the threshold',
+      note: 'Total combined sales of tangible personal property for delivery in California (you and related persons).' },
+    { code: 'TX', name: 'Texas', type: 'sales', salesLimit: 500000, txnLimit: null, rate: 6.25, avg: 8.20, mkt: 'in',
+      measure: 'Preceding twelve calendar months', change: 'No transaction threshold ($500,000 safe harbor)',
+      register: 'First day of the fourth month after the month the threshold was exceeded',
+      note: 'Total Texas revenue: gross revenue from taxable and nontaxable tangible personal property and services.' },
+    { code: 'NY', name: 'New York', type: 'and', salesLimit: 500000, txnLimit: 101, rate: 4.00, avg: 8.54, mkt: 'in',
+      measure: 'Immediately preceding four sales tax quarters (Mar-May, Jun-Aug, Sep-Nov, Dec-Feb)',
+      change: 'Dollar threshold raised from $300,000 to $500,000 on 24 Jun 2019',
+      register: 'Register within 30 days of meeting the threshold; collect 20 days later',
+      note: 'Both $500,000 in gross receipts from tangible personal property AND more than 100 sales (101+) are required.' },
+    { code: 'FL', name: 'Florida', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.00, avg: 6.98, mkt: 'out',
+      measure: 'Previous calendar year', change: 'No transaction threshold',
+      register: 'First of the calendar year after the threshold is met',
+      note: 'Taxable sales of tangible personal property only; services and exempt sales do not count.' },
+    { code: 'IL', name: 'Illinois', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.25, avg: 8.98, mkt: 'out',
+      measure: 'Preceding 12-month period, reviewed quarterly',
+      change: '200-transaction threshold removed 1 Jan 2026 (P.A. 104-0006)',
+      register: 'First day of the quarter after the review period ends',
+      note: 'Retail sales of tangible personal property; marketplace sales excluded since 1 Jan 2020.' },
+    { code: 'PA', name: 'Pennsylvania', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.00, avg: 6.34, mkt: 'out',
+      measure: 'Calendar year (prior year; collection begins April 1)', change: 'No transaction threshold (Act 13 of 2019)',
+      register: 'April 1 following the year the threshold was exceeded',
+      note: 'More than $100,000 in gross sales on all channels; measured by calendar year.' },
+    { code: 'OH', name: 'Ohio', type: 'or', salesLimit: 100000, txnLimit: 200, rate: 5.75, avg: 7.29, mkt: 'in',
+      measure: 'Previous or current calendar year', change: 'Dollar threshold lowered to $100,000 on 1 Aug 2019',
+      register: 'Next day after meeting the threshold',
+      note: 'Gross receipts from sales of tangible personal property and enumerated services.' },
+    { code: 'GA', name: 'Georgia', type: 'or', salesLimit: 100000, txnLimit: 200, rate: 4.00, avg: 7.56, mkt: 'out',
+      measure: 'Previous or current calendar year', change: 'Dollar threshold lowered to $100,000 on 1 Jan 2020',
+      register: 'Next transaction after meeting the threshold',
+      note: 'Retail sales of tangible personal property, delivered physically or electronically.' },
+    { code: 'NC', name: 'North Carolina', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 4.75, avg: 7.10, mkt: 'in',
+      measure: 'Previous or current calendar year', change: '200-transaction threshold removed 1 Jul 2024 (S.L. 2024-28)',
+      register: 'First day of the first calendar month at least 60 days after crossing',
+      note: 'Gross sales from remote sales sourced to North Carolina, including marketplace sales.' },
+    { code: 'WA', name: 'Washington', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.50, avg: 9.57, mkt: 'in',
+      measure: 'Current or preceding calendar year', change: '200-transaction threshold removed 14 Mar 2019',
+      register: 'First day of the month that begins at least 30 days after the threshold is met',
+      note: 'Cumulative gross income of the business from Washington sales.' },
+    { code: 'NJ', name: 'New Jersey', type: 'or', salesLimit: 100000, txnLimit: 200, rate: 6.625, avg: 6.60, mkt: 'in',
+      measure: 'Previous or current calendar year', change: 'No change',
+      register: 'First taxable sale (30-day grace period to register)',
+      note: 'Gross revenue from retail sales of tangible personal property, specified digital products and listed services.' },
+    { code: 'CO', name: 'Colorado', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 2.90, avg: 7.89, mkt: 'out',
+      measure: 'Previous or current calendar year', change: '200-transaction threshold removed 14 Apr 2019',
+      register: 'First day of the month after the 90th day the threshold was exceeded',
+      note: 'Retail sales of tangible personal property and taxable services.' },
+    { code: 'CT', name: 'Connecticut', type: 'and', salesLimit: 100000, txnLimit: 200, rate: 6.35, avg: 6.35, mkt: 'in',
+      measure: '12-month period ending September 30',
+      change: 'Dollar threshold lowered to $100,000 on 1 Jul 2019; both tests still required',
+      register: 'October 1 of the year the threshold was crossed on September 30',
+      note: 'Both $100,000 in gross receipts AND 200 retail sales are required.' },
+    { code: 'KY', name: 'Kentucky', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.00, avg: 6.00, mkt: 'in',
+      measure: 'Previous or current calendar year',
+      change: '200-transaction threshold removed 1 Aug 2026 (HB 757; KRS 139.340)',
+      register: 'First day of the month at most 60 days after the threshold is met',
+      note: 'Gross receipts from sales of tangible personal property, digital property and taxable services.' },
+    { code: 'UT', name: 'Utah', type: 'sales', salesLimit: 100000, txnLimit: null, rate: 6.10, avg: 7.42, mkt: 'out',
+      measure: 'Previous or current calendar year', change: '200-transaction threshold removed 1 Jul 2025 (S.B. 47)',
+      register: 'Next transaction (state does not specify)',
+      note: 'Gross revenue from tangible personal property, products transferred electronically and services.' }
+  ];
+  var CODES = STATES.map(function (s) { return s.code; });
+  var RATE_TRIGGER = 1.0, RATE_APPROACH = 0.70;
+
+  var PRESETS = {
+    small: { CA: [48500, 310], TX: [31200, 268], NY: [19400, 64], FL: [78500, 188], IL: [42000, 220], PA: [71800, 210], OH: [22400, 95], GA: [18600, 86], NC: [13200, 88], WA: [61500, 96], NJ: [4800, 26], CO: [9600, 64], CT: [6200, 38], KY: [7400, 42], UT: [2900, 16] },
+    growth: { CA: [541200, 1480], TX: [523600, 1310], NY: [548000, 96], FL: [84200, 312], IL: [126400, 245], PA: [66900, 412], OH: [58200, 174], GA: [74900, 196], NC: [18900, 91], WA: [39500, 204], NJ: [48900, 162], CO: [27600, 150], CT: [112300, 188], KY: [24800, 268], UT: [9800, 192] },
+    fba: { CA: [612000, 2304], TX: [584000, 1980], NY: [518000, 88], FL: [128000, 520], IL: [142000, 610], PA: [71200, 289], OH: [68400, 296], GA: [44500, 301], NC: [28900, 176], WA: [33100, 142], NJ: [38600, 112], CO: [66800, 310], CT: [96000, 38], KY: [98000, 44], UT: [108000, 203] }
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function pct1(v) { var s = (Number(v)).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function logicLabel(t) {
+    if (t === 'sales') return 'Sales only';
+    if (t === 'or') return 'Sales OR transactions';
+    if (t === 'and') return 'Sales AND transactions';
+    return 'No state sales tax';
+  }
+  function thresholdText(j) {
+    if (j.type === 'sales') return '$' + comma(j.salesLimit) + ' sales only';
+    if (j.type === 'or') return '$' + comma(j.salesLimit) + ' OR ' + j.txnLimit + ' sales';
+    return '$' + comma(j.salesLimit) + ' AND ' + (j.code === 'NY' ? 'more than 100 sales (101+)' : j.txnLimit + ' sales');
+  }
+
+  function evaluateOne(j, salesIn, txnIn) {
+    var s = Math.max(0, num(salesIn));
+    var t = Math.max(0, num(txnIn));
+    var estTax = round2(s * j.rate / 100);
+    var sp = j.salesLimit ? s / j.salesLimit : 0;
+    var tp = j.txnLimit ? t / j.txnLimit : null;
+    var metSales = sp >= RATE_TRIGGER;
+    var metTxn = tp !== null && tp >= RATE_TRIGGER;
+    var triggered, progress, triggeredBy = null;
+    if (j.type === 'sales') {
+      triggered = metSales; progress = sp; if (triggered) triggeredBy = 'sales';
+    } else if (j.type === 'or') {
+      triggered = metSales || metTxn; progress = Math.max(sp, tp || 0);
+      if (triggered) triggeredBy = (metSales && metTxn) ? 'both' : (metSales ? 'sales' : 'txn');
+    } else {
+      triggered = metSales && metTxn; progress = Math.min(sp, tp || 0);
+      if (triggered) triggeredBy = 'both';
+    }
+    var status;
+    if (triggered) status = 'triggered';
+    else if (j.type === 'and') status = (metSales || metTxn || progress >= RATE_APPROACH) ? 'approaching' : 'safe';
+    else status = progress >= RATE_APPROACH ? 'approaching' : 'safe';
+    return {
+      code: j.code, name: j.name, type: j.type, logic: logicLabel(j.type),
+      sales: round2(s), txn: round2(t), rate: j.rate,
+      salesLimit: j.salesLimit, txnLimit: j.txnLimit,
+      salesProgress: round2(sp * 100), txnProgress: tp === null ? null : round2(tp * 100),
+      progress: round2(progress * 100), estTax: estTax, status: status, triggeredBy: triggeredBy,
+      metSales: metSales, metTxn: metTxn,
+      salesRemaining: round2(Math.max(0, j.salesLimit - s)), salesOver: round2(Math.max(0, s - j.salesLimit)),
+      txnRemaining: j.txnLimit ? round2(Math.max(0, j.txnLimit - t)) : null,
+      txnOver: j.txnLimit ? round2(Math.max(0, t - j.txnLimit)) : null,
+      measure: j.measure, register: j.register, change: j.change, mkt: j.mkt, note: j.note
+    };
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var rows = [];
+    for (var i = 0; i < STATES.length; i++) {
+      var j = STATES[i], v = inputs[j.code];
+      var salesIn = 0, txnIn = 0;
+      if (Array.isArray(v)) { salesIn = v[0]; txnIn = v[1]; }
+      else if (v && typeof v === 'object') { salesIn = v.sales; txnIn = v.txn; }
+      rows.push(evaluateOne(j, salesIn, txnIn));
+    }
+    var counts = { triggered: 0, approaching: 0, safe: 0 };
+    var totalSales = 0, totalTax = 0, triggeredTax = 0;
+    var triggeredCodes = [], approachingCodes = [], nearestSafe = null;
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      counts[row.status] += 1;
+      totalSales += row.sales; totalTax += row.estTax;
+      if (row.status === 'triggered') { triggeredTax += row.estTax; triggeredCodes.push(row.code); }
+      if (row.status === 'approaching') approachingCodes.push(row.code);
+      if (row.status === 'safe' && (nearestSafe === null || row.progress > nearestSafe.progress)) nearestSafe = row;
+    }
+    return {
+      rows: rows, triggeredCount: counts.triggered, approachingCount: counts.approaching, safeCount: counts.safe,
+      triggeredCodes: triggeredCodes, approachingCodes: approachingCodes,
+      totalSales: round2(totalSales), totalEstTax: round2(totalTax), triggeredEstTax: round2(triggeredTax),
+      nearestSafe: nearestSafe
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS, STATES: STATES };
+
+  /* ------------------------------------------------------------------
+     DOM: build the state cards and rules table once, then wire inputs
+     ------------------------------------------------------------------ */
+  function buildStateCards() {
+    var html = '';
+    for (var i = 0; i < STATES.length; i++) {
+      var j = STATES[i];
+      var txnOff = j.txnLimit === null;
+      html += '<div class="st-card" id="card-' + j.code + '">' +
+        '<div class="st-head"><span class="st-name">' + j.name + '<span class="st-code">' + j.code + '</span></span>' +
+        '<span class="st-badge is-safe" id="st-' + j.code + '">SAFE</span></div>' +
+        '<div class="st-rule"><b>' + thresholdText(j) + '</b> · ' + (j.mkt === 'in' ? 'marketplace sales included' : 'marketplace sales excluded') + ' · ' + j.measure + '</div>' +
+        '<div class="st-inputs">' +
+        '<label class="st-field"><span class="lbl">Tracked sales</span><span class="input-wrap"><span class="prefix">$</span><input id="s-' + j.code + '" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-label="' + j.name + ' tracked sales"></span></label>' +
+        '<label class="st-field' + (txnOff ? ' is-off' : '') + '"><span class="lbl">' + (txnOff ? 'Transactions · not counted' : 'Transactions') + '</span><span class="input-wrap"><input id="t-' + j.code + '" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="' + j.name + ' transactions"' + (txnOff ? ' disabled' : '') + '></span></label>' +
+        '</div>' +
+        '<div class="nbar"><span id="bar-' + j.code + '"></span></div>' +
+        '<div class="st-status"><span class="st-badge is-safe" id="sb-' + j.code + '">SAFE</span><span class="st-rem" id="rem-' + j.code + '">—</span></div>' +
+        '<div class="st-tax" id="tax-' + j.code + '">—</div>' +
+        '</div>';
+    }
+    el('stateGrid').innerHTML = html;
+    for (var k = 0; k < STATES.length; k++) {
+      var code = STATES[k].code;
+      el('s-' + code).addEventListener('input', onEdit);
+      if (STATES[k].txnLimit !== null) el('t-' + code).addEventListener('input', onEdit);
+    }
+  }
+
+  function buildRulesTable() {
+    var html = '';
+    for (var i = 0; i < STATES.length; i++) {
+      var j = STATES[i];
+      html += '<tr>' +
+        '<td>' + j.name + ' <span class="st-code">' + j.code + '</span></td>' +
+        '<td>' + logicLabel(j.type) + '</td>' +
+        '<td>' + thresholdText(j) + '</td>' +
+        '<td class="left">' + j.measure + '</td>' +
+        '<td class="left">' + j.register + '</td>' +
+        '<td>' + (j.mkt === 'in' ? 'Included' : 'Excluded') + '</td>' +
+        '<td class="left">' + j.change + '</td>' +
+        '</tr>';
+    }
+    el('rulesBody').innerHTML = html;
+  }
+
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < STATES.length; i++) {
+      var c = STATES[i].code;
+      map[c] = { sales: num(el('s-' + c).value), txn: STATES[i].txnLimit === null ? 0 : num(el('t-' + c).value) };
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < STATES.length; i++) {
+      var c = STATES[i].code;
+      var pair = v[c] || [0, 0];
+      el('s-' + c).value = pair[0];
+      el('t-' + c).value = pair[1];
+    }
+    markCustom();
+  }
+
+  function statusWord(status) {
+    if (status === 'triggered') return 'TRIGGERED · REGISTER';
+    if (status === 'approaching') return 'APPROACHING';
+    return 'SAFE';
+  }
+
+  function remainingText(r) {
+    if (r.status === 'triggered') {
+      if (r.type === 'sales') return 'over by ' + money0(r.salesOver);
+      if (r.type === 'or') {
+        if (r.triggeredBy === 'both') return 'both tests met';
+        if (r.triggeredBy === 'txn') return 'over by ' + comma(r.txnOver) + ' sales';
+        return 'over by ' + money0(r.salesOver);
+      }
+      return 'both tests met';
+    }
+    if (r.type === 'sales') return money0(r.salesRemaining) + ' to go';
+    if (r.type === 'or') return money0(r.salesRemaining) + ' or ' + comma(r.txnRemaining) + ' sales to go';
+    if (r.metSales && !r.metTxn) return comma(r.txnRemaining) + ' more sales to go · sales met';
+    if (r.metTxn && !r.metSales) return money0(r.salesRemaining) + ' more sales to go · sales test met';
+    return money0(r.salesRemaining) + ' and ' + comma(r.txnRemaining) + ' sales to go';
+  }
+
+  function render() {
+    var res = calculate(readInputs());
+
+    /* summary */
+    var badge = el('badge');
+    if (res.totalSales <= 0) {
+      badge.textContent = 'ENTER YOUR STATE SALES'; badge.className = 'badge badge-out';
+    } else if (res.triggeredCount > 0) {
+      badge.textContent = 'REGISTRATION REVIEW · ' + res.triggeredCount + (res.triggeredCount === 1 ? ' STATE' : ' STATES') + ' OVER THE LINE';
+      badge.className = 'badge badge-dom';
+    } else if (res.approachingCount > 0) {
+      badge.textContent = 'NO STATE TRIGGERED · ' + res.approachingCount + ' APPROACHING';
+      badge.className = 'badge badge-oss';
+    } else {
+      badge.textContent = 'ALL 15 STATES SAFE';
+      badge.className = 'badge badge-rc';
+    }
+    el('bigCount').textContent = String(res.triggeredCount);
+    el('bigCount').className = 'result-big' + (res.triggeredCount > 0 ? ' tone-inside' : ' tone-outside');
+    setText('subCount', res.totalSales <= 0 ? 'Enter your sales into the states below — the scanner works it out as you type.' :
+      'Tracked sales of ' + money0(res.totalSales) + ' across 15 states. ' +
+      (res.triggeredCount > 0 ? res.triggeredCodes.join(', ') + ' passed the 2026 line, with about ' + money0(res.triggeredEstTax) + ' of state-rate tax on those sales.' :
+        (res.approachingCount > 0 ? res.approachingCodes.join(', ') + ' are approaching a threshold, but no state has crossed yet.' : 'Every state is below 70% of its threshold.')));
+
+    setText('vTriggered', res.triggeredCount + ' of 15');
+    setText('vTriggeredSub', res.triggeredCount > 0 ? res.triggeredCodes.join(', ') + ' · registration review due' : 'none crossed yet');
+    setText('vApproaching', String(res.approachingCount));
+    setText('vApproachingSub', res.approachingCount > 0 ? res.approachingCodes.join(', ') + ' · 70% or more' : 'nothing in the 70% band');
+    setText('vSafe', String(res.safeCount));
+    setText('vSafeSub', res.safeCount > 0 ? 'below 70% of the threshold' : 'no state is comfortably safe');
+    setText('vSales', money0(res.totalSales));
+    setText('vSalesSub', 'all sales and transactions you entered');
+    setText('vTax', money0(res.triggeredEstTax));
+    setText('vTaxSub', res.triggeredCount > 0 ? 'state base rate × tracked sales · before local tax' : 'no triggered state to tax yet');
+    if (res.nearestSafe) {
+      setText('vNearest', res.nearestSafe.code + ' · ' + pct1(res.nearestSafe.progress));
+      setText('vNearestSub', res.nearestSafe.name + ' · ' + remainingText(res.nearestSafe));
+    } else {
+      setText('vNearest', '—');
+      setText('vNearestSub', 'no safe state left');
+    }
+
+    /* registration warning box */
+    if (res.triggeredCount > 0) {
+      var first = null;
+      for (var a = 0; a < res.rows.length; a++) { if (res.rows[a].status === 'triggered') { first = res.rows[a]; break; } }
+      setText('beLabel', 'REGISTRATION WARNING · ' + res.triggeredCount + (res.triggeredCount === 1 ? ' STATE' : ' STATES') + ' OVER THE LINE');
+      setText('beValue', res.triggeredCodes.join(' · '));
+      setText('beSub', 'Start with ' + first.name + ': ' + first.register + '. Measured over: ' + first.measure + '. Marketplace sales are ' + (first.mkt === 'in' ? 'included in' : 'excluded from') + ' the threshold in ' + first.code + '. Estimated state-rate tax on triggered sales: ' + money0(res.triggeredEstTax) + ' (state base rate only).');
+    } else if (res.nearestSafe) {
+      setText('beLabel', 'REGISTRATION WARNING · NONE YET');
+      setText('beValue', 'CLOSEST: ' + res.nearestSafe.code + ' · ' + pct1(res.nearestSafe.progress));
+      setText('beSub', res.nearestSafe.name + ' is closest to a line: ' + remainingText(res.nearestSafe) + '. If you cross, ' + res.nearestSafe.register.charAt(0).toLowerCase() + res.nearestSafe.register.slice(1) + '.');
+    } else {
+      setText('beLabel', 'REGISTRATION WARNING · WHAT TO DO NEXT');
+      setText('beValue', 'NO SALES YET');
+      setText('beSub', 'Fill in the states where you sold this year, or load a preset above.');
+    }
+
+    /* explanation */
+    var ex;
+    if (res.totalSales <= 0) {
+      ex = 'Enter your 2026 sales and order counts by state. A state is triggered when your sales reach its dollar threshold — or its transaction count, where the state still has one — and where the state says AND, only when both tests are met.';
+    } else if (res.triggeredCount > 0) {
+      ex = 'You crossed the economic nexus line in ' + res.triggeredCodes.join(', ') + '. In those states you generally must register, then collect and remit sales tax on taxable sales — ' + money0(res.triggeredEstTax) + ' at the state base rate on the sales shown here. Check the measurement period in the table below: New York and Connecticut also need the transaction test, which is why a state can sit at 100%+ of sales and still not trigger.';
+    } else if (res.approachingCount > 0) {
+      ex = 'No state has crossed yet, but ' + res.approachingCodes.join(', ') + ' are at 70% or more of a threshold. ' + (res.nearestSafe ? res.nearestSafe.name + ' is closest at ' + pct1(res.nearestSafe.progress) + ' — ' + remainingText(res.nearestSafe) + '.' : '');
+    } else {
+      ex = 'All 15 states are below 70% of their 2026 thresholds. Keep watching the measurement period — a rolling 12-month test can move faster than a calendar year.';
+    }
+    setText('resExplain', ex);
+
+    /* state cards */
+    for (var i = 0; i < res.rows.length; i++) {
+      var r = res.rows[i];
+      var bar = el('bar-' + r.code), sb = el('sb-' + r.code), card = el('card-' + r.code);
+      var w = Math.min(100, Math.max(0, r.progress));
+      bar.style.width = w.toFixed(1) + '%';
+      bar.className = r.status === 'triggered' ? 'is-trig' : (r.status === 'approaching' ? 'is-app' : '');
+      sb.textContent = statusWord(r.status);
+      sb.className = 'st-badge ' + (r.status === 'triggered' ? 'is-trig' : (r.status === 'approaching' ? 'is-app' : 'is-safe'));
+      card.className = 'st-card' + (r.status === 'triggered' ? ' is-trig' : '');
+      setText('rem-' + r.code, remainingText(r) + ' · ' + pct1(r.progress));
+      setText('tax-' + r.code, 'Est. state tax ' + money2(r.estTax) + ' at ' + r.rate + '% state rate · ' + (r.txnLimit === null ? 'transaction test not applied' : 'transaction test ' + comma(r.txn) + ' / ' + r.txnLimit));
+    }
+
+    /* rules note */
+    setText('rulesNote', 'Rates are state base rates; the average combined rate including local taxes is shown in the full tracker. Triggered states in your scan: ' + (res.triggeredCount > 0 ? res.triggeredCodes.join(', ') : 'none') + '. The closest state: ' + (res.nearestSafe ? res.nearestSafe.name + ' at ' + pct1(res.nearestSafe.progress) : 'none') + '. Thresholds verified against the Sales Tax Institute chart (as of 1 August 2026), Avalara and state revenue departments.');
+  }
+
+  function markCustom() {
+    var chips = document.querySelectorAll('#presetChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    for (var i = 0; i < STATES.length; i++) {
+      var c = STATES[i].code, pair = p[c];
+      el('s-' + c).value = pair[0]; el('t-' + c).value = pair[1];
+    }
+    var chips = document.querySelectorAll('#presetChips .chip');
+    for (var j = 0; j < chips.length; j++) chips[j].classList.toggle('is-active', chips[j].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetEmpty() {
+    for (var i = 0; i < STATES.length; i++) {
+      var c = STATES[i].code;
+      el('s-' + c).value = 0; el('t-' + c).value = 0;
+    }
+    markCustom(); render();
+  }
+
+  buildStateCards();
+  buildRulesTable();
+  var chips = document.querySelectorAll('#presetChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  el('resetBtn').addEventListener('click', resetEmpty);
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('small');
+})();
+</script>
+</body>
+</html>
