@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Fourteen browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Sixteen browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`14 free calculators` · `10 country tax calculators` · `4 business & remote-team tools` · `no account` · `no uploads` · `works offline`
+`16 free calculators` · `12 country tax calculators` · `4 business & remote-team tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,9 +16,9 @@
 
 ---
 
-## All 14 free calculators
+## All 16 free calculators
 
-### Country tax calculators (10)
+### Country tax calculators (12)
 
 #### United States — 2026 federal
 
@@ -27,6 +27,8 @@
 | [S-Corp break-even](https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/) | Net profit → S-Corp vs sole proprietor take-home at a reasonable salary, and the profit where an S election starts to pay | **$29** · [US S-Corp vs. Sole Proprietor Simulator](https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=s-corp-full) · Live |
 | [Crypto gains — FIFO / LIFO / HIFO](https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/) | Three lots and one sale → short-term vs long-term tax, FIFO / LIFO / HIFO compared side by side, and the 3.8% NIIT | **$29** · [US Crypto Capital Gains & Form 8949 Simulator](https://lsbcreations.gumroad.com/l/crypto-capital-gains-form-8949-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=crypto-8949-full) · Live |
 | [SaaS runway & QSBS exit](https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/) | MRR, growth and burn → runway in months, plus a QSBS section 1202 exit at 3 / 4 / 5 years and the after-tax proceeds | **$34** · [Store — launching soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-runway-full) |
+| [Reasonable comp, audit band & Solo 401(k)](https://lsb20306965-web.github.io/tax-tools/scorp-reasonable-comp-lite/) | Net profit and W-2 salary → the salary ratio, the audit-risk band, SE tax vs payroll FICA and the Solo 401(k) employer contribution gap | **$29** · [US S-Corp vs. Sole Proprietor Simulator](https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=scorp-rc-full) · Live |
+| [FEIE vs Foreign Tax Credit](https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/) | Foreign pay, days abroad and foreign tax paid → credit only, exclusion only and hybrid routes side by side, with the $132,900 cap and the stacking rule | **$29** · [Store — launching soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-expat-feie-full) |
 
 #### United Kingdom — 2026/27
 
@@ -77,6 +79,7 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [2026 German Freelancer (Freiberufler) EÜR, Einkommensteuer & Soli Take-Home Simulator](https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=german-freiberufler-full) | Full deduction chain with Vorsorge caps, joint filing and church tax, Kleinunternehmer and VAT checks, what-if profit, marginal and effective rates, charts, monthly take-home and CSV | €24 | Live on Gumroad |
 | [2026 US S-Corp vs. Sole Proprietor Tax & Take-Home Simulator](https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=s-corp-full) | All 50 states + DC, the Reasonable Salary Optimizer, the full line-item ledger, the break-even curve from $40k to $350k, the 2026 quarterly calendar, CSV export and a printable report | $29 | Live on Gumroad |
 | [2026 US Crypto Capital Gains, DeFi & Form 8949 Tax Simulator](https://lsbcreations.gumroad.com/l/crypto-capital-gains-form-8949-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=crypto-8949-full) | Your whole ledger, DeFi income at fair market value, the line-by-line Form 8949 preview, loss carryforwards and the wash-sale what-if, with charts and exports | $29 | Live on Gumroad |
+| [2026 US Expat FEIE vs Foreign Tax Credit (Form 2555 vs 1116) Simulator](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-expat-feie-full) | The 2026 $132,900 exclusion, days-abroad proration, the §911(f) stacking rule, Form 1116 limits and the credit-only vs exclusion vs hybrid routes, with charts and exports | $29 | Launching soon — Gumroad listing in final review |
 | [US SaaS Runway & QSBS Exit Simulator](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-runway-full) | The full 36-month table, hiring and ARPU, entity tax (C-Corp vs S-Corp vs LLC), the QSBS regime toggle, four exit routes side by side, charts and CSV | $34 | Launching soon — Gumroad listing in final review |
 | [UK CGT, Crypto & ISA Allowance Simulator](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=uk-cgt-isa-full) | A full ledger of buys and sells with same-day, 30-day bed & breakfast and Section 104 matching, losses carried forward, BADR, Scottish bands, the Bed & ISA and Bed & SIPP what-ifs, charts and CSV | £22 | Launching soon — Gumroad listing in final review |
 | [Canada T2125, CPP/CPP2 & GST/HST Simulator](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=canada-t2125-full) | The full T2125 ledger and CPP/CPP2 split, provincial detail, the GST/HST account, a sole proprietor vs CCPC comparison, marginal rate on the next $100, charts, CSV and printable summary | CA$32 | Launching soon — Gumroad listing in final review |
@@ -139,4 +142,4 @@ Links to Gumroad leave for the store only when you click them.
 
 **[Free calculator hub](https://lsb20306965-web.github.io/tax-tools/)** · **[Gumroad store](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)** · **[Privacy policies](https://lsb20306965-web.github.io/tax-tools/privacy/)**
 
-Links verified 23 December 2026.
+Links verified 24 December 2026.
