@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator</title>
+<meta name="description" content="Free 2026 US SaaS runway and QSBS exit calculator: MRR, growth and burn to runway in months, plus a section 1202 exit at 3 / 4 / 5 years (50% / 75% / 100% excluded) after the 2025 OBBBA. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator">
+<meta property="og:description" content="MRR, growth and burn to runway in months, plus a section 1202 QSBS exit at 3 / 4 / 5 years — free, no sign-up, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator">
+<meta name="twitter:description" content="MRR, growth and burn to runway in months, plus a section 1202 QSBS exit at 3 / 4 / 5 years — free, no sign-up, works offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/saas-runway-lite.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/saas-runway-lite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.form-divider{margin:16px 0 12px;padding-top:12px;border-top:1px dashed var(--rule);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.cmp{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 10px;min-width:0}
+.cmp.is-best{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.cmp.is-picked{border-color:var(--ink)}
+.cmp-k{display:block;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cmp-v{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-top:5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-s{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.cmp-tag{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--outside);border:1px solid var(--outside);border-radius:5px;padding:2px 4px}
+.exit-head{margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule)}
+@media (max-width:560px){.row-2,.row-3,.cmp3{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 US SaaS Runway & QSBS Exit Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/", "description": "Free 2026 US SaaS runway and QSBS section 1202 exit calculator: 36-month MRR, growth, churn and burn projection, plus 3 / 4 / 5-year QSBS exclusion after the 2025 OBBBA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · 2026 federal · SaaS</span>
+      <span class="pill">Not tax advice</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US INDIE FOUNDER 2026</div>
+      <h1 id="pageTitle">Free 2026 US SaaS Runway &amp; QSBS Exit <em>Mini Calculator</em></h1>
+      <p class="lede">Two numbers every bootstrapped founder needs: how many months the cash lasts, and what an exit actually pays after tax. Enter MRR, growth, burn and the deal terms — this free calculator runs the 36-month runway and the section 1202 QSBS exit on 2026 federal law.</p>
+    </section>
+
+    <section id="calc" aria-label="Free US SaaS runway and QSBS exit calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">YOUR RUNWAY · 36 MONTHS</div>
+          <div class="row-2">
+            <label class="field" for="startCash"><span class="field-label">Starting cash <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="startCash" type="number" inputmode="decimal" min="0" step="10000" value="200000"></span></label>
+            <label class="field" for="mrr"><span class="field-label">Monthly MRR <span class="unit">USD / month</span></span><span class="input-wrap"><span class="prefix">$</span><input id="mrr" type="number" inputmode="decimal" min="0" step="1000" value="12000"></span></label>
+            <label class="field" for="growth"><span class="field-label">Monthly growth <span class="unit">% new MRR</span></span><span class="input-wrap"><input id="growth" type="number" inputmode="decimal" min="0" step="0.5" value="5"><span class="suffix">%</span></span></label>
+            <label class="field" for="churn"><span class="field-label">Monthly churn <span class="unit">% of MRR</span></span><span class="input-wrap"><input id="churn" type="number" inputmode="decimal" min="0" step="0.5" value="2.5"><span class="suffix">%</span></span></label>
+            <label class="field" for="grossMargin"><span class="field-label">Gross margin <span class="unit">%</span></span><span class="input-wrap"><input id="grossMargin" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"><span class="suffix">%</span></span></label>
+            <label class="field" for="fixedCosts"><span class="field-label">Fixed costs <span class="unit">USD / month</span></span><span class="input-wrap"><span class="prefix">$</span><input id="fixedCosts" type="number" inputmode="decimal" min="0" step="1000" value="22000"></span></label>
+          </div>
+
+          <div class="form-divider">YOUR EXIT · QSBS SECTION 1202</div>
+          <div class="row-2">
+            <label class="field" for="exitValue"><span class="field-label">Exit value <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="exitValue" type="number" inputmode="decimal" min="0" step="100000" value="1500000"></span></label>
+            <label class="field" for="ownership"><span class="field-label">Your ownership <span class="unit">%</span></span><span class="input-wrap"><input id="ownership" type="number" inputmode="decimal" min="0" max="100" step="1" value="100"><span class="suffix">%</span></span></label>
+            <label class="field" for="stockBasis"><span class="field-label">Stock basis <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="stockBasis" type="number" inputmode="decimal" min="0" step="1000" value="20000"></span></label>
+          </div>
+
+          <div class="chips" role="group" aria-label="Holding period">
+            <button type="button" class="chip" data-years="3">3 yrs · 50%</button>
+            <button type="button" class="chip is-active" data-years="4">4 yrs · 75%</button>
+            <button type="button" class="chip" data-years="5">5 yrs · 100%</button>
+          </div>
+
+          <div class="chips" role="group" aria-label="Quick scenarios">
+            <button type="button" class="chip is-active" data-preset="bootstrapped">Bootstrapped</button>
+            <button type="button" class="chip" data-preset="ramen">Ramen runway</button>
+            <button type="button" class="chip" data-preset="vc">VC-scale exit</button>
+          </div>
+          <p class="hint">The free calculator fixes the rest of the assumptions (listed in the fine print below). Every one of them is adjustable in the full simulator.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label" id="resLabel">YOUR 36-MONTH RUNWAY · SINGLE</div>
+          <div class="badge badge-dom" id="badge">ZERO CASH IN MONTH 21</div>
+          <div class="result-line">Runway — how long your cash lasts</div>
+          <div class="result-big" id="runBig">0 months</div>
+          <div class="result-sub" id="runSub"></div>
+
+          <div class="exit-head">
+            <div class="card-label">YOUR AFTER-TAX EXIT · QSBS SECTION 1202</div>
+            <div class="result-line">After-tax proceeds at your holding period</div>
+            <div class="result-big" id="qsbsBig">$0</div>
+            <div class="result-sub" id="qsbsSub"></div>
+            <div class="cmp3" id="tiers"></div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini mini-outside">
+              <span class="mini-label">ARR at month 12</span>
+              <span class="mini-value" id="arr12">$0</span>
+              <span class="mini-sub">MRR × 12 after 12 months</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">ARR at month 24</span>
+              <span class="mini-value" id="arr24">$0</span>
+              <span class="mini-sub">MRR × 12 after 24 months</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">ARR at month 36</span>
+              <span class="mini-value" id="arr36">$0</span>
+              <span class="mini-sub" id="arr36Sub"></span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Cash at month 36</span>
+              <span class="mini-value" id="endCash">$0</span>
+              <span class="mini-sub" id="endCashSub"></span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">QSBS exclusion</span>
+              <span class="mini-value" id="exclVal">$0</span>
+              <span class="mini-sub" id="exclSub"></span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Tax saved vs no QSBS</span>
+              <span class="mini-value" id="benefitVal">$0</span>
+              <span class="mini-sub" id="benefitSub"></span>
+            </div>
+          </div>
+          <p class="explain" id="explain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">You have the two headline numbers. The full simulator runs all three decisions.</h2>
+      <p class="section-note">Same engine, every input unlocked: the full 36-month table, hiring and ARPU, entity tax (C-Corp vs S-Corp vs LLC), the QSBS regime toggle, four exit routes side by side, charts and CSV.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE VERSION LEAVES OUT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Full 36-month table: cash, MRR, burn, customers and ARR every month, with CSV export</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>ARPU, a hiring plan, fully-loaded salaries and annual cost inflation</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Entity tax: C-Corp vs S-Corp vs LLC on the same profit — SE tax, FICA, the 21% corporate rate, QBI §199A, NIIT and state tax</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>QSBS regime toggle (2025 OBBBA vs legacy), the eligibility checklist and the 28% rate on the non-excluded gain</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Four exit routes side by side, preferred shares, M&amp;A fees, state tax, charts and a printable report</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Entity tax comparison</span><span class="t-bar" style="--w:66%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Month-by-month runway table</span><span class="t-bar" style="--w:54%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Exit routes &amp; QSBS checklist</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">No numbers are hidden behind a blur here — the locked lines are simply not part of the free version. The full simulator calculates each of them for your exact figures.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL SIMULATOR · ONE-OFF</div>
+          <div class="price-row">
+            <span class="price">$34</span>
+            <span class="price-meta">USD · instant download<br>offline HTML file + 6-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free calculator, plus:</li>
+            <li>Full 36-month runway table, hiring, ARPU and cost inflation, with CSV export</li>
+            <li>C-Corp vs S-Corp vs LLC entity tax on 2026 federal law, including QBI §199A</li>
+            <li>QSBS checklist, legacy toggle, four exit routes and a print-ready report</li>
+            <li>2026 figures follow IRS Rev. Proc. 2025-32 and the 2025 OBBBA · works with no internet connection</li>
+          </ul>
+          <div class="pending-row"><span class="pending-tag">LAUNCHING SOON</span><span>Gumroad listing in final review</span></div>
+          <!-- GUMROAD_PLACEHOLDER: when the listing is live, replace the href of the button below with the Gumroad product URL, remove the cta-pending class, and delete this comment plus the .pending-row block. -->
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=github_pages&amp;utm_medium=lite&amp;utm_campaign=saas_runway_lite" rel="noopener">Get the full simulator — $34<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store for now. This page's link will be swapped for the product page the day the listing goes live.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 US federal law, single filer. No state tax, no other income, no M&amp;A fees, no preferred shares — the founder owns the whole equity at exit.</li>
+          <li>Runway over 36 monthly steps: gross profit = MRR × gross margin; opex = fixed monthly cost (no hires, no cost inflation); new MRR = MRR × monthly growth; churned MRR = (MRR + new MRR) × churn; net = gross profit − opex; cash rolls forward. Runway is the number of months until cash goes below zero, interpolated within the month.</li>
+          <li>QSBS: a US C-Corp, stock issued after 4 July 2025 (2025 OBBBA, IRC §1202), original issuance, 80% active qualified business, aggregate gross assets under $75 million at issuance. Holding 3 years → 50% excluded, 4 years → 75%, 5 years → 100%. Exclusion cap = the greater of $15,000,000 or 10× stock basis.</li>
+          <li>QSBS tax: 28% maximum rate on the non-excluded section 1202 gain, plus the 3.8% net investment income tax above $200,000 MAGI. Without QSBS: long-term capital gain at 0% / 15% / 20% plus NIIT.</li>
+          <li>No AMT, no state tax, no loss carryforwards, no 83(b) or option exercises. Not a valuation or a legal opinion.</li>
+        </ul>
+        <p class="disclaimer"><strong>Not tax advice.</strong> Estimates only, for general information. Federal figures follow IRS Rev. Proc. 2025-32 and the 2025 One Big Beautiful Bill Act (P.L. 119-21). Your own deal depends on facts this preview does not model. Speak to a CPA or tax lawyer before making decisions.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · US SaaS Runway &amp; QSBS Exit · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=github_pages&amp;utm_medium=lite&amp;utm_campaign=saas_runway_lite" rel="noopener">Full simulator · $34</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Engine — sliced verbatim from the verified full SaaS simulator.
+     Works on a full input object; the lite wrapper below maps the short
+     form into that shape.
+     ------------------------------------------------------------------ */
+  var STATUS = {
+    single: { name: 'Single', std: 16100, ltcg: [49450, 545500], niit: 200000, addl: 200000, qbi: [201750, 75000],
+      brackets: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]] },
+    mfj: { name: 'Married filing jointly', std: 32200, ltcg: [98900, 613700], niit: 250000, addl: 250000, qbi: [403500, 150000],
+      brackets: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]] },
+    mfs: { name: 'Married filing separately', std: 16100, ltcg: [49450, 306850], niit: 125000, addl: 125000, qbi: [201775, 75000],
+      brackets: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [Infinity, 0.37]] },
+    hoh: { name: 'Head of household', std: 24150, ltcg: [66200, 579600], niit: 200000, addl: 200000, qbi: [201750, 75000],
+      brackets: [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]] }
+  };
+  var SS_BASE = 184500;
+  var CORP_RATE = 0.21;
+  var NIIT_RATE = 0.038;
+  var QSBS_RATE = 0.28;
+  var QBI_RATE = 0.20;
+  var QSBS_POST_CAP = 15000000, QSBS_LEGACY_CAP = 10000000;
+  var QSBS_POST_ASSETS = 75000000, QSBS_LEGACY_ASSETS = 50000000;
+  var MONTHS = 36;
+
+  // ------------------------------------------------------------------ helpers
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function round2(v) { return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
+  function fmtUSD0(v) {
+    var n = Number(v) || 0;
+    var neg = n < 0;
+    var s = Math.round(Math.abs(n)).toLocaleString('en-US');
+    return (neg ? '-$' : '$') + s;
+  }
+  function fmtUSD2(v) {
+    var n = Number(v) || 0;
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  }
+  function fmtPct(v, d) { return (Number(v) || 0).toFixed(d == null ? 1 : d) + '%'; }
+  function fmtShort(v) {
+    var n = Number(v) || 0; var a = Math.abs(n);
+    var sign = n < 0 ? '-' : '';
+    if (a >= 1e9) return sign + '$' + (a / 1e9).toFixed(1) + 'B';
+    if (a >= 1e6) return sign + '$' + (a / 1e6).toFixed(a >= 1e7 ? 1 : 2) + 'M';
+    if (a >= 1e3) return sign + '$' + (a / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'k';
+    return sign + '$' + Math.round(a);
+  }
+
+  // ------------------------------------------------------------------ tax primitives
+  function bracketTax(ti, brackets) {
+    ti = Math.max(0, num(ti));
+    var tax = 0, prev = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      var cap = brackets[i][0], rate = brackets[i][1];
+      if (ti > prev) {
+        var slice = Math.min(ti, cap) - prev;
+        if (slice > 0) tax += slice * rate;
+      }
+      if (ti <= cap) break;
+      prev = cap;
+    }
+    return tax;
+  }
+  function marginalRate(ti, brackets) {
+    ti = Math.max(0, num(ti));
+    for (var i = 0; i < brackets.length; i++) {
+      if (ti <= brackets[i][0]) return brackets[i][1];
+    }
+    return brackets[brackets.length - 1][1];
+  }
+  function ltcgStack(oti, ltcg, st) {
+    oti = Math.max(0, num(oti)); ltcg = Math.max(0, num(ltcg));
+    var t0 = st.ltcg[0], t15 = st.ltcg[1];
+    var total = oti + ltcg;
+    var zero = Math.max(0, Math.min(total, t0) - oti);
+    var fifteen = Math.max(0, Math.min(total, t15) - Math.max(oti, t0));
+    if (fifteen > ltcg - zero) fifteen = Math.max(0, ltcg - zero);
+    var twenty = Math.max(0, ltcg - zero - fifteen);
+    var tax = 0.15 * fifteen + 0.20 * twenty;
+    return { zero: zero, fifteen: fifteen, twenty: twenty, tax: tax };
+  }
+  function qbiDeduction(qbi, w2, taxableBefore, netCapGain, st, enabled) {
+    if (enabled === false) return 0;
+    qbi = Math.max(0, num(qbi));
+    if (qbi <= 0) return 0;
+    var tentative = Math.min(QBI_RATE * qbi, QBI_RATE * Math.max(0, num(taxableBefore) - num(netCapGain)));
+    var T = st.qbi[0], R = st.qbi[1];
+    var wageLimit = 0.50 * Math.max(0, num(w2));
+    var allowed;
+    if (taxableBefore <= T) allowed = tentative;
+    else if (taxableBefore >= T + R) allowed = Math.min(tentative, wageLimit);
+    else {
+      var phase = (taxableBefore - T) / R;
+      allowed = tentative - (tentative - Math.min(tentative, wageLimit)) * phase;
+    }
+    if (qbi >= 1000) allowed = Math.max(allowed, 400);
+    return Math.max(0, allowed);
+  }
+
+  // ------------------------------------------------------------------ runway engine
+  function runwayCalc(inp) {
+    var gm = clamp(num(inp.grossMargin), 0, 100) / 100;
+    var g = num(inp.growth) / 100;
+    var c = clamp(num(inp.churn), 0, 100) / 100;
+    var fixed = Math.max(0, num(inp.fixedCosts));
+    var hires = Math.max(0, num(inp.hires));
+    var salary = Math.max(0, num(inp.hireSalary));
+    var infl = Math.max(0, num(inp.costInflation)) / 100;
+    var arpu = Math.max(0, num(inp.arpu));
+    var startCash = num(inp.startCash);
+    var mrr = Math.max(0, num(inp.mrr));
+    var cash = startCash;
+
+    var months = [];
+    var zeroMonth = null, zeroOpen = 0, zeroBurn = 0, breakEven = null;
+    var peak = startCash, cumNet = 0, totalBurn = 0, maxBurn = 0;
+
+    for (var m = 1; m <= MONTHS; m++) {
+      var mrrStart = mrr;
+      var revenue = mrrStart;
+      var gp = revenue * gm;
+      var fte = hires * m;
+      var factor = Math.pow(1 + infl, (m - 1) / 12);
+      var opex = (fixed + fte * salary / 12) * factor;
+      var net = gp - opex;
+      var burn = Math.max(0, -net);
+      var openCash = cash;
+      cash = openCash + net;
+      if (zeroMonth === null && cash < 0) { zeroMonth = m; zeroOpen = openCash; zeroBurn = burn; }
+      if (breakEven === null && net >= 0) breakEven = m;
+      var newMrr = mrrStart * g;
+      var churned = (mrrStart + newMrr) * c;
+      var mrrEnd = mrrStart + newMrr - churned;
+      months.push({
+        month: m, mrr: mrrStart, arr: mrrStart * 12,
+        grossProfit: gp, opex: opex, net: net, burn: burn,
+        cash: cash, customers: arpu > 0 ? mrrStart / arpu : null,
+        newMrr: newMrr, churned: churned, mrrEnd: mrrEnd
+      });
+      cumNet += net;
+      totalBurn += burn;
+      if (burn > maxBurn) maxBurn = burn;
+      if (cash > peak) peak = cash;
+      mrr = mrrEnd;
+    }
+
+    var out;
+    if (startCash < 0) {
+      out = { runwayMonths: 0, zeroMonth: 0, zeroCash: true };
+    } else if (zeroMonth !== null) {
+      out = { runwayMonths: (zeroMonth - 1) + (zeroBurn > 0 ? zeroOpen / zeroBurn : 0), zeroMonth: zeroMonth, zeroCash: true };
+    } else {
+      out = { runwayMonths: MONTHS, zeroMonth: 0, zeroCash: false };
+    }
+    var defaultAlive = !out.zeroCash;
+
+    return {
+      months: months,
+      runwayMonths: out.runwayMonths,
+      zeroMonth: out.zeroMonth,
+      zeroCash: out.zeroCash,
+      breakEvenMonth: breakEven === null ? 0 : breakEven,
+      defaultAlive: defaultAlive,
+      arr12: months[11].arr, arr24: months[23].arr, arr36: months[35].arr,
+      endCash: months[35].cash, cumNet: cumNet, totalBurn: totalBurn,
+      peakCash: peak, netBurnMonth1: months[0].burn, netIncomeMonth1: months[0].net,
+      endingMrr: months[35].mrrEnd, customers36: arpu > 0 ? months[35].mrrEnd / arpu : null
+    };
+  }
+
+  // ------------------------------------------------------------------ QSBS engine
+  function qsbsEval(inp) {
+    var post = !!inp.postObbba;
+    var limit = post ? QSBS_POST_ASSETS : QSBS_LEGACY_ASSETS;
+    var dollarCap = post ? QSBS_POST_CAP : QSBS_LEGACY_CAP;
+    var grossAssets = Math.max(0, num(inp.qsbsGrossAssets));
+    var h = Math.max(0, num(inp.holdingYears));
+    var assetsOk = grossAssets <= limit;
+    var exclPct = 0, holdingOk;
+    if (post) {
+      if (h >= 5) exclPct = 100; else if (h >= 4) exclPct = 75; else if (h >= 3) exclPct = 50; else exclPct = 0;
+      holdingOk = h >= 3;
+    } else {
+      exclPct = h > 5 ? 100 : 0;
+      holdingOk = h > 5;
+    }
+    var domestic = !!inp.qsbsCCorp;
+    var original = !!inp.qsbsOriginal;
+    var active = !!inp.qsbsActive;
+    var eligible = !!inp.qsbsEligibleBusiness;
+    var qualified = domestic && original && active && eligible && assetsOk && holdingOk;
+    var cap = Math.max(dollarCap, 10 * Math.max(0, num(inp.stockBasis)));
+    return {
+      qualified: qualified,
+      exclusionPct: qualified ? exclPct : 0,
+      holdingExclusionPct: exclPct,
+      holdingOk: holdingOk,
+      grossAssetLimit: limit,
+      assetsOk: assetsOk,
+      dollarCap: dollarCap,
+      cap: cap,
+      domestic: domestic, original: original, active: active, eligible: eligible,
+      postObbba: post
+    };
+  }
+
+  // ------------------------------------------------------------------ entity tax engine
+  function entityTax(inp) {
+    var st = STATUS[inp.filingStatus] || STATUS.single;
+    var P = Math.max(0, num(inp.businessProfit));
+    var O = Math.max(0, num(inp.otherOI));
+    var state = Math.max(0, num(inp.stateRate)) / 100;
+    var Ws = Math.max(0, num(inp.scorpSalary));
+    var Wc = Math.max(0, num(inp.ccorpSalary));
+    var payout = clamp(num(inp.ccorpPayout), 0, 100) / 100;
+
+    // ---- LLC / Sole Prop
+    var seBase = 0.9235 * P;
+    var seSS = 0.124 * Math.min(seBase, SS_BASE);
+    var seMed = 0.029 * seBase;
+    var seAddl = 0.009 * Math.max(0, seBase - st.addl);
+    var seTax = seSS + seMed + seAddl;
+    var halfSe = 0.5 * seTax;
+    var qbiL = Math.max(0, P - halfSe);
+    var tiL0 = Math.max(0, P + O - halfSe - st.std);
+    var qbiDedL = qbiDeduction(qbiL, 0, tiL0, 0, st);
+    var tiL = Math.max(0, tiL0 - qbiDedL);
+    var incL = bracketTax(tiL, st.brackets);
+    var stateL = state * P;
+    var totFedL = seTax + incL;
+    var totL = totFedL + stateL;
+    var cashL = P + O - totL;
+    var llc = {
+      seTax: seTax, seSocial: seSS, seMedicare: seMed, addlMedicare: seAddl, halfSeTax: halfSe,
+      qbi: qbiL, qbiDeduction: qbiDedL, taxableIncome: tiL, incomeTax: incL, stateTax: stateL,
+      totalFedTax: totFedL, totalTax: totL, afterTaxCash: cashL, afterTaxValue: cashL,
+      effRate: P > 0 ? totL / P : 0, marginalRate: marginalRate(tiL, st.brackets)
+    };
+
+    // ---- S-Corp
+    var erS = 0.062 * Math.min(Ws, SS_BASE) + 0.0145 * Ws;
+    var eeS = erS;
+    var addlS = 0.009 * Math.max(0, Ws - st.addl);
+    var payrollS = erS + eeS + addlS;
+    var k1 = P - Ws - erS;
+    var qbiS = Math.max(0, k1);
+    var tiS0 = Math.max(0, Ws + k1 + O - st.std);
+    var qbiDedS = qbiDeduction(qbiS, Ws, tiS0, 0, st);
+    var tiS = Math.max(0, tiS0 - qbiDedS);
+    var incS = bracketTax(tiS, st.brackets);
+    var stateS = state * Math.max(0, Ws + k1);
+    var totFedS = incS + payrollS;
+    var totS = totFedS + stateS;
+    var cashS = Ws + k1 + O - incS - eeS - addlS - stateS;
+    var scorp = {
+      salary: Ws, employerFica: erS, employeeFica: eeS, addlMedicare: addlS, payrollTax: payrollS,
+      k1Income: k1, qbi: qbiS, qbiDeduction: qbiDedS, taxableIncome: tiS, incomeTax: incS, stateTax: stateS,
+      totalFedTax: totFedS, totalTax: totS, afterTaxCash: cashS, afterTaxValue: cashS,
+      effRate: P > 0 ? totS / P : 0, marginalRate: marginalRate(tiS, st.brackets)
+    };
+
+    // ---- C-Corp
+    var erC = 0.062 * Math.min(Wc, SS_BASE) + 0.0145 * Wc;
+    var eeC = erC;
+    var addlC = 0.009 * Math.max(0, Wc - st.addl);
+    var cti = Math.max(0, P - Wc - erC);
+    var corpTax = CORP_RATE * cti;
+    var stateCorp = state * cti;
+    var afterTaxCorp = cti - corpTax - stateCorp;
+    var dividend = afterTaxCorp * payout;
+    var retained = afterTaxCorp - dividend;
+    var wageTI = Math.max(0, Wc + O - st.std);
+    var wageTax = bracketTax(wageTI, st.brackets);
+    var divStack = ltcgStack(wageTI, dividend, st);
+    var dividendTax = divStack.tax;
+    var incomeTaxC = wageTax + dividendTax;
+    var niitC = NIIT_RATE * Math.min(dividend, Math.max(0, (Wc + O + dividend) - st.niit));
+    var stateDiv = state * dividend;
+    var totFedC = incomeTaxC + eeC + addlC + erC + corpTax + niitC;
+    var totC = totFedC + stateCorp + stateDiv;
+    var cashC = Wc + O + dividend - incomeTaxC - eeC - addlC - stateDiv;
+    var valueC = cashC + retained;
+    var ccorp = {
+      salary: Wc, employerFica: erC, employeeFica: eeC, addlMedicare: addlC,
+      corpTaxableIncome: cti, corpTax: corpTax, stateCorpTax: stateCorp, afterTaxCorp: afterTaxCorp,
+      dividend: dividend, retained: retained, wageTax: wageTax, dividendTax: dividendTax,
+      incomeTax: incomeTaxC, niit: niitC, stateDivTax: stateDiv, stateTax: stateCorp + stateDiv,
+      totalFedTax: totFedC, totalTax: totC, afterTaxCash: cashC, afterTaxValue: valueC,
+      effRate: P > 0 ? totC / P : 0, marginalRate: marginalRate(wageTI, st.brackets)
+    };
+
+    var best = 'llc';
+    if (scorp.totalTax < llc.totalTax - 1e-9) best = 'scorp';
+    if (ccorp.totalTax < (best === 'scorp' ? scorp.totalTax : llc.totalTax) - 1e-9) best = 'ccorp';
+    var names = { llc: 'LLC / Sole Prop', scorp: 'S-Corp', ccorp: 'C-Corp' };
+    return { llc: llc, scorp: scorp, ccorp: ccorp, best: best, bestName: names[best] };
+  }
+
+  // ------------------------------------------------------------------ exit engine
+  function exitCalc(inp) {
+    var st = STATUS[inp.filingStatus] || STATUS.single;
+    var V = Math.max(0, num(inp.exitValue));
+    var own = clamp(num(inp.ownership), 0, 100) / 100;
+    var basis = Math.max(0, num(inp.stockBasis));
+    var pref = Math.max(0, num(inp.preferred));
+    var feePct = clamp(num(inp.maFee), 0, 100) / 100;
+    var state = Math.max(0, num(inp.stateRate)) / 100;
+    var O = Math.max(0, num(inp.otherOI));
+
+    var residual = Math.max(0, V - Math.min(V, pref));
+    var founderGross = residual * own;
+    var fees = founderGross * feePct;
+    var netProceeds = founderGross - fees;
+    var gain = Math.max(0, netProceeds - basis);
+
+    var q = qsbsEval(inp);
+    var excluded = q.qualified ? Math.min(gain * q.exclusionPct / 100, q.cap) : 0;
+    var taxable1202 = gain - excluded;
+    var fedQsbs = QSBS_RATE * taxable1202;
+    var niitQsbs = NIIT_RATE * Math.min(taxable1202, Math.max(0, O + taxable1202 - st.niit));
+    var stateQsbs = state * gain;
+    var totQsbs = fedQsbs + niitQsbs + stateQsbs;
+    var netQsbs = netProceeds - totQsbs;
+
+    var oti = Math.max(0, O - st.std);
+    var stk = ltcgStack(oti, gain, st);
+    var fedNon = stk.tax;
+    var niitNon = NIIT_RATE * Math.min(gain, Math.max(0, O + gain - st.niit));
+    var stateNon = state * gain;
+    var totNon = fedNon + niitNon + stateNon;
+    var netNon = netProceeds - totNon;
+
+    var assetBasis = Math.max(0, num(inp.assetBasis));
+    var corpGain = Math.max(0, netProceeds - assetBasis);
+    var corpTax = CORP_RATE * corpGain;
+    var stateCorp = state * corpGain;
+    var dist = netProceeds - corpTax - stateCorp;
+    var shGain = Math.max(0, dist - basis);
+    var shStack = ltcgStack(oti, shGain, st);
+    var shFed = shStack.tax;
+    var shNiit = NIIT_RATE * Math.min(shGain, Math.max(0, O + shGain - st.niit));
+    var shState = state * shGain;
+    var totAsset = corpTax + stateCorp + shFed + shNiit + shState;
+    var netAsset = dist - shFed - shNiit - shState;
+
+    var denom = netProceeds > 0 ? netProceeds : 0;
+    var qsbsBlock = { net: netQsbs, totalTax: totQsbs, fed: fedQsbs, niit: niitQsbs, state: stateQsbs,
+      taxableGain: taxable1202, excluded: excluded, effRate: denom > 0 ? totQsbs / denom : 0 };
+    var nonBlock = { net: netNon, totalTax: totNon, fed: fedNon, niit: niitNon, state: stateNon,
+      taxableGain: gain, excluded: 0, effRate: denom > 0 ? totNon / denom : 0 };
+    var scorpBlock = { net: netNon, totalTax: totNon, fed: fedNon, niit: niitNon, state: stateNon,
+      taxableGain: gain, excluded: 0, effRate: denom > 0 ? totNon / denom : 0 };
+    var assetBlock = { net: netAsset, totalTax: totAsset, corpTax: corpTax, stateCorp: stateCorp, dist: dist,
+      shGain: shGain, shFed: shFed, shNiit: shNiit, shState: shState, taxableGain: shGain, excluded: 0,
+      effRate: denom > 0 ? totAsset / denom : 0 };
+
+    var maxNet = Math.max(netQsbs, netNon, netAsset);
+    var best = 'nonqsbs';
+    if (q.qualified && netQsbs > netNon + 0.005 && netQsbs >= maxNet - 0.005) best = 'qsbs';
+    else if (netAsset > netNon + 0.005 && netAsset >= maxNet - 0.005) best = 'asset';
+    var labels = { qsbs: 'C-Corp Stock Sale · QSBS', nonqsbs: 'Stock Sale · no QSBS (C-Corp / S-Corp / LLC)', asset: 'C-Corp Asset Sale' };
+    var bestNet = best === 'qsbs' ? netQsbs : (best === 'asset' ? netAsset : netNon);
+
+    return {
+      residual: residual, founderGross: founderGross, fees: fees, netProceeds: netProceeds, gain: gain,
+      qsbsQualified: q.qualified, qsbsExclusionPct: q.exclusionPct, qsbsExcluded: excluded,
+      qsbsTaxableGain: taxable1202, qsbsCap: q.cap,
+      qsbs: qsbsBlock, nonqsbs: nonBlock, scorp: scorpBlock, asset: assetBlock,
+      best: best, bestNet: bestNet, bestLabel: labels[best],
+      qsbsBenefit: netQsbs - netNon
+    };
+  }
+
+  // ------------------------------------------------------------------ full calculation
+  function calculate(inp) {
+    var rw = runwayCalc(inp);
+    var en = entityTax(inp);
+    var qs = qsbsEval(inp);
+    var ex = exitCalc(inp);
+    return {
+      runway: rw, months: rw.months, entity: en, qsbs: qs, exit: ex,
+      hero: {
+        arr36: rw.arr36, runwayMonths: rw.runwayMonths, zeroCash: rw.zeroCash,
+        defaultAlive: rw.defaultAlive, zeroMonth: rw.zeroMonth,
+        bestExitNet: ex.bestNet, bestExitLabel: ex.bestLabel,
+        qsbsExclusionPct: qs.exclusionPct, bestEntity: en.bestName, bestEntityKey: en.best
+      }
+    };
+  }
+
+  function liteNum(v, fallback) {
+    if (v === undefined || v === null) return fallback;
+    if (typeof v === 'string' && v.trim() === '') return 0;
+    var x = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(x) ? x : 0;
+  }
+
+  var LITE_DEFAULTS = {
+    startCash: 200000, mrr: 12000, growth: 5, churn: 2.5, grossMargin: 80, fixedCosts: 22000,
+    exitValue: 1500000, ownership: 100, stockBasis: 20000, holdingYears: 4
+  };
+
+  function buildInput(input) {
+    return {
+      startCash: Math.max(0, liteNum(input.startCash, LITE_DEFAULTS.startCash)),
+      mrr: Math.max(0, liteNum(input.mrr, LITE_DEFAULTS.mrr)),
+      growth: Math.max(-100, liteNum(input.growth, LITE_DEFAULTS.growth)),
+      churn: Math.min(100, Math.max(0, liteNum(input.churn, LITE_DEFAULTS.churn))),
+      arpu: 0,
+      grossMargin: Math.min(100, Math.max(0, liteNum(input.grossMargin, LITE_DEFAULTS.grossMargin))),
+      fixedCosts: Math.max(0, liteNum(input.fixedCosts, LITE_DEFAULTS.fixedCosts)),
+      hires: 0, hireSalary: 0, costInflation: 0,
+      filingStatus: 'single', otherOI: 0, businessProfit: 0, scorpSalary: 0, ccorpSalary: 0,
+      ccorpPayout: 0, stateRate: 0,
+      exitValue: Math.max(0, liteNum(input.exitValue, LITE_DEFAULTS.exitValue)),
+      ownership: Math.min(100, Math.max(0, liteNum(input.ownership, LITE_DEFAULTS.ownership))),
+      stockBasis: Math.max(0, liteNum(input.stockBasis, LITE_DEFAULTS.stockBasis)),
+      preferred: 0, maFee: 0, assetBasis: 0,
+      holdingYears: Math.max(0, liteNum(input.holdingYears, LITE_DEFAULTS.holdingYears)),
+      postObbba: true, qsbsCCorp: true, qsbsOriginal: true, qsbsActive: true,
+      qsbsEligibleBusiness: true, qsbsGrossAssets: 1000000
+    };
+  }
+
+  function calcLite(input) {
+    input = input || {};
+    var inp = buildInput(input);
+    var r = calculate(inp);
+    var rw = r.runway, ex = r.exit;
+    var tiers = [3, 4, 5].map(function (h) {
+      var b = buildInput(input);
+      b.holdingYears = h;
+      var e = exitCalc(b);
+      return { years: h, exclusionPct: e.qsbsExclusionPct, excluded: e.qsbsExcluded, totalTax: e.qsbs.totalTax, net: e.qsbs.net };
+    });
+    return {
+      startCash: inp.startCash, mrr: inp.mrr, growth: inp.growth, churn: inp.churn,
+      grossMargin: inp.grossMargin, fixedCosts: inp.fixedCosts,
+      exitValue: inp.exitValue, ownership: inp.ownership, stockBasis: inp.stockBasis, holdingYears: inp.holdingYears,
+      runwayMonths: rw.runwayMonths,
+      zeroMonth: rw.zeroMonth,
+      zeroCash: rw.zeroCash,
+      breakEvenMonth: rw.breakEvenMonth,
+      defaultAlive: rw.defaultAlive,
+      arr12: rw.arr12, arr24: rw.arr24, arr36: rw.arr36,
+      endCash: rw.endCash, totalBurn: rw.totalBurn, peakCash: rw.peakCash,
+      netBurnMonth1: rw.netBurnMonth1, netIncomeMonth1: rw.netIncomeMonth1, cumNet: rw.cumNet,
+      netProceeds: ex.netProceeds, gain: ex.gain,
+      qsbsQualified: ex.qsbsQualified,
+      qsbsExclusionPct: ex.qsbsExclusionPct,
+      qsbsExcluded: ex.qsbsExcluded,
+      qsbsTaxableGain: ex.qsbsTaxableGain,
+      qsbsCap: ex.qsbsCap,
+      qsbsTotalTax: ex.qsbs.totalTax,
+      qsbsNet: ex.qsbs.net,
+      qsbsFed: ex.qsbs.fed,
+      qsbsNiit: ex.qsbs.niit,
+      qsbsState: ex.qsbs.state,
+      nonqsbsTotalTax: ex.nonqsbs.totalTax,
+      nonqsbsNet: ex.nonqsbs.net,
+      nonqsbsFed: ex.nonqsbs.fed,
+      nonqsbsNiit: ex.nonqsbs.niit,
+      qsbsBenefit: ex.qsbsBenefit,
+      best: ex.best,
+      bestNet: ex.bestNet,
+      tiers: tiers
+    };
+  }
+
+  window.__LITE = {
+    id: 'saas-runway-lite',
+    calculate: function (input) { return calcLite(input); }
+  };
+
+  /* --------------------------------------------------------------- UI */
+  function el(id) { return document.getElementById(id); }
+  function fmt0(v) {
+    var n = Math.round(Number(v) || 0);
+    var neg = n < 0;
+    return (neg ? '-$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function fmtSigned(v) {
+    var n = Math.round(Number(v) || 0);
+    if (n === 0) return '$0';
+    return (n > 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function fmtMonths(v) {
+    return (Math.round(Number(v) * 10) / 10).toFixed(1) + ' months';
+  }
+
+  var FIELDS = ['startCash', 'mrr', 'growth', 'churn', 'grossMargin', 'fixedCosts', 'exitValue', 'ownership', 'stockBasis'];
+  var DEFAULTS = {
+    startCash: '200000', mrr: '12000', growth: '5', churn: '2.5', grossMargin: '80', fixedCosts: '22000',
+    exitValue: '1500000', ownership: '100', stockBasis: '20000'
+  };
+  var PRESETS = {
+    bootstrapped: {
+      startCash: '200000', mrr: '12000', growth: '5', churn: '2.5', grossMargin: '80', fixedCosts: '22000',
+      exitValue: '1500000', ownership: '100', stockBasis: '20000', years: '4'
+    },
+    ramen: {
+      startCash: '80000', mrr: '8000', growth: '4', churn: '3', grossMargin: '78', fixedCosts: '20000',
+      exitValue: '800000', ownership: '100', stockBasis: '10000', years: '3'
+    },
+    vc: {
+      startCash: '2000000', mrr: '120000', growth: '9', churn: '3', grossMargin: '78', fixedCosts: '200000',
+      exitValue: '25000000', ownership: '35', stockBasis: '10000', years: '5'
+    }
+  };
+  var activePreset = 'bootstrapped';
+  var activeYears = 4;
+  var yearChips = document.querySelectorAll('.chip[data-years]');
+  var presetChips = document.querySelectorAll('.chip[data-preset]');
+
+  function readForm() {
+    return {
+      startCash: el('startCash').value, mrr: el('mrr').value, growth: el('growth').value,
+      churn: el('churn').value, grossMargin: el('grossMargin').value, fixedCosts: el('fixedCosts').value,
+      exitValue: el('exitValue').value, ownership: el('ownership').value, stockBasis: el('stockBasis').value,
+      holdingYears: activeYears
+    };
+  }
+
+  function render() {
+    var r = calcLite(readForm());
+
+    el('resLabel').textContent = 'YOUR 36-MONTH RUNWAY · SINGLE';
+    var badge = el('badge');
+    if (r.zeroCash) {
+      badge.textContent = 'ZERO CASH IN MONTH ' + r.zeroMonth + ' · RUNWAY ' + fmtMonths(r.runwayMonths).toUpperCase();
+      badge.className = 'badge badge-dom';
+      el('runBig').textContent = fmtMonths(r.runwayMonths);
+      el('runBig').className = 'result-big tone-inside';
+      el('runSub').textContent = 'Cash turns negative in month ' + r.zeroMonth + ' · month-1 net ' + fmtSigned(r.netIncomeMonth1) +
+        ' · ' + (r.breakEvenMonth > 0 ? 'break-even in month ' + r.breakEvenMonth : 'no break-even in 36 months');
+    } else {
+      badge.textContent = 'CASH POSITIVE THROUGH MONTH 36 · DEFAULT ALIVE';
+      badge.className = 'badge badge-rc';
+      el('runBig').textContent = '36+ months';
+      el('runBig').className = 'result-big tone-outside';
+      el('runSub').textContent = 'Cash stays positive through month 36 · month-1 net ' + fmtSigned(r.netIncomeMonth1) +
+        ' · ' + (r.breakEvenMonth > 0 ? 'break-even in month ' + r.breakEvenMonth : 'no break-even in 36 months') +
+        ' · month-36 cash ' + fmt0(r.endCash);
+    }
+
+    el('qsbsBig').textContent = fmt0(r.qsbsNet);
+    el('qsbsSub').textContent = 'Gain ' + fmt0(r.gain) + ' · ' + r.qsbsExclusionPct + '% excluded (' + fmt0(r.qsbsExcluded) + ') · tax ' +
+      fmt0(r.qsbsTotalTax) + ' (28% ' + fmt0(r.qsbsFed) + ' + NIIT ' + fmt0(r.qsbsNiit) + ') · keeps ' + fmt0(r.qsbsBenefit) + ' more than without QSBS.';
+
+    var t = '';
+    for (var i = 0; i < r.tiers.length; i++) {
+      var ti = r.tiers[i];
+      var isBest = ti.net >= Math.max.apply(null, r.tiers.map(function (x) { return x.net; })) - 0.005;
+      var cls = 'cmp' + (isBest ? ' is-best' : '') + (ti.years === r.holdingYears ? ' is-picked' : '');
+      t += '<div class="' + cls + '" data-years="' + ti.years + '">' +
+        '<span class="cmp-k">' + ti.years + ' years · ' + ti.exclusionPct + '% excluded' + (ti.years === r.holdingYears ? ' · selected' : '') + '</span>' +
+        '<span class="cmp-v">' + fmt0(ti.net) + '</span>' +
+        '<span class="cmp-s">tax ' + fmt0(ti.totalTax) + ' · excluded ' + fmt0(ti.excluded) + '</span>' +
+        (isBest ? '<span class="cmp-tag">best</span>' : '') +
+        '</div>';
+    }
+    el('tiers').innerHTML = t;
+
+    el('arr12').textContent = fmt0(r.arr12);
+    el('arr24').textContent = fmt0(r.arr24);
+    el('arr36').textContent = fmt0(r.arr36);
+    el('arr36Sub').textContent = 'month-36 MRR ' + fmt0(r.arr36 / 12) + ' / month';
+
+    el('endCash').textContent = fmt0(r.endCash);
+    el('endCashSub').textContent = r.endCash < 0
+      ? 'cash ran out in month ' + r.zeroMonth + ' · 36-month burn ' + fmt0(r.totalBurn)
+      : 'peak cash ' + fmt0(r.peakCash) + ' · 36-month burn ' + fmt0(r.totalBurn);
+
+    el('exclVal').textContent = fmt0(r.qsbsExcluded);
+    el('exclSub').textContent = r.qsbsExclusionPct + '% of the ' + fmt0(r.gain) + ' gain · cap ' + fmt0(r.qsbsCap) + ' (greater of $15M or 10× basis)';
+
+    el('benefitVal').textContent = fmt0(r.qsbsBenefit);
+    el('benefitSub').textContent = 'tax ' + fmt0(r.qsbsTotalTax) + ' with QSBS vs ' + fmt0(r.nonqsbsTotalTax) + ' without (' + r.qsbsExclusionPct + '% exclusion)';
+
+    renderExplain(r);
+    for (var j = 0; j < yearChips.length; j++) yearChips[j].classList.toggle('is-active', Number(yearChips[j].getAttribute('data-years')) === activeYears);
+    for (var k = 0; k < presetChips.length; k++) presetChips[k].classList.toggle('is-active', presetChips[k].getAttribute('data-preset') === activePreset);
+  }
+
+  function renderExplain(r) {
+    var parts = [];
+    if (r.zeroCash) {
+      parts.push('Starting from ' + fmt0(r.startCash) + ' of cash and ' + fmt0(r.mrr) + ' MRR, with ' + r.growth + '% monthly growth, ' +
+        r.churn + '% churn, gross margin ' + r.grossMargin + '% and ' + fmt0(r.fixedCosts) + ' of monthly costs, month 1 nets ' +
+        fmtSigned(r.netIncomeMonth1) + '. Cash turns negative in month ' + r.zeroMonth + ', so runway is ' + fmtMonths(r.runwayMonths) + '.');
+    } else {
+      parts.push('Starting from ' + fmt0(r.startCash) + ' of cash and ' + fmt0(r.mrr) + ' MRR, with ' + r.growth + '% monthly growth, ' +
+        r.churn + '% churn, gross margin ' + r.grossMargin + '% and ' + fmt0(r.fixedCosts) + ' of monthly costs, the cash balance stays positive past month 36' +
+        (r.breakEvenMonth > 0 ? '; the business turns cash-positive in month ' + r.breakEvenMonth + '.' : ' with no break-even in 36 months.'));
+    }
+    parts.push('ARR reaches ' + fmt0(r.arr12) + ' by month 12, ' + fmt0(r.arr24) + ' by month 24 and ' + fmt0(r.arr36) + ' by month 36.');
+    if (r.exitValue > 0) {
+      parts.push('At a ' + fmt0(r.exitValue) + ' exit with ' + r.ownership + '% ownership, your ' + r.holdingYears + '-year QSBS holding leaves a ' +
+        fmt0(r.gain) + ' gain (' + fmt0(r.netProceeds) + ' − ' + fmt0(r.stockBasis) + ' basis). The section 1202 exclusion removes ' + r.qsbsExclusionPct +
+        '% (' + fmt0(r.qsbsExcluded) + '), leaving ' + fmt0(r.qsbsTaxableGain) + ' taxable at 28% (' + fmt0(r.qsbsFed) + ') plus 3.8% NIIT (' +
+        fmt0(r.qsbsNiit) + ') = ' + fmt0(r.qsbsTotalTax) + ' tax, so you keep ' + fmt0(r.qsbsNet) + '.');
+      parts.push('Without QSBS the same gain is taxed at 0% / 15% / 20% plus NIIT: ' + fmt0(r.nonqsbsTotalTax) + ' tax and ' + fmt0(r.nonqsbsNet) +
+        ' kept — the QSBS exclusion is worth ' + fmt0(r.qsbsBenefit) + '.');
+      parts.push('Holding 3 years (50%) gives ' + fmt0(r.tiers[0].net) + ', 4 years (75%) ' + fmt0(r.tiers[1].net) + ' and 5 years (100%) ' +
+        fmt0(r.tiers[2].net) + ', assuming the cap is not reached.');
+    } else {
+      parts.push('Enter an exit value to price the section 1202 QSBS exclusion.');
+    }
+    el('explain').textContent = parts.join(' ');
+  }
+
+  for (var i = 0; i < FIELDS.length; i++) {
+    var f = el(FIELDS[i]);
+    if (f) { f.addEventListener('input', render); f.addEventListener('change', render); }
+  }
+  for (var j = 0; j < yearChips.length; j++) {
+    yearChips[j].addEventListener('click', function () {
+      activeYears = Number(this.getAttribute('data-years'));
+      render();
+    });
+  }
+  for (var k = 0; k < presetChips.length; k++) {
+    presetChips[k].addEventListener('click', function () {
+      activePreset = this.getAttribute('data-preset');
+      var p = PRESETS[activePreset];
+      if (p) {
+        for (var n = 0; n < FIELDS.length; n++) { el(FIELDS[n]).value = p[FIELDS[n]]; }
+        activeYears = Number(p.years);
+      }
+      render();
+    });
+  }
+  el('resetBtn').addEventListener('click', function () {
+    for (var n = 0; n < FIELDS.length; n++) { el(FIELDS[n]).value = DEFAULTS[FIELDS[n]]; }
+    activeYears = 4;
+    activePreset = 'bootstrapped';
+    render();
+  });
+
+  render();
+})();
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source');
+  if (!inSrc) return;
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'saas-runway-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc);
+      u.searchParams.set('utm_medium', inMed || 'lite');
+      u.searchParams.set('utm_campaign', inCmp || 'saas_runway_lite');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

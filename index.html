@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free 2026 Tax Calculators for Freelancers — LSB Creations</title>
-<meta name="description" content="Seven free 2026 mini calculators for freelancers: US S-Corp break-even, UK IR35, EU VAT, German Freiberufler, Canada T2125, Japan Kakutei Shinkoku and US crypto capital gains. No sign-up, works offline.">
+<meta name="description" content="Ten free 2026 mini calculators for freelancers: US S-Corp break-even, US crypto capital gains, US SaaS runway &amp; QSBS exit, UK IR35, UK CGT &amp; ISA, EU VAT, German Freiberufler, Canada T2125, Australia sole trader and Japan Kakutei Shinkoku. No sign-up, works offline.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
 <meta property="og:title" content="Free 2026 Tax Calculators for Freelancers — LSB Creations">
-<meta property="og:description" content="US S-Corp, UK IR35, EU VAT, German Freiberufler, Canada T2125, Japan Kakutei Shinkoku and US crypto gains — seven free 2026 calculators, no sign-up, works offline.">
+<meta property="og:description" content="US S-Corp, crypto and SaaS QSBS, UK IR35 and CGT/ISA, EU VAT, German Freiberufler, Canada T2125, Australia sole trader and Japan Kakutei Shinkoku — ten free 2026 calculators, no sign-up, works offline.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Free 2026 Tax Calculators for Freelancers — LSB Creations">
-<meta name="twitter:description" content="US S-Corp, UK IR35, EU VAT, German Freiberufler, Canada T2125, Japan Kakutei Shinkoku and US crypto gains — seven free 2026 calculators, no sign-up, works offline.">
+<meta name="twitter:description" content="US S-Corp, crypto and SaaS QSBS, UK IR35 and CGT/ISA, EU VAT, German Freiberufler, Canada T2125, Australia sole trader and Japan Kakutei Shinkoku — ten free 2026 calculators, no sign-up, works offline.">
 <!-- After deploying: save a 1200x630 screenshot as assets/og/.png in the repo, then uncomment:
 <meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/.png">
 <meta property="og:image:width" content="1200">
@@ -161,10 +161,16 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 
 /* hub */
 .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
 .hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
 .hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
 .hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
-.hub-card h2{font-size:24px}
+.hub-card h2,.hub-card h3{font-size:24px}
 .hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
 .hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
 
@@ -183,7 +189,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   .mini-grid{grid-template-columns:1fr}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free 2026 Tax Calculators for Freelancers — LSB Creations", "url": "https://lsb20306965-web.github.io/tax-tools/", "description": "Seven free 2026 mini calculators for freelancers: US S-Corp break-even, UK IR35, EU VAT, German Freiberufler, Canada T2125, Japan Kakutei Shinkoku and US crypto capital gains.", "isPartOf": {"@type": "WebSite", "name": "LSB Creations — Free Calculators", "url": "https://lsb20306965-web.github.io/tax-tools/"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}, "hasPart": [{"@type": "WebApplication", "name": "S-Corp break-even", "url": "https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/"}, {"@type": "WebApplication", "name": "Inside vs Outside IR35", "url": "https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/"}, {"@type": "WebApplication", "name": "VAT reverse charge &amp; OSS", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/"}, {"@type": "WebApplication", "name": "Freiberufler take-home", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/"}, {"@type": "WebApplication", "name": "T2125, CPP/CPP2 &amp; GST/HST", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/"}, {"@type": "WebApplication", "name": "Kakutei Shinkoku — blue vs white", "url": "https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/"}, {"@type": "WebApplication", "name": "Crypto gains — FIFO / LIFO / HIFO", "url": "https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free 2026 Tax Calculators for Freelancers — LSB Creations", "url": "https://lsb20306965-web.github.io/tax-tools/", "description": "Ten free 2026 mini calculators for freelancers: US S-Corp break-even, US crypto capital gains, US SaaS runway & QSBS exit, UK IR35, UK CGT & ISA, EU VAT, German Freiberufler, Canada T2125, Australia sole trader and Japan Kakutei Shinkoku.", "isPartOf": {"@type": "WebSite", "name": "LSB Creations — Free Calculators", "url": "https://lsb20306965-web.github.io/tax-tools/"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}, "hasPart": [{"@type": "WebApplication", "name": "S-Corp break-even", "url": "https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/"}, {"@type": "WebApplication", "name": "Crypto gains — FIFO / LIFO / HIFO", "url": "https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/"}, {"@type": "WebApplication", "name": "SaaS runway & QSBS exit", "url": "https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/"}, {"@type": "WebApplication", "name": "Inside vs Outside IR35", "url": "https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/"}, {"@type": "WebApplication", "name": "CGT, crypto & ISA allowance", "url": "https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/"}, {"@type": "WebApplication", "name": "VAT reverse charge & OSS", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/"}, {"@type": "WebApplication", "name": "Freiberufler take-home", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/"}, {"@type": "WebApplication", "name": "T2125, CPP/CPP2 & GST/HST", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/"}, {"@type": "WebApplication", "name": "Sole trader tax — Stage 3, Medicare & super", "url": "https://lsb20306965-web.github.io/tax-tools/australia-sole-trader-lite/"}, {"@type": "WebApplication", "name": "Kakutei Shinkoku — blue vs white", "url": "https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#all">Skip to all calculators</a>
@@ -200,61 +206,104 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   <div class="wrap">
     <section class="hero" aria-labelledby="pageTitle">
       <div class="kicker">FREE CALCULATORS · 2026</div>
-      <h1 id="pageTitle">Seven free 2026 tax calculators for <em>freelancers</em>.</h1>
-      <p class="lede">Quick, private and no sign-up. Each one answers the one number you came for, right in your browser — and works offline once the page has loaded.</p>
+      <h1 id="pageTitle">Ten free 2026 tax calculators for <em>freelancers</em>.</h1>
+      <p class="lede">Quick, private and no sign-up. Each one answers the one number you came for, right in your browser — and works offline once the page has loaded. Grouped by country, ten calculators across the US, UK, Europe, Canada and Asia-Pacific.</p>
     </section>
 
     <section id="all" aria-label="All free calculators">
+      <div class="hub-groups">
+    <div class="hub-group">
+      <div class="hub-group-head"><h2 class="hub-group-title">United States</h2><span class="hub-group-note">Federal · 2026</span></div>
       <div class="hub-grid">
       <a class="card hub-card" href="free-s-corp-breakeven/">
         <span class="hub-tag">US · 2026 federal</span>
-        <h2>S-Corp break-even</h2>
+        <h3>S-Corp break-even</h3>
         <p>Your net profit → S-Corp vs sole proprietor savings at a reasonable salary, and the profit where an S election starts to pay.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
+      <a class="card hub-card" href="crypto-8949-lite/">
+        <span class="hub-tag">US · 2026 federal · crypto</span>
+        <h3>Crypto gains — FIFO / LIFO / HIFO</h3>
+        <p>Three lots and one sale → short-term vs long-term tax, FIFO / LIFO / HIFO compared side by side, and the 3.8% NIIT.</p>
+        <span class="hub-open">Open free calculator →</span>
+      </a>
+      <a class="card hub-card" href="saas-runway-lite/">
+        <span class="hub-tag">US · 2026 federal · SaaS</span>
+        <h3>SaaS runway &amp; QSBS exit</h3>
+        <p>MRR, growth and burn → runway in months, plus a QSBS section 1202 exit at 3 / 4 / 5 years (50% / 75% / 100% excluded) and the after-tax proceeds.</p>
+        <span class="hub-open">Open free calculator →</span>
+      </a>
+      </div>
+    </div>
+    <div class="hub-group">
+      <div class="hub-group-head"><h2 class="hub-group-title">United Kingdom</h2><span class="hub-group-note">2026/27 tax year</span></div>
+      <div class="hub-grid">
       <a class="card hub-card" href="uk-ir35-lite/">
         <span class="hub-tag">UK · 2026/27</span>
-        <h2>Inside vs Outside IR35</h2>
+        <h3>Inside vs Outside IR35</h3>
         <p>Your day rate and billable days → the yearly take-home difference between an umbrella contract and a limited company.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
+      <a class="card hub-card" href="uk-cgt-isa-lite/">
+        <span class="hub-tag">UK · 2026/27</span>
+        <h3>CGT, crypto &amp; ISA allowance</h3>
+        <p>Salary, one share or crypto sale and a SIPP → CGT at 18% / 24% after the £3,000 allowance, the £100k Personal Allowance trap and ISA room.</p>
+        <span class="hub-open">Open free calculator →</span>
+      </a>
+      </div>
+    </div>
+    <div class="hub-group">
+      <div class="hub-group-head"><h2 class="hub-group-title">Europe</h2><span class="hub-group-note">EU &amp; Germany · 2026</span></div>
+      <div class="hub-grid">
       <a class="card hub-card" href="eu-vat-lite/">
         <span class="hub-tag">EU · 2026 · 27 countries</span>
-        <h2>VAT reverse charge &amp; OSS</h2>
+        <h3>VAT reverse charge &amp; OSS</h3>
         <p>One invoice → the right VAT treatment, the VAT to charge and the invoice total for your client's status and country.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
       <a class="card hub-card" href="german-freiberufler-lite/">
         <span class="hub-tag">Germany · 2026</span>
-        <h2>Freiberufler take-home</h2>
+        <h3>Freiberufler take-home</h3>
         <p>Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli, and your yearly take-home.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
+      </div>
+    </div>
+    <div class="hub-group">
+      <div class="hub-group-head"><h2 class="hub-group-title">Canada</h2><span class="hub-group-note">2026</span></div>
+      <div class="hub-grid">
       <a class="card hub-card" href="canada-t2125-lite/">
         <span class="hub-tag">Canada · 2026</span>
-        <h2>T2125, CPP/CPP2 &amp; GST/HST</h2>
+        <h3>T2125, CPP/CPP2 &amp; GST/HST</h3>
         <p>Your province, revenue and expenses → take-home after income tax and CPP, plus the sales tax you charge.</p>
+        <span class="hub-open">Open free calculator →</span>
+      </a>
+      </div>
+    </div>
+    <div class="hub-group">
+      <div class="hub-group-head"><h2 class="hub-group-title">Asia-Pacific</h2><span class="hub-group-note">Australia &amp; Japan · 2026</span></div>
+      <div class="hub-grid">
+      <a class="card hub-card" href="australia-sole-trader-lite/">
+        <span class="hub-tag">Australia · FY 2026–27</span>
+        <h3>Sole trader tax — Stage 3, Medicare &amp; super</h3>
+        <p>Turnover, expenses and super → take-home after the 15% Stage 3 bracket, 2% Medicare levy and GST, plus the 12% super benchmark.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
       <a class="card hub-card" href="jp-kakutei-lite/">
         <span class="hub-tag">Japan · 令和8年 (2026) · 日本語 / EN</span>
-        <h2>Kakutei Shinkoku — blue vs white</h2>
+        <h3>Kakutei Shinkoku — blue vs white</h3>
         <p>Revenue and expenses → income tax, 2.1% surtax and inhabitant tax, and the take-home gap between a ¥650,000 blue return and a white return.</p>
         <span class="hub-open">Open free calculator →</span>
       </a>
-      <a class="card hub-card" href="crypto-8949-lite/">
-        <span class="hub-tag">US · 2026 federal · crypto</span>
-        <h2>Crypto gains — FIFO / LIFO / HIFO</h2>
-        <p>Three lots and one sale → short-term vs long-term tax, FIFO / LIFO / HIFO compared side by side, and the 3.8% NIIT.</p>
-        <span class="hub-open">Open free calculator →</span>
-      </a>
+      </div>
+    </div>
       </div>
     </section>
 
     <div class="card assume-card">
       <div class="card-label">ABOUT THESE FREE CALCULATORS</div>
       <p style="font-size:13px;line-height:1.6;color:var(--ink-2);max-width:760px">Each free calculator is a cut-down preview of a full offline simulator. The full simulators add every input, the complete year ledger, charts, CSV export and a PDF quickstart guide — and they run as a single HTML file on your own computer, with no account and no internet connection. They are listed in the LSB Creations store on Gumroad as each one goes live.</p>
-      <a class="cta-quiet" data-cta="hub-store" href="https://lsbcreations.gumroad.com?utm_source=github_pages&amp;utm_medium=hub&amp;utm_campaign=tax_tools_v2&amp;utm_content=hub-store" rel="noopener">Visit the LSB Creations store →</a>
+      <a class="cta-quiet" data-cta="hub-store" href="https://lsbcreations.gumroad.com?utm_source=github_pages&amp;utm_medium=hub&amp;utm_campaign=tax_tools_v3&amp;utm_content=hub-store" rel="noopener">Visit the LSB Creations store →</a>
     </div>
   </div>
 </main>

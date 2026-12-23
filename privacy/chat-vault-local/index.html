@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Chat Vault Local</title>
+<meta name="description" content="Privacy policy for the Chat Vault Local Chrome extension. Saves ChatGPT, Claude and Gemini conversations on your own device. Collects and transmits zero data.">
+<style>
+  :root {
+    --paper: #f3f5fb; --card: #ffffff; --ink: #14213b; --ink2: #34415a; --muted: #64748b;
+    --rule: #dde3f0; --indigo: #4f63f6; --teal: #0f8f86; --navy: #0f1b2d; --amber: #b45309;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0e1a2e 0%, #16294a 60%, #1d3461 100%);
+    color: #fff; padding: 34px 24px 30px;
+  }
+  .hero-in { max-width: 780px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: #c7d5f0; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #4f63f6, #14b8a6); color: #fff; font-family: var(--sans); font-size: 18px; font-weight: 800;
+  }
+  h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 750; letter-spacing: -.02em; line-height: 1.12; margin: 20px 0 8px; }
+  .meta { color: #a9bcdc; font-size: 14px; margin: 0; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 26px 24px 56px; }
+  .lede {
+    background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--teal);
+    border-radius: 12px; padding: 18px 20px; margin: 0 0 10px; font-size: 17px; color: var(--ink);
+    box-shadow: 0 2px 10px rgba(15, 27, 45, .05);
+  }
+  .lede strong { color: #0b6b64; }
+  h2 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 34px 0 8px; }
+  p { margin: 0 0 12px; color: var(--ink2); }
+  ul { margin: 4px 0 14px; padding-left: 22px; color: var(--ink2); }
+  li { margin-bottom: 6px; }
+  code { font-family: var(--mono); font-size: 13px; background: #e8ecf7; border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 15px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: #f8faff; }
+  td:first-child { color: var(--ink2); width: 42%; }
+  td:last-child { color: var(--ink); font-weight: 600; }
+  .note { background: #fff7e8; border: 1px solid #fde3b0; border-radius: 10px; padding: 12px 16px; color: #7c4a03; font-size: 14.5px; margin: 12px 0 0; }
+  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand"><span class="mark" aria-hidden="true">V</span><span>LSB CREATIONS</span></div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Chat Vault Local — Chrome extension, version 1.0.0 · Effective date: December 23, 2026</p>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lede"><strong>Chat Vault Local collects and transmits zero data.</strong> The extension saves the conversations you choose into your own browser's local storage on your device. Nothing is uploaded to any server, and there is no account, no analytics, and no tracking.</p>
+
+  <h2>1. Who this policy covers</h2>
+  <p>This policy applies to the Chat Vault Local Chrome extension published by LSB Creations (the "extension"). It explains what the extension does with information when you save, search, organize, and export your ChatGPT, Claude, or Gemini conversations with it.</p>
+
+  <h2>2. Information we collect</h2>
+  <p>None. The extension does not collect personal information, message content, usage data, diagnostics, location data, or identifiers of any kind. There is no sign-in, no user account, no advertising, and no cookie or tracking technology.</p>
+  <p>The only information the extension handles is what you choose to save: the title, message text, source address, and save time of a conversation you capture, plus any folder names, tags, and the license record you enter. That information is stored only on your own device and is never sent anywhere by the extension.</p>
+
+  <h2>3. What is stored on your device, and where</h2>
+  <table>
+    <thead><tr><th>Item</th><th>How the extension handles it</th></tr></thead>
+    <tbody>
+      <tr><td>Saved conversations (title, messages, source URL, timestamps)</td><td>Stored only in IndexedDB inside this browser, under the extension's own origin</td></tr>
+      <tr><td>Folders and tags</td><td>Stored only in IndexedDB inside this browser</td></tr>
+      <tr><td>Plan status and license key</td><td>Stored only in chrome.storage.local inside this browser</td></tr>
+      <tr><td>Data sent to any server</td><td>None</td></tr>
+      <tr><td>Data collected or sold by the developer</td><td>None</td></tr>
+      <tr><td>Analytics, cookies, advertising identifiers</td><td>None</td></tr>
+      <tr><td>Remote code loaded</td><td>None</td></tr>
+    </tbody>
+  </table>
+  <p>Because all of this data lives in your browser profile, you stay in control of it. You can delete a conversation, folder, or tag inside the extension at any time, and removing the extension from your browser deletes its local storage with it. Exports you create (Markdown, ZIP, JSON, or a print-to-PDF file) are saved by your browser to the location you choose, and are handled by your own device and operating system.</p>
+
+  <h2>4. Network requests and permissions</h2>
+  <p>The extension makes no network requests. It contains no remote code, no external scripts, no fonts or images loaded from the internet, and no analytics. Every page, style sheet, script, and icon is packaged inside the extension itself and runs locally.</p>
+  <ul>
+    <li><code>storage</code> — keeps the plan status and license record in this browser only.</li>
+    <li>Host permission for <code>chatgpt.com</code> — lets the page reader read the conversation on screen when you click Save.</li>
+    <li>Host permission for <code>claude.ai</code> — lets the page reader read the conversation on screen when you click Save.</li>
+    <li>Host permission for <code>gemini.google.com</code> — lets the page reader read the conversation on screen when you click Save.</li>
+  </ul>
+  <p>The page readers run only on those three sites. They read the conversation currently displayed on the page and hand it to the extension's popup when you press Save. They do not store anything themselves, do not read other tabs or sites, and do not run in the background. The extension does not request access to your browsing history, cookies, downloads, or all sites.</p>
+
+  <h2>5. The one link out: Gumroad</h2>
+  <p>The extension includes a single upgrade link, on the popup and in the vault page, that opens a product page on Gumroad in a new browser tab. That page is hosted by Gumroad and sells the paid Pro upgrade made by LSB Creations. Nothing is opened or requested unless you click the link, and the Gumroad page is governed by Gumroad's own privacy policy and terms.</p>
+  <p>The link's address carries three campaign labels only — <code>utm_source=cws</code>, <code>utm_medium=extension</code>, and <code>utm_campaign=chat_vault_local</code> — so LSB Creations can count visits that come from the store listing. The extension adds no personal data and no conversation content to that address.</p>
+
+  <h2>6. Third-party chat services</h2>
+  <p>ChatGPT, Claude, and Gemini are independent services operated by their respective companies. Using the extension does not change your relationship with those services or their privacy policies, and the extension only reads what those pages already display in your browser when you ask it to save a conversation. Chat Vault Local is an independent local backup tool and is not affiliated with OpenAI, Anthropic, or Google.</p>
+
+  <h2>7. Children's privacy</h2>
+  <p>The extension is a general-purpose productivity tool. It is not directed at children and, because it collects no data, it does not knowingly collect information from anyone.</p>
+
+  <h2>8. International transfers</h2>
+  <p>None. No information leaves your device through the extension, so there is no transfer of data across borders by LSB Creations.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If a future version of the extension changes how it handles information, this page will be updated before that version is released and the effective date at the top will change. The policy for the current version will always be this one: data stays in your browser.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions about this policy or the extension can be sent through the developer support contact listed on the Chrome Web Store listing page for Chat Vault Local. We answer by email and do not add contacts to any list.</p>
+
+  <div class="note">Short version: your chats stay in your browser. The extension collects and transmits zero data, makes zero network requests, and has no servers to send anything to.</div>
+
+  <footer>
+    © 2026 LSB Creations · Chat Vault Local 1.0.0 — This page is fully offline: it loads no scripts, fonts, images, or other resources from the network.
+  </footer>
+</div>
+</body>
+</html>
