@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free RRSP vs TFSA Calculator 2026/2027 — Contribution Room &amp; Tax Refund (Canada)</title>
+<meta name="description" content="Free Canadian RRSP vs TFSA checker: 2026 RRSP room (18% of 2025 earned income, max $33,810), 2026 TFSA room ($7,000; $7,500 from January 1, 2027), your combined marginal rate in Ontario, BC, Alberta or Quebec, the immediate refund and the after-tax value over time. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free RRSP vs TFSA Calculator 2026/2027 — Contribution Room &amp; Tax Refund (Canada)">
+<meta property="og:description" content="Your province, income and contribution → 2026 RRSP room, TFSA room, marginal rate, the refund an RRSP returns now and what each account is worth after tax at withdrawal. Free, offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free RRSP vs TFSA Calculator 2026/2027 — Contribution Room &amp; Tax Refund (Canada)">
+<meta name="twitter:description" content="Your province, income and contribution → 2026 RRSP room, TFSA room, marginal rate, the refund an RRSP returns now and what each account is worth after tax at withdrawal. Free, offline.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5SPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:520px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table td.is-hi{color:var(--outside)}
+.lg-head,.lg-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.lg-head{padding-top:0;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+.lg-head span:nth-child(2),.lg-head span:nth-child(3),.lg-row .v{text-align:right;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-head span:nth-child(2),.lg-head span:nth-child(3){white-space:normal;overflow-wrap:break-word;line-height:1.25}
+.lg-row .k{font-size:13px;color:var(--ink-2);line-height:1.35}
+.lg-row .k b{display:block;font-size:13.5px;color:var(--ink)}
+.lg-row .k span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.lg-row .v.soft{color:var(--muted);font-weight:600}
+.lg-row.total{border-bottom:0;border-top:1.5px solid var(--rule);margin-top:2px;padding-top:10px}
+.lg-row.total .k b{font-weight:700}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}.lg-head,.lg-row{gap:6px}.lg-row .v{font-size:12px}.lg-head{font-size:9px}.lg-head span:nth-child(2),.lg-head span:nth-child(3){font-size:9px;letter-spacing:.04em}}
+@media (max-width:560px){.lim-table{min-width:0}.lim-table th{font-size:8px;letter-spacing:.03em;padding:0 3px 6px;white-space:normal}.lim-table td{font-size:10.5px;padding:8px 3px}.lim-table td:first-child{font-size:11px}.lim-table td:first-child span{font-size:10px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RRSP vs TFSA Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/", "description": "Free Canadian calculator: 2026 RRSP room (18% of 2025 earned income, max $33,810), 2026 TFSA room ($7,000; 2027 $7,500), combined marginal rate by province, the immediate RRSP refund and the after-tax value of RRSP vs TFSA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">Canada · RRSP vs TFSA · 2026 / 2027</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · CANADA · RRSP vs TFSA · 2026 ROOM, 2027 PREVIEW</div>
+      <h1 id="pageTitle">RRSP or TFSA? See your <em>refund</em> and the after-tax gap.</h1>
+      <p class="lede">Enter your province, income and the amount you plan to contribute. This free checker works out your 2026 RRSP room (18% of 2025 earned income, capped at $33,810) and TFSA room ($7,000 for 2026; $7,500 from January 1, 2027), your combined marginal rate, the refund an RRSP contribution returns now — and what each account is worth after tax when you withdraw.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR PROVINCE, INCOME &amp; CONTRIBUTION → THE GAP</div>
+      <h2 id="calcTitle">Type your numbers. See the refund and the gap.</h2>
+      <div class="grid-calc">
+        <form class="card" id="rrspForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · FEDERAL + PROVINCIAL · RRSP vs TFSA</div>
+          <div class="chips" role="group" aria-label="Preset scenarios">
+            <button type="button" class="chip is-active" data-preset="on110">Ontario · $110k</button>
+            <button type="button" class="chip" data-preset="bc180">BC · $180k</button>
+            <button type="button" class="chip" data-preset="ab95">Alberta · $95k</button>
+            <button type="button" class="chip" data-preset="qc250">Quebec · $250k</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="province"><span class="field-label">Province</span><span class="input-wrap select-wrap"><select id="province">
+              <option value="ontario" selected>Ontario</option>
+              <option value="bc">British Columbia</option>
+              <option value="alberta">Alberta</option>
+              <option value="quebec">Quebec</option>
+            </select></span></label>
+            <label class="field" for="income"><span class="field-label">2026 taxable income <span class="unit">before the RRSP deduction</span></span><span class="input-wrap"><span class="prefix">$</span><input id="income" type="number" inputmode="decimal" min="0" step="1000" value="110000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="earned"><span class="field-label">2025 earned income <span class="unit">sets your 2026 RRSP room</span></span><span class="input-wrap"><span class="prefix">$</span><input id="earned" type="number" inputmode="decimal" min="0" step="1000" value="200000"></span></label>
+            <label class="field" for="unusedRRSP"><span class="field-label">Unused RRSP room <span class="unit">from your notice of assessment</span></span><span class="input-wrap"><span class="prefix">$</span><input id="unusedRRSP" type="number" inputmode="decimal" min="0" step="1000" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="tfsaRoom"><span class="field-label">TFSA room you can use <span class="unit">2026 limit $7,000</span></span><span class="input-wrap"><span class="prefix">$</span><input id="tfsaRoom" type="number" inputmode="decimal" min="0" step="500" value="7000"></span></label>
+            <label class="field" for="contribution"><span class="field-label">Amount to compare <span class="unit">same out-of-pocket dollars</span></span><span class="input-wrap"><span class="prefix">$</span><input id="contribution" type="number" inputmode="decimal" min="0" step="500" value="7000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="years"><span class="field-label">Years to grow <span class="unit">1–40</span></span><span class="input-wrap"><input id="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="20"><span class="suffix">yrs</span></span></label>
+            <label class="field" for="rate"><span class="field-label">Annual return <span class="unit">0–15%</span></span><span class="input-wrap"><input id="rate" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="6"><span class="suffix">%</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="withdrawalRate"><span class="field-label">Tax rate when you withdraw <span class="unit">RRSP only · 0–60%</span></span><span class="input-wrap"><input id="withdrawalRate" type="number" inputmode="decimal" min="0" max="60" step="1" value="30"><span class="suffix">%</span></span></label>
+          </div>
+          <p class="hint">2026 RRSP room is the lesser of 18% of your 2025 earned income and $33,810, plus any unused room. TFSA room for 2026 is $7,000 ($7,500 from January 1, 2027); withdrawals come back as room on January 1 of the following year. The comparison invests the same amount in either account and assumes the RRSP refund is reinvested in a TFSA.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">AFTER-TAX AT YOUR HORIZON · RRSP (REFUND REINVESTED) vs TFSA</div>
+          <div class="badge badge-rc" id="winBadge">—</div>
+          <div class="result-line" id="bigLine">AFTER-TAX GAP · RRSP MINUS TFSA</div>
+          <div class="result-big" id="bigGap">—</div>
+          <div class="result-sub" id="subGap"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Combined marginal rate</span>
+              <span class="mini-value" id="vMarg">—</span>
+              <span class="mini-sub" id="vMargSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">RRSP refund now</span>
+              <span class="mini-value" id="vRefund">—</span>
+              <span class="mini-sub" id="vRefundSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">2026 RRSP room</span>
+              <span class="mini-value" id="vRRSPRoom">—</span>
+              <span class="mini-sub" id="vRRSPRoomSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">TFSA room used</span>
+              <span class="mini-value" id="vTFSA">—</span>
+              <span class="mini-sub" id="vTFSASub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label" id="lblRRSPFV">RRSP after tax · year 20</span>
+              <span class="mini-value" id="vRRSPFV">—</span>
+              <span class="mini-sub" id="vRRSPFVSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label" id="lblTFSAFV">TFSA value · year 20</span>
+              <span class="mini-value" id="vTFSAFV">—</span>
+              <span class="mini-sub" id="vTFSAFVSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">IF THE REFUND IS REINVESTED IN A TFSA</span>
+            <span class="be-value" id="beReinvest">—</span>
+            <span class="be-sub" id="beReinvestSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="stackTitle">
+      <div class="section-kicker">02 · WHERE THE REFUND COMES FROM · THE 2026 RATE STACK</div>
+      <h2 id="stackTitle">Federal tax plus provincial tax — and the slice your contribution removes.</h2>
+      <p class="section-note">An RRSP contribution is deducted from taxable income before the brackets apply. The tax you save is the difference between the combined federal and provincial tax on your income and on your income minus the contribution — which is why the refund is larger when your income sits in a higher bracket.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 TAX BEFORE AND AFTER THE RRSP DEDUCTION</div>
+        <div class="lg-head"><span>LINE</span><span>BEFORE</span><span>AFTER THE RRSP DEDUCTION</span></div>
+        <div class="lg-row"><span class="k"><b>Taxable income</b><span>2026, ordinary income</span></span><span class="v" id="lgTiBefore">—</span><span class="v" id="lgTiAfter">—</span></div>
+        <div class="lg-row"><span class="k"><b>Federal tax</b><span id="lgFedNote">net of the basic personal credit</span></span><span class="v soft" id="lgFedBefore">—</span><span class="v soft" id="lgFedAfter">—</span></div>
+        <div class="lg-row"><span class="k"><b>Provincial tax</b><span id="lgProvNote">—</span></span><span class="v soft" id="lgProvBefore">—</span><span class="v soft" id="lgProvAfter">—</span></div>
+        <div class="lg-row"><span class="k"><b>Combined tax</b><span>federal + provincial</span></span><span class="v" id="lgTaxBefore">—</span><span class="v" id="lgTaxAfter">—</span></div>
+        <div class="lg-row total"><span class="k"><b>Tax saved now — the refund</b><span>combined tax removed by the deduction</span></span><span class="v" id="lgRefund">—</span><span class="v" id="lgMarg">—</span></div>
+        <p class="lg-note" id="margNote">—</p>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limitsTitle">
+      <div class="section-kicker">03 · THE ANNUAL LIMITS — 2026 AND 2027</div>
+      <h2 id="limitsTitle">$33,810 of RRSP room in 2026. $7,500 of TFSA room from January 1, 2027.</h2>
+      <p class="section-note">RRSP room is 18% of the prior year's earned income up to the annual dollar limit, plus unused room carried forward with no expiry. TFSA room is a flat dollar limit that starts on January 1, and withdrawals are added back on January 1 of the following year.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">CONTRIBUTION LIMITS AND DATES · CRA 2026 / 2027</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="2026 and 2027 contribution limits">
+            <thead><tr><th>Room or date</th><th>2026</th><th>2027</th></tr></thead>
+            <tbody>
+              <tr><td>RRSP dollar limit<span>lesser of 18% of prior-year earned income and the cap</span></td><td>$33,810</td><td>$35,390</td></tr>
+              <tr><td>Earned-income year behind the limit<span>18% of this year, rounded, capped</span></td><td>2025</td><td>2026</td></tr>
+              <tr><td>TFSA annual limit<span>added on January 1</span></td><td>$7,000</td><td class="is-hi">$7,500</td></tr>
+              <tr><td>TFSA cumulative room<span>eligible since 2009 and never contributed</span></td><td>$109,000</td><td class="is-hi">$116,500</td></tr>
+              <tr><td>RRSP contribution deadline<span>for the year's deduction, 60 days after year end</span></td><td>March 1, 2027</td><td>February 29, 2028</td></tr>
+              <tr><td>New room lands on<span>RRSP room from the prior year's income; TFSA on January 1</span></td><td>January 1, 2026</td><td>January 1, 2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="limitNote">—</p>
+      </div>
+    </section>
+
+    <section id="growth" aria-labelledby="growthTitle">
+      <div class="section-kicker">04 · THE GAP, YEAR BY YEAR</div>
+      <h2 id="growthTitle">The refund compounds from day one — if you keep it.</h2>
+      <p class="section-note">The RRSP route invests the same amount, gets the refund now and puts that refund in a TFSA; the RRSP balance is taxed at your withdrawal rate at the end, the TFSA is not. Without reinvesting the refund, the RRSP only wins when your withdrawal rate is lower than your rate today.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">AFTER-TAX VALUE AT YOUR RETURN AND WITHDRAWAL RATE</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="RRSP vs TFSA after-tax value by year">
+            <thead><tr><th>Year</th><th>RRSP after tax · refund reinvested</th><th>TFSA</th><th>RRSP lead</th></tr></thead>
+            <tbody id="growthBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="growthNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free room and refund check. The full simulator is on its way.</h2>
+      <p class="section-note">This free checker stays free. The LSB Creations store already carries the 2026 Canada Self-Employed T2125, CPP/CPP2 &amp; GST/HST Simulator and the rest of the series; a full Canada RRSP vs TFSA simulator is planned but not listed yet.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT A FULL SIMULATOR WOULD ADD</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">PLANNED</span><span>2026 and 2027 federal brackets and all 13 provinces and territories, including surtaxes, health premiums and the federal basic personal amount phase-out</span></li>
+            <li><span class="lock-tag">PLANNED</span><span>Your real RRSP deduction limit from the notice of assessment: pension adjustment, past service, unused room carried forward year by year, and spousal RRSP attribution</span></li>
+            <li><span class="lock-tag">PLANNED</span><span>HBP and LLP repayments and FHSA room alongside the RRSP deduction</span></li>
+            <li><span class="lock-tag">PLANNED</span><span>TFSA room tracked year by year, with withdrawals restored the following January and over-contribution flagged</span></li>
+            <li><span class="lock-tag">PLANNED</span><span>Retirement drawdown: RRSP meltdown, OAS and GIS clawback, CPP timing, and the tax rate at withdrawal by year</span></li>
+            <li><span class="lock-tag">PLANNED</span><span>CSV export and a print report</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>All 13 provinces &amp; territories</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">PLANNED</span></li>
+            <li><span>RRSP meltdown &amp; OAS clawback</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">PLANNED</span></li>
+            <li><span>TFSA room ledger</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">PLANNED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 federal and provincial rates, the 2026–2027 room limits and the RRSP/TFSA comparison on this page match the planned engine. The extra schedules live only in the full version.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">CANADA RRSP vs TFSA SIMULATOR · COMING SOON</div>
+          <div class="price-row">
+            <span class="price">Soon</span>
+            <span class="price-meta">CAD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full simulator is not listed yet. Meanwhile the store carries the Canada T2125 self-employed simulator and the rest of the tax series.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>All provinces, your notice-of-assessment room worksheet, RRSP meltdown and the TFSA room ledger</li>
+          </ul>
+          <!-- CTA-SWAP: CA_SIMULATOR_URL -->
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=ca-rrsp-tfsa-lite" rel="noopener">Visit the LSB Creations store<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Federal 2026 brackets: 14% to $58,523, 20.5% to $117,045, 26% to $181,440, 29% to $258,482 and 33% above. Federal basic personal amount $16,452, credited at the 14% lowest rate; it phases down to $14,829 between $181,440 and $258,482 of taxable income (CRA T4127).</li>
+          <li>Provincial 2026 brackets and basic personal amounts: Ontario 5.05% / 9.15% / 11.16% / 12.16% / 13.16% with the 20% surtax over $5,818 and 36% over $7,446 (basic amount $12,989); British Columbia 5.6% / 7.7% / 10.5% / 12.29% / 14.7% / 16.8% / 20.5% ($13,216); Alberta 8% / 10% / 12% / 13% / 14% / 15% ($22,769); Quebec 14% / 19% / 24% / 25.75% ($18,952), with the 16.5% federal abatement for Quebec residents.</li>
+          <li>Room: 2026 RRSP dollar limit $33,810 — the lesser of 18% of 2025 earned income (rounded to the nearest dollar) and the cap — plus unused room entered. 2026 TFSA limit $7,000; 2027 RRSP limit $35,390 and TFSA limit $7,500 (cumulative $116,500). The 2026 RRSP contribution deadline is March 1, 2027.</li>
+          <li>Comparison: the same amount is invested in either account; the RRSP route adds the refund, assumed reinvested in a TFSA at the same return; the RRSP balance is taxed at the withdrawal rate you enter and the TFSA is not; both grow at the annual return you enter, compounded yearly, with no inflation and no fees.</li>
+          <li>Simplified branch: ordinary income only, no pension adjustment, no spousal RRSP attribution, no HBP / LLP / FHSA, no OAS or GIS clawback, no Ontario Health Premium or Quebec health contribution, no low-income tax reductions (Ontario $300, BC $690) and no capital-gains or dividend tax rates.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Confirm with a CPA or tax preparer. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. Room, refund and growth use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · RRSP vs TFSA · 2026 / 2027</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=ca-rrsp-tfsa-lite" rel="noopener">Visit the store</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 constants — CRA 2026 brackets, BPA, Ontario surtax, Quebec
+     abatement, 2026/2027 RRSP and TFSA limits.
+     ------------------------------------------------------------------ */
+  var FED = [[58523, 0.14], [117045, 0.205], [181440, 0.26], [258482, 0.29], [Infinity, 0.33]];
+  var FED_BPA_MAX = 16452, FED_BPA_BASE = 14829, FED_BPA_START = 181440, FED_BPA_END = 258482;
+  var FED_CREDIT_RATE = 0.14;
+  var PROV = {
+    ontario: { name: 'Ontario', code: 'ON', brackets: [[53891, 0.0505], [107785, 0.0915], [150000, 0.1116], [220000, 0.1216], [Infinity, 0.1316]], bpa: 12989, creditRate: 0.0505, surtax: [[5818, 0.20], [7446, 0.36]], abatement: 0 },
+    bc: { name: 'British Columbia', code: 'BC', brackets: [[50363, 0.056], [100728, 0.077], [115648, 0.105], [140430, 0.1229], [190405, 0.147], [265545, 0.168], [Infinity, 0.205]], bpa: 13216, creditRate: 0.056, surtax: [], abatement: 0 },
+    alberta: { name: 'Alberta', code: 'AB', brackets: [[61200, 0.08], [154259, 0.10], [185111, 0.12], [246813, 0.13], [370220, 0.14], [Infinity, 0.15]], bpa: 22769, creditRate: 0.08, surtax: [], abatement: 0 },
+    quebec: { name: 'Quebec', code: 'QC', brackets: [[54345, 0.14], [108680, 0.19], [132245, 0.24], [Infinity, 0.2575]], bpa: 18952, creditRate: 0.14, surtax: [], abatement: 0.165 }
+  };
+  var RRSP_LIMIT_2026 = 33810, RRSP_LIMIT_2027 = 35390;
+  var TFSA_LIMIT_2026 = 7000, TFSA_LIMIT_2027 = 7500;
+  var TFSA_CUM_2026 = 109000, TFSA_CUM_2027 = 116500;
+  var TABLE_YEARS = [1, 3, 5, 10, 15, 20, 25, 30];
+
+  var PRESETS = {
+    on110: { province: 'ontario', income: 110000, earned: 200000, unusedRRSP: 0, tfsaRoom: 7000, contribution: 7000, years: 20, rate: 6, withdrawalRate: 30 },
+    bc180: { province: 'bc', income: 180000, earned: 200000, unusedRRSP: 0, tfsaRoom: 7000, contribution: 7000, years: 20, rate: 6, withdrawalRate: 30 },
+    ab95: { province: 'alberta', income: 95000, earned: 120000, unusedRRSP: 0, tfsaRoom: 7000, contribution: 7000, years: 20, rate: 6, withdrawalRate: 30 },
+    qc250: { province: 'quebec', income: 250000, earned: 250000, unusedRRSP: 0, tfsaRoom: 7000, contribution: 7000, years: 20, rate: 6, withdrawalRate: 30 }
+  };
+  var DEFAULTS = PRESETS.on110;
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + s;
+  }
+  function pct2(v) { var s = (Number(v) * 100).toFixed(2); if (Number(s) === 0) s = '0.00'; return s + '%'; }
+
+  function bracketTax(ti, rows) {
+    ti = Math.max(0, num(ti));
+    var tax = 0, prev = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var cap = rows[i][0], rate = rows[i][1];
+      if (ti > prev) { tax += (Math.min(ti, cap) - prev) * rate; prev = cap; } else break;
+    }
+    return tax;
+  }
+  function fedBpa(ti) {
+    if (ti <= FED_BPA_START) return FED_BPA_MAX;
+    if (ti >= FED_BPA_END) return FED_BPA_BASE;
+    return FED_BPA_MAX - (ti - FED_BPA_START) * ((FED_BPA_MAX - FED_BPA_BASE) / (FED_BPA_END - FED_BPA_START));
+  }
+  function federalTax(ti, pk) {
+    ti = Math.max(0, ti);
+    var base = bracketTax(ti, FED);
+    var credit = FED_CREDIT_RATE * fedBpa(ti);
+    var tax = Math.max(0, base - credit);
+    var ab = PROV[pk].abatement;
+    if (ab > 0) tax *= (1 - ab);
+    return tax;
+  }
+  function provincialTax(ti, pk) {
+    ti = Math.max(0, ti);
+    var p = PROV[pk];
+    var base = bracketTax(ti, p.brackets);
+    var tax = Math.max(0, base - p.creditRate * p.bpa);
+    if (p.surtax.length) {
+      var sur = 0;
+      for (var i = 0; i < p.surtax.length; i++) {
+        if (tax > p.surtax[i][0]) sur += p.surtax[i][1] * (tax - p.surtax[i][0]);
+      }
+      tax += sur;
+    }
+    return tax;
+  }
+  function combinedTax(ti, pk) { return federalTax(ti, pk) + provincialTax(ti, pk); }
+  function marginalRate(ti, pk) { ti = Math.max(0, ti); return combinedTax(ti + 1, pk) - combinedTax(ti, pk); }
+
+  function normalize(inputs) {
+    inputs = inputs || {};
+    var pk = (inputs.province in PROV) ? inputs.province : 'ontario';
+    function nz(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+    var years = Math.round(nz(inputs.years === undefined ? 20 : inputs.years, 20));
+    years = Math.max(1, Math.min(40, years));
+    var rate = Math.max(0, Math.min(15, nz(inputs.rate === undefined ? 6 : inputs.rate, 6)));
+    var wrate = Math.max(0, Math.min(60, nz(inputs.withdrawalRate === undefined ? 30 : inputs.withdrawalRate, 30)));
+    return {
+      province: pk,
+      income: Math.max(0, nz(inputs.income, 0)),
+      earned: Math.max(0, nz(inputs.earned, 0)),
+      unusedRRSP: Math.max(0, nz(inputs.unusedRRSP, 0)),
+      tfsaRoom: Math.max(0, nz(inputs.tfsaRoom === undefined ? 7000 : inputs.tfsaRoom, 7000)),
+      contribution: Math.max(0, nz(inputs.contribution, 0)),
+      years: years, rate: rate, withdrawalRate: wrate
+    };
+  }
+
+  function calculate(inputs) {
+    var inp = normalize(inputs);
+    var pk = inp.province, income = inp.income;
+
+    var rrspAnnual = Math.floor(Math.min(0.18 * inp.earned, RRSP_LIMIT_2026) + 0.5);
+    var rrspRoom = rrspAnnual + inp.unusedRRSP;
+    var rrspUsed = Math.min(inp.contribution, rrspRoom);
+    var tfsaUsed = Math.min(inp.contribution, inp.tfsaRoom);
+
+    var tiAfter = Math.max(0, income - rrspUsed);
+    var fedBefore = federalTax(income, pk);
+    var provBefore = provincialTax(income, pk);
+    var fedAfter = federalTax(tiAfter, pk);
+    var provAfter = provincialTax(tiAfter, pk);
+    var taxBefore = fedBefore + provBefore;
+    var taxAfter = fedAfter + provAfter;
+    var refund = taxBefore - taxAfter;
+
+    var margBefore = marginalRate(income, pk);
+    var margLast = marginalRate(Math.max(0, income - rrspUsed), pk);
+
+    var g = inp.rate / 100, n = inp.years, w = inp.withdrawalRate / 100;
+    var growth = Math.pow(1 + g, n);
+    var rrspFV = rrspUsed * growth;
+    var rrspAfterTax = rrspFV * (1 - w) + refund * growth;
+    var rrspNoReinvest = rrspFV * (1 - w);
+    var tfsaValue = tfsaUsed * growth;
+    var diff = rrspAfterTax - tfsaValue;
+    var diffNoReinvest = rrspNoReinvest - tfsaValue;
+
+    var yearsSet = TABLE_YEARS.slice();
+    if (yearsSet.indexOf(n) === -1) yearsSet.push(n);
+    yearsSet.sort(function (a, b) { return a - b; });
+    var table = [];
+    for (var i = 0; i < yearsSet.length; i++) {
+      var y = yearsSet[i], gr = Math.pow(1 + g, y);
+      var ra = rrspUsed * gr * (1 - w) + refund * gr;
+      var tv = tfsaUsed * gr;
+      table.push({ year: y, rrsp: round2(ra), tfsa: round2(tv), diff: round2(ra - tv) });
+    }
+
+    return {
+      province: pk, provinceName: PROV[pk].name,
+      income: round2(income), earned: round2(inp.earned), unusedRRSP: round2(inp.unusedRRSP),
+      tfsaRoom: round2(inp.tfsaRoom), contribution: round2(inp.contribution),
+      years: n, rate: round2(inp.rate), withdrawalRate: round2(inp.withdrawalRate),
+      rrspAnnual: round2(rrspAnnual), rrspRoom: round2(rrspRoom),
+      rrspUsed: round2(rrspUsed), tfsaUsed: round2(tfsaUsed),
+      rrspCapped: inp.contribution > rrspRoom + 0.005, tfsaCapped: inp.contribution > inp.tfsaRoom + 0.005,
+      fedBefore: round2(fedBefore), provBefore: round2(provBefore),
+      fedAfter: round2(fedAfter), provAfter: round2(provAfter),
+      taxBefore: round2(taxBefore), taxAfter: round2(taxAfter), refund: round2(refund),
+      marginalPct: round2(margBefore * 100), marginalLastPct: round2(margLast * 100),
+      growth: round2(growth),
+      rrspFV: round2(rrspFV), rrspAfterTax: round2(rrspAfterTax),
+      rrspNoReinvest: round2(rrspNoReinvest), tfsaValue: round2(tfsaValue),
+      diff: round2(diff), diffNoReinvest: round2(diffNoReinvest), table: table
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS, DEFAULTS: DEFAULTS };
+
+  /* ------------------------------------------------------------------
+     DOM wiring
+     ------------------------------------------------------------------ */
+  function readInputs() {
+    return {
+      province: el('province').value, income: num(el('income').value), earned: num(el('earned').value),
+      unusedRRSP: num(el('unusedRRSP').value), tfsaRoom: num(el('tfsaRoom').value),
+      contribution: num(el('contribution').value), years: num(el('years').value), rate: num(el('rate').value),
+      withdrawalRate: num(el('withdrawalRate').value)
+    };
+  }
+  function writeInputs(v) {
+    el('province').value = v.province; el('income').value = v.income; el('earned').value = v.earned;
+    el('unusedRRSP').value = v.unusedRRSP; el('tfsaRoom').value = v.tfsaRoom; el('contribution').value = v.contribution;
+    el('years').value = v.years; el('rate').value = v.rate; el('withdrawalRate').value = v.withdrawalRate;
+  }
+
+  function render() {
+    var res = calculate(readInputs());
+    var prov = PROV[res.province];
+
+    if (Math.abs(res.diff) < 0.01) {
+      setText('winBadge', 'TIE · RRSP AND TFSA LAND THE SAME');
+    } else if (res.diff > 0) {
+      setText('winBadge', 'RRSP LEADS BY ' + money0(res.diff) + ' · YEAR ' + res.years);
+    } else {
+      setText('winBadge', 'TFSA LEADS BY ' + money0(-res.diff) + ' · YEAR ' + res.years);
+    }
+    setText('bigGap', (res.diff < 0 ? '−$' : '+$') + Math.abs(Math.round(res.diff)).toLocaleString('en-US'));
+    setText('subGap', 'On ' + money0(res.rrspUsed) + ' contributed in ' + prov.name + ': the RRSP returns ' + money0(res.refund) + ' now and is worth ' + money0(res.rrspAfterTax) + ' after tax at year ' + res.years + ' (' + res.withdrawalRate + '% withdrawal rate, ' + res.rate + '% return); the TFSA is worth ' + money0(res.tfsaValue) + '.');
+
+    setText('vMarg', pct2(res.marginalPct / 100));
+    setText('vMargSub', 'Top marginal rate at ' + money0(res.income) + ' · last dollar of the contribution at ' + pct2(res.marginalLastPct / 100));
+    setText('vRefund', money0(res.refund));
+    setText('vRefundSub', 'Tax before ' + money0(res.taxBefore) + ' → after ' + money0(res.taxAfter));
+    setText('vRRSPRoom', money0(res.rrspRoom));
+    setText('vRRSPRoomSub', '18% of ' + money0(res.earned) + ' capped at $33,810 = ' + money0(res.rrspAnnual) + (res.unusedRRSP > 0 ? ' + ' + money0(res.unusedRRSP) + ' carried forward' : ' · used ' + money0(res.rrspUsed)));
+    setText('vTFSA', money0(res.tfsaUsed));
+    setText('vTFSASub', res.tfsaCapped ? 'Capped by your TFSA room of ' + money0(res.tfsaRoom) + ' — 2027 limit is $7,500' : '2026 limit $7,000 · 2027 limit $7,500');
+    setText('vRRSPFV', money0(res.rrspAfterTax));
+    setText('lblRRSPFV', 'RRSP after tax · year ' + res.years);
+    setText('vRRSPFVSub', 'Year ' + res.years + ' · ' + money0(res.rrspFV) + ' before the ' + res.withdrawalRate + '% withdrawal tax + refund');
+    setText('vTFSAFV', money0(res.tfsaValue));
+    setText('lblTFSAFV', 'TFSA value · year ' + res.years);
+    setText('vTFSAFVSub', 'Year ' + res.years + ' at ' + res.rate + '% · tax-free');
+
+    setText('beLabel', 'IF THE REFUND IS REINVESTED IN A TFSA · YEAR ' + res.years);
+    setText('beReinvest', (res.diff < 0 ? '−$' : '+$') + Math.abs(Math.round(res.diff)).toLocaleString('en-US'));
+    setText('beReinvestSub', res.diffNoReinvest < 0
+      ? 'Without reinvesting the ' + money0(res.refund) + ' refund, the RRSP trails the TFSA by ' + money0(-res.diffNoReinvest) + ' — the refund is what closes the gap.'
+      : 'Even without reinvesting the refund the RRSP comes out ahead by ' + money0(res.diffNoReinvest) + ' — your withdrawal rate is below your rate today.');
+
+    var ex;
+    if (res.income <= 0 && res.contribution <= 0) {
+      ex = 'Enter your province, 2026 taxable income and the amount you plan to contribute to see your 2026 room, refund and after-tax gap.';
+    } else {
+      ex = 'At ' + money0(res.income) + ' of taxable income in ' + prov.name + ', your combined marginal rate is ' + pct2(res.marginalPct / 100) + '. A ' + money0(res.rrspUsed) + ' RRSP contribution removes ' + money0(res.refund) + ' of combined tax now (tax ' + money0(res.taxBefore) + ' → ' + money0(res.taxAfter) + '). After ' + res.years + ' years at ' + res.rate + '% with a ' + res.withdrawalRate + '% tax on withdrawal, the RRSP is worth ' + money0(res.rrspAfterTax) + ' after tax with the refund reinvested, against ' + money0(res.tfsaValue) + ' in the TFSA.';
+    }
+    setText('resExplain', ex);
+
+    /* section 02 ledger */
+    setText('lgTiBefore', money0(res.income));
+    setText('lgTiAfter', money0(Math.max(0, res.income - res.rrspUsed)));
+    setText('lgFedNote', res.province === 'quebec' ? 'net of the basic personal credit and the 16.5% Quebec abatement' : 'net of the basic personal credit');
+    setText('lgFedBefore', money0(res.fedBefore));
+    setText('lgFedAfter', money0(res.fedAfter));
+    setText('lgProvNote', prov.name + ' brackets' + (res.province === 'ontario' ? ' plus the 20% and 36% surtaxes' : '') + ' · net of the provincial basic credit');
+    setText('lgProvBefore', money0(res.provBefore));
+    setText('lgProvAfter', money0(res.provAfter));
+    setText('lgTaxBefore', money0(res.taxBefore));
+    setText('lgTaxAfter', money0(res.taxAfter));
+    setText('lgRefund', money0(res.refund));
+    setText('lgMarg', pct2(res.marginalPct / 100) + ' → ' + pct2(res.marginalLastPct / 100));
+    setText('margNote', 'Your combined marginal rate at ' + money0(res.income) + ' is ' + pct2(res.marginalPct / 100) + '. On the last dollar of the ' + money0(res.rrspUsed) + ' contribution — at ' + money0(Math.max(0, res.income - res.rrspUsed)) + ' — the rate is ' + pct2(res.marginalLastPct / 100) + '. The refund is the difference between the two combined tax figures; contributing in a lower-income year and withdrawing in a lower bracket is what makes the RRSP gain on top of the refund.');
+
+    /* section 03 limit note */
+    setText('limitNote', 'Your numbers on this page: 2026 RRSP room ' + money0(res.rrspRoom) + ' = 18% of ' + money0(res.earned) + ' = ' + money0(Math.round(0.18 * res.earned)) + ', capped at $33,810, giving ' + money0(res.rrspAnnual) + (res.unusedRRSP > 0 ? ', plus ' + money0(res.unusedRRSP) + ' unused room carried forward' : '') + '. For 2027 the RRSP dollar limit rises to $35,390 (18% of 2026 earned income) and the TFSA limit to $7,500 (cumulative $116,500). TFSA room grows on January 1; RRSP room for 2026 can still be used until March 1, 2027.');
+
+    /* section 04 growth table */
+    var html = '';
+    for (var i = 0; i < res.table.length; i++) {
+      var row = res.table[i];
+      var lead = row.diff > 0.005 ? '+$' + Math.round(row.diff).toLocaleString('en-US')
+        : (row.diff < -0.005 ? '−$' + Math.abs(Math.round(row.diff)).toLocaleString('en-US') : 'Tie');
+      html += '<tr>' +
+        '<td>Year ' + row.year + (row.year === res.years ? ' · your horizon' : '') + '</td>' +
+        '<td>' + money0(row.rrsp) + '</td>' +
+        '<td>' + money0(row.tfsa) + '</td>' +
+        '<td class="' + (row.diff > 0.005 ? 'is-hi' : '') + '">' + lead + '</td>' +
+        '</tr>';
+    }
+    el('growthBody').innerHTML = html;
+
+    var note;
+    if (res.contribution > 0.005) {
+      if (res.rrspCapped) note = 'Your ' + money0(res.contribution) + ' is more than your ' + money0(res.rrspRoom) + ' of 2026 RRSP room — only ' + money0(res.rrspUsed) + ' is treated as an RRSP contribution (the excess would be a non-deductible over-contribution and is ignored here).';
+      else if (res.tfsaCapped) note = 'Your ' + money0(res.contribution) + ' is more than your ' + money0(res.tfsaRoom) + ' of TFSA room — the TFSA route is capped at ' + money0(res.tfsaUsed) + ' here, so add the rest of your TFSA room (cumulative $109,000 in 2026, $116,500 in 2027) for a fair comparison.';
+      else note = 'Both routes invest the same ' + money0(res.contribution) + '; the RRSP refund of ' + money0(res.refund) + ' is added to the RRSP column each year as TFSA growth, and the RRSP balance pays ' + res.withdrawalRate + '% tax at the end. The refund is assumed to fit your TFSA room.';
+    } else {
+      note = 'Enter an amount to compare to see the year-by-year after-tax value of each account.';
+    }
+    setText('growthNote', note);
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#rrspForm .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#rrspForm .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+
+  var fields = ['province', 'income', 'earned', 'unusedRRSP', 'tfsaRoom', 'contribution', 'years', 'rate', 'withdrawalRate'];
+  for (var i = 0; i < fields.length; i++) {
+    el(fields[i]).addEventListener('input', function () { markCustom(); render(); });
+    el(fields[i]).addEventListener('change', function () { markCustom(); render(); });
+  }
+  var chips = document.querySelectorAll('#rrspForm .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  el('resetBtn').addEventListener('click', function () { applyPreset('on110'); });
+
+  /* keep years inside 1-40 when the field loses focus */
+  el('years').addEventListener('blur', function () {
+    var y = Math.round(num(el('years').value));
+    el('years').value = Math.max(1, Math.min(40, y));
+    render();
+  });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('on110');
+})();
+</script>
+</body>
+</html>

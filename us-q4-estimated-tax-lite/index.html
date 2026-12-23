@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027</title>
+<meta name="description" content="Free 2026 Q4 estimated tax checker: enter your 2025 AGI and total tax, 2026 wages, profit, withholding and Q1–Q3 payments to see the smallest payment due January 15, 2027 under the 90% / 100% / 110% safe harbor — plus the projected underpayment interest if you skip it. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027">
+<meta property="og:description" content="Your 2025 AGI and total tax, 2026 wages and profit, withholding and Q1–Q3 payments → the Q4 minimum due January 15, 2027 under the 90% / 100% / 110% safe harbor and the interest if you skip it. Free, offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027">
+<meta name="twitter:description" content="Your 2025 AGI and total tax, 2026 wages and profit, withholding and Q1–Q3 payments → the Q4 minimum due January 15, 2027 under the 90% / 100% / 110% safe harbor and the interest if you skip it. Free, offline.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5RPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.target{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px;border-top:3px solid var(--rule);display:flex;flex-direction:column}
+.target.is-best{border-color:var(--ink);border-top-color:var(--outside);box-shadow:0 0 0 2px rgba(20,33,43,.06)}
+.tg-tag{font:700 9.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.target h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:6px 0 2px;line-height:1.15;letter-spacing:-.01em}
+.tg-sub{font-size:11.5px;color:var(--muted);line-height:1.45;min-height:33px}
+.tg-total{font-family:var(--serif);font-size:31px;font-weight:600;letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums;line-height:1.05}
+.target.is-best .tg-total{color:var(--outside)}
+.tg-flag{display:inline-block;align-self:flex-start;margin-top:6px;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--outside);color:#F8F4EC;border-radius:4px;padding:4px 6px}
+.tg-flag.is-none{visibility:hidden}
+.target dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule)}
+.target dt{font-size:11.5px;color:var(--muted);line-height:1.3}
+.target dd{margin:0;font:700 12px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tie-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.tie-note strong{color:var(--ink)}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.q-table{width:100%;min-width:660px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.q-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.q-table th:first-child,.q-table th:nth-child(2){text-align:left}
+.q-table td{font:600 12.5px/1.3 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.q-table td:first-child,.q-table td:nth-child(2){text-align:left}
+.q-table td:first-child{font-family:var(--sans);font-weight:700;font-size:12.5px}
+.q-table td:nth-child(2){font-weight:500;color:var(--ink-2)}
+.q-table tr:last-child td{border-bottom:0}
+.q-table tr.is-short td{color:var(--inside)}
+.q-table td.zero{color:var(--muted);font-weight:500}
+.lg-head,.lg-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.lg-head{padding-top:0;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+.lg-head span:nth-child(2),.lg-head span:nth-child(3),.lg-row .v{text-align:right;font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-head span:nth-child(3),.lg-row .n{text-align:right;font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.35}
+.lg-head span:nth-child(2),.lg-head span:nth-child(3){white-space:normal;overflow-wrap:break-word;line-height:1.25}
+.lg-row .k{font-size:13px;color:var(--ink-2);line-height:1.35}
+.lg-row .k b{display:block;font-size:13.5px;color:var(--ink)}
+.lg-row .k span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.lg-row .v.soft{color:var(--muted);font-weight:600}
+.lg-row.total{border-bottom:0;border-top:1.5px solid var(--rule);margin-top:2px;padding-top:10px}
+.lg-row.total .k b{font-weight:700}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+@media (max-width:860px){.targets{grid-template-columns:1fr}}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}.lg-head,.lg-row{gap:6px}.lg-row .v{font-size:12px}.lg-head{font-size:9px}.lg-head span:nth-child(2),.lg-head span:nth-child(3){font-size:9px;letter-spacing:.04em}.lg-row .n{font-size:10.5px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Q4 Estimated Tax & Safe Harbor Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/", "description": "Free 2026 Q4 estimated tax checker: the smallest payment due January 15, 2027 under the 90% / 100% / 110% safe harbor, from 2025 AGI and total tax, 2026 wages, profit, withholding and Q1–Q3 payments.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US quarterly estimated tax · 2026 Q4</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US QUARTERLY ESTIMATED TAX · 2026 Q4 · DUE JANUARY 15, 2027</div>
+      <h1 id="pageTitle">Q4 estimated tax: how much do you owe by <em>January 15, 2027</em>?</h1>
+      <p class="lede">Enter your 2025 AGI and total tax, and your 2026 wages, profit, withholding and Q1–Q3 payments. This free checker runs both safe harbors — 100% of your 2025 tax (110% when 2025 AGI is over $150,000) and 90% of your projected 2026 tax — and shows the smallest Q4 payment that stops the underpayment penalty, plus the interest you would owe if you skip it.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR 2026 RETURN → THE Q4 NUMBER</div>
+      <h2 id="calcTitle">Type your year. Read the Q4 amount.</h2>
+      <div class="grid-calc">
+        <form class="card" id="q4Form" novalidate autocomplete="off">
+          <div class="card-label">2026 ESTIMATED TAX · FORM 1040-ES · FOURTH PAYMENT</div>
+          <div class="chips" role="group" aria-label="Preset scenarios">
+            <button type="button" class="chip is-active" data-preset="scorp">S-Corp owner</button>
+            <button type="button" class="chip" data-preset="freelance">1099 freelancer</button>
+            <button type="button" class="chip" data-preset="high">High earner</button>
+            <button type="button" class="chip" data-preset="side">Side hustle</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="filingStatus"><span class="field-label">Filing status</span><span class="input-wrap select-wrap"><select id="filingStatus">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select></span></label>
+            <label class="field" for="priorAGI"><span class="field-label">2025 AGI <span class="unit">Form 1040 line 11</span></span><span class="input-wrap"><span class="prefix">$</span><input id="priorAGI" type="number" inputmode="decimal" min="0" step="1000" value="210000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="priorTax"><span class="field-label">2025 total tax <span class="unit">Form 1040 line 24</span></span><span class="input-wrap"><span class="prefix">$</span><input id="priorTax" type="number" inputmode="decimal" min="0" step="500" value="38000"></span></label>
+            <label class="field" for="withheld"><span class="field-label">2026 tax withheld <span class="unit">W-2 box 2 + 1099s</span></span><span class="input-wrap"><span class="prefix">$</span><input id="withheld" type="number" inputmode="decimal" min="0" step="500" value="18000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="wages"><span class="field-label">2026 W-2 wages <span class="unit">incl. S-Corp salary</span></span><span class="input-wrap"><span class="prefix">$</span><input id="wages" type="number" inputmode="decimal" min="0" step="1000" value="90000"></span></label>
+            <label class="field" for="profit"><span class="field-label">2026 Schedule C profit <span class="unit">subject to SE tax</span></span><span class="input-wrap"><span class="prefix">$</span><input id="profit" type="number" inputmode="decimal" min="0" step="1000" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="k1"><span class="field-label">2026 S-Corp K-1 income <span class="unit">no SE tax</span></span><span class="input-wrap"><span class="prefix">$</span><input id="k1" type="number" inputmode="decimal" min="0" step="1000" value="110000"></span></label>
+            <label class="field" for="estPaid"><span class="field-label">Q1–Q3 estimates paid <span class="unit">2026 total</span></span><span class="input-wrap"><span class="prefix">$</span><input id="estPaid" type="number" inputmode="decimal" min="0" step="500" value="12000"></span></label>
+          </div>
+          <p class="hint">The prior-year target is 110% of 2025 total tax when your 2025 AGI was more than $150,000, otherwise 100%. The current-year target is 90% of the 2026 tax projected from the wages, profit and K-1 income above (standard deduction, no QBI or credits). Withholding is credited 25% per period; your Q1–Q3 total is treated as three equal on-time payments.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">Q4 MINIMUM · FORM 1040-ES · DUE JAN 15, 2027</div>
+          <div class="badge badge-rc" id="harborBadge">—</div>
+          <div class="result-line" id="bigLine">Q4 MINIMUM TO STAY PENALTY-FREE</div>
+          <div class="result-big" id="bigQ4">—</div>
+          <div class="result-sub" id="subQ4"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Required annual payment</span>
+              <span class="mini-value" id="vRequired">—</span>
+              <span class="mini-sub" id="vRequiredSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Prior-year target</span>
+              <span class="mini-value" id="vPrior">—</span>
+              <span class="mini-sub" id="vPriorSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Current-year target · 90%</span>
+              <span class="mini-value" id="vCurrent">—</span>
+              <span class="mini-sub" id="vCurrentSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Projected 2026 federal tax</span>
+              <span class="mini-value" id="vTotal">—</span>
+              <span class="mini-sub" id="vTotalSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Paid so far · withholding + Q1–Q3</span>
+              <span class="mini-value" id="vPaid">—</span>
+              <span class="mini-sub" id="vPaidSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Balance due April 15, 2027</span>
+              <span class="mini-value" id="vBalance">—</span>
+              <span class="mini-sub" id="vBalanceSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beSkipLabel">IF YOU SKIP THE JAN 15 PAYMENT</span>
+            <span class="be-value" id="beSkip">—</span>
+            <span class="be-sub" id="beSkipSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="targets" aria-labelledby="targetsTitle">
+      <div class="section-kicker">02 · TWO SAFE HARBORS, THE SMALLER TARGET BINDS</div>
+      <h2 id="targetsTitle">Last year's tax, or 90% of this year's.</h2>
+      <p class="section-note">IRC section 6654(d) sets your required annual payment as the smaller of two targets. Pay that much across withholding and the four dates — 25% by each — and the underpayment penalty does not apply, even if the April balance is large. One exception sits outside both: if your 2026 tax minus withholding is under $1,000, no estimated tax is required at all.</p>
+      <div class="targets">
+        <div class="target" id="targetPrior">
+          <span class="tg-tag">01 · PRIOR-YEAR SAFE HARBOR · IRC 6654(d)(1)(C)</span>
+          <h3>100% of 2025 tax, or 110%</h3>
+          <span class="tg-sub" id="tgPriorSub">—</span>
+          <span class="tg-total" id="tgPriorTotal">—</span>
+          <span class="tg-flag is-none" id="tgPriorFlag">—</span>
+          <dl>
+            <dt>2025 total tax · Form 1040 line 24</dt><dd id="tgPriorTax">—</dd>
+            <dt>2025 AGI · Form 1040 line 11</dt><dd id="tgPriorAGI">—</dd>
+            <dt>Prior-year factor</dt><dd id="tgPriorFactor">—</dd>
+            <dt>Prior-year target</dt><dd id="tgPriorValue">—</dd>
+          </dl>
+        </div>
+        <div class="target" id="targetCurrent">
+          <span class="tg-tag">02 · CURRENT-YEAR SAFE HARBOR · IRC 6654(d)(1)(B)</span>
+          <h3>90% of your 2026 tax</h3>
+          <span class="tg-sub" id="tgCurrentSub">—</span>
+          <span class="tg-total" id="tgCurrentTotal">—</span>
+          <span class="tg-flag is-none" id="tgCurrentFlag">—</span>
+          <dl>
+            <dt>Projected 2026 federal tax</dt><dd id="tgCurrentTax">—</dd>
+            <dt>90% of projected tax</dt><dd id="tgCurrentValue">—</dd>
+            <dt>Less withholding</dt><dd id="tgCurrentLess">—</dd>
+            <dt>Current-year target</dt><dd id="tgCurrentValue2">—</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="tie-note" id="bindNote">—</p>
+    </section>
+
+    <section id="deadlines" aria-labelledby="deadlinesTitle">
+      <div class="section-kicker">03 · FOUR DEADLINES · TESTED ONE BY ONE</div>
+      <h2 id="deadlinesTitle">Each date asks for 25% of the required annual payment.</h2>
+      <p class="section-note">The IRS tests every due date separately, so a late first quarter is not erased by a big fourth-quarter payment. Withholding is treated as paid evenly across the four dates; your Q1–Q3 estimates are treated as three equal on-time payments. Interest runs from each due date until the shortfall is cleared — January 15, 2027 if you pay the Q4 minimum, or April 15, 2027 if you pay nothing more. The January 15 payment is not required if you file your 2026 return by February 1, 2027 and pay the balance with it — the first three deadlines still apply (Form 1040-ES).</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 INSTALLMENTS · REGULAR METHOD · FORM 2210 STYLE</div>
+        <div class="tbl-scroll">
+          <table class="q-table" aria-label="2026 quarterly installment check">
+            <thead>
+              <tr><th>Period</th><th>Due date</th><th>Quarter share</th><th>Required to date</th><th>Paid to date</th><th>Shortfall</th><th>Interest if paid Jan 15</th><th>Interest if paid Apr 15</th></tr>
+            </thead>
+            <tbody id="qBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="intNote">—</p>
+      </div>
+    </section>
+
+    <section id="ledger" aria-labelledby="ledgerTitle">
+      <div class="section-kicker">04 · HOW THE 2026 PROJECTION IS BUILT</div>
+      <h2 id="ledgerTitle">From your income to the 2026 tax the 90% target is based on.</h2>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 REGULAR TAX · LINE BY LINE</div>
+        <div class="lg-head"><span>LINE</span><span>AMOUNT</span><span>BASIS</span></div>
+        <div class="lg-row"><span class="k"><b>W-2 wages</b><span>incl. S-Corp salary</span></span><span class="v" id="lgWages">—</span><span class="n">Form 1040 line 1a</span></div>
+        <div class="lg-row"><span class="k"><b>Schedule C net profit</b><span>subject to self-employment tax</span></span><span class="v" id="lgProfit">—</span><span class="n">Schedule 1 line 3</span></div>
+        <div class="lg-row"><span class="k"><b>S-Corp K-1 / partnership income</b><span>no self-employment tax</span></span><span class="v" id="lgK1">—</span><span class="n">Schedule E part II</span></div>
+        <div class="lg-row"><span class="k"><b>Self-employment tax</b><span>Social Security + Medicare + 0.9% Additional</span></span><span class="v" id="lgSE">—</span><span class="n" id="lgSENote">—</span></div>
+        <div class="lg-row"><span class="k"><b>Half of SE tax deduction</b><span>employer-equivalent share, above the line</span></span><span class="v soft" id="lgHalf">—</span><span class="n">Schedule 1 line 15</span></div>
+        <div class="lg-row"><span class="k"><b>Adjusted gross income</b><span>2026 projected</span></span><span class="v" id="lgAGI">—</span><span class="n">Form 1040 line 11</span></div>
+        <div class="lg-row"><span class="k"><b>Standard deduction</b><span id="lgStdNote">—</span></span><span class="v soft" id="lgStd">—</span><span class="n">Rev. Proc. 2025-32</span></div>
+        <div class="lg-row"><span class="k"><b>Taxable income</b><span>2026 projected, before QBI</span></span><span class="v" id="lgTI">—</span><span class="n">Form 1040 line 15</span></div>
+        <div class="lg-row"><span class="k"><b>Income tax</b><span>2026 rate table, no credits</span></span><span class="v" id="lgIncomeTax">—</span><span class="n">Form 1040 line 16</span></div>
+        <div class="lg-row total"><span class="k"><b>Projected 2026 federal tax</b><span>income tax + self-employment tax</span></span><span class="v" id="lgTotal">—</span><span class="n">90% of this is the current-year target</span></div>
+        <p class="lg-note" id="ledgerNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free check. The full calculator runs your whole payment history.</h2>
+      <p class="section-note">2026–2027 US Quarterly Estimated Tax &amp; Safe Harbor Calculator is a single offline HTML file: the same safe harbor engine with every payment dated, Form 2210 penalty tested installment by installment, the annualized income installment method, state estimated tax and editable 2027 figures.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL CALCULATOR ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Every estimated payment with its own date, credited to the earliest unpaid installment first (IRC 6654(b)(3)), and a cumulative required-vs-paid chart at each of the four dates</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Form 2210 penalty estimate with the exact IRS rate for each calendar quarter — 2026 Q1 7%, Q2 6%, Q3 7%, Q4 7%, 2027 Q1 8% (Rev. Rul. 2025-22, 2026-5, 2026-10, 2026-15, 2026-25) — and the rate table shown beside it</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Annualized income installment method (Form 2210 annualized schedule): the four periods with factors 4 / 2.4 / 1.5 / 1 and applicable percentages 22.5% / 45% / 67.5% / 90%, compared side by side with the regular method</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>State estimated tax from federal AGI for every state — California's 30% / 40% / 0% / 30% schedule (FTB 540-ES), four equal installments elsewhere, and the nine states with no income tax</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>2026 and 2027 built in and editable — 2027 standard deduction $16,600 / $33,200 / $24,925 (Rev. Proc. 2026-35), Social Security wage base $192,300, the 2027 dates (Jan 18, 2028 for Q4), QBI section 199A and the $1,000 and zero-prior-year exceptions</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV export of every schedule and a Letter-size print / PDF report</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Dated payments &amp; chart</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Annualized income method</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>State estimated tax</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The safe harbor rule, the 2026 rate tables and the 2026–2027 underpayment rates on this page match the full calculator. Dated payments, the annualized method, state tax and the 2027 figures live only in the full version.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">2026–2027 US QUARTERLY ESTIMATED TAX &amp; SAFE HARBOR CALCULATOR</div>
+          <div class="price-row">
+            <span class="price">$24</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free check, plus:</li>
+            <li>Every payment dated, credited oldest-first, with a chart of both cumulative lines</li>
+            <li>Form 2210 penalty with the exact quarterly IRS rates, plus the annualized income method</li>
+            <li>State estimated tax, 2027 figures, CSV export and a print / PDF report · works offline</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/quarterly-tax-safe-harbor-calculator?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=us_q4_estimated_tax_lite" rel="noopener">Get the full calculator — $24<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the product page on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 rate tables and standard deduction from Rev. Proc. 2025-32: $16,100 single / $32,200 married filing jointly / $24,150 head of household; 10%, 12%, 22%, 24%, 32%, 35% and 37% brackets.</li>
+          <li>Self-employment tax: 92.35% of Schedule C profit is net earnings; 12.4% Social Security up to the $184,500 wage base (reduced dollar for dollar by W-2 wages), 2.9% Medicare on all net earnings, 0.9% Additional Medicare above $200,000 single or head of household and $250,000 married filing jointly. Half of the Social Security and Medicare parts is deductible. Profit under $400 generates no self-employment tax.</li>
+          <li>Safe harbor (IRC 6654(d)): the required annual payment is the smaller of 90% of the 2026 tax and 100% of the 2025 total tax — 110% when 2025 AGI is more than $150,000. No estimated tax is required when the 2026 tax minus withholding is under $1,000 (IRC 6654(e)(1)) or when 2025 had no tax liability.</li>
+          <li>Installments: 25% of the required annual payment each; W-2 and other withholding is credited 25% per period; the Q1–Q3 estimate total is treated as three equal payments on time. Interest is simple daily compounding at the IRS underpayment rate for each calendar quarter — 2026 Q1 7%, Q2 6%, Q3 7%, Q4 7%, and 2027 Q1 8% (which also applies through April 15, 2027 under IRC 6621(b)(2)(B)) — from each due date to January 15, 2027 or April 15, 2027.</li>
+          <li>Simplified branch: standard deduction only (no itemized deductions, no QBI section 199A deduction, no credits), no state or local tax, no prior-year overpayment applied, no annualized income installment method, no farming or fishing rule, under 65, profit not negative. The real penalty is figured on Form 2210 when you file: it tests each installment separately with your actual payment dates.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Confirm payments with a CPA or enrolled agent. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The safe harbor, the projected tax and the interest estimate use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · Q4 Estimated Tax &amp; Safe Harbor · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/quarterly-tax-safe-harbor-calculator?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=us_q4_estimated_tax_lite" rel="noopener">Full calculator · $24</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 constants — Rev. Proc. 2025-32 (brackets, standard deduction),
+     SSA 2026 wage base $184,500, IRC 6654(d) safe harbor.
+     ------------------------------------------------------------------ */
+  var STD = { single: 16100, mfj: 32200, hoh: 24150 };
+  var BRACKETS = {
+    single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+    mfj: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]],
+    hoh: [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]]
+  };
+  var SS_WAGE_BASE = 184500;
+  var ADDL_MED = { single: 200000, mfj: 250000, hoh: 200000 };
+  var PRIOR_AGI_THRESHOLD = 150000;
+  var SE_FACTOR = 0.9235;
+  var SE_THRESHOLD = 400;
+  var DUE = ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'];
+  var DUE_LABEL = ['Q1 · Apr 15, 2026', 'Q2 · Jun 15, 2026', 'Q3 · Sep 15, 2026', 'Q4 · Jan 15, 2027'];
+  var FILING_DEADLINE = '2027-04-15';
+  var RATE_SEGMENTS = [
+    ['2026-01-01', '2026-04-01', 0.07],
+    ['2026-04-01', '2026-07-01', 0.06],
+    ['2026-07-01', '2026-10-01', 0.07],
+    ['2026-10-01', '2027-01-01', 0.07],
+    ['2027-01-01', '2027-04-16', 0.08]
+  ];
+
+  var PRESETS = {
+    scorp: { filingStatus: 'single', priorAGI: 210000, priorTax: 38000, wages: 90000, withheld: 18000, profit: 0, k1: 110000, estPaid: 12000 },
+    freelance: { filingStatus: 'single', priorAGI: 150000, priorTax: 30000, wages: 0, withheld: 0, profit: 150000, k1: 0, estPaid: 18000 },
+    high: { filingStatus: 'single', priorAGI: 420000, priorTax: 90000, wages: 250000, withheld: 55000, profit: 0, k1: 180000, estPaid: 30000 },
+    side: { filingStatus: 'single', priorAGI: 70000, priorTax: 9000, wages: 65000, withheld: 6500, profit: 25000, k1: 0, estPaid: 1000 }
+  };
+  var DEFAULTS = PRESETS.scorp;
+  var STATUS_NAMES = { single: 'single', mfj: 'married filing jointly', hoh: 'head of household' };
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function ord(s) { var p = s.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function pct1(v) { var s = (Number(v) * 100).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function bracketTax(ti, status) {
+    ti = Math.max(0, num(ti));
+    var tax = 0, prev = 0, rows = BRACKETS[status];
+    for (var i = 0; i < rows.length; i++) {
+      var cap = rows[i][0], rate = rows[i][1];
+      if (ti > prev) { tax += (Math.min(ti, cap) - prev) * rate; prev = cap; } else break;
+    }
+    return tax;
+  }
+
+  function interest(amount, startIso, endIso) {
+    if (amount <= 0) return 0;
+    var s = ord(startIso), e = ord(endIso);
+    if (e <= s) return 0;
+    var factor = 1;
+    for (var i = 0; i < RATE_SEGMENTS.length; i++) {
+      var seg = RATE_SEGMENTS[i];
+      var a = Math.max(s, ord(seg[0])), b = Math.min(e, ord(seg[1]));
+      if (b > a) factor *= Math.pow(1 + seg[2] / 365, b - a);
+    }
+    return amount * (factor - 1);
+  }
+
+  function normalize(inputs) {
+    inputs = inputs || {};
+    var fs = (inputs.filingStatus in STD) ? inputs.filingStatus : 'single';
+    function nz(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+    return {
+      filingStatus: fs,
+      priorAGI: Math.max(0, nz(inputs.priorAGI)),
+      priorTax: Math.max(0, nz(inputs.priorTax)),
+      wages: Math.max(0, nz(inputs.wages)),
+      withheld: Math.max(0, nz(inputs.withheld)),
+      profit: Math.max(0, nz(inputs.profit)),
+      k1: Math.max(0, nz(inputs.k1)),
+      estPaid: Math.max(0, nz(inputs.estPaid))
+    };
+  }
+
+  function calculate(inputs) {
+    var inp = normalize(inputs);
+    var fs = inp.filingStatus;
+    var wages = inp.wages, profit = inp.profit, k1 = inp.k1, withheld = inp.withheld, est = inp.estPaid;
+
+    var seNetRaw = profit * SE_FACTOR;
+    var seNet = seNetRaw >= SE_THRESHOLD ? seNetRaw : 0;
+    var ssRoom = Math.max(0, SS_WAGE_BASE - Math.min(wages, SS_WAGE_BASE));
+    var seSS = 0.124 * Math.min(seNet, ssRoom);
+    var seMedicare = 0.029 * seNet;
+    var addlBase = wages + seNet;
+    var addlMedicare = 0.009 * Math.max(0, addlBase - ADDL_MED[fs]);
+    var seTax = seSS + seMedicare + addlMedicare;
+    var halfSE = (seSS + seMedicare) / 2;
+
+    var agi = wages + profit + k1 - halfSE;
+    var std = STD[fs];
+    var ti = Math.max(0, agi - std);
+    var incomeTax = bracketTax(ti, fs);
+    var totalTax = incomeTax + seTax;
+
+    var priorFactor = inp.priorAGI > PRIOR_AGI_THRESHOLD ? 1.10 : 1.00;
+    var priorHarbor = inp.priorTax * priorFactor;
+    var currentHarbor = 0.90 * totalTax;
+    var binding;
+    if (Math.abs(priorHarbor - currentHarbor) < 0.005) binding = 'tie';
+    else if (priorHarbor < currentHarbor) binding = 'prior';
+    else binding = 'current';
+    var requiredAnnual = Math.min(priorHarbor, currentHarbor);
+    var deMinimis = (totalTax - withheld) < 1000;
+    var noPriorLiability = inp.priorTax <= 0;
+    var exempt = deMinimis || noPriorLiability;
+
+    var paidBeforeQ4 = withheld + est;
+    var q4Min = exempt ? 0 : Math.max(0, requiredAnnual - paidBeforeQ4);
+    var remainingTax = Math.max(0, totalTax - paidBeforeQ4);
+    var refundIfMin = q4Min - remainingTax;
+
+    var inst = requiredAnnual / 4;
+    var whQ = withheld / 4;
+    var estQ = est / 3;
+    var quarters = [];
+    var q, due, cumReq, cumPaid, short;
+    for (q = 1; q <= 3; q++) {
+      due = DUE[q - 1];
+      cumReq = q * inst;
+      cumPaid = q * whQ + q * estQ;
+      short = Math.max(0, cumReq - cumPaid);
+      quarters.push({
+        q: q, due: due, required: round2(inst), cumRequired: round2(cumReq), cumPaid: round2(cumPaid),
+        shortfall: round2(short), intToJan15: round2(interest(short, due, DUE[3])),
+        intToApr15: round2(interest(short, due, FILING_DEADLINE))
+      });
+    }
+    var short4 = Math.max(0, requiredAnnual - paidBeforeQ4);
+    quarters.push({
+      q: 4, due: DUE[3], required: round2(inst), cumRequired: round2(requiredAnnual),
+      cumPaid: round2(paidBeforeQ4), shortfall: round2(short4), intToJan15: 0,
+      intToApr15: round2(interest(short4, DUE[3], FILING_DEADLINE))
+    });
+
+    var intPay = 0, intSkip = 0;
+    for (q = 0; q < 3; q++) intPay += interest(quarters[q].shortfall, DUE[q], DUE[3]);
+    for (q = 0; q < 4; q++) intSkip += interest(quarters[q].shortfall, DUE[q], FILING_DEADLINE);
+    intPay = exempt ? 0 : round2(intPay);
+    intSkip = exempt ? 0 : round2(intSkip);
+
+    return {
+      filingStatus: fs,
+      priorAGI: round2(inp.priorAGI), priorTax: round2(inp.priorTax),
+      wages: round2(wages), withheld: round2(withheld), profit: round2(profit),
+      k1: round2(k1), estPaid: round2(est),
+      seNet: round2(seNet), ssRoom: round2(ssRoom),
+      seSS: round2(seSS), seMedicare: round2(seMedicare), addlMedicare: round2(addlMedicare),
+      seTax: round2(seTax), halfSE: round2(halfSE),
+      agi: round2(agi), std: round2(std), ti: round2(ti),
+      incomeTax: round2(incomeTax), totalTax: round2(totalTax),
+      priorFactor: round2(priorFactor), priorHarbor: round2(priorHarbor),
+      currentHarbor: round2(currentHarbor), requiredAnnual: round2(requiredAnnual),
+      binding: binding, deMinimis: deMinimis, noPriorLiability: noPriorLiability, exempt: exempt,
+      paidBeforeQ4: round2(paidBeforeQ4), q4Min: round2(q4Min),
+      remainingTax: round2(remainingTax), refundIfMin: round2(refundIfMin),
+      quarters: quarters, intPayQ4: intPay, intSkipQ4: intSkip,
+      effectiveRatePct: round2(agi > 0 ? (totalTax / agi * 100) : 0)
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS, DEFAULTS: DEFAULTS };
+
+  /* ------------------------------------------------------------------
+     DOM wiring
+     ------------------------------------------------------------------ */
+  function readInputs() {
+    return {
+      filingStatus: el('filingStatus').value, priorAGI: num(el('priorAGI').value), priorTax: num(el('priorTax').value),
+      wages: num(el('wages').value), withheld: num(el('withheld').value), profit: num(el('profit').value),
+      k1: num(el('k1').value), estPaid: num(el('estPaid').value)
+    };
+  }
+  function writeInputs(v) {
+    el('filingStatus').value = v.filingStatus; el('priorAGI').value = v.priorAGI; el('priorTax').value = v.priorTax;
+    el('wages').value = v.wages; el('withheld').value = v.withheld; el('profit').value = v.profit;
+    el('k1').value = v.k1; el('estPaid').value = v.estPaid;
+  }
+
+  function render() {
+    var res = calculate(readInputs());
+    var factorTxt = res.priorFactor > 1 ? '110%' : '100%';
+    var bindLabel = res.binding === 'prior' ? 'PRIOR-YEAR ' + factorTxt
+      : (res.binding === 'current' ? 'CURRENT-YEAR 90%' : 'PRIOR = CURRENT');
+    var badge, line;
+
+    if (res.exempt && res.noPriorLiability) {
+      badge = 'NO PAYMENT NEEDED · 2025 TAX WAS ZERO';
+      line = 'Q4 MINIMUM · DUE JAN 15, 2027';
+    } else if (res.exempt && res.deMinimis) {
+      badge = 'NO PAYMENT NEEDED · UNDER $1,000 EXCEPTION';
+      line = 'Q4 MINIMUM · DUE JAN 15, 2027';
+    } else if (res.q4Min <= 0.005) {
+      badge = 'SAFE HARBOR MET · NOTHING MORE DUE';
+      line = 'Q4 MINIMUM · DUE JAN 15, 2027';
+    } else {
+      badge = 'SAFE HARBOR · ' + bindLabel;
+      line = 'Q4 MINIMUM · DUE JAN 15, 2027';
+    }
+    setText('harborBadge', badge);
+    setText('bigLine', line);
+    setText('bigQ4', money0(res.q4Min));
+
+    var sub;
+    if (res.exempt) {
+      sub = res.noPriorLiability
+        ? 'You had no 2025 tax liability, so no 2026 estimated tax payment is required (IRC 6654(d)(1)(B)). Your projected 2026 tax of ' + money0(res.totalTax) + ' is still owed with the April return.'
+        : 'Your projected 2026 tax of ' + money0(res.totalTax) + ' minus withholding of ' + money0(res.withheld) + ' is under $1,000 — the exception in IRC 6654(e)(1) applies. Nothing is due by January 15, 2027.';
+    } else if (res.q4Min <= 0.005) {
+      sub = 'Your withholding and Q1–Q3 payments of ' + money0(res.paidBeforeQ4) + ' already cover the ' + money0(res.requiredAnnual) + ' required annual payment (' + bindLabel.toLowerCase() + '). Projected 2026 tax ' + money0(res.totalTax) + ' · balance due April 15, 2027 ' + money0(res.remainingTax) + '.';
+    } else if (res.refundIfMin > 0.005) {
+      sub = 'Paying ' + money0(res.q4Min) + ' by January 15, 2027 meets the ' + money0(res.requiredAnnual) + ' safe harbor (' + bindLabel.toLowerCase() + '). That is ' + money0(res.refundIfMin) + ' more than your projected 2026 tax — the overpayment comes back as a refund.';
+    } else {
+      sub = 'Paying ' + money0(res.q4Min) + ' by January 15, 2027 meets the ' + money0(res.requiredAnnual) + ' safe harbor (' + bindLabel.toLowerCase() + '). Projected 2026 tax ' + money0(res.totalTax) + ' · ' + money0(res.remainingTax - res.q4Min) + ' more is due with the April 15, 2027 return.';
+    }
+    setText('subQ4', sub);
+
+    setText('vRequired', money0(res.requiredAnnual));
+    setText('vRequiredSub', res.binding === 'prior' ? 'Prior-year target is smaller — 110%/100% of 2025 tax binds' : (res.binding === 'current' ? 'Current-year target is smaller — 90% of 2026 tax binds' : 'Both targets are equal'));
+    setText('vPrior', money0(res.priorHarbor));
+    setText('vPriorSub', factorTxt + ' of ' + money0(res.priorTax) + ' · 2025 AGI ' + money0(res.priorAGI));
+    setText('vCurrent', money0(res.currentHarbor));
+    setText('vCurrentSub', '90% of projected 2026 tax ' + money0(res.totalTax));
+    setText('vTotal', money0(res.totalTax));
+    setText('vTotalSub', 'Income tax ' + money0(res.incomeTax) + ' + SE tax ' + money0(res.seTax) + ' · ' + pct1(res.effectiveRatePct / 100) + ' of AGI');
+    setText('vPaid', money0(res.paidBeforeQ4));
+    setText('vPaidSub', 'Withheld ' + money0(res.withheld) + ' + Q1–Q3 estimates ' + money0(res.estPaid));
+    if (res.refundIfMin > 0.005) {
+      setText('vBalance', money0(-res.refundIfMin));
+      setText('vBalanceSub', 'Refund after paying the Q4 minimum');
+    } else {
+      setText('vBalance', money0(res.remainingTax - res.q4Min));
+      setText('vBalanceSub', 'After the Q4 minimum · projected tax less all payments');
+    }
+
+    setText('beSkipLabel', res.exempt ? 'NO PENALTY EXPOSURE' : 'IF YOU SKIP THE JAN 15 PAYMENT');
+    setText('beSkip', res.exempt ? '$0' : money0(res.intSkipQ4));
+    if (res.exempt) {
+      setText('beSkipSub', 'The $1,000 exception or the zero-prior-year rule keeps the penalty at zero.');
+    } else {
+      setText('beSkipSub', 'Estimated underpayment interest to April 15, 2027 on ' + money0(res.quarters[3].shortfall) + ' unpaid at January 15 (IRS rates 6%–8% by quarter, compounded daily). Paying the Q4 minimum instead leaves ' + money0(res.intPayQ4) + ' on earlier quarters.');
+    }
+
+    var ex;
+    if (res.totalTax <= 0 && res.priorTax <= 0) {
+      ex = 'Enter your 2025 AGI and total tax, then your 2026 wages, profit, withholding and Q1–Q3 payments to see the Q4 minimum.';
+    } else {
+      ex = 'The 2026 tax projected from these numbers is ' + money0(res.totalTax) + ' (' + money0(res.incomeTax) + ' income tax + ' + money0(res.seTax) + ' self-employment tax) on AGI of ' + money0(res.agi) + '. Ninety percent is ' + money0(res.currentHarbor) + '; ' + factorTxt + ' of your 2025 tax is ' + money0(res.priorHarbor) + '. The smaller target, ' + money0(res.requiredAnnual) + ', is the required annual payment. You have paid ' + money0(res.paidBeforeQ4) + ' so far, leaving ' + money0(res.q4Min) + ' for January 15, 2027.';
+    }
+    setText('resExplain', ex);
+
+    /* targets */
+    setText('tgPriorSub', res.priorAGI > PRIOR_AGI_THRESHOLD
+      ? 'Your 2025 AGI of ' + money0(res.priorAGI) + ' is over $150,000, so the prior-year target is 110% of the ' + money0(res.priorTax) + ' on your 2025 Form 1040 line 24.'
+      : 'Your 2025 AGI of ' + money0(res.priorAGI) + ' is not over $150,000, so the prior-year target is 100% of the ' + money0(res.priorTax) + ' on your 2025 Form 1040 line 24.');
+    setText('tgPriorTotal', money0(res.priorHarbor));
+    setText('tgPriorTax', money0(res.priorTax));
+    setText('tgPriorAGI', money0(res.priorAGI));
+    setText('tgPriorFactor', factorTxt);
+    setText('tgPriorValue', money0(res.priorHarbor));
+    setText('tgCurrentSub', 'Ninety percent of the 2026 federal tax this page projects from your wages, profit and K-1 income — before QBI and credits.');
+    setText('tgCurrentTotal', money0(res.currentHarbor));
+    setText('tgCurrentTax', money0(res.totalTax));
+    setText('tgCurrentValue', money0(res.currentHarbor));
+    setText('tgCurrentLess', money0(res.withheld));
+    setText('tgCurrentValue2', money0(res.currentHarbor));
+
+    var priorBest = res.binding === 'prior' || res.binding === 'tie';
+    var currentBest = res.binding === 'current' || res.binding === 'tie';
+    el('targetPrior').className = 'target' + (priorBest ? ' is-best' : '');
+    el('targetCurrent').className = 'target' + (currentBest ? ' is-best' : '');
+    var pf = el('tgPriorFlag'), cf = el('tgCurrentFlag');
+    pf.className = 'tg-flag' + (priorBest ? '' : ' is-none');
+    cf.className = 'tg-flag' + (currentBest ? '' : ' is-none');
+    pf.textContent = res.binding === 'tie' ? 'BINDS — BOTH EQUAL' : 'BINDS — SMALLER TARGET';
+    cf.textContent = 'BINDS — SMALLER TARGET';
+
+    var note;
+    if (res.exempt) {
+      note = 'Exception applies: ' + (res.noPriorLiability ? 'your 2025 tax was zero' : 'projected 2026 tax minus withholding is ' + money0(res.totalTax - res.withheld) + ', under $1,000') + '. No estimated tax payment is required to avoid the penalty — but any tax still owed is due with the return.';
+    } else {
+      note = 'Required annual payment: ' + money0(res.requiredAnnual) + ' — the smaller of ' + money0(res.priorHarbor) + ' (prior year, ' + factorTxt + ') and ' + money0(res.currentHarbor) + ' (current year, 90%). ' +
+        'If projected 2026 tax minus withholding were under $1,000, no payment would be required (IRC 6654(e)(1)); right now that gap is ' + money0(res.totalTax - res.withheld) + '.';
+    }
+    setText('bindNote', note);
+
+    /* table */
+    var html = '';
+    for (var i = 0; i < res.quarters.length; i++) {
+      var qq = res.quarters[i];
+      var isShort = qq.shortfall > 0.005;
+      html += '<tr class="' + (isShort ? 'is-short' : '') + '">' +
+        '<td>' + DUE_LABEL[i] + '</td>' +
+        '<td>' + qq.due + '</td>' +
+        '<td class="' + (qq.required > 0 ? '' : 'zero') + '">' + money0(qq.required) + '</td>' +
+        '<td>' + money0(qq.cumRequired) + '</td>' +
+        '<td>' + money0(qq.cumPaid) + '</td>' +
+        '<td class="' + (isShort ? '' : 'zero') + '">' + (isShort ? money0(qq.shortfall) : '—') + '</td>' +
+        '<td class="' + (qq.intToJan15 > 0.005 ? '' : 'zero') + '">' + (qq.intToJan15 > 0.005 ? money0(qq.intToJan15) : '—') + '</td>' +
+        '<td class="' + (qq.intToApr15 > 0.005 ? '' : 'zero') + '">' + (qq.intToApr15 > 0.005 ? money0(qq.intToApr15) : '—') + '</td>' +
+        '</tr>';
+    }
+    el('qBody').innerHTML = html;
+
+    var earlierShort = res.quarters[0].shortfall + res.quarters[1].shortfall + res.quarters[2].shortfall;
+    setText('intNote', res.exempt
+      ? 'The $1,000 (or zero prior-year) exception applies, so no installment is treated as underpaid on this projection.'
+      : (earlierShort <= 0.005
+        ? 'Your withholding and Q1–Q3 payments cover the first three deadlines in full — only the January 15, 2027 payment is still open.'
+        : 'Some of the earlier quarters are short. Paying the Q4 minimum on time clears the cumulative total by January 15, 2027 and stops further interest: ' + money0(res.intPayQ4) + ' remains due on the earlier shortfalls. Paying nothing more leaves ' + money0(res.intSkipQ4) + ' of estimated interest by April 15, 2027.'));
+
+    /* ledger */
+    setText('lgWages', money0(res.wages));
+    setText('lgProfit', money0(res.profit));
+    setText('lgK1', money0(res.k1));
+    setText('lgSE', money0(res.seTax));
+    setText('lgSENote', 'SS ' + money0(res.seSS) + ' · Medicare ' + money0(res.seMedicare) + ' · 0.9% ' + money0(res.addlMedicare));
+    setText('lgHalf', '−' + money0(res.halfSE));
+    setText('lgAGI', money0(res.agi));
+    setText('lgStdNote', '2026 standard deduction · ' + STATUS_NAMES[res.filingStatus]);
+    setText('lgStd', '−' + money0(res.std));
+    setText('lgTI', money0(res.ti));
+    setText('lgIncomeTax', money0(res.incomeTax));
+    setText('lgTotal', money0(res.totalTax));
+    setText('ledgerNote', res.profit > 0
+      ? 'Self-employment tax uses 92.35% of the Schedule C profit: 12.4% Social Security up to the $184,500 wage base after your W-2 wages, 2.9% Medicare on all of it, and 0.9% Additional Medicare above the filing-status threshold. Half of the Social Security and Medicare parts is deducted above the line.'
+      : 'No self-employment tax on this projection — S-Corp K-1 income and W-2 wages are not subject to Schedule SE. Payroll FICA on the salary is already withheld by the S-Corp and is not part of the income tax projected here.');
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#q4Form .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#q4Form .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+
+  var fields = ['filingStatus', 'priorAGI', 'priorTax', 'wages', 'withheld', 'profit', 'k1', 'estPaid'];
+  for (var i = 0; i < fields.length; i++) {
+    el(fields[i]).addEventListener('input', function () { markCustom(); render(); });
+    el(fields[i]).addEventListener('change', function () { markCustom(); render(); });
+  }
+  var chips = document.querySelectorAll('#q4Form .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  el('resetBtn').addEventListener('click', function () { applyPreset('scorp'); });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('scorp');
+})();
+</script>
+</body>
+</html>
