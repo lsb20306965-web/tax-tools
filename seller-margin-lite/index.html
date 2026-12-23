@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Seller Margin Calculator 2026 — Etsy, Shopify &amp; Amazon Net Profit &amp; ROAS</title>
+<meta name="description" content="Free net profit and margin calculator for Etsy, Shopify and Amazon sellers: marketplace fees, payment processing, ROAS and ACOS conversion, net profit, net margin, ROI, break-even price and target-margin price. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/seller-margin-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Seller Margin Calculator 2026 — Etsy, Shopify &amp; Amazon Net Profit &amp; ROAS">
+<meta property="og:description" content="Etsy, Shopify and Amazon fees plus ad spend → your true net profit per order, net margin, ROI, ROAS ↔ ACOS, break-even price and target-margin price — free, no sign-up, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/seller-margin-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Seller Margin Calculator 2026 — Etsy, Shopify &amp; Amazon Net Profit &amp; ROAS">
+<meta name="twitter:description" content="Etsy, Shopify and Amazon fees plus ad spend → your true net profit per order, net margin, ROI, ROAS ↔ ACOS, break-even price and target-margin price — free, no sign-up, works offline.">
+<!-- After deploying: save a 1200x630 screenshot as assets/og/seller-margin-lite.png in the repo, then uncomment:
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/seller-margin-lite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"> -->
+<!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plat-panel{margin-bottom:13px}
+.ad-block{margin-top:4px;padding-top:12px;border-top:1px dashed var(--rule)}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.cmp{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 10px;min-width:0}
+.cmp.is-picked{border-color:var(--ink);box-shadow:0 0 0 2px rgba(20,33,43,.06)}
+.cmp-k{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cmp-v{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-top:5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-s{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.bd-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}
+.bd-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bd-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.45;color:var(--ink-2);padding:2px 0;border-bottom:1px dotted var(--rule-2)}
+.bd-row:last-child{border-bottom:0}
+.bd-row .bd-val{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-row.is-fee .bd-val{color:var(--inside)}
+.bd-row.is-total{border-top:1px solid var(--rule);margin-top:2px;padding-top:6px;font-weight:700;color:var(--ink)}
+.bd-row.is-total .bd-val{color:var(--ink)}
+.bd-row.is-net{font-weight:700;color:var(--ink);border-top:2px solid var(--ink);margin-top:4px;padding-top:7px}
+.bd-row.is-net .bd-val{color:var(--outside);font-size:13.5px}
+@media (max-width:560px){.row-3{grid-template-columns:1fr}.cmp3{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Seller Margin QuickCalc — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/seller-margin-lite/", "description": "Free marketplace margin calculator for Etsy, Shopify and Amazon: net profit, net margin, ROI, ROAS ↔ ACOS conversion, break-even price and target-margin price.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">Etsy · Shopify · Amazon</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · SELLER MARGIN 2026</div>
+      <h1 id="pageTitle">Know what you <em>actually keep</em> on every order.</h1>
+      <p class="lede">Pick Etsy, Shopify or Amazon, type your sale price and costs, and this free calculator turns the marketplace fee stack, payment processing and ad spend into one number: net profit per order. It also converts ROAS ↔ ACOS as you type and solves your break-even price.</p>
+    </section>
+
+    <section id="calc" aria-label="Free seller margin calculator">
+      <div class="grid-calc">
+        <form class="card" id="form" novalidate autocomplete="off">
+          <div class="card-label">ONE ORDER · PICK YOUR MARKETPLACE</div>
+          <div class="chips" role="group" aria-label="Marketplace">
+            <button type="button" class="chip is-active" data-platform="etsy">Etsy</button>
+            <button type="button" class="chip" data-platform="shopify">Shopify</button>
+            <button type="button" class="chip" data-platform="amazon">Amazon</button>
+          </div>
+
+          <div class="row-2">
+            <label class="field" for="price"><span class="field-label">Sale price <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="price" type="number" inputmode="decimal" min="0" step="any" value="45"></span></label>
+            <label class="field" for="discountPct"><span class="field-label">Discount <span class="unit">%</span></span><span class="input-wrap"><input id="discountPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"><span class="suffix">%</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="cogs"><span class="field-label">COGS per unit <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="cogs" type="number" inputmode="decimal" min="0" step="any" value="12"></span></label>
+            <label class="field" for="packaging"><span class="field-label">Packaging <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="packaging" type="number" inputmode="decimal" min="0" step="any" value="1.2"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="shipCharged"><span class="field-label">Shipping charged <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="any" value="0"></span></label>
+            <label class="field" for="shipCost"><span class="field-label">Shipping you pay <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="any" value="5.5"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="returnsPct"><span class="field-label">Returns reserve <span class="unit">%</span></span><span class="input-wrap"><input id="returnsPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"><span class="suffix">%</span></span></label>
+            <label class="field" for="targetMarginPct"><span class="field-label">Target net margin <span class="unit">%</span></span><span class="input-wrap"><input id="targetMarginPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"><span class="suffix">%</span></span></label>
+          </div>
+
+          <div class="plat-panel" id="panel-etsy">
+            <label class="field" for="etsyOffsite"><span class="field-label">Etsy Offsite Ads <span class="unit">optional</span></span><span class="input-wrap select-wrap"><select id="etsyOffsite"><option value="0">Off</option><option value="0.15">15% of order total</option><option value="0.12">12% of order total</option></select></span></label>
+          </div>
+          <div class="plat-panel" id="panel-shopify" hidden>
+            <div class="row-2">
+              <label class="field" for="shopifyPlan"><span class="field-label">Shopify plan <span class="unit">processing</span></span><span class="input-wrap select-wrap"><select id="shopifyPlan"><option value="basic">Basic — 2.9% + $0.30</option><option value="grow">Grow — 2.7% + $0.30</option><option value="advanced">Advanced — 2.5% + $0.30</option></select></span></label>
+              <label class="field" for="shopifyGatewayPct"><span class="field-label">Third-party gateway <span class="unit">%</span></span><span class="input-wrap"><input id="shopifyGatewayPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+          <div class="plat-panel" id="panel-amazon" hidden>
+            <div class="row-2">
+              <label class="field" for="amazonCategory"><span class="field-label">Referral category</span><span class="input-wrap select-wrap"><select id="amazonCategory"><option value="general">General — 15%</option><option value="electronics">Electronics — 8%</option><option value="apparel">Apparel — 17%</option><option value="custom">Custom rate</option></select></span></label>
+              <label class="field" for="amazonReferralPct"><span class="field-label">Referral fee <span class="unit">%</span></span><span class="input-wrap"><input id="amazonReferralPct" type="number" inputmode="decimal" min="0" max="100" step="any" value="15"><span class="suffix">%</span></span></label>
+            </div>
+            <div class="row-2">
+              <label class="field" for="amazonFulfillment"><span class="field-label">Fulfilment</span><span class="input-wrap select-wrap"><select id="amazonFulfillment"><option value="FBA">FBA — fulfilled by Amazon</option><option value="FBM">FBM — you ship it</option></select></span></label>
+              <label class="field" for="amazonFbaFee"><span class="field-label">FBA fee per unit <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="amazonFbaFee" type="number" inputmode="decimal" min="0" step="any" value="5.5"></span></label>
+            </div>
+          </div>
+
+          <div class="ad-block">
+            <div class="lot-cap"><b>AD SPEND</b> · type any one — the other two convert as you type</div>
+            <div class="chips" role="group" aria-label="Ad spend mode">
+              <button type="button" class="chip is-active" data-admode="cpa">CPA $</button>
+              <button type="button" class="chip" data-admode="roas">ROAS ×</button>
+              <button type="button" class="chip" data-admode="acos">ACOS %</button>
+            </div>
+            <div class="row-3">
+              <label class="field" for="adCpa"><span class="field-label">CPA <span class="unit">USD / order</span></span><span class="input-wrap"><span class="prefix">$</span><input id="adCpa" type="number" inputmode="decimal" min="0" step="any" value="0"></span></label>
+              <label class="field" for="adRoas"><span class="field-label">ROAS <span class="unit">×</span></span><span class="input-wrap"><input id="adRoas" type="number" inputmode="decimal" min="0" step="any" value=""></span></label>
+              <label class="field" for="adAcos"><span class="field-label">ACOS <span class="unit">%</span></span><span class="input-wrap"><input id="adAcos" type="number" inputmode="decimal" min="0" step="any" value="0.00"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <p class="hint">Fee rates are the US defaults built into the free Chrome extension and are listed in the fine print below. Amounts are rounded to the cent for one unit per order.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label" id="resLabel">YOUR NET PROFIT PER ORDER · ETSY</div>
+          <div class="badge badge-rc" id="badge">AT OR ABOVE YOUR TARGET MARGIN</div>
+          <div class="result-line">Net profit after every fee and cost</div>
+          <div class="result-big" id="netBig">$21.57</div>
+          <div class="result-sub" id="netSub"></div>
+          <div class="cmp3" id="adCmp3"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Gross revenue</span>
+              <span class="mini-value" id="grossVal">$0.00</span>
+              <span class="mini-sub" id="grossSub"></span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Platform fees</span>
+              <span class="mini-value" id="feesVal">$0.00</span>
+              <span class="mini-sub" id="feesSub"></span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Total variable costs</span>
+              <span class="mini-value" id="tvcVal">$0.00</span>
+              <span class="mini-sub" id="tvcSub"></span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Net margin</span>
+              <span class="mini-value" id="marginVal">0.0%</span>
+              <span class="mini-sub" id="marginSub"></span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Break-even price</span>
+              <span class="mini-value" id="breakEvenVal">$0.00</span>
+              <span class="mini-sub" id="breakEvenSub"></span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Target-margin price</span>
+              <span class="mini-value" id="targetVal">$0.00</span>
+              <span class="mini-sub" id="targetSub"></span>
+            </div>
+          </div>
+          <div class="bd-box">
+            <div class="card-label">LINE BY LINE</div>
+            <ul class="bd-list" id="breakdown"></ul>
+          </div>
+          <p class="explain" id="explain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">You have the headline. The Chrome extension keeps it one click away.</h2>
+      <p class="section-note">Seller Margin QuickCalc is a free Chrome extension that does the same maths right beside your shop tab — no account, no network, nothing collected. Pro adds side-by-side scenarios, unlimited saved SKUs and CSV export.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FREE EXTENSION AND PRO ADD</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">EXT</span><span>One-click popup beside your listings: Etsy, Shopify and Amazon fee sets, with the marketplace picked automatically when Chrome shares the tab address</span></li>
+            <li><span class="lock-tag">EXT</span><span>Your last inputs and one saved SKU preset stay on your device, so the popup reopens with the numbers you were working on</span></li>
+            <li><span class="lock-tag">PRO</span><span>Compare three scenarios side by side, with the best net profit flagged automatically</span></li>
+            <li><span class="lock-tag">PRO</span><span>Unlimited saved SKU presets on your device — reload, pin or delete each product you sell</span></li>
+            <li><span class="lock-tag">PRO</span><span>CSV export of every saved SKU: inputs, fees, net profit, margin, ROI, ROAS, ACOS, break-even price and target price</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>3-scenario compare</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">PRO</span></li>
+            <li><span>Saved SKU presets</span><span class="t-bar" style="--w:74%"></span><span class="lock-tag">PRO</span></li>
+            <li><span>CSV export</span><span class="t-bar" style="--w:48%"></span><span class="lock-tag">PRO</span></li>
+          </ul>
+          <p class="lock-foot">The free extension and this page use the same fee model and the same rounding. Pro is an optional upgrade sold on Gumroad; the extension itself stays free.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">SELLER MARGIN QUICKCALC PRO</div>
+          <div class="price-row">
+            <span class="price">$19</span>
+            <span class="price-meta">USD · one-time Pro upgrade<br>or $7 / month · Chrome extension is free</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free page and the free extension, plus:</li>
+            <li>Three-scenario comparison with the best net profit flagged</li>
+            <li>Unlimited saved SKU presets on your device</li>
+            <li>CSV export of every saved SKU with fees, margin, ROAS and ACOS</li>
+            <li>Offline license check by key format · no account, no server, no data collection</li>
+          </ul>
+          <!-- CTA-SWAP: when the Seller Margin QuickCalc Pro product page is live on Gumroad, replace the href of the upgrade-card button and the footer-link with the product URL, keeping utm_source=tax_tools, utm_medium=web and utm_campaign=seller_margin_lite. -->
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=web&amp;utm_campaign=seller_margin_lite" rel="noopener">Get Seller Margin QuickCalc Pro — $19<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The Chrome extension is free. Pro is $19 one-time or $7/month; the button opens the LSB Creations store on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS FREE NUMBER IS CALCULATED</div>
+        <ul class="assume-list">
+          <li>Gross revenue = sale price after discount + shipping charged to the customer. Percentage fees apply to gross revenue; fixed per-order fees are added once.</li>
+          <li>Etsy: $0.20 listing fee, 6.5% transaction fee, 3% + $0.25 US payment processing, plus Offsite Ads at 15% or 12% when selected.</li>
+          <li>Shopify: Basic 2.9% + $0.30, Grow 2.7% + $0.30, Advanced 2.5% + $0.30, plus an optional third-party gateway percentage on gross revenue.</li>
+          <li>Amazon: referral fee of 15% (General), 8% (Electronics) or 17% (Apparel) — or a custom rate — plus the FBA fee when FBA is selected; FBM adds no fulfilment fee.</li>
+          <li>Ad spend: CPA is a fixed amount per order; ROAS = gross revenue ÷ ad spend; ACOS = ad spend ÷ gross revenue. Type any one and the other two convert.</li>
+          <li>Net profit = gross revenue − platform fees (marketplace + payment + fulfilment) − ad spend − returns reserve − COGS − shipping you pay − packaging. Net margin = net profit ÷ gross revenue; ROI = net profit ÷ total variable costs.</li>
+          <li>Break-even price is the sale price where net profit is $0.00; target-margin price is the sale price where net margin equals your target. Amounts are rounded to the cent.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not accounting, tax or financial advice. One unit per order. Fee schedules change: check your marketplace's current fee page and enter the rates your account actually pays. Seller Margin QuickCalc is an independent tool and is not affiliated with, sponsored by or endorsed by Etsy, Shopify or Amazon; Etsy, Shopify and Amazon are trademarks of their respective owners.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · Seller Margin QuickCalc · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=web&amp;utm_campaign=seller_margin_lite" rel="noopener">Seller Margin QuickCalc Pro · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Engine — the same integer-cent model as the Seller Margin QuickCalc
+     Chrome extension (Etsy / Shopify / Amazon fee stack, ROAS <-> ACOS).
+     ------------------------------------------------------------------ */
+  var CATALOG = {
+    etsy: {
+      label: 'Etsy',
+      listingFeeCents: 20,
+      transactionRate: 0.065,
+      paymentRate: 0.03,
+      paymentFixedCents: 25,
+      offsite: { 0: 0, 0.15: 0.15, 0.12: 0.12 }
+    },
+    shopify: {
+      label: 'Shopify',
+      plans: {
+        basic: { label: 'Basic', rate: 0.029, fixedCents: 30 },
+        grow: { label: 'Grow', rate: 0.027, fixedCents: 30 },
+        advanced: { label: 'Advanced', rate: 0.025, fixedCents: 30 }
+      }
+    },
+    amazon: {
+      label: 'Amazon',
+      categories: { general: 15, electronics: 8, apparel: 17 },
+      fbaDefaultCents: 550
+    }
+  };
+
+  var DEFAULTS = {
+    platform: 'etsy',
+    price: 45,
+    discountPct: 0,
+    cogs: 12,
+    shipCharged: 0,
+    shipCost: 5.5,
+    packaging: 1.2,
+    returnsPct: 0,
+    targetMarginPct: 30,
+    adMode: 'cpa',
+    cpa: 0,
+    roas: 0,
+    acos: 0,
+    etsyOffsite: 0,
+    shopifyPlan: 'basic',
+    shopifyGatewayPct: 0,
+    amazonReferralPct: 15,
+    amazonFulfillment: 'FBA',
+    amazonFbaFee: 5.5
+  };
+
+  function toNum(v, def) {
+    if (typeof v === 'number') return isFinite(v) ? v : def;
+    if (typeof v === 'string') {
+      var m = /^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/.exec(v);
+      if (m) { var x = parseFloat(m[1]); return isFinite(x) ? x : def; }
+    }
+    return def;
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function rhu(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+  function toCents(x) { return rhu(x * 100); }
+  function fromCents(c) { return c / 100; }
+
+  function calculate(raw) {
+    var x = (raw && typeof raw === 'object') ? raw : {};
+    var d = DEFAULTS;
+    var platform = (x.platform === 'shopify' || x.platform === 'amazon') ? x.platform : 'etsy';
+
+    var price = clamp(toNum(x.price, d.price), 0, 1e7);
+    var discountPct = clamp(toNum(x.discountPct, d.discountPct), 0, 100);
+    var cogs = clamp(toNum(x.cogs, d.cogs), 0, 1e7);
+    var shipCharged = clamp(toNum(x.shipCharged, d.shipCharged), 0, 1e7);
+    var shipCost = clamp(toNum(x.shipCost, d.shipCost), 0, 1e7);
+    var packaging = clamp(toNum(x.packaging, d.packaging), 0, 1e7);
+    var returnsPct = clamp(toNum(x.returnsPct, d.returnsPct), 0, 100);
+    var targetMarginPct = clamp(toNum(x.targetMarginPct, d.targetMarginPct), 0, 100);
+    var adMode = (x.adMode === 'roas' || x.adMode === 'acos') ? x.adMode : 'cpa';
+    var cpaIn = clamp(toNum(x.cpa, d.cpa), 0, 1e7);
+    var roasIn = clamp(toNum(x.roas, d.roas), 0, 1e6);
+    var acosIn = clamp(toNum(x.acos, d.acos), 0, 1000);
+
+    var priceC = toCents(price);
+    var itemRevenueC = rhu(priceC * (100 - discountPct) / 100);
+    var discountC = priceC - itemRevenueC;
+    var shipChargedC = toCents(shipCharged);
+    var grossC = itemRevenueC + shipChargedC;
+    var cogsC = toCents(cogs);
+    var shipCostC = toCents(shipCost);
+    var packC = toCents(packaging);
+
+    var listingC = 0, txnC = 0, offsiteC = 0, gatewayC = 0, referralC = 0;
+    var paymentC = 0, fulfilC = 0;
+    var alpha = 0;
+    var betaC = 0;
+
+    if (platform === 'etsy') {
+      var offRaw = toNum(x.etsyOffsite, 0);
+      var off = (offRaw === 0.15) ? 0.15 : ((offRaw === 0.12) ? 0.12 : 0);
+      listingC = CATALOG.etsy.listingFeeCents;
+      txnC = rhu(grossC * CATALOG.etsy.transactionRate);
+      offsiteC = rhu(grossC * off);
+      paymentC = rhu(grossC * CATALOG.etsy.paymentRate) + CATALOG.etsy.paymentFixedCents;
+      alpha = CATALOG.etsy.transactionRate + off + CATALOG.etsy.paymentRate;
+      betaC = CATALOG.etsy.listingFeeCents + CATALOG.etsy.paymentFixedCents;
+    } else if (platform === 'shopify') {
+      var planKey = Object.prototype.hasOwnProperty.call(CATALOG.shopify.plans, x.shopifyPlan) ? x.shopifyPlan : 'basic';
+      var plan = CATALOG.shopify.plans[planKey];
+      var gwPct = clamp(toNum(x.shopifyGatewayPct, 0), 0, 100);
+      gatewayC = rhu(grossC * gwPct / 100);
+      paymentC = rhu(grossC * plan.rate) + plan.fixedCents;
+      alpha = plan.rate + gwPct / 100;
+      betaC = plan.fixedCents;
+    } else {
+      var refPct = clamp(toNum(x.amazonReferralPct, 15), 0, 100);
+      referralC = rhu(grossC * refPct / 100);
+      var fulfilment = (x.amazonFulfillment === 'FBM') ? 'FBM' : 'FBA';
+      var fbaFee = clamp(toNum(x.amazonFbaFee, 5.5), 0, 1e7);
+      fulfilC = (fulfilment === 'FBA') ? toCents(fbaFee) : 0;
+      alpha = refPct / 100;
+      betaC = fulfilC;
+    }
+
+    var marketC = listingC + txnC + offsiteC + gatewayC + referralC;
+    var platformFeeC = marketC + paymentC + fulfilC;
+
+    var returnsC = rhu(grossC * returnsPct / 100);
+
+    var adC;
+    if (adMode === 'roas') adC = (grossC > 0 && roasIn > 0) ? rhu(grossC / roasIn) : 0;
+    else if (adMode === 'acos') adC = rhu(grossC * acosIn / 100);
+    else adC = toCents(cpaIn);
+
+    var totalVarC = platformFeeC + adC + returnsC + cogsC + shipCostC + packC;
+    var netC = grossC - totalVarC;
+
+    var netMarginPct = grossC > 0 ? (netC / grossC * 100) : 0;
+    var roiPct = totalVarC > 0 ? (netC / totalVarC * 100) : 0;
+    var roasOut = (adC > 0 && grossC > 0) ? (grossC / adC) : null;
+    var acosOut = grossC > 0 ? (adC / grossC * 100) : null;
+
+    var rr = returnsPct / 100;
+    var adRate = 0, adFixed = 0;
+    if (adMode === 'roas') adRate = roasIn > 0 ? (1 / roasIn) : 0;
+    else if (adMode === 'acos') adRate = acosIn / 100;
+    else adFixed = cpaIn;
+
+    var fixedDollars = (cogsC + shipCostC + packC + betaC) / 100 + adFixed;
+    var baseDenom = 1 - alpha - rr - adRate;
+    var keepFrac = 1 - discountPct / 100;
+    var shipD = shipChargedC / 100;
+
+    function priceForMargin(marginFrac) {
+      var denom = baseDenom - marginFrac;
+      if (denom <= 1e-9 || keepFrac <= 1e-9) return null;
+      var g = fixedDollars / denom;
+      var p = (g - shipD) / keepFrac;
+      if (!isFinite(p)) return null;
+      if (p < 0) p = 0;
+      return rhu(p * 100) / 100;
+    }
+
+    return {
+      platform: platform,
+      price: fromCents(priceC),
+      discountPct: discountPct,
+      discountAmount: fromCents(discountC),
+      itemRevenue: fromCents(itemRevenueC),
+      shippingCharged: fromCents(shipChargedC),
+      grossRevenue: fromCents(grossC),
+      listingFee: fromCents(listingC),
+      transactionFee: fromCents(txnC),
+      offsiteFee: fromCents(offsiteC),
+      gatewayFee: fromCents(gatewayC),
+      referralFee: fromCents(referralC),
+      fulfillmentFee: fromCents(fulfilC),
+      paymentFee: fromCents(paymentC),
+      marketplaceFee: fromCents(marketC),
+      platformFeeTotal: fromCents(platformFeeC),
+      adSpend: fromCents(adC),
+      returnsReserve: fromCents(returnsC),
+      cogs: fromCents(cogsC),
+      shipCost: fromCents(shipCostC),
+      packaging: fromCents(packC),
+      totalVariableCosts: fromCents(totalVarC),
+      netProfit: fromCents(netC),
+      netMarginPct: netMarginPct,
+      roiPct: roiPct,
+      roas: roasOut,
+      acosPct: acosOut,
+      breakEvenPrice: priceForMargin(0),
+      targetPrice: priceForMargin(targetMarginPct / 100),
+      targetMarginPct: targetMarginPct,
+      adMode: adMode
+    };
+  }
+
+  window.__LITE = {
+    id: 'seller-margin-lite',
+    calculate: function (raw) { return calculate(raw); }
+  };
+
+  /* --------------------------------------------------------------- UI */
+  function $(id) { return document.getElementById(id); }
+  function domNum(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var v = el.value;
+    if (v === '' || v === null || typeof v === 'undefined') return 0;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+  function fmtMoney(x) {
+    if (x === null || typeof x === 'undefined' || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var cents = Math.round(Math.abs(x) * 100);
+    var whole = Math.floor(cents / 100);
+    var frac = cents % 100;
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s + '.' + (frac < 10 ? '0' : '') + frac;
+  }
+  function fmtInput(v) {
+    if (v === null || typeof v === 'undefined' || !isFinite(v)) return '';
+    return String(Math.round(v * 100) / 100);
+  }
+  function fmtPct1(v) {
+    if (!isFinite(v)) return '—';
+    return (Math.round(v * 10) / 10).toFixed(1) + '%';
+  }
+  function fmtPct2(v) {
+    if (!isFinite(v)) return '—';
+    return (Math.round(v * 100) / 100).toFixed(2) + '%';
+  }
+
+  var state = {
+    platform: 'etsy',
+    adMode: 'cpa',
+    price: 45, discountPct: 0, cogs: 12, packaging: 1.2,
+    shipCharged: 0, shipCost: 5.5, returnsPct: 0, targetMarginPct: 30,
+    cpa: 0, roas: 0, acos: 0,
+    etsyOffsite: 0, shopifyPlan: 'basic', shopifyGatewayPct: 0,
+    amazonReferralPct: 15, amazonFulfillment: 'FBA', amazonFbaFee: 5.5
+  };
+
+  var platform = 'etsy';
+  var adMode = 'cpa';
+  var platChips = document.querySelectorAll('.chip[data-platform]');
+  var adChips = document.querySelectorAll('.chip[data-admode]');
+  var BASIC = ['price', 'discountPct', 'cogs', 'packaging', 'shipCharged', 'shipCost', 'returnsPct', 'targetMarginPct'];
+
+  function showPlatformPanels() {
+    $('panel-etsy').hidden = platform !== 'etsy';
+    $('panel-shopify').hidden = platform !== 'shopify';
+    $('panel-amazon').hidden = platform !== 'amazon';
+    $('amazonFbaFee').disabled = ($('amazonFulfillment').value === 'FBM');
+    for (var i = 0; i < platChips.length; i++) platChips[i].classList.toggle('is-active', platChips[i].getAttribute('data-platform') === platform);
+    for (var j = 0; j < adChips.length; j++) adChips[j].classList.toggle('is-active', adChips[j].getAttribute('data-admode') === adMode);
+  }
+
+  function syncFromDom() {
+    state.platform = platform;
+    state.adMode = adMode;
+    for (var i = 0; i < BASIC.length; i++) state[BASIC[i]] = domNum(BASIC[i]);
+    var off = parseFloat($('etsyOffsite').value);
+    state.etsyOffsite = (off === 0.15 || off === 0.12) ? off : 0;
+    state.shopifyPlan = $('shopifyPlan').value;
+    state.shopifyGatewayPct = domNum('shopifyGatewayPct');
+    state.amazonReferralPct = domNum('amazonReferralPct');
+    state.amazonFulfillment = $('amazonFulfillment').value;
+    state.amazonFbaFee = domNum('amazonFbaFee');
+    if (adMode === 'roas') state.roas = domNum('adRoas');
+    else if (adMode === 'acos') state.acos = domNum('adAcos');
+    else state.cpa = domNum('adCpa');
+  }
+
+  function renderAdFields(r, activeId) {
+    if (adMode === 'cpa') {
+      if (activeId !== 'adCpa') $('adCpa').value = fmtInput(state.cpa);
+      if (activeId !== 'adRoas') $('adRoas').value = (r.roas === null) ? '' : r.roas.toFixed(2);
+      if (activeId !== 'adAcos') $('adAcos').value = (r.acosPct === null) ? '' : r.acosPct.toFixed(2);
+    } else if (adMode === 'roas') {
+      if (activeId !== 'adCpa') $('adCpa').value = r.adSpend.toFixed(2);
+      if (activeId !== 'adRoas') $('adRoas').value = fmtInput(state.roas);
+      if (activeId !== 'adAcos') $('adAcos').value = (r.acosPct === null) ? '' : r.acosPct.toFixed(2);
+    } else {
+      if (activeId !== 'adCpa') $('adCpa').value = r.adSpend.toFixed(2);
+      if (activeId !== 'adRoas') $('adRoas').value = (r.roas === null) ? '' : r.roas.toFixed(2);
+      if (activeId !== 'adAcos') $('adAcos').value = fmtInput(state.acos);
+    }
+  }
+
+  function planLabel(key) {
+    return (CATALOG.shopify.plans[key] || CATALOG.shopify.plans.basic).label;
+  }
+
+  function feeSentence(r) {
+    if (r.platform === 'etsy') {
+      var off = state.etsyOffsite === 0.15 ? ' plus 15% Offsite Ads' : (state.etsyOffsite === 0.12 ? ' plus 12% Offsite Ads' : '');
+      return 'Etsy fees: $0.20 listing + 6.5% transaction + 3% + $0.25 payment' + off + '.';
+    }
+    if (r.platform === 'shopify') {
+      var plan = CATALOG.shopify.plans[state.shopifyPlan] || CATALOG.shopify.plans.basic;
+      var gw = state.shopifyGatewayPct > 0 ? ' + ' + fmtInput(state.shopifyGatewayPct) + '% third-party gateway' : '';
+      return 'Shopify ' + plan.label + ' processing: ' + (plan.rate * 100) + '% + $0.30' + gw + '.';
+    }
+    var ful = state.amazonFulfillment === 'FBM' ? 'FBM (you ship, no fulfilment fee)' : ('FBA at ' + fmtMoney(state.amazonFbaFee) + ' per unit');
+    return 'Amazon: ' + fmtInput(state.amazonReferralPct) + '% referral fee + ' + ful + '.';
+  }
+
+  function render(r) {
+    var plName = r.platform === 'shopify' ? 'SHOPIFY' : (r.platform === 'amazon' ? 'AMAZON' : 'ETSY');
+    $('resLabel').textContent = 'YOUR NET PROFIT PER ORDER · ' + plName;
+
+    var badge = $('badge');
+    if (r.netProfit < 0) { badge.textContent = 'LOSS ON THIS ORDER'; badge.className = 'badge badge-dom'; }
+    else if (r.netMarginPct >= r.targetMarginPct) { badge.textContent = 'AT OR ABOVE YOUR TARGET MARGIN'; badge.className = 'badge badge-rc'; }
+    else { badge.textContent = 'BELOW YOUR TARGET MARGIN'; badge.className = 'badge badge-oss'; }
+
+    var big = $('netBig');
+    big.textContent = fmtMoney(r.netProfit);
+    big.className = 'result-big' + (r.netProfit < 0 ? ' tone-inside' : (r.netProfit > 0 ? ' tone-outside' : ''));
+    $('netSub').textContent = fmtPct1(r.netMarginPct) + ' net margin · ' + fmtPct1(r.roiPct) + ' ROI · ' +
+      fmtMoney(r.totalVariableCosts) + ' of variable costs on a ' + fmtMoney(r.grossRevenue) + ' order';
+
+    /* ad conversion boxes */
+    var adHtml = '';
+    var boxes = [
+      { key: 'cpa', k: 'CPA · per order', v: fmtMoney(r.adSpend), s: 'ad spend per order' },
+      { key: 'roas', k: 'ROAS', v: (r.roas === null ? '—' : r.roas.toFixed(2) + '×'), s: 'gross revenue ÷ ad spend' },
+      { key: 'acos', k: 'ACOS', v: (r.acosPct === null ? '—' : fmtPct1(r.acosPct)), s: 'ad spend ÷ gross revenue' }
+    ];
+    for (var b = 0; b < boxes.length; b++) {
+      var bx = boxes[b];
+      adHtml += '<div class="cmp' + (adMode === bx.key ? ' is-picked' : '') + '" data-ad="' + bx.key + '">' +
+        '<span class="cmp-k">' + bx.k + (adMode === bx.key ? ' · selected' : '') + '</span>' +
+        '<span class="cmp-v">' + bx.v + '</span>' +
+        '<span class="cmp-s">' + bx.s + '</span></div>';
+    }
+    $('adCmp3').innerHTML = adHtml;
+
+    $('grossVal').textContent = fmtMoney(r.grossRevenue);
+    $('grossSub').textContent = 'item revenue ' + fmtMoney(r.itemRevenue) +
+      (r.discountAmount > 0 ? ' (price ' + fmtMoney(r.price) + ' − ' + fmtMoney(r.discountAmount) + ' discount)' : '') +
+      ' + shipping charged ' + fmtMoney(r.shippingCharged);
+
+    $('feesVal').textContent = fmtMoney(r.platformFeeTotal);
+    $('feesSub').textContent = r.platform === 'shopify'
+      ? 'processing (' + planLabel(state.shopifyPlan) + ') + gateway'
+      : (r.platform === 'amazon' ? 'referral fee + fulfilment' : 'Etsy fees + payment processing');
+
+    $('tvcVal').textContent = fmtMoney(r.totalVariableCosts);
+    $('tvcSub').textContent = 'fees + ads + returns + COGS + shipping + packaging';
+
+    $('marginVal').textContent = fmtPct1(r.netMarginPct);
+    $('marginSub').textContent = 'net profit ÷ gross revenue · target ' + fmtInput(r.targetMarginPct) + '%';
+
+    $('breakEvenVal').textContent = fmtMoney(r.breakEvenPrice);
+    $('breakEvenSub').textContent = 'sale price where net profit is $0.00';
+
+    $('targetVal').textContent = fmtMoney(r.targetPrice);
+    $('targetSub').textContent = 'sale price for a ' + fmtInput(r.targetMarginPct) + '% net margin';
+
+    /* line-by-line breakdown */
+    var rows = [];
+    rows.push({ l: 'Gross revenue', v: r.grossRevenue, c: '' });
+    if (r.platform === 'etsy') {
+      rows.push({ l: 'Etsy listing fee', v: -r.listingFee, c: 'is-fee' });
+      rows.push({ l: 'Etsy transaction fee (6.5%)', v: -r.transactionFee, c: 'is-fee' });
+      if (r.offsiteFee > 0) rows.push({ l: 'Etsy Offsite Ads (' + (state.etsyOffsite === 0.15 ? '15' : '12') + '%)', v: -r.offsiteFee, c: 'is-fee' });
+      rows.push({ l: 'Payment processing (3% + $0.25)', v: -r.paymentFee, c: 'is-fee' });
+    } else if (r.platform === 'shopify') {
+      var pl = CATALOG.shopify.plans[state.shopifyPlan] || CATALOG.shopify.plans.basic;
+      rows.push({ l: 'Shopify ' + pl.label + ' processing (' + (pl.rate * 100).toFixed(1) + '% + $0.30)', v: -r.paymentFee, c: 'is-fee' });
+      if (r.gatewayFee > 0) rows.push({ l: 'Third-party gateway (' + fmtInput(state.shopifyGatewayPct) + '%)', v: -r.gatewayFee, c: 'is-fee' });
+    } else {
+      rows.push({ l: 'Amazon referral fee (' + fmtInput(state.amazonReferralPct) + '%)', v: -r.referralFee, c: 'is-fee' });
+      if (r.fulfillmentFee > 0) rows.push({ l: 'Amazon FBA fulfilment fee', v: -r.fulfillmentFee, c: 'is-fee' });
+    }
+    rows.push({ l: 'Ad spend', v: -r.adSpend, c: 'is-fee' });
+    if (r.returnsReserve > 0) rows.push({ l: 'Returns reserve (' + fmtInput(state.returnsPct) + '%)', v: -r.returnsReserve, c: 'is-fee' });
+    rows.push({ l: 'COGS', v: -r.cogs, c: 'is-fee' });
+    rows.push({ l: 'Shipping you pay', v: -r.shipCost, c: 'is-fee' });
+    rows.push({ l: 'Packaging', v: -r.packaging, c: 'is-fee' });
+    rows.push({ l: 'Total variable costs', v: -r.totalVariableCosts, c: 'is-total' });
+    rows.push({ l: 'Net profit', v: r.netProfit, c: 'is-net' });
+
+    var html = '';
+    for (var k = 0; k < rows.length; k++) {
+      html += '<li class="bd-row ' + rows[k].c + '"><span>' + rows[k].l + '</span><span class="bd-val">' + fmtMoney(rows[k].v) + '</span></li>';
+    }
+    $('breakdown').innerHTML = html;
+
+    var parts = [];
+    parts.push('Gross revenue ' + fmtMoney(r.grossRevenue) + ' = sale price ' + fmtMoney(r.price) +
+      (r.discountAmount > 0 ? ' minus ' + fmtMoney(r.discountAmount) + ' discount' : '') +
+      ' plus ' + fmtMoney(r.shippingCharged) + ' shipping charged.');
+    parts.push(feeSentence(r) + ' Platform fees total ' + fmtMoney(r.platformFeeTotal) + '.');
+    parts.push('Ad spend ' + fmtMoney(r.adSpend) + (r.adMode === 'roas' ? ' (ROAS ' + fmtInput(state.roas) + '×)' : (r.adMode === 'acos' ? ' (ACOS ' + fmtInput(state.acos) + '%)' : ' (CPA ' + fmtMoney(state.cpa) + ')')) +
+      '; ROAS ' + (r.roas === null ? '—' : r.roas.toFixed(2) + '×') + ' and ACOS ' + (r.acosPct === null ? '—' : fmtPct2(r.acosPct)) + '.');
+    parts.push('Net profit = gross revenue − total variable costs = ' + fmtMoney(r.netProfit) + ' (' + fmtPct1(r.netMarginPct) + ' net margin, ' + fmtPct1(r.roiPct) + ' ROI).');
+    parts.push('Break-even price ' + fmtMoney(r.breakEvenPrice) + '; sale price for a ' + fmtInput(r.targetMarginPct) + '% net margin ' + fmtMoney(r.targetPrice) + '.');
+    $('explain').textContent = parts.join(' ');
+  }
+
+  var adFieldMap = { cpa: 'adCpa', roas: 'adRoas', acos: 'adAcos' };
+
+  function refresh(activeId) {
+    showPlatformPanels();
+    syncFromDom();
+    var r = calculate(state);
+    render(r);
+    renderAdFields(r, activeId || '');
+  }
+
+  function setPlatform(p) {
+    platform = (p === 'shopify' || p === 'amazon') ? p : 'etsy';
+    refresh('');
+  }
+
+  function setAdMode(mode, activeId) {
+    adMode = (mode === 'roas' || mode === 'acos') ? mode : 'cpa';
+    refresh(activeId || '');
+  }
+
+  /* listeners */
+  for (var i = 0; i < platChips.length; i++) {
+    platChips[i].addEventListener('click', function () { setPlatform(this.getAttribute('data-platform')); });
+  }
+  for (var j = 0; j < adChips.length; j++) {
+    adChips[j].addEventListener('click', function () {
+      var m = this.getAttribute('data-admode');
+      setAdMode(m, adFieldMap[m]);
+    });
+  }
+  var INPUT_IDS = ['price', 'discountPct', 'cogs', 'packaging', 'shipCharged', 'shipCost', 'returnsPct', 'targetMarginPct', 'etsyOffsite', 'shopifyPlan', 'shopifyGatewayPct', 'amazonFulfillment', 'amazonFbaFee'];
+  for (var k = 0; k < INPUT_IDS.length; k++) {
+    var el = $(INPUT_IDS[k]);
+    if (el) { el.addEventListener('input', function () { refresh(''); }); el.addEventListener('change', function () { refresh(''); }); }
+  }
+  $('amazonCategory').addEventListener('change', function () {
+    var v = this.value;
+    if (v === 'general') $('amazonReferralPct').value = '15';
+    else if (v === 'electronics') $('amazonReferralPct').value = '8';
+    else if (v === 'apparel') $('amazonReferralPct').value = '17';
+    refresh('');
+  });
+  $('amazonReferralPct').addEventListener('input', function () {
+    var n = domNum('amazonReferralPct');
+    var cat = 'custom';
+    if (Math.abs(n - 15) < 1e-9) cat = 'general';
+    else if (Math.abs(n - 8) < 1e-9) cat = 'electronics';
+    else if (Math.abs(n - 17) < 1e-9) cat = 'apparel';
+    $('amazonCategory').value = cat;
+    refresh('');
+  });
+  $('adCpa').addEventListener('input', function () { setAdMode('cpa', 'adCpa'); });
+  $('adRoas').addEventListener('input', function () { setAdMode('roas', 'adRoas'); });
+  $('adAcos').addEventListener('input', function () { setAdMode('acos', 'adAcos'); });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  $('resetBtn').addEventListener('click', function () {
+    platform = 'etsy'; adMode = 'cpa';
+    for (var i = 0; i < BASIC.length; i++) $(BASIC[i]).value = fmtInput(DEFAULTS[BASIC[i]]);
+    $('etsyOffsite').value = '0';
+    $('shopifyPlan').value = 'basic';
+    $('shopifyGatewayPct').value = '0';
+    $('amazonCategory').value = 'general';
+    $('amazonReferralPct').value = '15';
+    $('amazonFulfillment').value = 'FBA';
+    $('amazonFbaFee').value = '5.5';
+    $('adCpa').value = '0';
+    $('adRoas').value = '';
+    $('adAcos').value = '0.00';
+    refresh('');
+  });
+
+  refresh('');
+})();
+
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source');
+  if (!inSrc) return;
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'seller-margin-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc);
+      u.searchParams.set('utm_medium', inMed || 'web');
+      u.searchParams.set('utm_campaign', inCmp || 'seller_margin_lite');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
