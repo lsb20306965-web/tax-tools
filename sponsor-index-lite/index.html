@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SponsorIndex Lite — H-1B Sponsor Directory (USCIS FY2023 Sample)</title>
+<meta name="description" content="Searchable directory of the top 50 H-1B sponsors by petition approvals in the official USCIS H-1B Employer Data Hub export for fiscal year 2023. Search, filter by industry, state and approval volume, sort and export CSV. Not immigration or legal advice.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Tools">
+<meta property="og:title" content="SponsorIndex Lite — H-1B Sponsor Directory (USCIS FY2023 Sample)">
+<meta property="og:description" content="Searchable directory of the top 50 H-1B sponsors by petition approvals in the official USCIS H-1B Employer Data Hub export for fiscal year 2023. Search, filter by industry, state and approval volume, sort and export CSV. Not immigration or legal advice.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f1f5f9;
+  --panel:#ffffff;
+  --ink:#0b1c33;
+  --ink-2:#33475f;
+  --muted:#5f7086;
+  --line:#d9e2ee;
+  --line-2:#ebf0f6;
+  --navy:#0b2545;
+  --navy-2:#12365f;
+  --accent:#0e6b5c;
+  --accent-ink:#0a5245;
+  --accent-bg:#e5f4f0;
+  --amber:#8a5300;
+  --amber-bg:#fff5e3;
+  --amber-line:#f3d9ae;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.5;
+}
+a{color:var(--accent-ink)}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--navy);color:#fff;padding:14px 0}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#1fa38f,#0e6b5c);color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em}
+.brand .lite{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#bfe3db;border:1px solid rgba(191,227,219,.4);border-radius:999px;padding:2px 8px}
+.topbar-badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;line-height:1.25}
+.badge-src{background:rgba(255,255,255,.1);color:#e8f1fb;border:1px solid rgba(255,255,255,.22)}
+.badge-adv{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 6px}
+.eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-ink)}
+h1{margin:0 0 10px;font-size:34px;line-height:1.15;letter-spacing:-.025em;max-width:820px}
+.lede{margin:0;max-width:840px;color:var(--ink-2);font-size:16px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.chip strong{color:var(--ink)}
+
+/* ---------- notice ---------- */
+.notice{display:flex;gap:10px;align-items:flex-start;margin-top:16px;background:var(--amber-bg);border:1px solid var(--amber-line);color:#5f3b00;border-radius:12px;padding:11px 14px;font-size:13px}
+.notice svg{flex:0 0 auto;margin-top:1px;color:var(--amber)}
+.notice strong{font-weight:700}
+
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi .k-label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-value{font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .k-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- directory ---------- */
+main{padding-bottom:36px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 10px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:20px;letter-spacing:-.015em}
+.section-head p{margin:0;font-size:13px;color:var(--muted)}
+
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.controls-grid{display:grid;grid-template-columns:2.1fr 1fr .85fr 1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  padding:0 11px;font-size:14px;outline:none;appearance:none;
+}
+.field select{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f7086' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.field input::placeholder{color:#8b99ab}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,107,92,.18)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#8190a3;pointer-events:none}
+.search-wrap input{padding-left:34px}
+
+.controls-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.result-line{font-size:13.5px;color:var(--ink-2)}
+.result-line strong{color:var(--ink)}
+.result-line .sep{color:#a5b2c2;margin:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f7fafc}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-primary:disabled{background:#b9c7c3;border-color:#b9c7c3;cursor:not-allowed}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--accent-ink)}
+.btn-ghost:hover{background:var(--accent-bg)}
+.btn-row{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;font-weight:600}
+.btn-row:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-bg)}
+
+/* ---------- table ---------- */
+.table-card{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead th{
+  position:sticky;top:0;z-index:1;background:#f6f9fc;color:var(--muted);
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+thead th.num{text-align:right}
+th .sort-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+th .sort-btn:hover{color:var(--ink)}
+th .sort-btn .arrow{font-size:9px;opacity:.35}
+th[aria-sort="ascending"] .sort-btn,th[aria-sort="descending"] .sort-btn{color:var(--ink)}
+th[aria-sort="ascending"] .arrow,th[aria-sort="descending"] .arrow{opacity:1}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line-2);font-size:13.5px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f7fbfa}
+tbody tr:focus-within{background:#f2f9f7}
+td.rank{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600;width:48px}
+td.emp{font-weight:650;color:var(--ink);max-width:300px;overflow-wrap:anywhere}
+th[data-key="industry"],td.industry{min-width:170px}
+td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num.strong{font-weight:700}
+.pill-rate{display:inline-block;background:var(--accent-bg);color:var(--accent-ink);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;min-width:52px;text-align:center}
+td.act{text-align:right;white-space:nowrap}
+
+.empty{padding:46px 20px;text-align:center}
+.empty .e-icon{width:46px;height:46px;border-radius:50%;background:#eef2f7;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.empty h3{margin:0 0 4px;font-size:16px}
+.empty p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.table-note{margin:10px 2px 0;font-size:12px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:34px;background:#fff;border-top:1px solid var(--line);padding:26px 0 34px;font-size:12.5px;color:var(--ink-2)}
+.footer-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.site-footer h3{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.site-footer p{margin:0 0 8px}
+.site-footer ul{margin:0;padding-left:18px}
+.site-footer li{margin-bottom:4px}
+.footer-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line-2);margin-top:20px;padding-top:14px;color:var(--muted);font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;overflow-wrap:anywhere}
+
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(11,28,51,.58);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop[hidden]{display:none}
+.modal{background:#fff;width:min(700px,100%);max-height:calc(100vh - 32px);overflow-y:auto;border-radius:16px;box-shadow:0 24px 70px rgba(2,12,28,.4);padding:22px 24px 20px;position:relative}
+.modal:focus{outline:none}
+.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.modal-close:hover{background:#f2f5f9}
+.modal-rank{display:inline-block;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.modal h2{margin:0 36px 8px 0;font-size:21px;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.modal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.modal-chips .chip{font-size:12px;padding:4px 10px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fbfcfe}
+.stat .s-label{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat .s-value{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;margin-top:1px}
+.modal h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.bar-row{display:grid;grid-template-columns:112px 1fr 92px;gap:9px;align-items:center;margin-bottom:6px;font-size:12.5px}
+.bar-row .b-label{font-weight:650;color:var(--ink-2);overflow-wrap:anywhere}
+.bar-track{display:block;height:8px;background:#edf1f6;border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#1c8d7a,#0e6b5c);border-radius:999px}
+.bar-row .b-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.modal-facts{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink-2)}
+.modal-facts li{margin-bottom:3px}
+.modal-source{margin-top:14px;background:#f5f8fb;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5}
+.modal-foot{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* ---------- hub return + cross-link ---------- */
+.topbar-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:12px;font-weight:600;line-height:1.2;padding:5px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08)}
+.topbar-link:hover,.topbar-link:focus-visible{border-color:#fff;background:rgba(255,255,255,.16)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .controls-grid{grid-template-columns:1fr 1fr 1fr}
+  .controls-grid .f-search{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  h1{font-size:27px}
+  .lede{font-size:15px}
+  .hero{padding:20px 0 4px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .k-value{font-size:22px}
+  .controls-grid{grid-template-columns:1fr 1fr}
+  .controls-grid .f-search{grid-column:1 / -1}
+  .footer-grid{grid-template-columns:1fr;gap:18px}
+  .table-scroll{overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  tbody tr:last-child{border-bottom:0}
+  tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right;font-size:13px}
+  tbody td::before{content:attr(data-label);flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left}
+  tbody td.emp{display:block;font-size:15px;text-align:left;max-width:none;padding-bottom:6px}
+  tbody td.emp::before{display:none}
+  tbody td.emp .sub{font-weight:500}
+  tbody td.rank{width:auto}
+  tbody td.act{padding-top:8px;justify-content:flex-end}
+  tbody td.act::before{display:none}
+  tbody td.act .btn-row{width:100%}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar-row{grid-template-columns:96px 1fr 80px}
+  .modal{padding:18px 16px 16px}
+  .result-line{width:100%}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .controls-grid{grid-template-columns:1fr}
+  .kpi{padding:12px 13px}
+  h1{font-size:24px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#directory">Skip to the directory</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">SI</span>
+      <span>SponsorIndex</span>
+      <span class="lite">Lite sample</span>
+    </div>
+    <nav class="topbar-links" aria-label="More free tools">
+      <a class="topbar-link" href="../">← All free tools</a>
+      <a class="topbar-link" href="../eaa-readiness-lite/">EAA Readiness Lite</a>
+    </nav>
+    <div class="topbar-badges">
+      <span class="badge badge-src">Official source: USCIS H-1B Employer Data Hub · FY2023</span>
+      <span class="badge badge-adv">Not immigration or legal advice</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">H-1B sponsor directory · public data sample</p>
+    <h1 id="page-title">The 50 employers with the most H-1B petition approvals — searchable, filterable, in one table.</h1>
+    <p class="lede">Every figure below is computed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023). Search by company, filter by industry, filing state and approval volume, sort, then export the rows you need as CSV. No estimates, no imputed numbers.</p>
+    <div class="hero-meta">
+      <span class="chip">Data year <strong>FY2023</strong></span>
+      <span class="chip">Source <strong>USCIS H-1B Employer Data Hub</strong></span>
+      <span class="chip">Coverage <strong>Top 50 employers</strong></span>
+      <span class="chip">Snapshot <strong>24 December 2026</strong></span>
+    </div>
+    <div class="notice" role="note">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.4v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".9" fill="currentColor"/></svg>
+      <div><strong>Not immigration or legal advice.</strong> SponsorIndex Lite is an informational directory of public government records. Past petition counts do not predict whether any employer will sponsor a visa or hire anyone. For advice about your situation, talk to a qualified immigration attorney.</div>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="Dataset summary">
+    <div class="kpi"><div class="k-label">Sponsors listed</div><div class="k-value" id="kpiSponsors">50</div><div class="k-sub">Top 50 legal employers in the FY2023 export</div></div>
+    <div class="kpi"><div class="k-label">Combined approvals</div><div class="k-value" id="kpiApprovals">50,809</div><div class="k-sub">Initial + continuing approvals</div></div>
+    <div class="kpi"><div class="k-label">Combined denials</div><div class="k-value" id="kpiDenials">1,271</div><div class="k-sub">Initial + continuing denials</div></div>
+    <div class="kpi"><div class="k-label">Weighted approval rate</div><div class="k-value" id="kpiRate">97.6%</div><div class="k-sub">Approvals ÷ all decisions, top 50</div></div>
+    <div class="kpi"><div class="k-label">Share of all FY2023 approvals</div><div class="k-value" id="kpiShare">28.7%</div><div class="k-sub">Of 176,949 approvals, 28,061 employers</div></div>
+  </section>
+
+  <section id="directory" aria-labelledby="dir-title">
+    <div class="section-head">
+      <h2 id="dir-title">Directory</h2>
+      <p>Click any row for the full breakdown. Figures are USCIS Form I-129 first decisions, not visas issued.</p>
+    </div>
+
+    <div class="controls">
+      <div class="controls-grid">
+        <div class="field f-search">
+          <label for="q">Search</label>
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Company, city, state or industry…" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="field">
+          <label for="industry">Industry</label>
+          <select id="industry"><option value="">All industries</option></select>
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <select id="state"><option value="">All states</option></select>
+        </div>
+        <div class="field">
+          <label for="size">Approval volume</label>
+          <select id="size">
+            <option value="">All volumes</option>
+            <option value="2000">2,000+ approvals</option>
+            <option value="1000">1,000–1,999 approvals</option>
+            <option value="500">500–999 approvals</option>
+            <option value="250">250–499 approvals</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="rank">Rank (official order)</option>
+            <option value="total_approvals">Total approvals</option>
+            <option value="initial_approvals">Initial approvals</option>
+            <option value="approval_rate">Approval rate</option>
+            <option value="total_denials">Denials</option>
+            <option value="employer">Employer name (A–Z)</option>
+            <option value="primary_state">State</option>
+            <option value="industry">Industry</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <div class="result-line" id="resultLine" aria-live="polite"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="resetBtn" type="button">Reset filters</button>
+          <button class="btn btn-primary" id="exportBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8v8.4M4.6 7l3.4 3.4L11.4 7M2.4 13.4h11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="exportLabel">Export CSV (50)</span>
+          </button>
+        </div>
+      </div>
+      <p id="exportStatus" aria-live="polite" style="margin:8px 0 0;font-size:12px;color:var(--accent-ink);min-height:0"></p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="sponsorTable" aria-label="Top 50 H-1B sponsors, USCIS FY2023">
+          <thead>
+            <tr>
+              <th scope="col" data-key="rank" aria-sort="ascending"><button class="sort-btn" type="button" data-key="rank"># <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" data-key="employer"><button class="sort-btn" type="button" data-key="employer">Employer <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" data-key="industry"><button class="sort-btn" type="button" data-key="industry">Industry <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" data-key="primary_state"><button class="sort-btn" type="button" data-key="primary_state">State <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" class="num" data-key="initial_approvals"><button class="sort-btn" type="button" data-key="initial_approvals">Initial <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" class="num" data-key="continuing_approvals"><button class="sort-btn" type="button" data-key="continuing_approvals">Continuing <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" class="num" data-key="total_approvals"><button class="sort-btn" type="button" data-key="total_approvals">Total approvals <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" class="num" data-key="total_denials"><button class="sort-btn" type="button" data-key="total_denials">Denials <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col" class="num" data-key="approval_rate"><button class="sort-btn" type="button" data-key="approval_rate">Rate <span class="arrow" aria-hidden="true">▲</span></button></th>
+              <th scope="col"><span class="sr-only" style="position:absolute;left:-9999px">Details</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="e-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>No sponsors match these filters</h3>
+        <p>Try a shorter search term, or reset the industry, state and volume filters.</p>
+        <button class="btn" id="emptyResetBtn" type="button">Reset filters</button>
+      </div>
+    </div>
+    <p class="table-note">Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial; rate = approvals ÷ all decisions, rounded to one decimal. USCIS describes each count as workers approved or denied on Form I-129 first decisions — not visas issued. “State” is the employer’s primary filing state in the USCIS export (the mailing-address state on Form I-129, by approval volume), not necessarily where a worker would be located. Affiliated companies that file under separate legal names appear as separate rows (for example, three Amazon entities).</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Source &amp; method</h3>
+        <p><strong>Official dataset:</strong> USCIS H-1B Employer Data Hub — FY2023 annual export (CSV), retrieved 24 December 2026 (KST).</p>
+        <ul>
+          <li><a href="https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-2023.csv" target="_blank" rel="noopener">h1b_datahubexport-2023.csv</a> — raw file, SHA-256 <span class="mono">96f42309393249a7368bd418b2b2c5111b45acc7ccec487a0f024dfa07d71931</span></li>
+          <li><a href="https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub" target="_blank" rel="noopener">USCIS H-1B Employer Data Hub</a> — dataset home</li>
+          <li><a href="https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/understanding-our-h-1b-employer-data-hub" target="_blank" rel="noopener">Understanding Our H-1B Employer Data Hub</a> — field definitions</li>
+        </ul>
+        <p style="margin-top:8px">Rows in the export are split by NAICS code, Tax ID last four digits, state, city and ZIP. SponsorIndex sums the four official columns (Initial Approval, Initial Denial, Continuing Approval, Continuing Denial) across every row for each Employer name, then ranks employers by total approvals (initial + continuing). One export row with a blank employer name (1 approval) is excluded. Ties are ordered by continuing approvals, then name. The 50th employer has 275 approvals; the next employer has 272.</p>
+        <p>The annual bulk CSV links for FY2024, FY2025 and FY2026 returned HTTP 404 on 24 December 2026 (KST), so this sample is built on FY2023, the latest complete annual file retrievable from uscis.gov on that date. Counts are USCIS first decisions on Form I-129 petitions for FY2023 (Oct 1, 2022 – Sep 30, 2023); USCIS describes each figure as counts of workers approved or denied. They are not visa issuances and are not current hiring activity.</p>
+      </div>
+      <div>
+        <h3>Important disclaimer</h3>
+        <p><strong>Not immigration or legal advice.</strong> This page is an informational directory built from public government data. It does not assess your eligibility, does not recommend any employer, and does not guarantee sponsorship, an interview or a job offer. Petition counts describe past filings only and may reflect renewals of existing employees rather than new hires. Always confirm details with the employer and a licensed immigration attorney.</p>
+        <p>Public-domain U.S. government data. SponsorIndex Lite is a demonstration sample prepared on 24 December 2026; figures were checked for arithmetic consistency against the raw export.</p>
+        <p>More free tools from LSB Creations: <a href="../eaa-readiness-lite/">EAA Readiness Lite — free European Accessibility Act checklist</a> · <a href="../">All free tools</a>.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SponsorIndex Lite · H-1B sponsor directory sample · Data year FY2023 · Snapshot 24 December 2026</span>
+      <span><a href="../">All free tools</a></span>
+      <span>Not immigration or legal advice</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close details">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"generated_at":"2026-12-24T04:57:36+09:00","source":{"dataset":"USCIS H-1B Employer Data Hub — FY2023 annual export","url":"https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-2023.csv","hub_url":"https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub","guide_url":"https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/understanding-our-h-1b-employer-data-hub","raw_sha256":"96f42309393249a7368bd418b2b2c5111b45acc7ccec487a0f024dfa07d71931","raw_bytes":2202574,"raw_rows":33332,"raw_employer_rows_with_blank_name":1,"fiscal_year_period":"1 Oct 2022 - 30 Sep 2023"},"universe":{"employers_total":28061,"approvals_total_all_employers":176949,"denials_total_all_employers":6350},"top50":{"count":50,"approvals":50809,"denials":1271,"decisions":52080,"initial_approvals":6075,"continuing_approvals":44734,"initial_share_pct":12.0,"continuing_share_pct":88.0,"share_of_all_fy2023_approvals_pct":28.71,"weighted_approval_rate":97.6,"approval_rate_min":94.2,"approval_rate_max":100.0,"approval_rate_median":98.3,"approval_rate_ge_95_count":48},"industry_distribution_top50":[{"industry":"Professional, Scientific & Technical Services","employers":23,"approvals":27693,"share_of_top50_approvals_pct":54.5},{"industry":"Information","employers":8,"approvals":6832,"share_of_top50_approvals_pct":13.4},{"industry":"Retail Trade","employers":3,"approvals":6217,"share_of_top50_approvals_pct":12.2},{"industry":"Manufacturing","employers":6,"approvals":5273,"share_of_top50_approvals_pct":10.4},{"industry":"Finance & Insurance","employers":9,"approvals":3270,"share_of_top50_approvals_pct":6.4},{"industry":"Management of Companies","employers":1,"approvals":1524,"share_of_top50_approvals_pct":3.0}],"state_distribution_top50":[{"state":"CA","employers":11,"approvals":10494,"share_of_top50_approvals_pct":20.7},{"state":"TX","employers":4,"approvals":8865,"share_of_top50_approvals_pct":17.4},{"state":"VA","employers":4,"approvals":6302,"share_of_top50_approvals_pct":12.4},{"state":"NJ","employers":6,"approvals":4690,"share_of_top50_approvals_pct":9.2},{"state":"IL","employers":4,"approvals":4228,"share_of_top50_approvals_pct":8.3},{"state":"MD","employers":1,"approvals":3777,"share_of_top50_approvals_pct":7.4},{"state":"PA","employers":3,"approvals":2098,"share_of_top50_approvals_pct":4.1},{"state":"WA","employers":1,"approvals":2066,"share_of_top50_approvals_pct":4.1},{"state":"NY","employers":4,"approvals":1525,"share_of_top50_approvals_pct":3.0},{"state":"NC","employers":2,"approvals":1361,"share_of_top50_approvals_pct":2.7},{"state":"AR","employers":1,"approvals":1327,"share_of_top50_approvals_pct":2.6},{"state":"AZ","employers":1,"approvals":1112,"share_of_top50_approvals_pct":2.2},{"state":"MA","employers":1,"approvals":694,"share_of_top50_approvals_pct":1.4},{"state":"MO","employers":2,"approvals":637,"share_of_top50_approvals_pct":1.3},{"state":"MN","employers":2,"approvals":581,"share_of_top50_approvals_pct":1.1},{"state":"FL","employers":1,"approvals":372,"share_of_top50_approvals_pct":0.7},{"state":"MI","employers":1,"approvals":360,"share_of_top50_approvals_pct":0.7},{"state":"IN","employers":1,"approvals":320,"share_of_top50_approvals_pct":0.6}],"top10_by_initial_approvals":[{"rank":2,"employer":"COGNIZANT TECHNOLOGY SOLUTIONS US CORP","initial_approvals":1059,"total_approvals":3977,"initial_share_of_own_approvals_pct":26.6},{"rank":4,"employer":"INFOSYS LIMITED","initial_approvals":733,"total_approvals":3449,"initial_share_of_own_approvals_pct":21.3},{"rank":3,"employer":"TATA CONSULTANCY SVCS LTD","initial_approvals":679,"total_approvals":3777,"initial_share_of_own_approvals_pct":18.0},{"rank":11,"employer":"CAPGEMINI AMERICA INC","initial_approvals":579,"total_approvals":1427,"initial_share_of_own_approvals_pct":40.6},{"rank":16,"employer":"IBM CORPORATION","initial_approvals":321,"total_approvals":1086,"initial_share_of_own_approvals_pct":29.6},{"rank":12,"employer":"HCL AMERICA INC","initial_approvals":317,"total_approvals":1413,"initial_share_of_own_approvals_pct":22.4},{"rank":24,"employer":"TECH MAHINDRA AMERICAS INC","initial_approvals":312,"total_approvals":716,"initial_share_of_own_approvals_pct":43.6},{"rank":1,"employer":"AMAZON.COM SERVICES LLC","initial_approvals":259,"total_approvals":4576,"initial_share_of_own_approvals_pct":5.7},{"rank":21,"employer":"LTIMINDTREE LIMITED","initial_approvals":232,"total_approvals":832,"initial_share_of_own_approvals_pct":27.9},{"rank":20,"employer":"WIPRO LIMITED","initial_approvals":186,"total_approvals":906,"initial_share_of_own_approvals_pct":20.5}],"top10_by_approval_rate":[{"rank":36,"employer":"CHARTER COMMUNICATIONS INC","approval_rate":100.0,"total_decisions":355},{"rank":32,"employer":"NVIDIA CORPORATION","approval_rate":99.7,"total_decisions":395},{"rank":40,"employer":"EBAY INC","approval_rate":99.7,"total_decisions":315},{"rank":19,"employer":"ORACLE AMERICA INC","approval_rate":99.6,"total_decisions":946},{"rank":27,"employer":"CITIBANK NA","approval_rate":99.6,"total_decisions":511},{"rank":45,"employer":"EVERNORTH ENTERPRISE SERVICES INC","approval_rate":99.6,"total_decisions":283},{"rank":30,"employer":"MPHASIS CORPORATION","approval_rate":99.3,"total_decisions":437},{"rank":43,"employer":"OPTUM SERVICES INC","approval_rate":99.3,"total_decisions":289},{"rank":44,"employer":"MASTERCARD INTERNATIONAL INCORPORATED","approval_rate":99.3,"total_decisions":288},{"rank":46,"employer":"DFS CORPORATE SERVICES LLC","approval_rate":99.3,"total_decisions":281}],"boundary":{"rank_50":{"employer":"BANK OF AMERICA NA","total_approvals":275},"rank_51":{"employer":"VMWARE INC","total_approvals":272}},"sponsors_top50":[{"rank":1,"employer":"AMAZON.COM SERVICES LLC","initial_approvals":259,"initial_denials":14,"continuing_approvals":4317,"continuing_denials":113,"total_approvals":4576,"total_denials":127,"total_decisions":4703,"approval_rate":97.3,"industry_code":"44-45","industry":"Retail Trade","naics_2digit":"45","primary_state":"VA","state_count":3,"states":[{"code":"VA","approvals":4390},{"code":"WA","approvals":2},{"code":"PA","approvals":1}],"top_cities":[{"place":"ARLINGTON, VA","approvals":4390},{"place":"SEATTLE, WA","approvals":2},{"place":"WEXFORD, PA","approvals":1}],"filing_rows":17,"industry_mix":[{"code":"44-45","sector":"Retail Trade","approvals":4569},{"code":"51","sector":"Information","approvals":6},{"code":"48-49","sector":"Transportation & Warehousing","approvals":1}]},{"rank":2,"employer":"COGNIZANT TECHNOLOGY SOLUTIONS US CORP","initial_approvals":1059,"initial_denials":16,"continuing_approvals":2918,"continuing_denials":134,"total_approvals":3977,"total_denials":150,"total_decisions":4127,"approval_rate":96.4,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"TX","state_count":2,"states":[{"code":"TX","approvals":3848},{"code":"MI","approvals":1}],"top_cities":[{"place":"COLLEGE STATION, TX","approvals":3403},{"place":"COLLEGE STA, TX","approvals":445},{"place":"TROY, MI","approvals":1}],"filing_rows":14,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":3973},{"code":"44-45","sector":"Retail Trade","approvals":2},{"code":"51","sector":"Information","approvals":1},{"code":"55","sector":"Management of Companies","approvals":1}]},{"rank":3,"employer":"TATA CONSULTANCY SVCS LTD","initial_approvals":679,"initial_denials":39,"continuing_approvals":3098,"continuing_denials":150,"total_approvals":3777,"total_denials":189,"total_decisions":3966,"approval_rate":95.2,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"MD","state_count":2,"states":[{"code":"MD","approvals":3678},{"code":"DC","approvals":1}],"top_cities":[{"place":"ROCKVILLE, MD","approvals":3676},{"place":"WASHINGTON, DC","approvals":1},{"place":"BETHESDA, MD","approvals":1}],"filing_rows":14,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":3777}]},{"rank":4,"employer":"INFOSYS LIMITED","initial_approvals":733,"initial_denials":38,"continuing_approvals":2716,"continuing_denials":45,"total_approvals":3449,"total_denials":83,"total_decisions":3532,"approval_rate":97.7,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"TX","state_count":1,"states":[{"code":"TX","approvals":3324}],"top_cities":[{"place":"RICHARDSON, TX","approvals":3322},{"place":"FRISCO, TX","approvals":1},{"place":"RICHARSDON, TX","approvals":1}],"filing_rows":14,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":3417},{"code":"11","sector":"Agriculture, Forestry & Fishing","approvals":32}]},{"rank":5,"employer":"GOOGLE LLC","initial_approvals":56,"initial_denials":3,"continuing_approvals":2404,"continuing_denials":31,"total_approvals":2460,"total_denials":34,"total_decisions":2494,"approval_rate":98.6,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"CA","state_count":2,"states":[{"code":"CA","approvals":2334},{"code":"TX","approvals":2}],"top_cities":[{"place":"MOUNTAIN VIEW, CA","approvals":2333},{"place":"RICHARDSON, TX","approvals":2},{"place":"SANTA BARBARA, CA","approvals":1}],"filing_rows":10,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":2459},{"code":"51","sector":"Information","approvals":1}]},{"rank":6,"employer":"MICROSOFT CORPORATION","initial_approvals":42,"initial_denials":0,"continuing_approvals":2024,"continuing_denials":46,"total_approvals":2066,"total_denials":46,"total_decisions":2112,"approval_rate":97.8,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"WA","state_count":1,"states":[{"code":"WA","approvals":1993}],"top_cities":[{"place":"REDMOND, WA","approvals":1993}],"filing_rows":5,"industry_mix":[{"code":"51","sector":"Information","approvals":2064},{"code":"52","sector":"Finance & Insurance","approvals":2}]},{"rank":7,"employer":"APPLE INC","initial_approvals":47,"initial_denials":3,"continuing_approvals":1778,"continuing_denials":22,"total_approvals":1825,"total_denials":25,"total_decisions":1850,"approval_rate":98.6,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":1776}],"top_cities":[{"place":"CUPERTINO, CA","approvals":1774},{"place":"DALY CITY, CA","approvals":1},{"place":"SANTA CLARA, CA","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":1825}]},{"rank":8,"employer":"META PLATFORMS INC","initial_approvals":37,"initial_denials":2,"continuing_approvals":1500,"continuing_denials":11,"total_approvals":1537,"total_denials":13,"total_decisions":1550,"approval_rate":99.2,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"CA","state_count":2,"states":[{"code":"CA","approvals":1476},{"code":"TX","approvals":1}],"top_cities":[{"place":"MENLO PARK, CA","approvals":1476},{"place":"RICHARDSON, TX","approvals":1}],"filing_rows":8,"industry_mix":[{"code":"51","sector":"Information","approvals":1533},{"code":"61","sector":"Educational Services","approvals":2},{"code":"22","sector":"Utilities","approvals":1},{"code":"56","sector":"Administrative & Support Services","approvals":1}]},{"rank":9,"employer":"JPMORGAN CHASE CO","initial_approvals":58,"initial_denials":1,"continuing_approvals":1466,"continuing_denials":23,"total_approvals":1524,"total_denials":24,"total_decisions":1548,"approval_rate":98.4,"industry_code":"55","industry":"Management of Companies","naics_2digit":"55","primary_state":"IL","state_count":1,"states":[{"code":"IL","approvals":1491}],"top_cities":[{"place":"CHICAGO, IL","approvals":1491}],"filing_rows":6,"industry_mix":[{"code":"55","sector":"Management of Companies","approvals":1522},{"code":"51","sector":"Information","approvals":1},{"code":"56","sector":"Administrative & Support Services","approvals":1}]},{"rank":10,"employer":"DELOITTE CONSULTING LLP","initial_approvals":64,"initial_denials":3,"continuing_approvals":1423,"continuing_denials":33,"total_approvals":1487,"total_denials":36,"total_decisions":1523,"approval_rate":97.6,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"PA","state_count":1,"states":[{"code":"PA","approvals":1428}],"top_cities":[{"place":"PHILADELPHIA, PA","approvals":1428}],"filing_rows":4,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1487}]},{"rank":11,"employer":"CAPGEMINI AMERICA INC","initial_approvals":579,"initial_denials":12,"continuing_approvals":848,"continuing_denials":12,"total_approvals":1427,"total_denials":24,"total_decisions":1451,"approval_rate":98.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"IL","state_count":3,"states":[{"code":"IL","approvals":1356},{"code":"OH","approvals":31},{"code":"CT","approvals":1}],"top_cities":[{"place":"CHICAGO, IL","approvals":1356},{"place":"MIAMISBURG, OH","approvals":28},{"place":"DAYTON, OH","approvals":3}],"filing_rows":9,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1426},{"code":"55","sector":"Management of Companies","approvals":1}]},{"rank":12,"employer":"HCL AMERICA INC","initial_approvals":317,"initial_denials":25,"continuing_approvals":1096,"continuing_denials":17,"total_approvals":1413,"total_denials":42,"total_decisions":1455,"approval_rate":97.1,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"CA","state_count":2,"states":[{"code":"CA","approvals":1379},{"code":"TX","approvals":1}],"top_cities":[{"place":"SUNNYVALE, CA","approvals":1379},{"place":"IRVING, TX","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1412},{"code":"51","sector":"Information","approvals":1}]},{"rank":13,"employer":"WAL MART ASSOCIATES INC","initial_approvals":50,"initial_denials":2,"continuing_approvals":1277,"continuing_denials":22,"total_approvals":1327,"total_denials":24,"total_decisions":1351,"approval_rate":98.2,"industry_code":"44-45","industry":"Retail Trade","naics_2digit":"45","primary_state":"AR","state_count":2,"states":[{"code":"AR","approvals":1280},{"code":"AZ","approvals":1}],"top_cities":[{"place":"BENTONVILLE, AR","approvals":1279},{"place":"CENTERTON, AR","approvals":1},{"place":"BENTONVILLE, AZ","approvals":1}],"filing_rows":8,"industry_mix":[{"code":"44-45","sector":"Retail Trade","approvals":1325},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":2}]},{"rank":14,"employer":"ERNST YOUNG US LLP","initial_approvals":36,"initial_denials":2,"continuing_approvals":1184,"continuing_denials":32,"total_approvals":1220,"total_denials":34,"total_decisions":1254,"approval_rate":97.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":1,"states":[{"code":"NJ","approvals":1177}],"top_cities":[{"place":"SECAUCUS, NJ","approvals":1176},{"place":"PORT READING, NJ","approvals":1}],"filing_rows":8,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1220}]},{"rank":15,"employer":"INTEL CORPORATION","initial_approvals":53,"initial_denials":5,"continuing_approvals":1059,"continuing_denials":64,"total_approvals":1112,"total_denials":69,"total_decisions":1181,"approval_rate":94.2,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"AZ","state_count":2,"states":[{"code":"AZ","approvals":1079},{"code":"CA","approvals":1}],"top_cities":[{"place":"CHANDLER, AZ","approvals":1077},{"place":"APACHE JCT, AZ","approvals":1},{"place":"QUEEN CREEK, AZ","approvals":1}],"filing_rows":7,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":1111},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1}]},{"rank":16,"employer":"IBM CORPORATION","initial_approvals":321,"initial_denials":9,"continuing_approvals":765,"continuing_denials":14,"total_approvals":1086,"total_denials":23,"total_decisions":1109,"approval_rate":97.9,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NC","state_count":2,"states":[{"code":"NC","approvals":1050},{"code":"VA","approvals":1}],"top_cities":[{"place":"DURHAM, NC","approvals":1050},{"place":"ARODA, VA","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1085},{"code":"44-45","sector":"Retail Trade","approvals":1}]},{"rank":17,"employer":"ACCENTURE LLP","initial_approvals":98,"initial_denials":6,"continuing_approvals":900,"continuing_denials":11,"total_approvals":998,"total_denials":17,"total_decisions":1015,"approval_rate":98.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"IL","state_count":1,"states":[{"code":"IL","approvals":959}],"top_cities":[{"place":"CHICAGO, IL","approvals":959}],"filing_rows":6,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":998}]},{"rank":18,"employer":"AMAZON WEB SERVICES INC","initial_approvals":45,"initial_denials":6,"continuing_approvals":909,"continuing_denials":36,"total_approvals":954,"total_denials":42,"total_decisions":996,"approval_rate":95.8,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"VA","state_count":1,"states":[{"code":"VA","approvals":895}],"top_cities":[{"place":"ARLINGTON, VA","approvals":895}],"filing_rows":9,"industry_mix":[{"code":"51","sector":"Information","approvals":741},{"code":"44-45","sector":"Retail Trade","approvals":212},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1}]},{"rank":19,"employer":"ORACLE AMERICA INC","initial_approvals":9,"initial_denials":0,"continuing_approvals":933,"continuing_denials":4,"total_approvals":942,"total_denials":4,"total_decisions":946,"approval_rate":99.6,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"TX","state_count":2,"states":[{"code":"TX","approvals":920},{"code":"CA","approvals":1}],"top_cities":[{"place":"AUSTIN, TX","approvals":920},{"place":"SAN FRANCISCO, CA","approvals":1}],"filing_rows":9,"industry_mix":[{"code":"51","sector":"Information","approvals":940},{"code":"52","sector":"Finance & Insurance","approvals":1},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":1}]},{"rank":20,"employer":"WIPRO LIMITED","initial_approvals":186,"initial_denials":27,"continuing_approvals":720,"continuing_denials":26,"total_approvals":906,"total_denials":53,"total_decisions":959,"approval_rate":94.5,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":2,"states":[{"code":"NJ","approvals":883},{"code":"IN","approvals":1}],"top_cities":[{"place":"EAST BRUNSWICK, NJ","approvals":876},{"place":"E BRUNSWICK, NJ","approvals":6},{"place":"INDIANAPOLIS, IN","approvals":1}],"filing_rows":9,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":905},{"code":"51","sector":"Information","approvals":1}]},{"rank":21,"employer":"LTIMINDTREE LIMITED","initial_approvals":232,"initial_denials":1,"continuing_approvals":600,"continuing_denials":7,"total_approvals":832,"total_denials":8,"total_decisions":840,"approval_rate":99.0,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":2,"states":[{"code":"NJ","approvals":810},{"code":"FL","approvals":1}],"top_cities":[{"place":"EDISON, NJ","approvals":810},{"place":"LUTZ, FL","approvals":1}],"filing_rows":3,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":832}]},{"rank":22,"employer":"CISCO SYSTEMS INC","initial_approvals":24,"initial_denials":0,"continuing_approvals":807,"continuing_denials":19,"total_approvals":831,"total_denials":19,"total_decisions":850,"approval_rate":97.8,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":816}],"top_cities":[{"place":"SAN JOSE, CA","approvals":816}],"filing_rows":4,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":831}]},{"rank":23,"employer":"COMPUNNEL SOFTWARE GROUP INC","initial_approvals":56,"initial_denials":4,"continuing_approvals":682,"continuing_denials":21,"total_approvals":738,"total_denials":25,"total_decisions":763,"approval_rate":96.7,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":2,"states":[{"code":"NJ","approvals":715},{"code":"CO","approvals":1}],"top_cities":[{"place":"PLAINSBORO, NJ","approvals":715},{"place":"LIVERMORE, CO","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":737},{"code":"51","sector":"Information","approvals":1}]},{"rank":24,"employer":"TECH MAHINDRA AMERICAS INC","initial_approvals":312,"initial_denials":2,"continuing_approvals":404,"continuing_denials":7,"total_approvals":716,"total_denials":9,"total_decisions":725,"approval_rate":98.8,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":3,"states":[{"code":"NJ","approvals":702},{"code":"WY","approvals":1},{"code":"CA","approvals":0}],"top_cities":[{"place":"BEDMINSTER, NJ","approvals":702},{"place":"SHERIDAN, WY","approvals":1},{"place":"SANTA CLARA, CA","approvals":0}],"filing_rows":5,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":716}]},{"rank":25,"employer":"FIDELITY INVESTMENTS","initial_approvals":12,"initial_denials":0,"continuing_approvals":682,"continuing_denials":22,"total_approvals":694,"total_denials":22,"total_decisions":716,"approval_rate":96.9,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"MA","state_count":1,"states":[{"code":"MA","approvals":679}],"top_cities":[{"place":"BOSTON, MA","approvals":679}],"filing_rows":11,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":694}]},{"rank":26,"employer":"QUALCOMM TECHNOLOGIES INC","initial_approvals":30,"initial_denials":1,"continuing_approvals":584,"continuing_denials":24,"total_approvals":614,"total_denials":25,"total_decisions":639,"approval_rate":96.1,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":604}],"top_cities":[{"place":"SAN DIEGO, CA","approvals":604}],"filing_rows":4,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":614}]},{"rank":27,"employer":"CITIBANK NA","initial_approvals":20,"initial_denials":1,"continuing_approvals":489,"continuing_denials":1,"total_approvals":509,"total_denials":2,"total_decisions":511,"approval_rate":99.6,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"NY","state_count":1,"states":[{"code":"NY","approvals":487}],"top_cities":[{"place":"NEW YORK, NY","approvals":487}],"filing_rows":3,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":507},{"code":"23","sector":"Construction","approvals":2}]},{"rank":28,"employer":"SALESFORCE INC","initial_approvals":11,"initial_denials":0,"continuing_approvals":487,"continuing_denials":9,"total_approvals":498,"total_denials":9,"total_decisions":507,"approval_rate":98.2,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"CA","state_count":2,"states":[{"code":"CA","approvals":479},{"code":"WA","approvals":1}],"top_cities":[{"place":"SAN FRANCISCO, CA","approvals":479},{"place":"BELLEVUE, WA","approvals":1}],"filing_rows":5,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":498}]},{"rank":29,"employer":"TESLA INC","initial_approvals":92,"initial_denials":0,"continuing_approvals":405,"continuing_denials":8,"total_approvals":497,"total_denials":8,"total_decisions":505,"approval_rate":98.4,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"TX","state_count":2,"states":[{"code":"TX","approvals":478},{"code":"NV","approvals":1}],"top_cities":[{"place":"AUSTIN, TX","approvals":478},{"place":"JACKPOT, NV","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":497}]},{"rank":30,"employer":"MPHASIS CORPORATION","initial_approvals":34,"initial_denials":2,"continuing_approvals":400,"continuing_denials":1,"total_approvals":434,"total_denials":3,"total_decisions":437,"approval_rate":99.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NY","state_count":1,"states":[{"code":"NY","approvals":424}],"top_cities":[{"place":"NEW YORK, NY","approvals":424}],"filing_rows":7,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":434}]},{"rank":31,"employer":"AMAZON DEVELOPMENT CENTER US INC","initial_approvals":22,"initial_denials":3,"continuing_approvals":383,"continuing_denials":9,"total_approvals":405,"total_denials":12,"total_decisions":417,"approval_rate":97.1,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"VA","state_count":2,"states":[{"code":"VA","approvals":386},{"code":"PA","approvals":1}],"top_cities":[{"place":"ARLINGTON, VA","approvals":386},{"place":"WEXFORD, PA","approvals":1}],"filing_rows":6,"industry_mix":[{"code":"51","sector":"Information","approvals":312},{"code":"44-45","sector":"Retail Trade","approvals":93}]},{"rank":32,"employer":"NVIDIA CORPORATION","initial_approvals":16,"initial_denials":0,"continuing_approvals":378,"continuing_denials":1,"total_approvals":394,"total_denials":1,"total_decisions":395,"approval_rate":99.7,"industry_code":"31-33","industry":"Manufacturing","naics_2digit":"33","primary_state":"CA","state_count":2,"states":[{"code":"CA","approvals":386},{"code":"AZ","approvals":1}],"top_cities":[{"place":"SANTA CLARA, CA","approvals":386},{"place":"PHOENIX, AZ","approvals":1}],"filing_rows":3,"industry_mix":[{"code":"31-33","sector":"Manufacturing","approvals":394}]},{"rank":33,"employer":"PWC ADVISORY SERVICES LLC","initial_approvals":61,"initial_denials":1,"continuing_approvals":311,"continuing_denials":2,"total_approvals":372,"total_denials":3,"total_decisions":375,"approval_rate":99.2,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"FL","state_count":1,"states":[{"code":"FL","approvals":358}],"top_cities":[{"place":"TAMPA, FL","approvals":358}],"filing_rows":3,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":372}]},{"rank":34,"employer":"CGI TECHNOLOGIES AND SOLUTIONS INC","initial_approvals":45,"initial_denials":0,"continuing_approvals":322,"continuing_denials":5,"total_approvals":367,"total_denials":5,"total_decisions":372,"approval_rate":98.7,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"VA","state_count":2,"states":[{"code":"VA","approvals":351},{"code":"DC","approvals":1}],"top_cities":[{"place":"FAIRFAX, VA","approvals":351},{"place":"WASHINGTON, DC","approvals":1}],"filing_rows":5,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":366},{"code":"55","sector":"Management of Companies","approvals":1}]},{"rank":35,"employer":"ATOS SYNTEL INC","initial_approvals":122,"initial_denials":3,"continuing_approvals":238,"continuing_denials":5,"total_approvals":360,"total_denials":8,"total_decisions":368,"approval_rate":97.8,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"MI","state_count":1,"states":[{"code":"MI","approvals":354}],"top_cities":[{"place":"TROY, MI","approvals":354}],"filing_rows":3,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":359},{"code":"51","sector":"Information","approvals":1}]},{"rank":36,"employer":"CHARTER COMMUNICATIONS INC","initial_approvals":7,"initial_denials":0,"continuing_approvals":348,"continuing_denials":0,"total_approvals":355,"total_denials":0,"total_decisions":355,"approval_rate":100.0,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"MO","state_count":1,"states":[{"code":"MO","approvals":337}],"top_cities":[{"place":"SAINT LOUIS, MO","approvals":325},{"place":"ST LOUIS, MO","approvals":12}],"filing_rows":6,"industry_mix":[{"code":"51","sector":"Information","approvals":355}]},{"rank":37,"employer":"DELOITTE & TOUCHE LLP","initial_approvals":7,"initial_denials":1,"continuing_approvals":327,"continuing_denials":7,"total_approvals":334,"total_denials":8,"total_decisions":342,"approval_rate":97.7,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"PA","state_count":1,"states":[{"code":"PA","approvals":328}],"top_cities":[{"place":"PHILADELPHIA, PA","approvals":327},{"place":"NORRISTOWN, PA","approvals":1}],"filing_rows":3,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":334}]},{"rank":38,"employer":"PAYPAL INC","initial_approvals":21,"initial_denials":0,"continuing_approvals":310,"continuing_denials":5,"total_approvals":331,"total_denials":5,"total_decisions":336,"approval_rate":98.5,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":322}],"top_cities":[{"place":"SAN JOSE, CA","approvals":322}],"filing_rows":3,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":331}]},{"rank":39,"employer":"ELEVANCE HEALTH INC","initial_approvals":5,"initial_denials":0,"continuing_approvals":315,"continuing_denials":8,"total_approvals":320,"total_denials":8,"total_decisions":328,"approval_rate":97.6,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"IN","state_count":1,"states":[{"code":"IN","approvals":306}],"top_cities":[{"place":"INDIANAPOLIS, IN","approvals":306}],"filing_rows":5,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":318},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":2}]},{"rank":40,"employer":"EBAY INC","initial_approvals":15,"initial_denials":0,"continuing_approvals":299,"continuing_denials":1,"total_approvals":314,"total_denials":1,"total_decisions":315,"approval_rate":99.7,"industry_code":"44-45","industry":"Retail Trade","naics_2digit":"45","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":304}],"top_cities":[{"place":"SAN JOSE, CA","approvals":304}],"filing_rows":4,"industry_mix":[{"code":"44-45","sector":"Retail Trade","approvals":314}]},{"rank":41,"employer":"BLOOMBERG LP","initial_approvals":7,"initial_denials":1,"continuing_approvals":289,"continuing_denials":4,"total_approvals":296,"total_denials":5,"total_decisions":301,"approval_rate":98.3,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"NY","state_count":1,"states":[{"code":"NY","approvals":277}],"top_cities":[{"place":"NEW YORK, NY","approvals":277}],"filing_rows":2,"industry_mix":[{"code":"51","sector":"Information","approvals":296}]},{"rank":42,"employer":"US BANK NATIONAL ASSOCIATION","initial_approvals":10,"initial_denials":1,"continuing_approvals":284,"continuing_denials":2,"total_approvals":294,"total_denials":3,"total_decisions":297,"approval_rate":99.0,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"MN","state_count":1,"states":[{"code":"MN","approvals":286}],"top_cities":[{"place":"MINNEAPOLIS, MN","approvals":286}],"filing_rows":4,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":292},{"code":"42","sector":"Wholesale Trade","approvals":1},{"code":"62","sector":"Health Care & Social Assistance","approvals":1}]},{"rank":43,"employer":"OPTUM SERVICES INC","initial_approvals":2,"initial_denials":0,"continuing_approvals":285,"continuing_denials":2,"total_approvals":287,"total_denials":2,"total_decisions":289,"approval_rate":99.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"MN","state_count":1,"states":[{"code":"MN","approvals":281}],"top_cities":[{"place":"MINNETONKA, MN","approvals":205},{"place":"HOPKINS, MN","approvals":67},{"place":"EDEN PRAIRIE, MN","approvals":6}],"filing_rows":12,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":285},{"code":"52","sector":"Finance & Insurance","approvals":2}]},{"rank":44,"employer":"MASTERCARD INTERNATIONAL INCORPORATED","initial_approvals":2,"initial_denials":0,"continuing_approvals":284,"continuing_denials":2,"total_approvals":286,"total_denials":2,"total_decisions":288,"approval_rate":99.3,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"NY","state_count":2,"states":[{"code":"NY","approvals":274},{"code":"PA","approvals":1}],"top_cities":[{"place":"PURCHASE, NY","approvals":274},{"place":"PURCHASE, PA","approvals":1}],"filing_rows":3,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":286}]},{"rank":45,"employer":"EVERNORTH ENTERPRISE SERVICES INC","initial_approvals":3,"initial_denials":0,"continuing_approvals":279,"continuing_denials":1,"total_approvals":282,"total_denials":1,"total_decisions":283,"approval_rate":99.6,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"MO","state_count":1,"states":[{"code":"MO","approvals":273}],"top_cities":[{"place":"SAINT LOUIS, MO","approvals":263},{"place":"ST LOUIS, MO","approvals":10}],"filing_rows":6,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":280},{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":2}]},{"rank":46,"employer":"DFS CORPORATE SERVICES LLC","initial_approvals":3,"initial_denials":0,"continuing_approvals":276,"continuing_denials":2,"total_approvals":279,"total_denials":2,"total_decisions":281,"approval_rate":99.3,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"IL","state_count":1,"states":[{"code":"IL","approvals":274}],"top_cities":[{"place":"RIVERWOODS, IL","approvals":201},{"place":"DEERFIELD, IL","approvals":69},{"place":"RIVERWOOD, IL","approvals":2}],"filing_rows":7,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":279}]},{"rank":47,"employer":"L T TECHNOLOGY SERVICES LTD","initial_approvals":35,"initial_denials":0,"continuing_approvals":243,"continuing_denials":2,"total_approvals":278,"total_denials":2,"total_decisions":280,"approval_rate":99.3,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"NJ","state_count":1,"states":[{"code":"NJ","approvals":271}],"top_cities":[{"place":"EDISON, NJ","approvals":271}],"filing_rows":5,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":278}]},{"rank":48,"employer":"COMCAST CABLE COMMUNICATIONS LLC","initial_approvals":5,"initial_denials":0,"continuing_approvals":272,"continuing_denials":7,"total_approvals":277,"total_denials":7,"total_decisions":284,"approval_rate":97.5,"industry_code":"51","industry":"Information","naics_2digit":"51","primary_state":"PA","state_count":1,"states":[{"code":"PA","approvals":266}],"top_cities":[{"place":"PHILADELPHIA, PA","approvals":266}],"filing_rows":3,"industry_mix":[{"code":"51","sector":"Information","approvals":277}]},{"rank":49,"employer":"UST GLOBAL INC","initial_approvals":130,"initial_denials":2,"continuing_approvals":147,"continuing_denials":3,"total_approvals":277,"total_denials":5,"total_decisions":282,"approval_rate":98.2,"industry_code":"54","industry":"Professional, Scientific & Technical Services","naics_2digit":"54","primary_state":"CA","state_count":1,"states":[{"code":"CA","approvals":267}],"top_cities":[{"place":"ALISO VIEJO, CA","approvals":267}],"filing_rows":3,"industry_mix":[{"code":"54","sector":"Professional, Scientific & Technical Services","approvals":277}]},{"rank":50,"employer":"BANK OF AMERICA NA","initial_approvals":6,"initial_denials":0,"continuing_approvals":269,"continuing_denials":2,"total_approvals":275,"total_denials":2,"total_decisions":277,"approval_rate":99.3,"industry_code":"52","industry":"Finance & Insurance","naics_2digit":"52","primary_state":"NC","state_count":1,"states":[{"code":"NC","approvals":265}],"top_cities":[{"place":"CHARLOTTE, NC","approvals":265}],"filing_rows":2,"industry_mix":[{"code":"52","sector":"Finance & Insurance","approvals":275}]}]};
+  var SPONSORS = DATA.sponsors_top50;
+  var SOURCE = DATA.source;
+  var SOURCE_LABEL = "USCIS H-1B Employer Data Hub · FY2023 (Oct 1, 2022 – Sep 30, 2023)";
+
+  var el = {
+    q: document.getElementById("q"),
+    industry: document.getElementById("industry"),
+    state: document.getElementById("state"),
+    size: document.getElementById("size"),
+    sort: document.getElementById("sort"),
+    rows: document.getElementById("rows"),
+    empty: document.getElementById("emptyState"),
+    resultLine: document.getElementById("resultLine"),
+    exportBtn: document.getElementById("exportBtn"),
+    exportLabel: document.getElementById("exportLabel"),
+    exportStatus: document.getElementById("exportStatus"),
+    resetBtn: document.getElementById("resetBtn"),
+    emptyResetBtn: document.getElementById("emptyResetBtn"),
+    backdrop: document.getElementById("modalBackdrop"),
+    modal: document.getElementById("modal"),
+    modalBody: document.getElementById("modalBody"),
+    modalClose: document.getElementById("modalClose")
+  };
+
+  var state = { q: "", industry: "", state: "", size: "", sort: "rank", dir: "asc" };
+  var lastOpener = null;
+
+  var NUMERIC_KEYS = {
+    rank: true, initial_approvals: true, continuing_approvals: true,
+    total_approvals: true, total_denials: true, approval_rate: true
+  };
+
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function bucketOf(n) {
+    if (n >= 2000) return "2000";
+    if (n >= 1000) return "1000";
+    if (n >= 500) return "500";
+    return "250";
+  }
+  function bucketLabel(id) {
+    return { "2000": "2,000+ approvals", "1000": "1,000–1,999 approvals", "500": "500–999 approvals", "250": "250–499 approvals" }[id] || "";
+  }
+  function haystack(s) {
+    var parts = [s.employer, s.industry, s.industry_code, s.primary_state, s.naics_2digit];
+    for (var i = 0; i < s.states.length; i++) parts.push(s.states[i].code);
+    for (var j = 0; j < s.top_cities.length; j++) parts.push(s.top_cities[j].place);
+    return parts.join(" ").toLowerCase();
+  }
+  SPONSORS.forEach(function (s) { s._hay = haystack(s); });
+
+  function populateSelects() {
+    var industries = {}, states = {};
+    SPONSORS.forEach(function (s) { industries[s.industry] = (industries[s.industry] || 0) + 1; states[s.primary_state] = (states[s.primary_state] || 0) + 1; });
+    Object.keys(industries).sort(function (a, b) { return industries[b] - industries[a] || a.localeCompare(b); }).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k; o.textContent = k + " (" + industries[k] + ")";
+      el.industry.appendChild(o);
+    });
+    Object.keys(states).sort(function (a, b) { return states[b] - states[a] || a.localeCompare(b); }).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k; o.textContent = k + " (" + states[k] + ")";
+      el.state.appendChild(o);
+    });
+  }
+
+  function currentRows() {
+    var q = state.q.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/) : [];
+    var list = SPONSORS.filter(function (s) {
+      if (state.industry && s.industry !== state.industry) return false;
+      if (state.state && s.primary_state !== state.state) return false;
+      if (state.size && bucketOf(s.total_approvals) !== state.size) return false;
+      for (var i = 0; i < tokens.length; i++) { if (s._hay.indexOf(tokens[i]) === -1) return false; }
+      return true;
+    });
+    var key = state.sort, dir = state.dir === "desc" ? -1 : 1;
+    list.sort(function (a, b) {
+      var av = a[key], bv = b[key], c;
+      if (NUMERIC_KEYS[key]) c = av - bv;
+      else c = String(av).localeCompare(String(bv));
+      if (c === 0) c = a.rank - b.rank;
+      return c * dir;
+    });
+    return list;
+  }
+
+  function render() {
+    var rows = currentRows();
+    var approvals = 0, denials = 0;
+    var html = "";
+    for (var i = 0; i < rows.length; i++) {
+      var s = rows[i];
+      approvals += s.total_approvals; denials += s.total_denials;
+      html += '<tr data-rank="' + s.rank + '" tabindex="-1">' +
+        '<td class="rank" data-label="Rank">#' + s.rank + '</td>' +
+        '<td class="emp" data-label="Employer">' + esc(s.employer) + '<span class="sub">' + esc(s.top_cities.length ? s.top_cities[0].place : "") + (s.state_count > 1 ? " · +" + (s.state_count - 1) + " more state" + (s.state_count - 1 > 1 ? "s" : "") : "") + '</span></td>' +
+        '<td class="industry" data-label="Industry">' + esc(s.industry) + '</td>' +
+        '<td data-label="State">' + esc(s.primary_state) + '</td>' +
+        '<td class="num" data-label="Initial approvals">' + fmt(s.initial_approvals) + '</td>' +
+        '<td class="num" data-label="Continuing approvals">' + fmt(s.continuing_approvals) + '</td>' +
+        '<td class="num strong" data-label="Total approvals">' + fmt(s.total_approvals) + '</td>' +
+        '<td class="num" data-label="Denials">' + fmt(s.total_denials) + '</td>' +
+        '<td class="num" data-label="Approval rate"><span class="pill-rate">' + s.approval_rate.toFixed(1) + '%</span></td>' +
+        '<td class="act"><button class="btn-row" type="button" data-rank="' + s.rank + '" aria-label="View details for ' + esc(s.employer) + '">Details</button></td>' +
+        '</tr>';
+    }
+    el.rows.innerHTML = html;
+    el.empty.hidden = rows.length !== 0;
+
+    var filters = [];
+    if (state.q.trim()) filters.push('search “' + esc(state.q.trim()) + '”');
+    if (state.industry) filters.push(esc(state.industry));
+    if (state.state) filters.push("state " + esc(state.state));
+    if (state.size) filters.push(esc(bucketLabel(state.size)));
+    var line = "Showing <strong>" + rows.length + "</strong> of " + SPONSORS.length + " sponsors";
+    if (rows.length) line += '<span class="sep">·</span>' + fmt(approvals) + " approvals<span class=\"sep\">·</span>" + fmt(denials) + " denials";
+    if (filters.length) line += '<span class="sep">·</span>Filtered by ' + filters.join(" + ");
+    el.resultLine.innerHTML = line;
+
+    el.exportLabel.textContent = "Export CSV (" + rows.length + ")";
+    el.exportBtn.disabled = rows.length === 0;
+
+    var ths = document.querySelectorAll("th[data-key]");
+    for (var k = 0; k < ths.length; k++) {
+      var th = ths[k], key = th.getAttribute("data-key");
+      var active = key === state.sort;
+      th.setAttribute("aria-sort", active ? (state.dir === "asc" ? "ascending" : "descending") : "none");
+      var arrow = th.querySelector(".arrow");
+      if (arrow) arrow.textContent = active ? (state.dir === "asc" ? "▲" : "▼") : "▲";
+    }
+  }
+
+  function setSort(key, dir) {
+    state.sort = key;
+    if (dir) { state.dir = dir; }
+    else { state.dir = NUMERIC_KEYS[key] ? (key === "rank" ? "asc" : "desc") : "asc"; }
+    el.sort.value = key;
+    render();
+  }
+
+  function openModal(rank, opener) {
+    var s = null;
+    for (var i = 0; i < SPONSORS.length; i++) { if (SPONSORS[i].rank === rank) { s = SPONSORS[i]; break; } }
+    if (!s) return;
+    lastOpener = opener || document.activeElement;
+    var maxState = s.states.length ? s.states[0].approvals : 1;
+    var stateBars = s.states.slice(0, 5).map(function (st) {
+      var w = Math.max(1, Math.round(st.approvals * 100 / maxState));
+      return '<div class="bar-row"><span class="b-label">' + esc(st.code) + '</span><span class="bar-track"><span class="bar-fill" style="width:' + w + '%"></span></span><span class="b-val">' + fmt(st.approvals) + ' (' + (st.approvals * 100 / s.total_approvals).toFixed(1) + '%)</span></div>';
+    }).join("");
+    var indMix = s.industry_mix.slice(0, 3).map(function (m) {
+      var w = Math.max(1, Math.round(m.approvals * 100 / s.total_approvals));
+      return '<div class="bar-row"><span class="b-label">' + esc(m.sector) + '</span><span class="bar-track"><span class="bar-fill" style="width:' + w + '%"></span></span><span class="b-val">' + fmt(m.approvals) + '</span></div>';
+    }).join("");
+    var cities = s.top_cities.map(function (c) { return esc(c.place) + " (" + fmt(c.approvals) + ")"; }).join(" · ");
+    el.modalBody.innerHTML =
+      '<span class="modal-rank">Rank #' + s.rank + ' of 50 · FY2023</span>' +
+      '<h2 id="modalTitle">' + esc(s.employer) + '</h2>' +
+      '<div class="modal-chips">' +
+        '<span class="chip">' + esc(s.industry) + ' <strong>NAICS ' + esc(s.industry_code) + '</strong></span>' +
+        '<span class="chip">Primary state <strong>' + esc(s.primary_state) + '</strong></span>' +
+        '<span class="chip">' + esc(bucketLabel(bucketOf(s.total_approvals))) + '</span>' +
+      '</div>' +
+      '<div class="stat-grid">' +
+        '<div class="stat"><div class="s-label">Total approvals</div><div class="s-value">' + fmt(s.total_approvals) + '</div></div>' +
+        '<div class="stat"><div class="s-label">Approval rate</div><div class="s-value">' + s.approval_rate.toFixed(1) + '%</div></div>' +
+        '<div class="stat"><div class="s-label">Total decisions</div><div class="s-value">' + fmt(s.total_decisions) + '</div></div>' +
+        '<div class="stat"><div class="s-label">Initial approvals</div><div class="s-value">' + fmt(s.initial_approvals) + '</div></div>' +
+        '<div class="stat"><div class="s-label">Continuing approvals</div><div class="s-value">' + fmt(s.continuing_approvals) + '</div></div>' +
+        '<div class="stat"><div class="s-label">Total denials</div><div class="s-value">' + fmt(s.total_denials) + '</div></div>' +
+      '</div>' +
+      '<h3>Approvals by filing state (top ' + Math.min(5, s.states.length) + ')</h3>' + stateBars +
+      '<h3>Industry mix in the export</h3>' + indMix +
+      '<h3>Filing footprint</h3>' +
+      '<ul class="modal-facts">' +
+        '<li>Export rows for this employer: <strong>' + fmt(s.filing_rows) + '</strong> (split by NAICS, Tax ID, state, city, ZIP)</li>' +
+        (cities ? '<li>Top filing cities: ' + cities + '</li>' : '') +
+        '<li>Initial (new employment) vs continuing split: <strong>' + s.initial_approvals + '</strong> initial (' + (s.initial_approvals * 100 / s.total_approvals).toFixed(1) + '%) · <strong>' + s.continuing_approvals + '</strong> continuing (' + (s.continuing_approvals * 100 / s.total_approvals).toFixed(1) + '%)</li>' +
+        '<li>Initial denials: ' + fmt(s.initial_denials) + ' · Continuing denials: ' + fmt(s.continuing_denials) + '</li>' +
+      '</ul>' +
+      '<div class="modal-source">Source: <strong>' + SOURCE_LABEL + '</strong>. Figures are the sum of the official Initial Approval, Continuing Approval, Initial Denial and Continuing Denial columns across every export row carrying this employer name. USCIS describes these counts as workers approved or denied on Form I-129 first decisions; they are not visas issued. <strong>Not immigration or legal advice.</strong></div>' +
+      '<div class="modal-foot"><button class="btn" type="button" id="modalDone">Close</button></div>';
+    el.backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    var done = document.getElementById("modalDone");
+    if (done) done.addEventListener("click", closeModal);
+    el.modalClose.focus();
+  }
+
+  function closeModal() {
+    if (el.backdrop.hidden) return;
+    el.backdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
+    lastOpener = null;
+  }
+
+  function csvCell(v) {
+    var s = String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function exportCsv() {
+    var rows = currentRows();
+    if (!rows.length) return;
+    var header = ["rank", "employer", "industry", "industry_code", "primary_state", "initial_approvals", "initial_denials", "continuing_approvals", "continuing_denials", "total_approvals", "total_denials", "total_decisions", "approval_rate_pct", "data_year", "source"];
+    var lines = [header.join(",")];
+    rows.forEach(function (s) {
+      lines.push([
+        s.rank, csvCell(s.employer), csvCell(s.industry), s.industry_code, s.primary_state,
+        s.initial_approvals, s.initial_denials, s.continuing_approvals, s.continuing_denials,
+        s.total_approvals, s.total_denials, s.total_decisions, s.approval_rate.toFixed(1),
+        "FY2023", "USCIS H-1B Employer Data Hub"
+      ].join(","));
+    });
+    var text = lines.join("\r\n") + "\r\n";
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "sponsorindex_h1b_top50_fy2023.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    el.exportStatus.textContent = "CSV downloaded: " + rows.length + " row" + (rows.length === 1 ? "" : "s") + " (FY2023 USCIS data).";
+  }
+
+  el.q.addEventListener("input", function () { state.q = el.q.value; render(); });
+  el.industry.addEventListener("change", function () { state.industry = el.industry.value; render(); });
+  el.state.addEventListener("change", function () { state.state = el.state.value; render(); });
+  el.size.addEventListener("change", function () { state.size = el.size.value; render(); });
+  el.sort.addEventListener("change", function () {
+    var key = el.sort.value;
+    state.sort = key;
+    state.dir = NUMERIC_KEYS[key] ? (key === "rank" ? "asc" : "desc") : "asc";
+    render();
+  });
+  document.querySelectorAll("th .sort-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-key");
+      if (state.sort === key) setSort(key, state.dir === "asc" ? "desc" : "asc");
+      else setSort(key);
+    });
+  });
+  function resetFilters() {
+    state.q = ""; state.industry = ""; state.state = ""; state.size = "";
+    el.q.value = ""; el.industry.value = ""; el.state.value = ""; el.size.value = "";
+    render();
+    el.q.focus();
+  }
+  el.resetBtn.addEventListener("click", resetFilters);
+  el.emptyResetBtn.addEventListener("click", resetFilters);
+  el.exportBtn.addEventListener("click", exportCsv);
+
+  el.rows.addEventListener("click", function (ev) {
+    var tr = ev.target.closest ? ev.target.closest("tr[data-rank]") : null;
+    if (!tr) return;
+    var rank = parseInt(tr.getAttribute("data-rank"), 10);
+    var opener = ev.target.closest ? ev.target.closest("button") : null;
+    openModal(rank, opener || tr);
+  });
+  el.modalClose.addEventListener("click", closeModal);
+  el.backdrop.addEventListener("click", function (ev) { if (ev.target === el.backdrop) closeModal(); });
+  document.addEventListener("keydown", function (ev) {
+    if (el.backdrop.hidden) return;
+    if (ev.key === "Escape") { ev.preventDefault(); closeModal(); return; }
+    if (ev.key === "Tab") {
+      var focusables = el.modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  populateSelects();
+  render();
+})();
+</script>
+</body>
+</html>

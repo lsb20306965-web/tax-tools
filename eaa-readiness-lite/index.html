@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAA Readiness Lite — Free 25-Point WCAG 2.2 AA Checklist &amp; Accessibility Statement Generator</title>
+<meta name="description" content="Free offline tool for the European Accessibility Act: a 25-point WCAG 2.2 AA and EN 301 549 readiness check with a live weighted score and priority risks, plus an accessibility statement generator in HTML, Markdown and plain text. No sign-up, nothing leaves your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/eaa-readiness-lite/">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/eaa-readiness-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Accessibility Tools">
+<meta property="og:title" content="EAA Readiness Lite — Free 25-Point WCAG 2.2 AA Checklist &amp; Accessibility Statement Generator">
+<meta property="og:description" content="Free offline tool for the European Accessibility Act: a 25-point WCAG 2.2 AA and EN 301 549 readiness check with a live weighted score and priority risks, plus an accessibility statement generator in HTML, Markdown and plain text. No sign-up, nothing leaves your browser.">
+<meta property="og:locale" content="en_EU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EAA Readiness Lite — Free 25-Point WCAG 2.2 AA Checklist &amp; Accessibility Statement Generator">
+<meta name="twitter:description" content="Free offline tool for the European Accessibility Act: a 25-point WCAG 2.2 AA and EN 301 549 readiness check with a live weighted score and priority risks, plus an accessibility statement generator in HTML, Markdown and plain text. No sign-up, nothing leaves your browser.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5BPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+
+/* ---- EAA Readiness Lite additions (built on the tax-tools shared CSS) ---- */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.disclaimer-top{display:block;margin-top:16px;padding:11px 13px;background:var(--gold-soft);border:1px solid #E3CF96;border-radius:11px;font-size:12.5px;line-height:1.5;color:#5E450C;max-width:760px}
+.disclaimer-top strong{font-weight:700}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea.ta{width:100%;min-height:76px;resize:vertical;border:1px solid var(--rule);border-radius:9px;background:#fff;padding:9px 10px;font:500 13.5px/1.45 var(--sans);color:var(--ink)}
+textarea.ta:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.input-wrap input::placeholder,textarea.ta::placeholder{color:#6B7A84;opacity:1}
+.btn{border:0;border-radius:999px;padding:11px 16px;font:700 13px/1.2 var(--sans);background:var(--ink);color:#F8F4EC;cursor:pointer;letter-spacing:.01em}
+.btn:hover{background:#1F3240}
+.btn-outside{background:var(--outside)}
+.btn-outside:hover{background:#0A4A45}
+.btn-ghost{background:transparent;border:1px solid var(--rule);color:var(--ink-2)}
+.btn-ghost:hover{background:var(--paper-3);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-sm{padding:8px 12px;font-size:12px}
+
+/* toolbar / filter chips */
+.chk-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chk-toolbar .chips{margin:0}
+.legend{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* checklist groups */
+.chk-group{margin-top:16px}
+.chk-group:first-of-type{margin-top:0}
+.chk-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.chk-group-title{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0}
+.chk-group-title.t-p{color:var(--inside)}
+.chk-group-title.t-o{color:var(--outside)}
+.chk-group-title.t-u{color:#7A5A10}
+.chk-group-title.t-r{color:var(--ink)}
+.chk-group-title.t-e{color:var(--ink-2)}
+.chk-group-note{font-size:11.5px;color:var(--muted)}
+.chk-group-count{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chk-item{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:10px;padding:12px 13px;margin-bottom:8px;min-width:0}
+.chk-item.is-pass{border-left-color:var(--outside)}
+.chk-item.is-partial{border-left-color:var(--gold)}
+.chk-item.is-fail{border-left-color:var(--inside)}
+.chk-item.is-na{border-left-color:#9AA6AD;background:var(--paper-2)}
+.chk-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.chk-id{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.chk-ref{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--ink-2);background:var(--paper-3);border:1px solid var(--rule-2);border-radius:5px;padding:2px 6px;line-height:1.35;white-space:normal}
+.wt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 7px;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+.wt-critical{background:var(--inside-soft);border-color:#E6C3B6;color:var(--inside);font-weight:700}
+.wt-high{background:var(--gold-soft);border-color:#E3CF96;color:#7A5A10}
+.wt-medium{background:var(--paper-3);color:var(--ink-2)}
+.chk-title{font-size:14px;font-weight:700;line-height:1.35;color:var(--ink);margin:0 0 3px}
+.chk-q{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin:0}
+.chk-how{font-size:11.5px;line-height:1.45;color:var(--muted);margin:4px 0 0}
+.chk-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;background:var(--paper-2);padding:2px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 10px;font:600 11.5px/1 var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button:hover{background:var(--paper-3);color:var(--ink)}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg button[aria-pressed="true"][data-val="pass"]{background:var(--outside)}
+.seg button[aria-pressed="true"][data-val="partial"]{background:#8A6512}
+.seg button[aria-pressed="true"][data-val="fail"]{background:var(--inside)}
+.seg button[aria-pressed="true"][data-val="na"]{background:#4F5E68}
+.chk-state{font-size:11.5px;color:var(--muted);min-width:0}
+.chk-state strong{color:var(--ink-2)}
+
+/* result column */
+.sticky{position:sticky;top:72px}
+.result-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result-big.score-null{color:var(--muted)}
+.meter{height:10px;border-radius:999px;background:var(--paper-3);border:1px solid var(--rule);overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;width:0;background:var(--outside);border-radius:999px;transition:width .2s}
+.meter.t-atrisk i{background:var(--gold)}
+.meter.t-high i{background:var(--inside)}
+.score-count{font-size:12px;color:var(--muted);margin-top:6px}
+.pbars{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);display:grid;gap:8px}
+.pbar{display:grid;grid-template-columns:104px minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+.pbar-track{height:7px;border-radius:4px;background:var(--paper-3);border:1px solid var(--rule-2);overflow:hidden}
+.pbar-track i{display:block;height:100%;width:0;background:var(--outside);border-radius:4px}
+.pbar b{font-family:var(--mono);font-size:11px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.risk-block{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.risk-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.risk-head h3{font-size:15px}
+.risk-counts{font-size:11px;color:var(--muted);line-height:1.4}
+.risk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.risk-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:9px;padding:8px 9px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.risk-flag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;font-weight:700;border-radius:5px;padding:3px 5px;margin-top:1px;white-space:nowrap}
+.risk-flag.f-fail{background:var(--inside-soft);color:var(--inside);border:1px solid #E6C3B6}
+.risk-flag.f-partial{background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96}
+.risk-item-title{display:block;font-weight:700;color:var(--ink);font-size:12.5px}
+.risk-item-meta{display:block;font-size:11px;color:var(--muted)}
+.risk-empty{font-size:12.5px;color:var(--ink-2);line-height:1.5;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:9px;padding:10px 11px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* statement generator */
+.gen-grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:18px;align-items:start;margin-top:18px}
+.field textarea.ta{margin-top:0}
+.field-label .req{font-weight:400;color:var(--muted);font-size:11px}
+.status-hint{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:5px}
+.linkbtn{border:0;background:transparent;padding:0;font:600 11.5px/1.3 var(--sans);color:var(--outside);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:10px;flex-wrap:wrap}
+.tab{border:1px solid transparent;border-bottom:0;background:transparent;border-radius:8px 8px 0 0;padding:8px 12px;font:700 12px/1 var(--sans);color:var(--ink-2);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{background:#fff;border-color:var(--rule);color:var(--ink)}
+.tab:hover{color:var(--ink)}
+.stmt-pre{margin:0;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:13px;font:500 12px/1.55 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;min-height:260px}
+.stmt-pre:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gen-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.copy-state{font-size:12px;color:var(--outside);font-weight:600;min-height:16px}
+.copy-state.is-warn{color:var(--inside)}
+.out-note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:9px}
+
+/* info cards / legal explainer */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.info-card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;min-width:0}
+.info-card h3{font-size:17px;margin:6px 0 6px}
+.info-card p{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.info-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.info-card a{overflow-wrap:anywhere}
+.def-list{margin:0;padding:0;display:grid;gap:8px}
+.def-list div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5}
+.def-list dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.def-list dd{margin:0;color:var(--ink-2)}
+
+@media (max-width:900px){
+  .grid-calc,.gen-grid{grid-template-columns:1fr}
+  .sticky{position:static}
+  .info-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .row-2{grid-template-columns:1fr}
+  .pbar{grid-template-columns:92px minmax(0,1fr) 40px}
+  .def-list div{grid-template-columns:1fr;gap:1px}
+  .seg button{padding:8px 11px}
+  .chk-item{padding:11px}
+  .result-big{font-size:48px}
+}
+
+@media (max-width:640px){
+  .brand{white-space:normal;line-height:1.45}
+}
+
+/* contrast polish: darken inside-text on inside-soft to > 4.5:1 */
+.wt-critical{color:#8B381F}
+.risk-flag.f-fail{color:#8B381F}
+.badge-dom{color:#8B381F}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EAA Readiness Lite — WCAG 2.2 AA Checklist & Accessibility Statement Generator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (single offline HTML file)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": ["25-point EAA, EN 301 549 and WCAG 2.2 AA readiness checklist", "Weighted compliance score and priority risk list", "Accessibility statement generator in HTML, Markdown and plain text", "Works offline, no accounts, no tracking"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#checklist">Skip to the 25-point checklist</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../" title="All free tools from LSB Creations">LSB CREATIONS <span class="dot">·</span> FREE ACCESSIBILITY READINESS CHECKER</a>
+    <div class="masthead-meta">
+      <span class="pill">EAA · EN 301 549 · WCAG 2.2 AA</span>
+      <span class="pill pill-strong">Free · no sign-up · offline</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE READINESS TOOL · EUROPEAN ACCESSIBILITY ACT · 25-POINT CHECK + STATEMENT DRAFT</div>
+      <h1 id="pageTitle">Is your website ready for the <em>European Accessibility Act</em>?</h1>
+      <p class="lede">Work through 25 practical checks across WCAG 2.2 Level AA and EN 301 549 — the four principles plus the EAA's disclosure duties. Each check is Pass, Partial, Fail or N/A, giving you a live readiness score, a ranked list of the gaps that matter most, and an accessibility statement draft in HTML, Markdown or plain text. Everything runs in this file; nothing is sent anywhere.</p>
+      <p class="disclaimer-top"><strong>Not legal advice</strong> — informational readiness self-check only; consult qualified legal/accessibility counsel for compliance certification.</p>
+    </section>
+
+    <section id="checklist" aria-labelledby="chkTitle">
+      <div class="section-kicker">01 · EAA / EN 301 549 / WCAG 2.2 AA SELF-CHECK · 25 ITEMS</div>
+      <h2 id="chkTitle">Answer 25 checks. See your readiness score.</h2>
+      <div class="grid-calc">
+        <form class="card" id="chkForm" novalidate autocomplete="off" onsubmit="return false">
+          <div class="card-label">WCAG 2.2 AA · EN 301 549 · EAA DISCLOSURE · 4 PRINCIPLES</div>
+          <div class="chk-toolbar">
+            <div class="chips" role="group" aria-label="Filter checklist by principle">
+              <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All 25</button>
+              <button type="button" class="chip" data-filter="P" aria-pressed="false">Perceivable 7</button>
+              <button type="button" class="chip" data-filter="O" aria-pressed="false">Operable 6</button>
+              <button type="button" class="chip" data-filter="U" aria-pressed="false">Understandable 6</button>
+              <button type="button" class="chip" data-filter="R" aria-pressed="false">Robust 3</button>
+              <button type="button" class="chip" data-filter="E" aria-pressed="false">EAA disclosure 3</button>
+            </div>
+          </div>
+          <p class="legend">Weights: Critical = 3, High = 2, Medium = 1. Pass earns full weight, Partial half, Fail none, and N/A is left out of the score. References point to the WCAG 2.2 success criterion and the EN 301 549 clause it maps to. Not checked yet is not counted either way.</p>
+          <div id="chkList"></div>
+          <div class="form-foot">
+            <div class="presets" role="group" aria-label="Example answers">
+              <button type="button" class="ghost" id="presetShop">Example: growing shop</button>
+              <button type="button" class="ghost" id="presetStart">Example: just starting</button>
+            </div>
+            <button type="button" class="ghost" id="resetChk">Reset checklist</button>
+          </div>
+        </form>
+
+        <div class="card result sticky" aria-live="polite">
+          <div class="card-label">READINESS SCORE · WEIGHTED · LIVE</div>
+          <div class="result-top">
+            <div>
+              <div class="result-line">EAA / WCAG 2.2 AA READINESS</div>
+              <div class="result-big score-null" id="scoreBig">—</div>
+            </div>
+            <div class="badge badge-out" id="bandBadge">NOT STARTED</div>
+          </div>
+          <div class="meter" id="scoreMeter" role="progressbar" aria-label="Readiness score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="meterFill"></i></div>
+          <div class="score-count" id="scoreCount">0 of 25 checks answered</div>
+          <p class="result-sub" id="scoreSub">Answer a check on the left — Pass, Partial, Fail or N/A — and your weighted score appears here.</p>
+          <div class="pbars" id="pbars"></div>
+          <div class="risk-block">
+            <div class="risk-head">
+              <h3>Priority risks</h3>
+              <span class="risk-counts" id="riskCounts">No answers yet</span>
+            </div>
+            <ol class="risk-list" id="riskList"></ol>
+          </div>
+          <p class="hint">Self-assessment only. This score is not an audit, a certification or a legal opinion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="statement" aria-labelledby="stmtTitle">
+      <div class="section-kicker">02 · ACCESSIBILITY STATEMENT DRAFT · STRUCTURED AFTER EAA ARTICLE 13(2) / ANNEX V INFORMATION DUTIES</div>
+      <h2 id="stmtTitle">Turn your details into an accessibility statement.</h2>
+      <p class="section-note">Fill in the fields below. The draft updates as you type and follows the common EU statement structure — commitment, scope, conformance status, non-accessible content, feedback, complaints and review date. Copy it or download it as .html, .md or .txt, then have it reviewed before you publish.</p>
+      <div class="gen-grid">
+        <form class="card" id="genForm" novalidate autocomplete="off" onsubmit="return false">
+          <div class="card-label">STATEMENT DETAILS · EDIT EVERY FIELD · NOTHING LEAVES YOUR DEVICE</div>
+          <label class="field" for="stCompany"><span class="field-label">Company or service name <span class="req">required</span></span><span class="input-wrap"><input id="stCompany" type="text" value="Your Company Ltd" placeholder="e.g. Northwind Supply Co."></span></label>
+          <div class="row-2">
+            <label class="field" for="stUrl"><span class="field-label">Website URL <span class="req">required</span></span><span class="input-wrap"><input id="stUrl" type="text" inputmode="url" value="https://www.yourcompany.eu" placeholder="https://www.yourcompany.eu"></span></label>
+            <label class="field" for="stEmail"><span class="field-label">Contact email <span class="req">required</span></span><span class="input-wrap"><input id="stEmail" type="email" inputmode="email" value="accessibility@yourcompany.eu" placeholder="accessibility@yourcompany.eu"></span></label>
+          </div>
+          <label class="field" for="stDesc"><span class="field-label">Service description <span class="unit">optional</span></span><span class="input-wrap"><input id="stDesc" type="text" value="" placeholder="e.g. our online shop and customer account portal"></span></label>
+          <label class="field" for="stStatus"><span class="field-label">Conformance status <span class="req">required</span></span><span class="input-wrap select-wrap"><select id="stStatus">
+            <option value="partial" selected>Partially conformant — some gaps remain</option>
+            <option value="full">Fully conformant — no known gaps</option>
+            <option value="non">Not yet conformant — significant gaps</option>
+            <option value="unassessed">Not yet assessed</option>
+          </select></span></label>
+          <div class="status-hint"><span id="statusSuggest">Suggested from your checklist: —</span><button type="button" class="linkbtn" id="applySuggest">Apply suggestion</button></div>
+          <label class="field" for="stGaps"><span class="field-label">Non-conforming content — known gaps <span class="unit">one per line</span></span><textarea class="ta" id="stGaps" rows="3" placeholder="e.g. Product videos do not yet have audio description.&#10;The PDF invoice archive is not tagged for screen readers."></textarea></label>
+          <label class="field" for="stReason"><span class="field-label">Reason and alternative access <span class="unit">what you offer instead</span></span><textarea class="ta" id="stReason" rows="3" placeholder="e.g. These gaps are due to legacy templates being rebuilt this year. Call +49 30 123456 or email us to receive the invoice or product details in an accessible format within 3 business days."></textarea></label>
+          <div class="row-2">
+            <label class="field" for="stDate"><span class="field-label">Statement date <span class="req">required</span></span><span class="input-wrap"><input id="stDate" type="date"></span></label>
+            <label class="field" for="stResponse"><span class="field-label">Feedback response time <span class="unit">optional</span></span><span class="input-wrap"><input id="stResponse" type="text" value="5 business days" placeholder="5 business days"></span></label>
+          </div>
+          <div class="form-foot">
+            <span>Plain-text draft · review before publishing</span>
+            <button type="button" class="ghost" id="resetGen">Reset fields</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-label">GENERATED DRAFT · UPDATES AS YOU TYPE</div>
+          <div class="tabs" role="tablist" aria-label="Statement output format">
+            <button type="button" class="tab" role="tab" id="tab-html" aria-selected="true" aria-controls="stmtOut" data-tab="html">HTML</button>
+            <button type="button" class="tab" role="tab" id="tab-md" aria-selected="false" aria-controls="stmtOut" data-tab="md">Markdown</button>
+            <button type="button" class="tab" role="tab" id="tab-txt" aria-selected="false" aria-controls="stmtOut" data-tab="txt">Plain text</button>
+          </div>
+          <pre class="stmt-pre" id="stmtOut" tabindex="0" role="tabpanel" aria-labelledby="tab-html" aria-live="off"></pre>
+          <div class="gen-actions">
+            <button type="button" class="btn btn-outside" id="copyBtn">Copy current format</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dlHtml">Download .html</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dlMd">Download .md</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dlTxt">Download .txt</button>
+            <span class="copy-state" id="copyState" role="status" aria-live="polite"></span>
+          </div>
+          <p class="out-note">The draft is a starting point, not a legal certification. Check the wording against how your service actually works, keep the date current, and review it at least once a year or whenever the service changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="law" aria-labelledby="lawTitle">
+      <div class="section-kicker">03 · WHAT THE EAA ASKS — IN PLAIN TERMS</div>
+      <h2 id="lawTitle">The law has been in force since 28 June 2025.</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-tag">01 · WHO IS COVERED</span>
+          <h3>Online shops, ticketing and banking in the EU</h3>
+          <p>The European Accessibility Act (Directive (EU) 2019/882) applies to products and services placed on the EU market from 28 June 2025. Services such as online shops, ticketing platforms and banking are named in the rules. Service businesses with fewer than 10 employees and under €2 million in turnover are exempt, and every business may claim a disproportionate burden — with evidence, reviewed every 5 years.</p>
+          <p><a href="https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm" rel="noopener">Your Europe: accessibility requirements for services and products →</a></p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">02 · WHAT STANDARD</span>
+          <h3>EN 301 549, measured against WCAG 2.2 AA</h3>
+          <p>EN 301 549 is the harmonised European standard for accessible ICT. Its web content requirements track the Web Content Accessibility Guidelines; WCAG 2.2 Level AA is the current benchmark, including the newer criteria on focus not obscured, target size, redundant entry and accessible authentication. Meeting it takes both automated scans and hands-on keyboard and screen-reader testing.</p>
+          <p><a href="https://www.w3.org/TR/WCAG22/" rel="noopener">WCAG 2.2 (W3C) →</a> · <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng" rel="noopener">Directive (EU) 2019/882 (EUR-Lex) →</a></p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">03 · WHAT YOU MUST DOCUMENT</span>
+          <h3>A statement, a feedback channel, and evidence</h3>
+          <p>Service providers must publish the information in Article 13(2) and Annex V explaining how the service meets the accessibility requirements, in an accessible format. If you rely on a disproportionate burden or fundamental alteration, Article 14 requires a documented assessment kept for five years and renewed at least every five years. Member States must follow up complaints (Article 23).</p>
+          <p><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882" rel="noopener">Read Directive (EU) 2019/882 →</a></p>
+        </div>
+      </div>
+      <div class="assume-card card">
+        <div class="card-label">WHY IT MATTERS NOW · VERIFIED FIGURES</div>
+        <div class="mini-grid">
+          <div class="mini mini-inside"><span class="mini-label">Detected WCAG 2 failures</span><span class="mini-value">95.9%</span><span class="mini-sub">of the top 1 million home pages, WebAIM Million 2026 (up from 94.8%)</span></div>
+          <div class="mini mini-gold"><span class="mini-label">US digital accessibility lawsuits · 2025</span><span class="mini-value">5,114</span><span class="mini-sub">UsableNet 2025 year-end report; e-commerce was nearly 70% of cases</span></div>
+          <div class="mini mini-neutral"><span class="mini-label">EAA application date</span><span class="mini-value">28 Jun 2025</span><span class="mini-sub">applies to products and services placed on the EU market from this date</span></div>
+          <div class="mini mini-outside"><span class="mini-label">Disproportionate burden evidence</span><span class="mini-value">5 years</span><span class="mini-sub">documented assessment kept for 5 years and renewed at least every 5 years (Art. 14)</span></div>
+        </div>
+        <p class="disclaimer">Sources: <a href="https://webaim.org/projects/million/" rel="noopener">webaim.org/projects/million</a> · <a href="https://info.usablenet.com/2025-year-end-report-on-web-accessibility-lawsuits" rel="noopener">UsableNet 2025 year-end report</a>. An automated scan alone does not establish conformance — it is a starting point for manual testing.</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="kit" aria-labelledby="kitTitle">
+      <div class="section-kicker">04 · WHEN YOU NEED THE DOCUMENTS, NOT JUST THE SCORE</div>
+      <h2 id="kitTitle">EAA Accessibility Statement &amp; WCAG 2.2 Readiness Kit</h2>
+      <p class="section-note">This free checker covers 25 items and one statement draft. The Core Kit adds the full working set: a 130-item checklist, statement templates in three languages, the disproportionate-burden assessment, a remediation tracker, a VPAT/ACR guide and a QA test script.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT'S IN THE $39 CORE KIT</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">01</span>Accessibility statement templates — English, German and French, with store, SaaS and agency versions</li>
+            <li><span class="lock-tag">02</span>WCAG 2.2 AA self-assessment checklist — 130 items in CSV and printable form</li>
+            <li><span class="lock-tag">03</span>EN 301 549 mapping table — each criterion mapped to its EN clause</li>
+            <li><span class="lock-tag">04</span>Disproportionate burden and fundamental alteration assessment template</li>
+            <li><span class="lock-tag">05</span>Remediation tracker plus VPAT/ACR guide, QA test script and response templates</li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Core checklist</span><span class="t-bar" style="--w:90%"></span></li>
+            <li><span>Statement templates</span><span class="t-bar" style="--w:74%"></span></li>
+            <li><span>Assessment + tracker</span><span class="t-bar" style="--w:64%"></span></li>
+          </ul>
+        </div>
+        <div class="card buy">
+          <div class="pending-row"><span class="pending-tag">COMING SOON</span><span>Release is pending approval — the store link opens the shop home page for now.</span></div>
+          <div class="price-row">
+            <span class="price">$39</span>
+            <span class="price-meta">Core Kit · one-time<br>Agency 5-seat $79 · Annual update $19/yr</span>
+          </div>
+          <ul class="buy-list">
+            <li>One-time payment, instant download, no subscription for the Core Kit</li>
+            <li>Works alongside any accessibility widget or manual audit — it does not replace them</li>
+            <li>Disproportionate-burden assessment with a 5-year evidence log</li>
+            <li>Not legal advice — templates and guidance for self-assessment</li>
+          </ul>
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=eaa-lite&amp;utm_medium=cta&amp;utm_campaign=eaa-readiness-lite">Coming soon — visit the shop <span class="arrow">→</span></a>
+          <p class="cta-note">The link currently points to the store home page. When the Core Kit is approved and listed, this button is pointed at the product page.</p>
+          <a class="cta-quiet" data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=eaa-lite&amp;utm_medium=cta&amp;utm_campaign=eaa-readiness-lite">See all LSB Creations tools →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="card assume-card">
+      <div class="card-label">HOW THIS TOOL WORKS · ASSUMPTIONS AND LIMITS</div>
+      <ul class="assume-list">
+        <li>The score is a weighted self-assessment (Critical 3, High 2, Medium 1; Pass = full, Partial = half, Fail = none, N/A excluded). It is not a conformance claim.</li>
+        <li>WCAG references follow WCAG 2.2 (December 2023, with the December 2024 update notes); EN 301 549 clauses are given as the web-content mapping.</li>
+        <li>The EAA applies across the EU through national law — enforcement bodies, penalties and procedures differ by Member State.</li>
+        <li>No data leaves your browser: no accounts, no cookies, no analytics, no network requests, no fonts or scripts loaded from other sites.</li>
+      </ul>
+      <p class="disclaimer">Not legal advice — informational readiness self-check only; consult qualified legal/accessibility counsel for compliance certification.</p>
+      <p class="disclaimer">More free tools from LSB Creations: <a href="../sponsor-index-lite/">SponsorIndex Lite — searchable H-1B sponsor directory (USCIS FY2023)</a> · <a href="../">All free tools</a>.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>EAA Readiness Lite · free offline tool from LSB Creations · no accounts, no tracking, no network requests.</div>
+      <div>Not legal advice — informational readiness self-check only; consult qualified legal/accessibility counsel for compliance certification.</div>
+    </div>
+    <div class="foot-links">
+      <a href="../">All free tools</a>
+      <a href="../sponsor-index-lite/">SponsorIndex Lite</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=eaa-lite&amp;utm_medium=cta&amp;utm_campaign=eaa-readiness-lite">Shop (coming soon)</a>
+      <a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en" rel="noopener">EAA overview (EC)</a>
+      <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">WCAG 2.2</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var ITEMS = [
+    { id: 'P01', p: 'P', w: 'critical', ref: 'WCAG 1.1.1 (A) · EN 301 549 9.1.1.1', title: 'Text alternatives for images',
+      q: 'Do all meaningful images — product photos, logos, icons, banners — have text alternatives, and are decorative images hidden from screen readers?',
+      how: 'Check every <img> for alt text that conveys its purpose; use alt="" for purely decorative images; icon-only buttons need an accessible name.' },
+    { id: 'P02', p: 'P', w: 'high', ref: 'WCAG 1.2.2 (A) + 1.2.5 (AA) · EN 301 549 9.1.2.2 / 9.1.2.5', title: 'Captions and audio description for video',
+      q: 'Do prerecorded videos have captions, and is audio description provided where visual information is not also available in the audio?',
+      how: 'Review every video on product, help and marketing pages. Auto-generated captions still need a human edit pass.' },
+    { id: 'P03', p: 'P', w: 'critical', ref: 'WCAG 1.3.1 (A) · EN 301 549 9.1.3.1', title: 'Structure is conveyed in code',
+      q: 'Are headings, lists, tables and form labels marked up with real HTML rather than only styled to look like them?',
+      how: 'Check heading order (one h1, no skipped levels), data tables with <th>, and every input paired with a <label>.' },
+    { id: 'P04', p: 'P', w: 'medium', ref: 'WCAG 1.3.5 (AA) · EN 301 549 9.1.3.5', title: 'Input purpose is identifiable',
+      q: 'Do checkout and account fields for name, email, address, phone and card data carry the correct autocomplete attributes?',
+      how: 'Look for autocomplete values such as name, email, street-address, postal-code, tel and cc-number so autofill and assistive tools work.' },
+    { id: 'P05', p: 'P', w: 'critical', ref: 'WCAG 1.4.3 (AA) · EN 301 549 9.1.4.3', title: 'Text contrast (minimum)',
+      q: 'Does body and interface text reach a 4.5:1 contrast ratio against its background (3:1 for large text)?',
+      how: 'Test grey-on-white body copy, button labels, sale badges, error text and placeholder text with a contrast checker.' },
+    { id: 'P06', p: 'P', w: 'high', ref: 'WCAG 1.4.4 + 1.4.10 (AA) · EN 301 549 9.1.4.4 / 9.1.4.10', title: 'Zoom and reflow',
+      q: 'Does the page still work at 200% text size and at a 320 CSS pixel viewport width, without lost content or sideways scrolling?',
+      how: 'Zoom the browser to 200%; then narrow the window to 320px (about 1280px at 400% zoom) and check menus, checkout tables and forms.' },
+    { id: 'P07', p: 'P', w: 'high', ref: 'WCAG 1.4.11 (AA) · EN 301 549 9.1.4.11', title: 'Non-text contrast',
+      q: 'Do form field borders, focus outlines, icons and other meaningful interface parts reach at least 3:1 contrast?',
+      how: 'Check pale grey input borders, checkbox outlines, icon-only controls and the colours used in charts.' },
+
+    { id: 'O01', p: 'O', w: 'critical', ref: 'WCAG 2.1.1 (A) · EN 301 549 9.2.1.1', title: 'Everything works from the keyboard',
+      q: 'Can every function — navigation, menus, modals, the video player and checkout — be completed using only a keyboard?',
+      how: 'Tab through the whole purchase flow. Watch for menus that need a mouse hover or controls that cannot be reached.' },
+    { id: 'O02', p: 'O', w: 'high', ref: 'WCAG 2.1.2 (A) · EN 301 549 9.2.1.2', title: 'No keyboard trap',
+      q: 'Can keyboard focus always leave a modal, chat widget, menu or embedded video?',
+      how: 'Open each overlay and confirm Tab, Shift+Tab and Escape return focus to the page.' },
+    { id: 'O03', p: 'O', w: 'medium', ref: 'WCAG 2.2.2 (A) · EN 301 549 9.2.2.2', title: 'Moving content can be paused',
+      q: 'Can users pause, stop or hide auto-playing carousels, sliders, videos and animations that run for more than five seconds?',
+      how: 'Check the homepage hero slider, announcement bars and autoplay video.' },
+    { id: 'O04', p: 'O', w: 'medium', ref: 'WCAG 2.4.3 + 2.4.4 (A) · EN 301 549 9.2.4.3 / 9.2.4.4', title: 'Focus order and link purpose',
+      q: 'Does focus move in a sensible order, and does each link’s text (with its context) say where it goes?',
+      how: 'Look for "Click here" and "Read more" links, and unexpected focus jumps after a menu closes.' },
+    { id: 'O05', p: 'O', w: 'high', ref: 'WCAG 2.4.7 + 2.4.11 (AA) · EN 301 549 9.2.4.7 / 9.2.4.11', title: 'Focus is visible and not hidden',
+      q: 'Is the keyboard focus indicator clearly visible on every control, and never covered by sticky headers, cookie bars or chat bubbles?',
+      how: 'Tab through the page and check that sticky headers do not hide the focused element — a WCAG 2.2 addition.' },
+    { id: 'O06', p: 'O', w: 'high', ref: 'WCAG 2.5.8 (AA) · EN 301 549 9.2.5.8', title: 'Target size (minimum)',
+      q: 'Are clickable targets at least 24 × 24 CSS pixels, or spaced so that a 24px circle does not hit a neighbour?',
+      how: 'Check close buttons, quantity steppers, footer links and carousel dots — new in WCAG 2.2.' },
+
+    { id: 'U01', p: 'U', w: 'medium', ref: 'WCAG 3.1.1 (A) · EN 301 549 9.3.1.1', title: 'Page language is declared',
+      q: 'Does every page declare its language in the HTML, and do passages in another language declare theirs?',
+      how: 'Check the <html lang="en"> attribute and the behaviour of your language switcher.' },
+    { id: 'U02', p: 'U', w: 'medium', ref: 'WCAG 3.2.1 + 3.2.2 (A) · EN 301 549 9.3.2.1 / 9.3.2.2', title: 'No unexpected changes on focus or input',
+      q: 'Does tabbing into a field or changing a select option ever unexpectedly navigate, submit or open a window?',
+      how: 'Check auto-submitting filters, redirects on change and pop-ups on focus.' },
+    { id: 'U03', p: 'U', w: 'high', ref: 'WCAG 3.3.1 (A) · EN 301 549 9.3.3.1', title: 'Errors are identified in text',
+      q: 'When a form fails, is the error described in text, linked to the field, and is a correction suggested?',
+      how: 'Submit checkout and contact forms empty and with invalid data. A red border alone is not enough.' },
+    { id: 'U04', p: 'U', w: 'critical', ref: 'WCAG 3.3.2 (A) · EN 301 549 9.3.3.2', title: 'Labels and instructions',
+      q: 'Does every field have a visible label, and are required formats and mandatory fields explained before the user submits?',
+      how: 'Check placeholder-only inputs — a placeholder disappears when typing and is not a label.' },
+    { id: 'U05', p: 'U', w: 'medium', ref: 'WCAG 3.3.7 (A) · EN 301 549 9.3.3.7', title: 'Redundant entry',
+      q: 'Does checkout avoid asking for the same information twice (for example billing and shipping), or auto-fill it / let the user select it?',
+      how: 'Complete a purchase and note fields repeated between cart, address, payment and account steps — new in WCAG 2.2.' },
+    { id: 'U06', p: 'U', w: 'high', ref: 'WCAG 3.3.8 (AA) · EN 301 549 9.3.3.8', title: 'Accessible authentication',
+      q: 'Can users sign in without solving a cognitive test (puzzle, memory, transcription), or is an alternative such as password paste or an email code offered?',
+      how: 'Check login, guest checkout and "remember me" flows. Allow password managers and paste — new in WCAG 2.2.' },
+
+    { id: 'R01', p: 'R', w: 'critical', ref: 'WCAG 4.1.2 (A) · EN 301 549 9.4.1.2', title: 'Name, role and value on custom widgets',
+      q: 'Do custom menus, accordions, tabs, modals, quantity steppers and cart drawers expose their name, role and state to assistive technology?',
+      how: 'Inspect ARIA attributes such as aria-expanded, aria-current and aria-modal — or use native HTML elements instead.' },
+    { id: 'R02', p: 'R', w: 'high', ref: 'WCAG 4.1.3 (AA) · EN 301 549 9.4.1.3', title: 'Status messages are announced',
+      q: 'Are "Added to cart", "Saved", error summaries and result counts announced without moving focus?',
+      how: 'Check for role="status" or aria-live regions on cart, search and form updates.' },
+    { id: 'R03', p: 'R', w: 'medium', ref: 'WCAG 4.1.2 (A) · EN 301 549 9.4.1.2', title: 'Automated scan triage is clean',
+      q: 'Have you run an automated check (axe DevTools, WAVE or Lighthouse) on the key templates and fixed or triaged every critical issue?',
+      how: 'Automated tools catch only part of the problem; use them as a first pass, then test by keyboard and screen reader. WCAG 2.2 removed the separate 4.1.1 parsing criterion.' },
+
+    { id: 'E01', p: 'E', w: 'critical', ref: 'EAA Art. 13(2) + Annex V · Directive (EU) 2019/882', title: 'Accessibility statement is published and findable',
+      q: 'Is an accessibility statement published, linked from the footer of every page, and does it name the standard (EN 301 549 / WCAG 2.2 AA), the service covered, the compliance status and the date?',
+      how: 'Check that the footer link works on mobile and desktop and that the statement itself is accessible.' },
+    { id: 'E02', p: 'E', w: 'high', ref: 'EAA Art. 13(4) + Art. 23 · Directive (EU) 2019/882', title: 'Feedback and complaints channel is open',
+      q: 'Can users report an accessibility barrier by email or form, get a reply within a stated time, and escalate to the national authority?',
+      how: 'Publish a monitored contact address, a response timeframe and a line about the national enforcement body in the EU Member State.' },
+    { id: 'E03', p: 'E', w: 'high', ref: 'EAA Art. 14 · Directive (EU) 2019/882', title: 'Disproportionate burden is documented and reviewed',
+      q: 'If you rely on a disproportionate-burden or fundamental-alteration exception, is the assessment documented with evidence, kept for five years and renewed at least every five years?',
+      how: 'Record dates, costs and alternatives; notify the national authority where required. Service businesses with fewer than 10 staff and under €2M turnover are exempt from the Act.' }
+  ];
+
+  var WEIGHT = { critical: 3, high: 2, medium: 1 };
+  var WEIGHT_LABEL = { critical: 'Critical', high: 'High', medium: 'Medium' };
+  var STATUS = { pass: { label: 'Pass', score: 1 }, partial: { label: 'Partial', score: 0.5 }, fail: { label: 'Fail', score: 0 }, na: { label: 'N/A', score: null } };
+  var STATUS_ORDER = ['pass', 'partial', 'fail', 'na'];
+  var PRINCIPLES = [
+    { key: 'P', name: 'Perceivable', cls: 't-p', note: 'Information must be presentable in ways all users can perceive.' },
+    { key: 'O', name: 'Operable', cls: 't-o', note: 'Interface components must be operable by keyboard and assistive technology.' },
+    { key: 'U', name: 'Understandable', cls: 't-u', note: 'Content and operation must be understandable.' },
+    { key: 'R', name: 'Robust', cls: 't-r', note: 'Content must work reliably with browsers and assistive technologies.' },
+    { key: 'E', name: 'EAA disclosure duties', cls: 't-e', note: 'Statement, feedback channel and documented burden assessment under Directive (EU) 2019/882.' }
+  ];
+  var PRINCIPLE_NAME = {};
+  PRINCIPLES.forEach(function (p) { PRINCIPLE_NAME[p.key] = p.name; });
+
+  var answers = {};
+  var filter = 'all';
+  var activeTab = 'html';
+  var out = { html: '', md: '', txt: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function make(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ------------------------------------------------------------ checklist
+  function buildChecklist() {
+    var host = $('chkList');
+    PRINCIPLES.forEach(function (pr) {
+      var group = make('div', 'chk-group');
+      group.setAttribute('data-p', pr.key);
+      var head = make('div', 'chk-group-head');
+      head.appendChild(make('h3', 'chk-group-title ' + pr.cls, pr.name + ' · ' + (pr.key === 'E' ? 'EAA DISCLOSURE' : 'WCAG 2.2 AA')));
+      head.appendChild(make('span', 'chk-group-note', pr.note));
+      var items = ITEMS.filter(function (it) { return it.p === pr.key; });
+      var count = make('span', 'chk-group-count', '0 / ' + items.length + ' checked');
+      count.id = 'grpcount-' + pr.key;
+      head.appendChild(count);
+      group.appendChild(head);
+
+      items.forEach(function (it) {
+        var art = make('article', 'chk-item');
+        art.id = 'chk-' + it.id;
+        art.setAttribute('data-id', it.id);
+        art.setAttribute('data-p', it.p);
+
+        var top = make('div', 'chk-top');
+        top.appendChild(make('span', 'chk-id', it.id));
+        top.appendChild(make('span', 'chk-ref', it.ref));
+        top.appendChild(make('span', 'wt wt-' + it.w, WEIGHT_LABEL[it.w] + ' · ' + WEIGHT[it.w]));
+        art.appendChild(top);
+
+        art.appendChild(make('h4', 'chk-title', it.title));
+        art.appendChild(make('p', 'chk-q', it.q));
+        art.appendChild(make('p', 'chk-how', 'How to check: ' + it.how));
+
+        var foot = make('div', 'chk-foot');
+        var seg = make('div', 'seg');
+        seg.setAttribute('role', 'group');
+        seg.setAttribute('aria-label', it.id + ' result: ' + it.title);
+        STATUS_ORDER.forEach(function (v) {
+          var b = make('button', null, STATUS[v].label);
+          b.type = 'button';
+          b.setAttribute('data-act', 'set');
+          b.setAttribute('data-val', v);
+          b.setAttribute('aria-pressed', 'false');
+          seg.appendChild(b);
+        });
+        foot.appendChild(seg);
+        var st = make('span', 'chk-state', 'Not checked');
+        st.setAttribute('data-state', '1');
+        foot.appendChild(st);
+        art.appendChild(foot);
+        group.appendChild(art);
+      });
+      host.appendChild(group);
+    });
+    applyFilter();
+  }
+
+  function setAnswer(id, val) {
+    if (!STATUS[val]) return;
+    answers[id] = val;
+    paintItem(id);
+    updateResult();
+    updateStatement();
+  }
+
+  function paintItem(id) {
+    var art = $('chk-' + id);
+    if (!art) return;
+    var val = answers[id] || null;
+    art.classList.remove('is-pass', 'is-partial', 'is-fail', 'is-na');
+    if (val) art.classList.add('is-' + val);
+    Array.prototype.forEach.call(art.querySelectorAll('.seg button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+    var st = art.querySelector('[data-state]');
+    if (!val) { st.textContent = 'Not checked'; }
+    else if (val === 'na') { st.textContent = 'N/A · left out of score'; }
+    else { st.textContent = STATUS[val].label + ' · earns ' + (STATUS[val].score * WEIGHT[itemById(id).w]) + ' of ' + WEIGHT[itemById(id).w]; }
+  }
+
+  function itemById(id) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
+    return null;
+  }
+
+  function applyFilter() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chk-item'), function (art) {
+      art.hidden = !(filter === 'all' || art.getAttribute('data-p') === filter);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chk-group'), function (g) {
+      var any = false;
+      Array.prototype.forEach.call(g.querySelectorAll('.chk-item'), function (art) { if (!art.hidden) any = true; });
+      g.hidden = !any;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function (chip) {
+      var on = chip.getAttribute('data-filter') === filter;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function compute() {
+    var earned = 0, applicable = 0, answeredAll = 0, weightedTotal = 0;
+    var per = {};
+    PRINCIPLES.forEach(function (p) { per[p.key] = { earned: 0, applicable: 0, answered: 0, count: 0 }; });
+    var open = [];
+    ITEMS.forEach(function (it) {
+      var w = WEIGHT[it.w];
+      weightedTotal += w;
+      per[it.p].count++;
+      var s = answers[it.id];
+      if (!s) return;
+      answeredAll++;
+      per[it.p].answered++;
+      if (s === 'na') return;
+      var mult = STATUS[s].score;
+      earned += w * mult;
+      applicable += w;
+      per[it.p].earned += w * mult;
+      per[it.p].applicable += w;
+      if (s === 'fail' || s === 'partial') open.push({ it: it, s: s });
+    });
+    var score = applicable > 0 ? Math.round(earned / applicable * 100) : null;
+    var critFails = ITEMS.filter(function (it) { return it.w === 'critical' && answers[it.id] === 'fail'; }).length;
+    return { earned: earned, applicable: applicable, answeredAll: answeredAll, weightedTotal: weightedTotal,
+             per: per, open: open, score: score, critFails: critFails,
+             openCrit: open.filter(function (o) { return o.it.w === 'critical'; }).length,
+             openHigh: open.filter(function (o) { return o.it.w === 'high'; }).length,
+             openMed: open.filter(function (o) { return o.it.w === 'medium'; }).length };
+  }
+
+  function bandOf(c) {
+    if (c.answeredAll === 0) return { key: 'none', label: 'NOT STARTED', cls: 'badge-out' };
+    if (c.applicable === 0) return { key: 'na', label: 'NO APPLICABLE ITEMS', cls: 'badge-out' };
+    if (c.score >= 90 && c.critFails === 0) return { key: 'ready', label: 'READY POSTURE', cls: 'badge-rc' };
+    if (c.score >= 70 && c.critFails === 0) return { key: 'track', label: 'ON TRACK', cls: 'badge-rc' };
+    if (c.score >= 40) return { key: 'risk', label: 'AT RISK', cls: 'badge-oss' };
+    return { key: 'high', label: 'HIGH RISK', cls: 'badge-dom' };
+  }
+
+  function updateResult() {
+    var c = compute();
+    var band = bandOf(c);
+    var scoreBig = $('scoreBig');
+    scoreBig.textContent = c.score === null ? '—' : c.score + '%';
+    scoreBig.classList.toggle('score-null', c.score === null);
+    var badge = $('bandBadge');
+    badge.textContent = band.label;
+    badge.className = 'badge ' + band.cls;
+    var meter = $('scoreMeter');
+    meter.className = 'meter' + (band.key === 'risk' ? ' t-atrisk' : (band.key === 'high' ? ' t-high' : ''));
+    meter.setAttribute('aria-valuenow', c.score === null ? '0' : String(c.score));
+    $('meterFill').style.width = (c.score === null ? 0 : c.score) + '%';
+    $('scoreCount').textContent = c.answeredAll + ' of ' + ITEMS.length + ' checks answered' +
+      (c.answeredAll - Object.keys(answers).filter(function (k) { return answers[k] === 'na'; }).length > 0 ? ' · ' + (c.applicable) + ' weight points in scope' : '');
+
+    var sub = $('scoreSub');
+    if (c.answeredAll === 0) {
+      sub.textContent = 'Answer a check on the left — Pass, Partial, Fail or N/A — and your weighted score appears here.';
+    } else if (c.applicable === 0) {
+      sub.textContent = 'Every answered check is N/A, so there is nothing to score yet.';
+    } else if (c.open.length === 0) {
+      sub.textContent = 'No open gaps among your answered checks. Re-test after every release before you rely on this statement.';
+    } else {
+      sub.textContent = c.openCrit + ' critical, ' + c.openHigh + ' high and ' + c.openMed + ' medium gaps remain open. Start at the top of the priority list.';
+    }
+
+    // principle bars
+    var bars = $('pbars');
+    bars.textContent = '';
+    PRINCIPLES.forEach(function (p) {
+      var d = c.per[p.key];
+      var pct = d.applicable > 0 ? Math.round(d.earned / d.applicable * 100) : null;
+      var row = make('div', 'pbar');
+      row.appendChild(make('span', null, p.name));
+      var track = make('span', 'pbar-track');
+      var fill = make('i');
+      fill.style.width = (pct === null ? 0 : pct) + '%';
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(make('b', null, pct === null ? '—' : pct + '%'));
+      bars.appendChild(row);
+      var gc = $('grpcount-' + p.key);
+      if (gc) gc.textContent = d.answered + ' / ' + d.count + ' checked';
+    });
+
+    // risk list
+    var order = { critical: 0, high: 1, medium: 2 };
+    var ranked = c.open.slice().sort(function (a, b) {
+      if (order[a.it.w] !== order[b.it.w]) return order[a.it.w] - order[b.it.w];
+      if (a.s !== b.s) return a.s === 'fail' ? -1 : 1;
+      return ITEMS.indexOf(a.it) - ITEMS.indexOf(b.it);
+    });
+    var list = $('riskList');
+    list.textContent = '';
+    if (c.answeredAll === 0) {
+      list.appendChild(make('li', 'risk-empty', 'No answers yet. Mark each check to see which gaps deserve attention first.'));
+      $('riskCounts').textContent = 'No answers yet';
+    } else if (ranked.length === 0) {
+      list.appendChild(make('li', 'risk-empty', 'No open gaps in your answers — keep it that way: re-test after every release.'));
+      $('riskCounts').textContent = c.applicable === 0 ? 'Nothing in scope' : '0 open gaps';
+    } else {
+      ranked.slice(0, 5).forEach(function (o) {
+        var li = make('li');
+        li.appendChild(make('span', 'risk-flag ' + (o.s === 'fail' ? 'f-fail' : 'f-partial'), o.s === 'fail' ? 'FAIL' : 'PARTIAL'));
+        var box = make('span');
+        box.appendChild(make('span', 'risk-item-title', o.it.id + ' · ' + o.it.title));
+        box.appendChild(make('span', 'risk-item-meta', PRINCIPLE_NAME[o.it.p] + ' · ' + WEIGHT_LABEL[o.it.w] + ' weight (' + WEIGHT[o.it.w] + ') · ' + o.it.ref));
+        li.appendChild(box);
+        list.appendChild(li);
+      });
+      $('riskCounts').textContent = ranked.length + ' open' + (c.openCrit ? ' · ' + c.openCrit + ' critical' : '') + (ranked.length > 5 ? ' · showing top 5' : '');
+    }
+
+    // status suggestion
+    var sug = suggestStatus(c);
+    var sugLabel = sug ? STATUS_TEXT[sug].label : '—';
+    $('statusSuggest').textContent = 'Suggested from your checklist: ' + sugLabel + (c.score !== null ? ' (score ' + c.score + '%)' : '');
+    $('applySuggest').disabled = !sug;
+    $('applySuggest').setAttribute('data-suggest', sug || '');
+  }
+
+  function suggestStatus(c) {
+    if (c.applicable === 0) return null;
+    if (c.score >= 95 && c.open.length === 0) return 'full';
+    if (c.score >= 60) return 'partial';
+    return 'non';
+  }
+
+  var STATUS_TEXT = {
+    full: { label: 'Fully conformant', short: 'fully conformant' },
+    partial: { label: 'Partially conformant', short: 'partially conformant' },
+    non: { label: 'Not yet conformant', short: 'not yet conformant' },
+    unassessed: { label: 'Not yet assessed', short: 'not yet assessed' }
+  };
+
+  // ------------------------------------------------------------ statement
+  var DEFAULTS = {
+    stCompany: 'Your Company Ltd', stUrl: 'https://www.yourcompany.eu', stEmail: 'accessibility@yourcompany.eu',
+    stDesc: '', stStatus: 'partial', stGaps: '', stReason: '', stResponse: '5 business days'
+  };
+
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trim(iso));
+    if (!m) return trim(iso) || 'the date of publication';
+    var mm = parseInt(m[2], 10);
+    if (mm < 1 || mm > 12) return trim(iso);
+    return parseInt(m[3], 10) + ' ' + MONTHS[mm - 1] + ' ' + m[1];
+  }
+  function normUrl(u) {
+    u = trim(u);
+    if (!u) return '';
+    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function val(id) { var n = $(id); return n ? trim(n.value) : ''; }
+  function lines(s) {
+    return String(s || '').split(/\r?\n/).map(trim).filter(function (x) { return x.length > 0; });
+  }
+  function slugify(s) {
+    var x = String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+    return x || 'company';
+  }
+
+  function gather() {
+    var c = compute();
+    var company = val('stCompany') || 'Your Company';
+    var url = normUrl(val('stUrl'));
+    var email = val('stEmail') || '[contact email]';
+    var desc = val('stDesc');
+    var statusKey = val('stStatus') || 'partial';
+    var gaps = lines(val('stGaps'));
+    var reason = lines(val('stReason'));
+    var date = fmtDate(val('stDate'));
+    var response = val('stResponse') || '5 business days';
+    var scopeName = desc || (url ? 'the website at ' + url : 'its website and online services');
+    return { c: c, company: company, url: url, email: email, desc: desc, statusKey: statusKey, gaps: gaps,
+             reason: reason, date: date, response: response, scopeName: scopeName };
+  }
+
+  function statusSentence(d) {
+    if (d.statusKey === 'full') return d.company + ' self-assesses ' + d.scopeName + ' as fully conformant with WCAG 2.2 Level AA and EN 301 549.';
+    if (d.statusKey === 'non') return d.company + ' self-assesses ' + d.scopeName + ' as not yet conformant with WCAG 2.2 Level AA and EN 301 549. We are working to correct the gaps listed below.';
+    if (d.statusKey === 'unassessed') return d.company + ' has not yet carried out a formal accessibility assessment of ' + d.scopeName + '. The known gaps below are based on an internal self-check.';
+    return d.company + ' self-assesses ' + d.scopeName + ' as partially conformant with WCAG 2.2 Level AA and EN 301 549. Some parts of the content do not yet fully conform; they are listed below.';
+  }
+
+  function gapsFallback(d) {
+    if (d.gaps.length > 0) return null;
+    if (d.statusKey === 'full') return 'None known at the date of this statement.';
+    return 'We have not yet documented specific non-conforming items. We will update this statement as the assessment continues.';
+  }
+
+  function buildOutputs() {
+    var d = gather();
+    var commit = d.company + ' is committed to making its digital services accessible to everyone, including people with disabilities. We work to improve the user experience for all visitors and to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA and the European Standard EN 301 549.';
+    var standards = 'Standards referenced: WCAG 2.2 Level AA (W3C) and EN 301 549 (the harmonised European standard for ICT accessibility, cited by Directive (EU) 2019/882 — the European Accessibility Act).';
+    var status = 'Conformance status: ' + STATUS_TEXT[d.statusKey].label + '. ' + statusSentence(d);
+    var reasonDefault = 'Where a barrier cannot be removed immediately, we provide alternative access on request through the contact details below.';
+    var feedback = 'We welcome your feedback on the accessibility of ' + d.company + '. Please email ' + d.email + '. We aim to respond to accessibility feedback within ' + d.response + '.';
+    var enforce = 'If you are not satisfied with our response, you may contact the national authority responsible for monitoring the European Accessibility Act in the EU Member State where you live or where ' + d.company + ' is established (Article 23, Directive (EU) 2019/882).';
+    var assess = 'This statement was prepared on ' + d.date + ' from a self-assessment against WCAG 2.2 Level AA and EN 301 549.' +
+      (d.c.score !== null ? ' The current self-assessed readiness score is ' + d.c.score + '% on the 25-point EAA Readiness Lite checklist (' + d.c.answeredAll + ' of 25 checks answered).' : '') +
+      ' It will be reviewed at least annually and whenever the service changes.';
+    var note = 'This statement is an informational draft generated with EAA Readiness Lite and is not legal advice. Consult qualified legal and accessibility counsel before publishing.';
+
+    var scopeText = d.desc ? ('This statement applies to ' + d.desc + (d.url ? ' (' + d.url + ')' : '') + '.') : ('This statement applies to ' + (d.url || 'our website and online services') + '.');
+    var gapsFallbackText = gapsFallback(d);
+
+    // ---------- HTML
+    var H = [];
+    H.push('<!DOCTYPE html>');
+    H.push('<html lang="en">');
+    H.push('<head>');
+    H.push('<meta charset="utf-8">');
+    H.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+    H.push('<title>Accessibility Statement — ' + esc(d.company) + '</title>');
+    H.push('<style>');
+    H.push('body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#14212B;background:#fff;margin:0}');
+    H.push('main{max-width:760px;margin:0 auto;padding:32px 20px 48px}');
+    H.push('h1{font-size:32px;line-height:1.2;margin:0 0 6px}');
+    H.push('h2{font-size:19px;line-height:1.3;margin:28px 0 8px}');
+    H.push('p,li{font-size:16px}');
+    H.push('.meta{color:#4A5964;font-size:14px}');
+    H.push('.note{border-top:1px solid #D8CEBD;margin-top:32px;padding-top:12px;color:#4A5964;font-size:14px}');
+    H.push('a{color:#0D5C56}');
+    H.push('</style>');
+    H.push('</head>');
+    H.push('<body>');
+    H.push('<main>');
+    H.push('<article id="accessibility-statement" aria-labelledby="as-title">');
+    H.push('<h1 id="as-title">Accessibility Statement for ' + esc(d.company) + '</h1>');
+    H.push('<p class="meta">Statement date: ' + esc(d.date) + '</p>');
+    H.push('<h2>1. Our commitment</h2>');
+    H.push('<p>' + esc(commit) + '</p>');
+    H.push('<h2>2. Scope of this statement</h2>');
+    if (d.desc) {
+      H.push('<p>This statement applies to ' + esc(d.desc) + (d.url ? ' (<a href="' + esc(d.url) + '">' + esc(d.url) + '</a>)' : '') + '.</p>');
+    } else if (d.url) {
+      H.push('<p>This statement applies to <a href="' + esc(d.url) + '">' + esc(d.url) + '</a>.</p>');
+    } else {
+      H.push('<p>This statement applies to our website and online services.</p>');
+    }
+    H.push('<h2>3. Standards and conformance status</h2>');
+    H.push('<p>' + esc(standards) + '</p>');
+    H.push('<p>' + esc(status) + '</p>');
+    H.push('<h2>4. Non-accessible content</h2>');
+    if (d.gaps.length > 0) {
+      H.push('<ul>');
+      d.gaps.forEach(function (g) { H.push('<li>' + esc(g) + '</li>'); });
+      H.push('</ul>');
+    } else {
+      H.push('<p>' + esc(gapsFallbackText) + '</p>');
+    }
+    H.push('<h2>5. Reason and alternative access</h2>');
+    if (d.reason.length > 0) {
+      H.push('<ul>');
+      d.reason.forEach(function (g) { H.push('<li>' + esc(g) + '</li>'); });
+      H.push('</ul>');
+    } else {
+      H.push('<p>' + esc(reasonDefault) + '</p>');
+    }
+    H.push('<h2>6. Feedback and contact</h2>');
+    H.push('<p>' + esc('We welcome your feedback on the accessibility of ' + d.company + '. Please email ') + (d.email.indexOf('@') > 0 ? '<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>' : esc(d.email)) + esc('. We aim to respond to accessibility feedback within ' + d.response + '.') + '</p>');
+    H.push('<h2>7. Complaints and enforcement</h2>');
+    H.push('<p>' + esc(enforce) + '</p>');
+    H.push('<h2>8. Preparation and review</h2>');
+    H.push('<p>' + esc(assess) + '</p>');
+    H.push('<p class="note">' + esc(note) + '</p>');
+    H.push('</article>');
+    H.push('</main>');
+    H.push('</body>');
+    H.push('</html>');
+    out.html = H.join('\n');
+
+    // ---------- Markdown
+    var M = [];
+    M.push('# Accessibility Statement for ' + d.company);
+    M.push('');
+    M.push('Statement date: ' + d.date);
+    M.push('');
+    M.push('## 1. Our commitment');
+    M.push('');
+    M.push(commit);
+    M.push('');
+    M.push('## 2. Scope of this statement');
+    M.push('');
+    M.push(d.desc ? ('This statement applies to ' + d.desc + (d.url ? ' (' + d.url + ')' : '') + '.') : ('This statement applies to ' + (d.url || 'our website and online services') + '.'));
+    M.push('');
+    M.push('## 3. Standards and conformance status');
+    M.push('');
+    M.push(standards);
+    M.push('');
+    M.push(status);
+    M.push('');
+    M.push('## 4. Non-accessible content');
+    M.push('');
+    if (d.gaps.length > 0) { d.gaps.forEach(function (g) { M.push('- ' + g); }); } else { M.push(gapsFallbackText); }
+    M.push('');
+    M.push('## 5. Reason and alternative access');
+    M.push('');
+    if (d.reason.length > 0) { d.reason.forEach(function (g) { M.push('- ' + g); }); } else { M.push(reasonDefault); }
+    M.push('');
+    M.push('## 6. Feedback and contact');
+    M.push('');
+    M.push(feedback);
+    M.push('');
+    M.push('## 7. Complaints and enforcement');
+    M.push('');
+    M.push(enforce);
+    M.push('');
+    M.push('## 8. Preparation and review');
+    M.push('');
+    M.push(assess);
+    M.push('');
+    M.push('---');
+    M.push('');
+    M.push(note);
+    out.md = M.join('\n');
+
+    // ---------- Plain text
+    var T = [];
+    T.push('Accessibility Statement for ' + d.company);
+    T.push('========================================');
+    T.push('');
+    T.push('Statement date: ' + d.date);
+    T.push('');
+    T.push('1. OUR COMMITMENT');
+    T.push('-----------------');
+    T.push(commit);
+    T.push('');
+    T.push('2. SCOPE OF THIS STATEMENT');
+    T.push('--------------------------');
+    T.push(d.desc ? ('This statement applies to ' + d.desc + (d.url ? ' (' + d.url + ')' : '') + '.') : ('This statement applies to ' + (d.url || 'our website and online services') + '.'));
+    T.push('');
+    T.push('3. STANDARDS AND CONFORMANCE STATUS');
+    T.push('-----------------------------------');
+    T.push(standards);
+    T.push('');
+    T.push(status);
+    T.push('');
+    T.push('4. NON-ACCESSIBLE CONTENT');
+    T.push('-------------------------');
+    if (d.gaps.length > 0) { d.gaps.forEach(function (g) { T.push('- ' + g); }); } else { T.push(gapsFallbackText); }
+    T.push('');
+    T.push('5. REASON AND ALTERNATIVE ACCESS');
+    T.push('--------------------------------');
+    if (d.reason.length > 0) { d.reason.forEach(function (g) { T.push('- ' + g); }); } else { T.push(reasonDefault); }
+    T.push('');
+    T.push('6. FEEDBACK AND CONTACT');
+    T.push('-----------------------');
+    T.push(feedback);
+    T.push('');
+    T.push('7. COMPLAINTS AND ENFORCEMENT');
+    T.push('-----------------------------');
+    T.push(enforce);
+    T.push('');
+    T.push('8. PREPARATION AND REVIEW');
+    T.push('-------------------------');
+    T.push(assess);
+    T.push('');
+    T.push('Note: ' + note);
+    out.txt = T.join('\n');
+  }
+
+  function updateStatement() {
+    buildOutputs();
+    var pre = $('stmtOut');
+    pre.textContent = out[activeTab];
+    pre.setAttribute('aria-labelledby', 'tab-' + activeTab);
+    pre.setAttribute('data-format', activeTab);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-tab') === activeTab ? 'true' : 'false');
+    });
+  }
+
+  function setTab(tab) {
+    if (!out.hasOwnProperty(tab)) return;
+    activeTab = tab;
+    var pre = $('stmtOut');
+    pre.textContent = out[activeTab];
+    pre.setAttribute('aria-labelledby', 'tab-' + activeTab);
+    pre.setAttribute('data-format', activeTab);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      var on = t.getAttribute('data-tab') === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    var cs = $('copyState');
+    cs.textContent = '';
+    cs.classList.remove('is-warn');
+  }
+
+  function selectPre() {
+    var pre = $('stmtOut');
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function execCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyCurrent() {
+    var text = out[activeTab] || '';
+    var stateEl = $('copyState');
+    function done(ok) {
+      if (ok) {
+        stateEl.textContent = 'Copied ' + activeTab.toUpperCase() + ' to clipboard.';
+        stateEl.classList.remove('is-warn');
+      } else {
+        stateEl.textContent = 'Clipboard is blocked here — the draft is selected, press Ctrl+C (Cmd+C on Mac) to copy.';
+        stateEl.classList.add('is-warn');
+        try { selectPre(); } catch (e) {}
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(execCopy(text)); });
+      } catch (e) { done(execCopy(text)); }
+    } else {
+      done(execCopy(text));
+    }
+  }
+
+  function download(fmt) {
+    var ext = fmt === 'md' ? 'md' : fmt;
+    var name = 'accessibility-statement-' + slugify(val('stCompany')) + '.' + ext;
+    var mime = fmt === 'html' ? 'text/html' : (fmt === 'md' ? 'text/markdown' : 'text/plain');
+    var blob = new Blob([out[fmt]], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    var stateEl = $('copyState');
+    stateEl.textContent = 'Downloaded ' + name;
+    stateEl.classList.remove('is-warn');
+    return name;
+  }
+
+  // ------------------------------------------------------------ presets
+  var PRESET_SHOP = {
+    P01: 'pass', P02: 'partial', P03: 'pass', P04: 'pass', P05: 'partial', P06: 'pass', P07: 'partial',
+    O01: 'pass', O02: 'pass', O03: 'pass', O04: 'partial', O05: 'pass', O06: 'fail',
+    U01: 'pass', U02: 'pass', U03: 'partial', U04: 'pass', U05: 'pass', U06: 'fail',
+    R01: 'partial', R02: 'pass', R03: 'fail',
+    E01: 'pass', E02: 'pass', E03: 'partial'
+  };
+  var PRESET_START = {
+    P01: 'fail', P02: 'fail', P03: 'partial', P04: 'fail', P05: 'fail', P06: 'partial', P07: 'fail',
+    O01: 'partial', O02: 'fail', O03: 'na', O04: 'fail', O05: 'fail', O06: 'fail',
+    U01: 'pass', U02: 'fail', U03: 'fail', U04: 'partial', U05: 'na', U06: 'fail',
+    R01: 'fail', R02: 'fail', R03: 'fail',
+    E01: 'fail', E02: 'partial', E03: 'na'
+  };
+
+  function applyPreset(map) {
+    answers = {};
+    ITEMS.forEach(function (it) { if (map[it.id]) answers[it.id] = map[it.id]; });
+    ITEMS.forEach(function (it) { paintItem(it.id); });
+    updateResult();
+    updateStatement();
+  }
+
+  function resetChecklist() {
+    answers = {};
+    ITEMS.forEach(function (it) { paintItem(it.id); });
+    updateResult();
+    updateStatement();
+  }
+
+  function resetGenerator() {
+    Object.keys(DEFAULTS).forEach(function (k) { $(k).value = DEFAULTS[k]; });
+    $('stDate').value = todayIso();
+    $('copyState').textContent = '';
+    $('copyState').classList.remove('is-warn');
+    updateStatement();
+  }
+
+  // ------------------------------------------------------------ wire up
+  function init() {
+    buildChecklist();
+    $('stDate').value = todayIso();
+    updateResult();
+    updateStatement();
+    setTab('html');
+
+    $('chkList').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-act="set"]') : null;
+      if (!b) return;
+      var art = b.closest('.chk-item');
+      if (!art) return;
+      setAnswer(art.getAttribute('data-id'), b.getAttribute('data-val'));
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function (chip) {
+      chip.addEventListener('click', function () {
+        filter = chip.getAttribute('data-filter');
+        applyFilter();
+      });
+    });
+
+    $('presetShop').addEventListener('click', function () { applyPreset(PRESET_SHOP); });
+    $('presetStart').addEventListener('click', function () { applyPreset(PRESET_START); });
+    $('resetChk').addEventListener('click', resetChecklist);
+
+    var genForm = $('genForm');
+    genForm.addEventListener('input', updateStatement);
+    genForm.addEventListener('change', updateStatement);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); });
+      t.addEventListener('keydown', function (ev) {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+        var i = tabs.indexOf(t);
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          var ni = (i + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[ni].focus();
+          setTab(tabs[ni].getAttribute('data-tab'));
+        } else if (ev.key === 'Home') {
+          ev.preventDefault(); tabs[0].focus(); setTab(tabs[0].getAttribute('data-tab'));
+        } else if (ev.key === 'End') {
+          ev.preventDefault(); tabs[tabs.length - 1].focus(); setTab(tabs[tabs.length - 1].getAttribute('data-tab'));
+        }
+      });
+    });
+
+    $('copyBtn').addEventListener('click', copyCurrent);
+    $('dlHtml').addEventListener('click', function () { download('html'); });
+    $('dlMd').addEventListener('click', function () { download('md'); });
+    $('dlTxt').addEventListener('click', function () { download('txt'); });
+    $('resetGen').addEventListener('click', resetGenerator);
+    $('applySuggest').addEventListener('click', function () {
+      var s = $('applySuggest').getAttribute('data-suggest');
+      if (s) { $('stStatus').value = s; updateStatement(); }
+    });
+
+    document.documentElement.setAttribute('data-app-ready', '1');
+  }
+
+  window.eaaLite = {
+    items: ITEMS,
+    compute: compute,
+    band: function () { return bandOf(compute()); },
+    answers: function () { return JSON.parse(JSON.stringify(answers)); },
+    outputs: function () { return JSON.parse(JSON.stringify(out)); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

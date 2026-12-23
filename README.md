@@ -4,7 +4,7 @@
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`21 free calculators` · `17 country tax calculators` · `4 business & remote-team tools` · `no account` · `no uploads` · `works offline`
+`21 free calculators` · `17 country tax calculators` · `4 business & remote-team tools` · `2 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,7 +16,7 @@
 
 ---
 
-## All 21 free calculators
+## All 23 free tools
 
 ### Country tax calculators (17)
 
@@ -70,6 +70,13 @@
 | [Meeting cost & timezone overlap](https://lsb20306965-web.github.io/tax-tools/meeting-cost-lite/) | People × hourly cost → the live price of a meeting, plus a US / EU / UK / DE / JP / KR working-hours overlay and the golden overlap window | **$19** one-time or $5/month · [Meeting Cost & Timezone Pro](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=meeting-cost-pro) · Pro upgrade for the free Chrome extension |
 | [Invoice total, tax & late interest](https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/) | Line items, discount and tax → subtotal and total due, plus days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese and Korean | **$19** · [Store — InvoiceFlow Local, coming soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=invoiceflow-local) |
 | [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/) | One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic | **$29** · [Store — full optimizer, product page pending](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) |
+
+### Reference tools — non-tax (2)
+
+| Free tool | What you get | Full version |
+| --- | --- | --- |
+| [EAA Readiness Lite — 25-point WCAG 2.2 AA check & accessibility statement generator](https://lsb20306965-web.github.io/tax-tools/eaa-readiness-lite/) | 25 checks across WCAG 2.2 AA, EN 301 549 and the EAA disclosure duties → a live weighted readiness score, the priority gaps and an accessibility statement draft in HTML, Markdown or plain text. Not legal advice. | **$39** Core Kit · [Store — coming soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=eaa-core-kit) |
+| [SponsorIndex Lite — H-1B sponsor directory](https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/) | Search, filter by industry, state and approval volume, sort and export CSV — the 50 employers with the most H-1B petition approvals in the official USCIS FY2023 Employer Data Hub export. Not immigration or legal advice. | Free directory — no paid version |
 
 ---
 
