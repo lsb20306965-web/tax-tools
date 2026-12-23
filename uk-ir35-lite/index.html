@@ -168,6 +168,16 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
 .hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
 
+.faq-grid{display:grid;gap:12px;margin-top:18px}
+.faq-item{padding:0}
+.faq-item summary{cursor:pointer;padding:16px 20px;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--inside);flex:none}
+.faq-item[open] summary::after{content:"\2212"}
+.faq-item p{padding:0 20px 16px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.monthly-line{margin-top:4px;color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
+.cta-row .cta-quiet{margin-top:0}
 @media (max-width:860px){
   .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
 }
@@ -184,6 +194,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free IR35 Calculator 2026/27 — Inside vs Outside Take-Home", "url": "https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/", "description": "Free 2026/27 IR35 calculator: enter your day rate and billable days to see inside vs outside IR35 yearly take-home and the difference in one line. No sign-up, works offline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between inside and outside IR35?","acceptedAnswer":{"@type":"Answer","text":"Inside IR35, you work like an employee for tax purposes: the umbrella company runs a salary, pays employer and employee National Insurance, and there is no Corporation Tax or dividend route. Outside IR35, your limited company invoices the client, pays Corporation Tax on its profit and pays you a salary plus dividends. This calculator shows both take-home totals side by side for the same day rate and billable days."}},{"@type":"Question","name":"Is this IR35 calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to use, needs no sign-up and runs entirely in your browser, so the numbers never leave your device. It also works offline once the page has loaded."}},{"@type":"Question","name":"Does the calculator include employer National Insurance and Corporation Tax?","acceptedAnswer":{"@type":"Answer","text":"Yes. The inside route applies employer National Insurance at 15% above £5,000 a year and employee National Insurance at 8% and 2%. The outside route applies Corporation Tax at 19% small profits rate, or the main 25% rate with marginal relief between £50,000 and £250,000, and dividend tax at 10.75%, 35.75% and 39.35% after the £500 dividend allowance."}},{"@type":"Question","name":"What is the £100,000 Personal Allowance trap?","acceptedAnswer":{"@type":"Answer","text":"Your Personal Allowance of £12,570 is reduced by £1 for every £2 of income above £100,000, and it reaches zero at £125,140. That creates an effective marginal rate higher than the headline band, and both routes are affected differently because the outside route splits income between salary and dividends."}},{"@type":"Question","name":"Who is this IR35 calculator for, and is the result tax advice?","acceptedAnswer":{"@type":"Answer","text":"It is for UK contractors and freelancers comparing an umbrella contract with a limited company for the 2026/27 tax year. The result is an estimate based on one fixed set of assumptions, not formal tax advice. IR35 status depends on your contract terms and how you actually do the work, so speak to a qualified accountant before deciding."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -204,7 +215,9 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       <p class="lede">Type your day rate and billable days. This free calculator applies the 2026/27 UK rules and shows the yearly take-home difference between an inside-IR35 umbrella contract and an outside-IR35 limited company.</p>
     </section>
 
-    <section id="calc" aria-label="Free IR35 calculator">
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">2026/27 · INSIDE vs OUTSIDE</div>
+      <h2 id="calcTitle">Your day rate → your year in one number</h2>
       <div class="grid-calc">
         <form class="card" id="form" novalidate autocomplete="off">
           <div class="card-label">YOUR CONTRACT · 2026/27</div>
@@ -234,6 +247,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <div class="result-line" id="diffLine">Outside IR35 is ahead by</div>
           <div class="result-big tone-outside" id="diffBig">+£5,548</div>
           <div class="result-sub" id="diffSub">a year on £126,500 gross fees · 230 billable days at £550</div>
+          <div class="result-sub monthly-line" id="monthlyLine">£72,176 a year ≈ £6,015 a month inside · £77,724 a year ≈ £6,477 a month outside</div>
           <div class="mini-grid">
             <div class="mini mini-inside">
               <span class="mini-label">Inside · umbrella</span>
@@ -287,9 +301,12 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
             <li>CSV export, printable accountant summary and in-app assumptions</li>
             <li>2026/27 rates verified against GOV.UK · works with no internet connection</li>
           </ul>
-          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator?utm_source=uk-ir35-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=uk-ir35-lite-upgrade-card" rel="noopener">Get the full simulator — £22<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=uk_ir35_lite&amp;utm_content=uk_ir35_lite-upgrade-card" rel="noopener">Get the full simulator — £22<span class="arrow" aria-hidden="true">→</span></a>
           <p class="cta-note">One-off payment · no subscription · no account · English language.</p>
-          <a class="cta-quiet" href="../">See all free calculators</a>
+          <div class="cta-row">
+            <a class="cta-quiet" href="../">See all free calculators</a>
+            <a class="cta-quiet" href="../uk-cgt-isa-lite/">Related free tool: CGT, crypto &amp; ISA allowance →</a>
+          </div>
         </div>
       </div>
 
@@ -305,6 +322,33 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <p class="disclaimer">Estimates only, not formal tax advice. IR35 status is decided by your contract terms and how you actually work. Rates are for the 2026/27 tax year only. Speak to a qualified accountant before making decisions.</p>
       </div>
     </section>
+
+    <section id="faq" class="upsell" aria-labelledby="faqTitle">
+      <div class="section-kicker">COMMON QUESTIONS</div>
+      <h2 id="faqTitle">IR35 calculator questions</h2>
+      <div class="faq-grid">
+        <details class="card faq-item" open>
+          <summary>What is the difference between inside and outside IR35?</summary>
+          <p>Inside IR35, you work like an employee for tax purposes: the umbrella company runs a salary, pays employer and employee National Insurance, and there is no Corporation Tax or dividend route. Outside IR35, your limited company invoices the client, pays Corporation Tax on its profit and pays you a salary plus dividends. This calculator shows both take-home totals side by side for the same day rate and billable days.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Is this IR35 calculator free?</summary>
+          <p>Yes. It is free to use, needs no sign-up and runs entirely in your browser, so the numbers never leave your device. It also works offline once the page has loaded.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Does the calculator include employer National Insurance and Corporation Tax?</summary>
+          <p>Yes. The inside route applies employer National Insurance at 15% above £5,000 a year and employee National Insurance at 8% and 2%. The outside route applies Corporation Tax at 19% small profits rate, or the main 25% rate with marginal relief between £50,000 and £250,000, and dividend tax at 10.75%, 35.75% and 39.35% after the £500 dividend allowance.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What is the £100,000 Personal Allowance trap?</summary>
+          <p>Your Personal Allowance of £12,570 is reduced by £1 for every £2 of income above £100,000, and it reaches zero at £125,140. That creates an effective marginal rate higher than the headline band, and both routes are affected differently because the outside route splits income between salary and dividends.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Who is this IR35 calculator for, and is the result tax advice?</summary>
+          <p>It is for UK contractors and freelancers comparing an umbrella contract with a limited company for the 2026/27 tax year. The result is an estimate based on one fixed set of assumptions, not formal tax advice. IR35 status depends on your contract terms and how you actually do the work, so speak to a qualified accountant before deciding.</p>
+        </details>
+      </div>
+    </section>
   </div>
 </main>
 <footer>
@@ -312,7 +356,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     <span>Free mini calculator by LSB Creations · Inside vs Outside IR35 · 2026/27</span>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator?utm_source=uk-ir35-lite&amp;utm_medium=free-calculator&amp;utm_campaign=lead-magnet-2026&amp;utm_content=uk-ir35-lite-footer-link" rel="noopener">Full simulator · £22</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=uk_ir35_lite&amp;utm_content=uk_ir35_lite-footer-link" rel="noopener">Full simulator · £22</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
@@ -548,6 +592,10 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   function $(id) { return document.getElementById(id); }
   function fmt0(x) { var r = Math.round(x || 0); return (r < 0 ? '\u2212' : '') + '£' + Math.abs(r).toLocaleString('en-GB'); }
   function fmtInt(n) { return Math.round(n).toLocaleString('en-GB'); }
+  function fmtNum(x) {
+    var r = Math.round((x || 0) * 100) / 100;
+    return r.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  }
 
   var dayRateEl = $('dayRate'), daysEl = $('days');
   var chips = document.querySelectorAll('.chip[data-rate]');
@@ -571,9 +619,10 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       big.textContent = '£0';
       big.className = 'result-big';
     }
-    $('diffSub').textContent = 'a year on ' + fmt0(r.gross) + ' gross fees · ' + fmtInt(days) + ' billable days at £' + fmtInt(rate);
+    $('diffSub').textContent = 'a year on ' + fmt0(r.gross) + ' gross fees · ' + fmtNum(days) + ' billable days at £' + fmtNum(rate);
     $('insideVal').textContent = fmt0(r.inside);
     $('outsideVal').textContent = fmt0(r.outside);
+    $('monthlyLine').textContent = fmt0(r.inside) + ' a year ≈ ' + fmt0(r.inside / 12) + ' a month inside · ' + fmt0(r.outside) + ' a year ≈ ' + fmt0(r.outside / 12) + ' a month outside';
     $('explain').textContent = 'Both routes bill the same ' + fmt0(r.gross) + ' in fees. The difference is how the money is taxed: an umbrella salary and National Insurance on one side, Corporation Tax and dividends on the other.';
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', Number(chips[i].getAttribute('data-rate')) === rate);
   }
@@ -594,7 +643,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   var inMed = qs.get('utm_medium') || '';
   var inCmp = qs.get('utm_campaign') || '';
   var inCon = qs.get('utm_content') || '';
-  var demo = 'uk-ir35-lite';
+  var demo = 'uk_ir35_lite';
   var links = document.querySelectorAll('a[data-cta]');
   for (var i = 0; i < links.length; i++) {
     var a = links[i];
@@ -603,9 +652,9 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     try {
       var u = new URL(raw, window.location.href);
       if (u.hostname !== 'lsbcreations.gumroad.com') continue;
-      u.searchParams.set('utm_source', inSrc || demo);
-      u.searchParams.set('utm_medium', inMed || 'free-calculator');
-      u.searchParams.set('utm_campaign', inCmp || 'lead-magnet-2026');
+      u.searchParams.set('utm_source', inSrc || 'tax_tools');
+      u.searchParams.set('utm_medium', inMed || 'free_tool');
+      u.searchParams.set('utm_campaign', inCmp || 'uk_ir35_lite');
       u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
       a.setAttribute('href', u.toString());
     } catch (e) {}
