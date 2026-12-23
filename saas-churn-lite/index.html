@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SaaS Churn, NRR, GRR &amp; LTV Calculator — CAC Payback &amp; Quick Ratio</title>
+<meta name="description" content="Free 5-minute SaaS unit-economics diagnostic: one month of MRR movement to monthly and annualised churn, NRR, GRR, net MRR churn, LTV, CAC payback, LTV:CAC and quick ratio. Offline, no sign-up.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free SaaS Churn, NRR, GRR &amp; LTV Calculator — CAC Payback &amp; Quick Ratio">
+<meta property="og:description" content="One month of MRR movement to churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio — a free 5-minute unit-economics check. No sign-up, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free SaaS Churn, NRR, GRR &amp; LTV Calculator — CAC Payback &amp; Quick Ratio">
+<meta name="twitter:description" content="One month of MRR movement to churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio — a free 5-minute unit-economics check. No sign-up, works offline.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5NPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diag-row{display:grid;grid-template-columns:minmax(0,1.25fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.diag-row:first-child{padding-top:0}
+.diag-row:last-of-type{border-bottom:0}
+.diag-name{min-width:0}
+.diag-name b{display:block;font-size:13.5px;color:var(--ink);line-height:1.3}
+.diag-name span{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.diag-value{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:5px 7px;border:1px solid var(--rule);white-space:nowrap;text-align:center;min-width:58px}
+.verdict-good{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.verdict-warn{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.verdict-bad{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.verdict-none{background:var(--paper-3);color:var(--ink-2)}
+.diag-summary{margin-top:14px;padding:12px 13px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.diag-summary strong{color:var(--ink)}
+.diag-advice{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}.diag-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SaaS Churn, NRR, GRR & LTV Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/", "description": "Free 5-minute SaaS unit-economics diagnostic: monthly and annualised churn, NRR, GRR, net MRR churn, LTV, CAC payback, LTV:CAC and quick ratio from one month of MRR movement.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">MRR · churn · LTV</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · SAAS CHURN &amp; UNIT ECONOMICS</div>
+      <h1 id="pageTitle">Five minutes to know if your <em>unit economics</em> work.</h1>
+      <p class="lede">Enter last month's MRR, the four movements, your accounts, logo churn, gross margin and CAC. This free diagnostic turns them into monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio — using the same engine as the full offline workbench.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · ONE MONTH OF MRR → CHURN &amp; UNIT ECONOMICS</div>
+      <h2 id="calcTitle">Type one month of MRR movement. Read seven numbers.</h2>
+      <div class="grid-calc">
+        <form class="card" id="churnForm" novalidate autocomplete="off">
+          <div class="card-label">MRR MOVEMENT · CUSTOMERS · UNIT ECONOMICS</div>
+          <div class="chips" role="group" aria-label="Preset scenarios">
+            <button type="button" class="chip is-active" data-preset="bootstrap">Bootstrap SaaS</button>
+            <button type="button" class="chip" data-preset="plg">PLG Low-Touch</button>
+            <button type="button" class="chip" data-preset="midmarket">Mid-Market B2B</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="startMRR"><span class="field-label">Starting MRR <span class="unit">USD</span></span><span class="input-wrap"><span class="prefix">$</span><input id="startMRR" type="number" inputmode="decimal" min="0" step="100" value="12000"></span></label>
+            <label class="field" for="newMRR"><span class="field-label">New MRR <span class="unit">won this month</span></span><span class="input-wrap"><span class="prefix">$</span><input id="newMRR" type="number" inputmode="decimal" min="0" step="50" value="1250"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="expansionMRR"><span class="field-label">Expansion MRR <span class="unit">upgrades</span></span><span class="input-wrap"><span class="prefix">$</span><input id="expansionMRR" type="number" inputmode="decimal" min="0" step="50" value="480"></span></label>
+            <label class="field" for="contractionMRR"><span class="field-label">Contraction MRR <span class="unit">downgrades</span></span><span class="input-wrap"><span class="prefix">$</span><input id="contractionMRR" type="number" inputmode="decimal" min="0" step="50" value="240"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="churnedMRR"><span class="field-label">Churned MRR <span class="unit">cancellations</span></span><span class="input-wrap"><span class="prefix">$</span><input id="churnedMRR" type="number" inputmode="decimal" min="0" step="50" value="520"></span></label>
+            <label class="field" for="customers"><span class="field-label">Active accounts at start <span class="unit">accounts</span></span><span class="input-wrap"><input id="customers" type="number" inputmode="decimal" min="0" step="5" value="240"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="logoChurnPct"><span class="field-label">Monthly logo churn <span class="unit">per month</span></span><span class="input-wrap"><input id="logoChurnPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2.5"><span class="suffix">%</span></span></label>
+            <label class="field" for="grossMarginPct"><span class="field-label">Gross margin <span class="unit">after hosting &amp; fees</span></span><span class="input-wrap"><input id="grossMarginPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="84"><span class="suffix">%</span></span></label>
+          </div>
+          <label class="field" for="cac"><span class="field-label">CAC per customer <span class="unit">fully loaded</span></span><span class="input-wrap"><span class="prefix">$</span><input id="cac" type="number" inputmode="decimal" min="0" step="10" value="380"></span></label>
+          <p class="hint">Logo churn is the share of accounts that cancel each month; it drives the LTV formulas. Every number recalculates as you type.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">NET REVENUE RETENTION · THIS MONTH</div>
+          <div class="badge badge-out" id="healthBadge">—</div>
+          <div class="result-line">NET REVENUE RETENTION (NRR)</div>
+          <div class="result-big" id="bigNrr">—</div>
+          <div class="result-sub" id="subNrr"></div>
+          <div class="mini-grid">
+            <div class="mini mini-outside">
+              <span class="mini-label">GRR</span>
+              <span class="mini-value" id="vGrr">—</span>
+              <span class="mini-sub">Kept before expansion</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Net MRR churn</span>
+              <span class="mini-value" id="vNetChurn">—</span>
+              <span class="mini-sub">Gross MRR churn <span id="vGrossChurnSub">—</span></span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Monthly logo churn</span>
+              <span class="mini-value" id="vLogo">—</span>
+              <span class="mini-sub" id="vLogoSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Annualised churn</span>
+              <span class="mini-value" id="vAnnual">—</span>
+              <span class="mini-sub">1 − (1 − monthly churn)^12</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Quick ratio</span>
+              <span class="mini-value" id="vQuick">—</span>
+              <span class="mini-sub">(New + Expansion) ÷ lost MRR</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Gross MRR churn</span>
+              <span class="mini-value" id="vGrossChurn">—</span>
+              <span class="mini-sub">(Contraction + Churned) ÷ starting MRR</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">LTV · simple</span>
+              <span class="mini-value" id="vLtvSimple">—</span>
+              <span class="mini-sub">ARPU ÷ logo churn</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">LTV · gross margin</span>
+              <span class="mini-value" id="vLtvGm">—</span>
+              <span class="mini-sub">ARPU × margin ÷ logo churn</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">LTV · 24-month cohort</span>
+              <span class="mini-value" id="vLtv24">—</span>
+              <span class="mini-sub">24 retained months at gross margin</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">LTV : CAC</span>
+              <span class="mini-value" id="vLtvCac">—</span>
+              <span class="mini-sub">LTV (gross margin) ÷ CAC</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">CAC payback</span>
+              <span class="mini-value" id="vPayback">—</span>
+              <span class="mini-sub">CAC ÷ (ARPU × margin)</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">ARPU</span>
+              <span class="mini-value" id="vArpu">—</span>
+              <span class="mini-sub">Starting MRR ÷ accounts</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label">MRR BRIDGE · ENDING MRR</span>
+            <span class="be-value" id="beEnding">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="diag" aria-labelledby="diagTitle">
+      <div class="section-kicker">02 · FIVE-MINUTE DIAGNOSTIC</div>
+      <h2 id="diagTitle">Seven checks. One verdict on your unit economics.</h2>
+      <p class="section-note">The same health thresholds the full workbench colours its tiles with. Watch for the checks outside the healthy zone — they are where the lever is.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">HEALTH CHECK · THIS MONTH</div>
+        <div class="diag-row">
+          <div class="diag-name"><b>Monthly logo churn</b><span>Healthy: 3.0% a month or less</span></div>
+          <span class="diag-value" id="dvLogo">—</span>
+          <span class="verdict verdict-none" id="ddLogo">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>Net MRR churn</b><span>Healthy: 2.5% a month or less</span></div>
+          <span class="diag-value" id="dvNetChurn">—</span>
+          <span class="verdict verdict-none" id="ddNetChurn">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>GRR</b><span>Healthy: 90% or more</span></div>
+          <span class="diag-value" id="dvGrr">—</span>
+          <span class="verdict verdict-none" id="ddGrr">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>NRR</b><span>Healthy: 100% or more</span></div>
+          <span class="diag-value" id="dvNrr">—</span>
+          <span class="verdict verdict-none" id="ddNrr">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>Quick ratio</b><span>Healthy: 2.0× or more</span></div>
+          <span class="diag-value" id="dvQuick">—</span>
+          <span class="verdict verdict-none" id="ddQuick">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>LTV : CAC</b><span>Healthy: 3.0× or more</span></div>
+          <span class="diag-value" id="dvLtvCac">—</span>
+          <span class="verdict verdict-none" id="ddLtvCac">—</span>
+        </div>
+        <div class="diag-row">
+          <div class="diag-name"><b>CAC payback</b><span>Healthy: 12 months or less</span></div>
+          <span class="diag-value" id="dvPayback">—</span>
+          <span class="verdict verdict-none" id="ddPayback">—</span>
+        </div>
+        <p class="diag-summary" id="diagSummary">—</p>
+        <p class="diag-advice">Rule of thumb: LTV : CAC above 3× and CAC payback under 12 months leaves room to grow. Good = inside the healthy zone, Watch = one step away, At risk = the number to fix first.</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free diagnostic. The full workbench also stress-tests your pricing.</h2>
+      <p class="section-note">SaaS Churn, LTV &amp; Pricing Tier Optimizer is a single offline HTML file: the same churn engine plus a three-tier pricing A/B test, a 12-month cohort model, charts, CSV export and a PDF quickstart guide.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL WORKBENCH ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Pricing tier A/B test — three tiers per plan, blended ARPU, 12-month cohort revenue and the winner called for you</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Cohort charts: monthly retention and cumulative revenue for both plans, plus the tier revenue split</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV export of the summary and cohort tables, JSON backup and restore</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Three presets (Bootstrap SaaS, PLG Low-Touch, Mid-Market B2B) and every assumption editable</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Works offline in one HTML file · no account, no server, no tracking</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Tier A/B test</span><span class="t-bar" style="--w:66%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Cohort charts</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>CSV export</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The churn numbers on this page match the full workbench exactly. The pricing test lives only in the full version.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">SAAS CHURN, LTV &amp; PRICING TIER OPTIMIZER</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free diagnostic, plus:</li>
+            <li>Three-tier pricing A/B test with a 12-month cohort model</li>
+            <li>Cohort and tier charts, CSV export, JSON backup</li>
+            <li>Every input, assumption and result on one offline page</li>
+            <li>No account, no server, no tracking</li>
+          </ul>
+          <!-- CTA-SWAP: when the SaaS Churn, LTV & Pricing Tier Optimizer listing is live on Gumroad, replace the href of the upgrade-card button and the footer-link with the product URL, keeping utm_source=tax_tools, utm_medium=free_tool and utm_campaign=saas_churn_lite. -->
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=saas_churn_lite" rel="noopener">Get the full optimizer — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>One month of MRR movement: ending MRR = starting MRR + new + expansion − contraction − churned; net new MRR = the same four movements.</li>
+          <li>Gross MRR churn = (contraction + churned) ÷ starting MRR; net MRR churn = (contraction + churned − expansion) ÷ starting MRR; GRR = (starting − contraction − churned) ÷ starting MRR (never below 0); NRR = (starting − contraction − churned + expansion) ÷ starting MRR.</li>
+          <li>ARPU = starting MRR ÷ active accounts. LTV simple = ARPU ÷ monthly logo churn; LTV gross margin = ARPU × gross margin ÷ logo churn; LTV 24-month cohort = the sum of ARPU × gross margin × (1 − churn)^(m−1) for months 1 to 24; CAC payback = CAC ÷ (ARPU × gross margin); LTV : CAC = LTV gross margin ÷ CAC; quick ratio = (new + expansion) ÷ (contraction + churned).</li>
+          <li>Annualised logo churn = 1 − (1 − monthly logo churn)^12. Logo churn is the share of accounts that cancel each month; it drives the LTV formulas.</li>
+          <li>This page shows the retention and unit-economics half of the full workbench; the pricing tier A/B test, charts and CSV export live in the full offline file.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not accounting, investment or legal advice. Churn, margin and retention definitions differ between businesses; check that the formulas match how your investors and board measure retention. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · SaaS churn, NRR, GRR &amp; LTV · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=saas_churn_lite" rel="noopener">Full optimizer · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  var PRESETS = {
+    bootstrap: { startMRR: 12000, newMRR: 1250, expansionMRR: 480, contractionMRR: 240, churnedMRR: 520, customers: 240, logoChurnPct: 2.5, grossMarginPct: 84, cac: 380 },
+    plg: { startMRR: 48000, newMRR: 5100, expansionMRR: 1900, contractionMRR: 850, churnedMRR: 1650, customers: 3200, logoChurnPct: 3.1, grossMarginPct: 78, cac: 95 },
+    midmarket: { startMRR: 185000, newMRR: 14500, expansionMRR: 8200, contractionMRR: 2600, churnedMRR: 3100, customers: 380, logoChurnPct: 1.0, grossMarginPct: 72, cac: 4200 }
+  };
+  var KEYS = ['startMRR', 'newMRR', 'expansionMRR', 'contractionMRR', 'churnedMRR', 'customers', 'logoChurnPct', 'grossMarginPct', 'cac'];
+  var KEY_LABEL = {
+    startMRR: 'Starting MRR', newMRR: 'New MRR', expansionMRR: 'Expansion MRR', contractionMRR: 'Contraction MRR', churnedMRR: 'Churned MRR',
+    customers: 'Active accounts', logoChurnPct: 'Monthly logo churn', grossMarginPct: 'Gross margin', cac: 'CAC'
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+
+  /* ------------------------------------------------------------------
+     Formatting — same output rules as the full workbench.
+     ------------------------------------------------------------------ */
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function pos(v) { return Math.max(0, num(v)); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function round2(v) { v = num(v); return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
+
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0; var s = Math.abs(n).toLocaleString('en-US');
+    return (neg ? '-$' : '$') + s;
+  }
+  function signedMoney0(v) {
+    var n = Math.round(num(v)); if (n === 0) return '$0';
+    return (n > 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = round2(v); if (n === 0) n = 0;
+    var neg = n < 0; var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  }
+  function pct1(v) { if (v == null) return '—'; var s = Number(v).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+  function x2(v) { if (v == null) return '—'; var s = Number(v).toFixed(2); if (Number(s) === 0) s = '0.00'; return s + '×'; }
+  function mo1(v) { if (v == null) return '—'; var s = Number(v).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + ' mo'; }
+  function count1(v) {
+    var r = Math.round(num(v) * 10) / 10; if (r === 0) r = 0;
+    return r.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(r) ? 0 : 1, maximumFractionDigits: 1 });
+  }
+
+  /* ------------------------------------------------------------------
+     Churn engine — the same formulas as the full workbench.
+     ------------------------------------------------------------------ */
+  function churnCalc(inp) {
+    var start = pos(inp.startMRR);
+    var nw = pos(inp.newMRR);
+    var ex = pos(inp.expansionMRR);
+    var co = pos(inp.contractionMRR);
+    var ch = pos(inp.churnedMRR);
+    var cust = pos(inp.customers);
+    var rp = clamp(num(inp.logoChurnPct), 0, 100);
+    var r = rp / 100;
+    var gmP = clamp(num(inp.grossMarginPct), 0, 100);
+    var gm = gmP / 100;
+    var cac = pos(inp.cac);
+
+    var endingMRR = start + nw + ex - co - ch;
+    var netNewMRR = nw + ex - co - ch;
+    var grossChurnMRR = co + ch;
+    var grossMRRChurnPct = start > 0 ? (grossChurnMRR / start) * 100 : 0;
+    var netMRRChurnPct = start > 0 ? ((co + ch - ex) / start) * 100 : 0;
+    var grrPct = start > 0 ? Math.max(0, ((start - co - ch) / start) * 100) : 0;
+    var nrrPct = start > 0 ? ((start - co - ch + ex) / start) * 100 : 0;
+    var arpu = cust > 0 ? start / cust : 0;
+    var churnedLogos = cust * r;
+    var endingCustomers = cust - churnedLogos;
+    var quickRatio = grossChurnMRR > 0 ? (nw + ex) / grossChurnMRR : null;
+    var ltvSimple = r > 0 ? arpu / r : null;
+    var ltvGm = r > 0 ? (arpu * gm) / r : null;
+    var rr = 1 - r;
+    var ltvCohort24 = 0;
+    for (var m = 0; m < 24; m++) { ltvCohort24 += arpu * gm * Math.pow(rr, m); }
+    var ltvCacRatio = (cac > 0 && ltvGm !== null) ? ltvGm / cac : null;
+    var cacPaybackMonths = (arpu * gm) > 0 ? cac / (arpu * gm) : null;
+
+    return {
+      startMRR: start, newMRR: nw, expansionMRR: ex, contractionMRR: co, churnedMRR: ch,
+      customers: cust, logoChurnPct: rp, grossMarginPct: gmP, cac: cac,
+      endingMRR: endingMRR, netNewMRR: netNewMRR, grossChurnMRR: grossChurnMRR,
+      grossMRRChurnPct: grossMRRChurnPct, netMRRChurnPct: netMRRChurnPct,
+      grrPct: grrPct, nrrPct: nrrPct, arpu: arpu,
+      churnedLogos: churnedLogos, endingCustomers: endingCustomers,
+      quickRatio: quickRatio, ltvSimple: ltvSimple, ltvGm: ltvGm,
+      ltvCohort24: ltvCohort24, ltvCacRatio: ltvCacRatio, cacPaybackMonths: cacPaybackMonths
+    };
+  }
+
+  function annualisedChurnPct(logoChurnPct) {
+    var r = clamp(num(logoChurnPct), 0, 100) / 100;
+    return (1 - Math.pow(1 - r, 12)) * 100;
+  }
+
+  /* ------------------------------------------------------------------
+     Read inputs, render
+     ------------------------------------------------------------------ */
+  function readInputs() {
+    var o = {};
+    for (var i = 0; i < KEYS.length; i++) o[KEYS[i]] = num(el(KEYS[i]).value);
+    return o;
+  }
+
+  function setInputs(src) {
+    for (var i = 0; i < KEYS.length; i++) el(KEYS[i]).value = src[KEYS[i]];
+  }
+
+  function syncPresetButtons(active) {
+    var btns = document.querySelectorAll('.chip[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-preset') === active);
+  }
+
+  /* Health thresholds mirror the full workbench: good / warn / bad. */
+  function levelLogo(v) { return v <= 3 ? 'good' : (v <= 5 ? 'warn' : 'bad'); }
+  function levelNetChurn(v) { return v <= 2.5 ? 'good' : (v <= 4 ? 'warn' : 'bad'); }
+  function levelGrr(v) { return v >= 90 ? 'good' : (v >= 80 ? 'warn' : 'bad'); }
+  function levelNrr(v) { return v >= 100 ? 'good' : (v >= 90 ? 'warn' : 'bad'); }
+  function levelQuick(v) { return v == null ? 'none' : (v >= 2 ? 'good' : (v >= 1 ? 'warn' : 'bad')); }
+  function levelLtvCac(v) { return v == null ? 'none' : (v >= 3 ? 'good' : (v >= 1 ? 'warn' : 'bad')); }
+  function levelPayback(v) { return v == null ? 'none' : (v <= 12 ? 'good' : (v <= 18 ? 'warn' : 'bad')); }
+  var VERDICT_TXT = { good: 'Good', warn: 'Watch', bad: 'At risk', none: '—' };
+
+  function setVerdict(id, level) {
+    var e = el(id);
+    if (!e) return;
+    e.textContent = VERDICT_TXT[level];
+    e.className = 'verdict verdict-' + level;
+  }
+
+  function render() {
+    var inp = readInputs();
+    var c = churnCalc(inp);
+    var ann = annualisedChurnPct(c.logoChurnPct);
+
+    setText('bigNrr', pct1(c.nrrPct));
+    setText('subNrr', 'GRR ' + pct1(c.grrPct) + ' · Net MRR churn ' + pct1(c.netMRRChurnPct) + ' · Ending MRR ' + money0(c.endingMRR));
+    var badge = el('healthBadge');
+    if (c.nrrPct >= 100) { badge.textContent = 'HEALTHY ZONE'; badge.className = 'badge badge-rc'; }
+    else if (c.nrrPct >= 90) { badge.textContent = 'WATCH LIST'; badge.className = 'badge badge-oss'; }
+    else { badge.textContent = 'AT RISK'; badge.className = 'badge badge-dom'; }
+
+    setText('vGrr', pct1(c.grrPct));
+    setText('vNetChurn', pct1(c.netMRRChurnPct));
+    setText('vGrossChurnSub', pct1(c.grossMRRChurnPct));
+    setText('vLogo', pct1(c.logoChurnPct));
+    setText('vLogoSub', count1(c.churnedLogos) + ' of ' + count1(c.customers) + ' accounts');
+    setText('vAnnual', pct1(ann));
+    setText('vQuick', c.quickRatio == null ? '—' : x2(c.quickRatio));
+    setText('vGrossChurn', pct1(c.grossMRRChurnPct));
+    setText('vLtvSimple', c.ltvSimple == null ? '—' : money0(c.ltvSimple));
+    setText('vLtvGm', c.ltvGm == null ? '—' : money0(c.ltvGm));
+    setText('vLtv24', money0(c.ltvCohort24));
+    setText('vLtvCac', c.ltvCacRatio == null ? '—' : x2(c.ltvCacRatio));
+    setText('vPayback', c.cacPaybackMonths == null ? '—' : mo1(c.cacPaybackMonths));
+    setText('vArpu', money2(c.arpu));
+
+    setText('beEnding', money0(c.endingMRR));
+    setText('beSub', '+$' + Math.round(c.newMRR).toLocaleString('en-US') + ' new · +$' + Math.round(c.expansionMRR).toLocaleString('en-US') +
+      ' expansion · −$' + Math.round(c.contractionMRR).toLocaleString('en-US') + ' contraction · −$' + Math.round(c.churnedMRR).toLocaleString('en-US') +
+      ' churned · net new ' + signedMoney0(c.netNewMRR) + ' · ending accounts ' + count1(c.endingCustomers));
+
+    setText('resExplain', 'NRR ' + pct1(c.nrrPct) + ' means every $100 of starting MRR was worth $' + (c.nrrPct).toFixed(2).replace(/\.00$/, '') +
+      ' a month later once downgrades, cancellations and expansion are counted. LTV : CAC ' + (c.ltvCacRatio == null ? '—' : x2(c.ltvCacRatio)) +
+      ' against a ' + (c.cacPaybackMonths == null ? '—' : mo1(c.cacPaybackMonths)) + ' payback.');
+
+    setText('dvLogo', pct1(c.logoChurnPct)); setVerdict('ddLogo', levelLogo(c.logoChurnPct));
+    setText('dvNetChurn', pct1(c.netMRRChurnPct)); setVerdict('ddNetChurn', levelNetChurn(c.netMRRChurnPct));
+    setText('dvGrr', pct1(c.grrPct)); setVerdict('ddGrr', levelGrr(c.grrPct));
+    setText('dvNrr', pct1(c.nrrPct)); setVerdict('ddNrr', levelNrr(c.nrrPct));
+    setText('dvQuick', c.quickRatio == null ? '—' : x2(c.quickRatio)); setVerdict('ddQuick', levelQuick(c.quickRatio));
+    setText('dvLtvCac', c.ltvCacRatio == null ? '—' : x2(c.ltvCacRatio)); setVerdict('ddLtvCac', levelLtvCac(c.ltvCacRatio));
+    setText('dvPayback', c.cacPaybackMonths == null ? '—' : mo1(c.cacPaybackMonths)); setVerdict('ddPayback', levelPayback(c.cacPaybackMonths));
+
+    var levels = [levelLogo(c.logoChurnPct), levelNetChurn(c.netMRRChurnPct), levelGrr(c.grrPct), levelNrr(c.nrrPct),
+      levelQuick(c.quickRatio), levelLtvCac(c.ltvCacRatio), levelPayback(c.cacPaybackMonths)];
+    var good = 0, warn = 0, bad = 0;
+    for (var i = 0; i < levels.length; i++) { if (levels[i] === 'good') good++; else if (levels[i] === 'warn') warn++; else if (levels[i] === 'bad') bad++; }
+    var tail = bad > 0 ? (' · ' + bad + ' at risk') : (warn > 0 ? (' · ' + warn + ' on watch') : '');
+    setText('diagSummary', good + ' of 7 checks are in the healthy zone' + tail + '.');
+  }
+
+  /* ------------------------------------------------------------------
+     Events
+     ------------------------------------------------------------------ */
+  function wire() {
+    var form = el('churnForm');
+    form.addEventListener('input', function () {
+      syncPresetButtons(null);
+      render();
+    });
+    var btns = document.querySelectorAll('.chip[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function (e) {
+        var key = e.currentTarget.getAttribute('data-preset');
+        if (!PRESETS[key]) return;
+        setInputs(PRESETS[key]);
+        syncPresetButtons(key);
+        render();
+      });
+    }
+    el('resetBtn').addEventListener('click', function () {
+      setInputs(PRESETS.bootstrap);
+      syncPresetButtons('bootstrap');
+      render();
+    });
+  }
+
+  function init() {
+    setInputs(PRESETS.bootstrap);
+    syncPresetButtons('bootstrap');
+    render();
+    wire();
+  }
+
+  window.__CHURN_LITE = {
+    churnCalc: churnCalc, annualisedChurnPct: annualisedChurnPct,
+    presets: PRESETS, keys: KEYS,
+    readInputs: readInputs, render: render,
+    fmt: { money0: money0, signedMoney0: signedMoney0, money2: money2, pct1: pct1, x2: x2, mo1: mo1, count1: count1 }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source');
+  if (!inSrc) return;
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'saas-churn-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc);
+      u.searchParams.set('utm_medium', inMed || 'free_tool');
+      u.searchParams.set('utm_campaign', inCmp || 'saas_churn_lite');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

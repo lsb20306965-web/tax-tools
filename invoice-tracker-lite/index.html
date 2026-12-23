@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages</title>
+<meta name="description" content="Free offline invoice calculator: line items to subtotal, discount, tax and total due, plus days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese or Korean.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages">
+<meta property="og:description" content="Subtotal, discount, tax, total due, days overdue, late interest and a payment reminder in English, German, French, Japanese or Korean — free, no sign-up, works offline.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages">
+<meta name="twitter:description" content="Subtotal, discount, tax, total due, days overdue, late interest and a payment reminder in five languages — free, no sign-up, works offline.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5NPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.lang-toggle{display:flex;gap:4px;flex-wrap:wrap}
+.lang-btn{border:1px solid var(--rule);background:var(--paper-2);color:var(--ink-2);font:700 11px/1 var(--mono);letter-spacing:.08em;padding:6px 8px;border-radius:999px;cursor:pointer}
+.lang-btn:hover{border-color:var(--ink);color:var(--ink)}
+.lang-btn.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item-head{margin:6px 0 8px}
+.item-row{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.item-row .field{margin-bottom:0}
+.item-row .it-del{align-self:end;margin-bottom:1px;padding:10px 12px;font-size:14px;line-height:1}
+.add-row{margin-top:2px}
+.rem-hint{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.rem-subject{font-weight:700;font-size:14px;color:var(--ink);padding:10px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:9px;margin-bottom:8px;overflow-wrap:anywhere}
+.rem-body{white-space:pre-wrap;font:13px/1.6 var(--sans);background:#fff;border:1px solid var(--rule);border-radius:9px;padding:12px;margin:0 0 12px;overflow-wrap:anywhere;color:var(--ink-2)}
+.rem-copy-status{min-height:18px;font-size:12px;color:var(--outside);margin-top:8px}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}.item-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Invoice Total & Late Interest Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/", "description": "Free offline invoice calculator: line items to subtotal, discount, tax and total due, plus days overdue, simple late interest and a payment reminder template in five languages.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de", "fr", "ja", "ko"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <span class="pill pill-strong" data-i18n="pill">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker" data-i18n="hero_kicker">FREE MINI CALCULATOR · INVOICE TOTAL &amp; LATE INTEREST</div>
+      <h1 id="pageTitle" data-i18n-html="hero_h1">Send the right invoice — and know what's <em>overdue</em>.</h1>
+      <p class="lede" data-i18n="hero_lede">Line items in, subtotal, discount, tax and total out — then days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese or Korean. Works offline; nothing leaves your device.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker" data-i18n="sec1_kicker">01 · QUICK INVOICE TOTAL</div>
+      <h2 id="calcTitle" data-i18n="sec1_title">Type the lines. See the amount due.</h2>
+      <div class="grid-calc">
+        <form class="card" id="invForm" novalidate autocomplete="off">
+          <div class="card-label" data-i18n="form_label">INVOICE · LINES · DISCOUNT &amp; TAX</div>
+          <div class="row-2">
+            <label class="field" for="invNumber"><span class="field-label" data-i18n="f_invno">Invoice No.</span><span class="input-wrap"><input id="invNumber" type="text" maxlength="24" spellcheck="false" value="INV-2026-014"></span></label>
+            <label class="field" for="clientName"><span class="field-label" data-i18n="f_client">Client name</span><span class="input-wrap"><input id="clientName" type="text" maxlength="40" value="Acme Studio"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="senderName"><span class="field-label" data-i18n="f_sender">Your name (sign-off)</span><span class="input-wrap"><input id="senderName" type="text" maxlength="40" value="Your Studio"></span></label>
+            <label class="field" for="currency"><span class="field-label" data-i18n="f_currency">Currency</span><span class="input-wrap select-wrap"><select id="currency">
+              <option value="USD" data-i18n="cur_USD">USD — US dollar</option>
+              <option value="EUR" selected data-i18n="cur_EUR">EUR — euro</option>
+              <option value="GBP" data-i18n="cur_GBP">GBP — British pound</option>
+              <option value="JPY" data-i18n="cur_JPY">JPY — Japanese yen</option>
+              <option value="KRW" data-i18n="cur_KRW">KRW — Korean won</option>
+            </select></span></label>
+          </div>
+
+          <div class="item-head"><span class="field-label" data-i18n="items_label">Line items · quantity × unit price</span></div>
+          <div id="itemsList"></div>
+          <button type="button" class="ghost add-row" id="addItemBtn" data-i18n="btn_add">Add line</button>
+
+          <div class="row-2" style="margin-top:13px">
+            <label class="field" for="discType"><span class="field-label" data-i18n="f_disc">Discount</span><span class="input-wrap select-wrap"><select id="discType">
+              <option value="none" data-i18n="opt_disc_none">No discount</option>
+              <option value="percent" data-i18n="opt_disc_percent">Percent (%)</option>
+              <option value="amount" data-i18n="opt_disc_amount">Fixed amount</option>
+            </select></span></label>
+            <label class="field" for="discValue"><span class="field-label" data-i18n="f_discval">Discount value</span><span class="input-wrap"><input id="discValue" type="text" inputmode="decimal" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="taxMode"><span class="field-label" data-i18n="f_taxmode">Tax treatment</span><span class="input-wrap select-wrap"><select id="taxMode">
+              <option value="standard" data-i18n="opt_standard">Standard tax</option>
+              <option value="exempt" data-i18n="opt_exempt">Tax exempt</option>
+              <option value="reverse" data-i18n="opt_reverse">Reverse charge</option>
+            </select></span></label>
+            <label class="field" for="taxRate"><span class="field-label" data-i18n="f_taxrate">Tax rate (0–27%)</span><span class="input-wrap"><input id="taxRate" type="text" inputmode="decimal" value="19"><span class="suffix">%</span></span></label>
+          </div>
+          <input type="range" id="taxRange" class="range" min="0" max="27" step="0.5" value="19" aria-label="Tax rate slider">
+
+          <div class="row-2">
+            <label class="field" for="dueDate"><span class="field-label" data-i18n="f_due">Due date</span><span class="input-wrap"><input id="dueDate" type="date" value="2026-12-05"></span></label>
+            <label class="field" for="asOfDate"><span class="field-label" data-i18n="f_asof">As-of date</span><span class="input-wrap"><input id="asOfDate" type="date" value="2026-12-23"></span></label>
+          </div>
+          <label class="field" for="lateRate"><span class="field-label" data-i18n="f_late">Late interest · per year</span><span class="input-wrap"><input id="lateRate" type="text" inputmode="decimal" value="8"><span class="suffix">%</span></span></label>
+          <p class="hint" data-i18n="hint_form">Every figure recalculates as you type. Nothing is sent anywhere.</p>
+          <div class="form-foot">
+            <span data-i18n="foot_auto">Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label" id="resLabel">INVOICE TOTAL · INV-2026-014</div>
+          <div class="badge badge-out" id="dueBadge">—</div>
+          <div class="result-line" id="resLine">TOTAL DUE · ACME STUDIO</div>
+          <div class="result-big" id="totalBig">—</div>
+          <div class="result-sub" id="totalSub"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label" data-i18n="tile_subtotal">Subtotal</span>
+              <span class="mini-value" id="vSubtotal">—</span>
+              <span class="mini-sub" data-i18n="sub_subtotal">before discount &amp; tax</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label" data-i18n="tile_discount">Discount</span>
+              <span class="mini-value" id="vDiscount">—</span>
+              <span class="mini-sub" data-i18n="sub_discount">taken off before tax</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label" data-i18n="tile_taxable">Taxable amount</span>
+              <span class="mini-value" id="vTaxable">—</span>
+              <span class="mini-sub" data-i18n="sub_taxable">subtotal − discount</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label" id="lblTax">Tax (19%)</span>
+              <span class="mini-value" id="vTax">—</span>
+              <span class="mini-sub" id="subTax">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label" data-i18n="tile_days">Days overdue</span>
+              <span class="mini-value" id="vDays">—</span>
+              <span class="mini-sub" id="subDays">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label" data-i18n="tile_interest">Late interest</span>
+              <span class="mini-value" id="vInterest">—</span>
+              <span class="mini-sub" id="subInterest">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">—</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reminder" aria-labelledby="remTitle">
+      <div class="section-kicker" data-i18n="sec2_kicker">02 · OVERDUE REMINDER PREVIEW</div>
+      <h2 id="remTitle" data-i18n="sec2_title">One ready-to-send reminder, in five languages.</h2>
+      <p class="section-note" data-i18n="sec2_note">The Standard template (7–29 days overdue) from the full bundle's three-stage reminder set — filled with this invoice's number, client, amount, due date, days overdue and your name. Switch the language at the top to see it in German, French, Japanese or Korean.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label" data-i18n="rem_label">PAYMENT REMINDER · STANDARD STAGE</div>
+        <div class="rem-hint" id="remHint">—</div>
+        <div class="rem-subject" id="remSubject">—</div>
+        <pre class="rem-body" id="remBody">—</pre>
+        <div class="btn-row">
+          <button type="button" class="cta cta-sm" id="copyRemBtn" data-i18n="rem_copy">Copy message</button>
+        </div>
+        <p class="rem-copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker" data-i18n="up_kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle" data-i18n="up_title">This is the free preview. The full offline bundle keeps the whole ledger.</h2>
+      <p class="section-note" data-i18n="up_note">InvoiceFlow Local is a single offline HTML file: write and print A4 invoices in five languages, track sent, paid and overdue invoices, and send the right reminder at the right stage.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label" data-i18n="what_adds_label">WHAT THE FULL BUNDLE ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span data-i18n="lock1">Invoice editor with an A4 preview and Print / Save as PDF</span></li>
+            <li><span class="lock-tag">LOCKED</span><span data-i18n="lock2">Saved invoices with draft, sent and paid status plus total billed, paid, outstanding and overdue KPIs</span></li>
+            <li><span class="lock-tag">LOCKED</span><span data-i18n="lock3">All three reminder stages — Soft, Standard and Firm — in five languages</span></li>
+            <li><span class="lock-tag">LOCKED</span><span data-i18n="lock4">JSON backup and restore, CSV export, duplicate and delete</span></li>
+            <li><span class="lock-tag">LOCKED</span><span data-i18n="lock5">Invoice document in English, German, French, Japanese and Korean · tax exempt and reverse charge wording</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span data-i18n="teaser1">Saved invoices &amp; KPIs</span><span class="t-bar" style="--w:66%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span data-i18n="teaser2">A4 print / PDF</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span data-i18n="teaser3">3 reminder stages</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot" data-i18n="lock_foot">Nothing on this page is hidden behind a wall — the locked lines are simply not part of the free version.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label" data-i18n="buy_label">INVOICEFLOW LOCAL · OFFLINE BUNDLE</div>
+          <div class="price-row">
+            <span class="price">$19</span>
+            <span class="price-meta" data-i18n="price_meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li data-i18n="buy1">Everything in this free calculator, plus:</li>
+            <li data-i18n="buy2">A4 invoice editor, print/PDF, saved invoices and KPIs</li>
+            <li data-i18n="buy3">Three reminder stages in five languages</li>
+            <li data-i18n="buy4">JSON backup, CSV export and import</li>
+            <li data-i18n="buy5">Works offline in one file · no account, no server, no tracking</li>
+          </ul>
+          <div class="pending-row"><span class="pending-tag" data-i18n="pending_tag">COMING SOON</span><span data-i18n="pending_txt">Full offline bundle coming soon</span></div>
+          <!-- CTA-SWAP: when the InvoiceFlow Local listing is live on Gumroad, replace the href of the upgrade-card button and the footer-link with the product URL, keeping utm_source=tax_tools, utm_medium=free_tool and utm_campaign=invoice_tracker_lite. -->
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=invoice_tracker_lite" rel="noopener"><span data-i18n="cta_btn">Get InvoiceFlow Local — $19</span><span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note" data-i18n="cta_note">Full offline bundle coming soon — the button opens the LSB Creations store for now, and the link will point to the product page once it is live.</p>
+          <a class="cta-quiet" href="../" data-i18n="cta_quiet">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label" data-i18n="assume_label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li data-i18n="assume1">Line amount = quantity (3 decimals) × unit price, rounded half-up to the cent. Subtotal = the sum of the line amounts.</li>
+          <li data-i18n="assume2">Discount (percent or fixed amount) is taken off the subtotal, never below zero. Tax applies to the taxable amount (subtotal − discount) at 0–27%, rounded half-up to the cent; tax exempt and reverse charge set tax to zero.</li>
+          <li data-i18n="assume3">Days overdue = as-of date − due date, counted in whole days. Late interest = total due × annual rate × days ÷ 365, rounded half-up to the cent — simple interest, no compounding, 365-day year.</li>
+          <li data-i18n="assume4">Reminder stage: Soft up to 6 days overdue, Standard 7–29 days, Firm 30 days and over. The preview above always shows the Standard template.</li>
+        </ul>
+        <p class="disclaimer" data-i18n="disclaimer">Estimates for invoicing and planning only — not tax, legal or accounting advice. Tax rates, tax labels and reverse-charge or exemption wording must be checked against the rules that apply to your business and your client. This is an independent tool and is not affiliated with any accounting software provider. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span data-i18n="foot_left">Free mini calculator by LSB Creations · Invoice total &amp; late interest · 2026</span>
+    <span class="foot-links">
+      <a href="../" data-i18n="foot_all">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=invoice_tracker_lite" rel="noopener" data-i18n="foot_link">InvoiceFlow Local · $19 (coming soon)</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Translation table — [en, de, fr, ja, ko]
+     ------------------------------------------------------------------ */
+  var LI = { en: 0, de: 1, fr: 2, ja: 3, ko: 4 };
+  var TX = {
+    pill: ["Free · no sign-up", "Kostenlos · ohne Anmeldung", "Gratuit · sans inscription", "無料・登録不要", "무료 · 가입 없음"],
+    hero_kicker: ["FREE MINI CALCULATOR · INVOICE TOTAL & LATE INTEREST", "KOSTENLOSER MINI-RECHNER · RECHNUNGSSUMME & VERZUGSZINSEN", "MINI-CALCULATRICE GRATUITE · TOTAL DE FACTURE & INTÉRÊTS DE RETARD", "無料ミニ計算ツール · 請求書合計と延滞利息", "무료 미니 계산기 · 인보이스 총액과 연체이자"],
+    hero_h1: ["Send the right invoice — and know what's <em>overdue</em>.", "Die richtige Rechnung schicken – und wissen, was <em>überfällig</em> ist.", "Envoyez la bonne facture — et sachez ce qui est <em>en retard</em>.", "正しい請求書を送り、<em>延滞</em>をすぐ把握。", "맞는 인보이스를 보내고, <em>연체</em>까지 바로 확인."],
+    hero_lede: ["Line items in, subtotal, discount, tax and total out — then days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese or Korean. Works offline; nothing leaves your device.", "Positionen hinein – Zwischensumme, Rabatt, Steuer und Gesamtbetrag heraus, dazu überfällige Tage, einfache Verzugszinsen und eine fertige Zahlungserinnerung auf Englisch, Deutsch, Französisch, Japanisch oder Koreanisch. Läuft offline; nichts verlässt Ihr Gerät.", "Saisissez vos lignes : sous-total, remise, taxe et total à payer — plus les jours de retard, des intérêts de retard simples et une relance prête à envoyer en anglais, allemand, français, japonais ou coréen. Fonctionne hors ligne ; rien ne quitte votre appareil.", "明細を入れると、小計・割引・税・ご請求額を計算し、延滞日数、単利の延滞利息、そのまま送れる支払いリマインダー（英語・ドイツ語・フランス語・日本語・韓国語）まで表示します。オフラインで動作し、データは端末内だけに留まります。", "항목을 넣으면 소계·할인·세금·총액이 계산되고, 지연일수·단리 연체이자·바로 보낼 수 있는 결제 리마인더(영어·독일어·프랑스어·일본어·한국어)까지 나옵니다. 오프라인으로 작동하며 아무것도 기기를 떠나지 않습니다."],
+    sec1_kicker: ["01 · QUICK INVOICE TOTAL", "01 · SCHNELLE RECHNUNGSSUMME", "01 · TOTAL DE FACTURE RAPIDE", "01 · 請求書合計クイック計算", "01 · 인보이스 총액 빠른 계산"],
+    sec1_title: ["Type the lines. See the amount due.", "Positionen eingeben. Fälligen Betrag sehen.", "Saisissez les lignes. Voyez le montant dû.", "明細を入力し、請求額を確認。", "항목을 입력하면 청구 금액이 보입니다."],
+    form_label: ["INVOICE · LINES · DISCOUNT & TAX", "RECHNUNG · POSITIONEN · RABATT & STEUER", "FACTURE · LIGNES · REMISE & TAXE", "請求書 · 明細 · 割引と税", "인보이스 · 항목 · 할인과 세금"],
+    f_invno: ["Invoice No.", "Rechnungsnr.", "N° de facture", "請求番号", "청구서 번호"],
+    f_client: ["Client name", "Kundenname", "Nom du client", "取引先名", "고객명"],
+    f_sender: ["Your name (sign-off)", "Ihr Name (Grußformel)", "Votre nom (signature)", "差出人名（署名）", "보내는 사람 이름(서명)"],
+    f_currency: ["Currency", "Währung", "Devise", "通貨", "통화"],
+    cur_USD: ["USD — US dollar", "USD — US-Dollar", "USD — dollar américain", "USD — 米ドル", "USD — 미국 달러"],
+    cur_EUR: ["EUR — euro", "EUR — Euro", "EUR — euro", "EUR — ユーロ", "EUR — 유로"],
+    cur_GBP: ["GBP — British pound", "GBP — britisches Pfund", "GBP — livre sterling", "GBP — 英ポンド", "GBP — 영국 파운드"],
+    cur_JPY: ["JPY — Japanese yen", "JPY — japanischer Yen", "JPY — yen japonais", "JPY — 日本円", "JPY — 일본 엔"],
+    cur_KRW: ["KRW — Korean won", "KRW — koreanischer Won", "KRW — won coréen", "KRW — 韓国ウォン", "KRW — 대한민국 원"],
+    items_label: ["Line items · quantity × unit price", "Positionen · Menge × Einzelpreis", "Lignes · quantité × prix unitaire", "明細 · 数量 × 単価", "항목 · 수량 × 단가"],
+    th_qty: ["Qty", "Menge", "Qté", "数量", "수량"],
+    th_price: ["Unit price", "Einzelpreis", "Prix unitaire", "単価", "단가"],
+    btn_add: ["Add line", "Position hinzufügen", "Ajouter une ligne", "明細を追加", "항목 추가"],
+    btn_remove: ["Remove", "Entfernen", "Supprimer", "削除", "삭제"],
+    f_disc: ["Discount", "Rabatt", "Remise", "割引", "할인"],
+    opt_disc_none: ["No discount", "Kein Rabatt", "Aucune remise", "割引なし", "할인 없음"],
+    opt_disc_percent: ["Percent (%)", "Prozent (%)", "Pourcentage (%)", "割合（%）", "비율(%)"],
+    opt_disc_amount: ["Fixed amount", "Fester Betrag", "Montant fixe", "固定額", "고정 금액"],
+    f_discval: ["Discount value", "Rabattwert", "Valeur de la remise", "割引の値", "할인 값"],
+    f_taxmode: ["Tax treatment", "Steuerbehandlung", "Traitement fiscal", "税の扱い", "세금 처리"],
+    opt_standard: ["Standard tax", "Regelsteuer", "Taxe standard", "標準課税", "표준 과세"],
+    opt_exempt: ["Tax exempt", "Steuerbefreit", "Exonéré de taxe", "非課税", "면세"],
+    opt_reverse: ["Reverse charge", "Umkehrung der Steuerschuld", "Autoliquidation", "リバースチャージ", "역과세"],
+    f_taxrate: ["Tax rate (0–27%)", "Steuersatz (0–27 %)", "Taux de taxe (0–27 %)", "税率（0〜27%）", "세율(0~27%)"],
+    f_due: ["Due date", "Fällig am", "Échéance", "支払期日", "결제 기한"],
+    f_asof: ["As-of date", "Stichtag", "Date de référence", "基準日", "기준일"],
+    f_late: ["Late interest · per year", "Verzugszins · pro Jahr", "Intérêts de retard · par an", "延滞利息・年率", "연체이자 · 연율"],
+    hint_form: ["Every figure recalculates as you type. Nothing is sent anywhere.", "Alle Werte werden beim Tippen neu berechnet. Nichts wird irgendwohin gesendet.", "Chaque chiffre se recalcule à la saisie. Rien n'est envoyé nulle part.", "入力に合わせてすべて再計算されます。どこにも送信しません。", "입력할 때마다 모든 값이 다시 계산됩니다. 어디로도 전송하지 않습니다."],
+    foot_auto: ["Updates as you type · nothing leaves your device", "Aktualisiert beim Tippen · nichts verlässt Ihr Gerät", "Mis à jour à la saisie · rien ne quitte votre appareil", "入力で更新 · データは端末内のみ", "입력하면 갱신 · 데이터는 기기 밖으로 나가지 않음"],
+    btn_reset: ["Reset", "Zurücksetzen", "Réinitialiser", "リセット", "초기화"],
+
+    res_label: ["INVOICE TOTAL · {inv}", "RECHNUNGSSUMME · {inv}", "TOTAL DE FACTURE · {inv}", "請求合計 · {inv}", "인보이스 합계 · {inv}"],
+    res_line: ["TOTAL DUE · {client}", "GESAMTBETRAG · {client}", "TOTAL À PAYER · {client}", "ご請求額 · {client}", "청구 합계 · {client}"],
+    res_sub: ["{n} line(s) · subtotal {subtotal} · tax {tax}", "{n} Position(en) · Zwischensumme {subtotal} · Steuer {tax}", "{n} ligne(s) · sous-total {subtotal} · taxe {tax}", "{n} 明細 · 小計 {subtotal} · 税 {tax}", "항목 {n}개 · 소계 {subtotal} · 세금 {tax}"],
+    badge_due_in: ["DUE IN {n} DAYS", "FÄLLIG IN {n} TAGEN", "ÉCHÉANCE DANS {n} JOURS", "期日まであと {n} 日", "기한까지 {n}일"],
+    badge_due_today: ["DUE TODAY", "HEUTE FÄLLIG", "ÉCHÉANCE AUJOURD'HUI", "本日が支払期日", "오늘이 결제 기한"],
+    badge_overdue: ["{n} DAYS OVERDUE", "{n} TAGE ÜBERFÄLLIG", "{n} JOURS DE RETARD", "延滞 {n} 日", "{n}일 연체"],
+    tile_subtotal: ["Subtotal", "Zwischensumme", "Sous-total", "小計", "소계"],
+    sub_subtotal: ["before discount & tax", "vor Rabatt & Steuer", "avant remise et taxe", "割引・税の前", "할인·세금 전"],
+    tile_discount: ["Discount", "Rabatt", "Remise", "割引", "할인"],
+    sub_discount: ["taken off before tax", "vor der Steuer abgezogen", "déduite avant la taxe", "税の前に差し引き", "세금 전에 차감"],
+    tile_taxable: ["Taxable amount", "Nettobetrag", "Base imposable", "課税対象額", "과세 대상액"],
+    sub_taxable: ["subtotal − discount", "Zwischensumme − Rabatt", "sous-total − remise", "小計 − 割引", "소계 − 할인"],
+    tile_tax: ["Tax ({rate}%)", "USt. {rate} %", "TVA {rate} %", "消費税 {rate}%", "부가세 {rate}%"],
+    tile_tax_plain: ["Tax", "Steuer", "Taxe", "税", "세금"],
+    sub_tax_standard: ["on the taxable amount", "auf den Nettobetrag", "sur la base imposable", "課税対象額に対して", "과세 대상액에 적용"],
+    sub_tax_zero: ["no tax charged · {mode}", "keine Steuer berechnet · {mode}", "aucune taxe appliquée · {mode}", "税は加算されません · {mode}", "세금 없음 · {mode}"],
+    tile_days: ["Days overdue", "Tage überfällig", "Jours de retard", "延滞日数", "지연일수"],
+    sub_days: ["from due date to as-of date", "vom Fälligkeitsdatum bis zum Stichtag", "de l'échéance à la date de référence", "支払期日から基準日まで", "결제 기한부터 기준일까지"],
+    sub_days_notdue: ["not overdue yet", "noch nicht überfällig", "pas encore en retard", "まだ延滞していません", "아직 연체 아님"],
+    tile_interest: ["Late interest", "Verzugszins", "Intérêts de retard", "延滞利息", "연체이자"],
+    sub_interest: ["{rate}% a year · simple, 365-day year", "{rate} % pro Jahr · einfach, 365-Tage-Jahr", "{rate} % par an · intérêts simples, année de 365 jours", "年率 {rate}% · 単利・365日", "연 {rate}% · 단리, 365일 기준"],
+    sub_interest_zero: ["nothing due yet", "noch nichts fällig", "rien dû pour l'instant", "まだ発生していません", "아직 발생 없음"],
+    be_label: ["IF PAID ON {date} · TOTAL WITH LATE INTEREST", "BEI ZAHLUNG AM {date} · GESAMT MIT VERZUGSZINS", "SI PAYÉ LE {date} · TOTAL AVEC INTÉRÊTS DE RETARD", "{date} に支払う場合 · 延滞利息込み合計", "{date} 결제 시 · 연체이자 포함 합계"],
+    be_sub: ["Total due {total} + late interest {interest} · reminder stage: {stage}", "Gesamtbetrag {total} + Verzugszins {interest} · Mahnstufe: {stage}", "Total dû {total} + intérêts {interest} · niveau de relance : {stage}", "ご請求額 {total} + 延滞利息 {interest} · リマインダー段階：{stage}", "청구 합계 {total} + 연체이자 {interest} · 리마인더 단계: {stage}"],
+    stage_soft: ["Soft", "Freundlich", "Douce", "ソフト", "부드럽게"],
+    stage_standard: ["Standard", "Standard", "Standard", "標準", "표준"],
+    stage_firm: ["Firm", "Bestimmt", "Ferme", "強め", "단호하게"],
+    explain: ["Subtotal sums each line, rounded half-up to the cent. Discount comes off before tax; tax applies to the taxable amount. Late interest is simple interest on the total due: total × rate × days ÷ 365, rounded to the cent.", "Die Zwischensumme addiert jede Position, kaufmännisch auf den Cent gerundet. Der Rabatt wird vor der Steuer abgezogen; die Steuer gilt für den Nettobetrag. Der Verzugszins ist einfacher Zins auf den Gesamtbetrag: Gesamt × Satz × Tage ÷ 365, auf den Cent gerundet.", "Le sous-total additionne chaque ligne, arrondie au centime supérieur. La remise s'applique avant la taxe ; la taxe porte sur la base imposable. Les intérêts de retard sont simples : total × taux × jours ÷ 365, arrondis au centime.", "小計は各明細を小数第3位で四捨五入して合計します。割引は税の前に差し引き、税は課税対象額に適用。延滞利息はご請求額に対する単利（ご請求額 × 年率 × 日数 ÷ 365、小数第3位で四捨五入）です。", "소계는 각 항목을 소수 셋째 자리에서 반올림해 더합니다. 할인은 세금 전에 차감하고 세금은 과세 대상액에 적용합니다. 연체이자는 청구 합계에 대한 단리(합계 × 연율 × 일수 ÷ 365, 반올림)입니다."],
+
+    sec2_kicker: ["02 · OVERDUE REMINDER PREVIEW", "02 · VORSCHAU MAHNUNG", "02 · APERÇU DE LA RELANCE", "02 · 延滞リマインダー見本", "02 · 연체 리마인더 미리보기"],
+    sec2_title: ["One ready-to-send reminder, in five languages.", "Eine fertige Erinnerung – in fünf Sprachen.", "Une relance prête à envoyer, en cinq langues.", "そのまま送れるリマインダーを5言語で。", "바로 보낼 수 있는 리마인더, 5개 언어로."],
+    sec2_note: ["The Standard template (7–29 days overdue) from the full bundle's three-stage reminder set — filled with this invoice's number, client, amount, due date, days overdue and your name. Switch the language at the top to see it in German, French, Japanese or Korean.", "Die Vorlage „Standard“ (7–29 Tage überfällig) aus dem dreistufigen Mahnset des Gesamtpakets – gefüllt mit Rechnungsnummer, Kunde, Betrag, Fälligkeitsdatum, überfälligen Tagen und Ihrem Namen. Wechseln Sie oben die Sprache, um sie auf Deutsch, Französisch, Japanisch oder Koreanisch zu sehen.", "Le modèle « Standard » (7 à 29 jours de retard) du jeu de relances en trois étapes du pack complet — rempli avec le numéro, le client, le montant, l'échéance, les jours de retard et votre nom. Changez la langue en haut pour le voir en allemand, français, japonais ou coréen.", "フル版の3段階リマインダー集から「標準」（延滞7〜29日）テンプレートを、この請求書の番号・取引先・金額・支払期日・延滞日数・差出人名で埋め込んで表示します。上部の言語切り替えでドイツ語・フランス語・日本語・韓国語に変わります。", "풀버전의 3단계 리마인더 중 '표준'(연체 7~29일) 템플릿에 이 청구서의 번호·고객·금액·결제 기한·지연일수·보내는 사람 이름을 채웠습니다. 위쪽 언어 전환으로 독일어·프랑스어·일본어·한국어를 볼 수 있습니다."],
+    rem_label: ["PAYMENT REMINDER · STANDARD STAGE", "ZAHLUNGSERINNERUNG · STUFE STANDARD", "RELANCE · NIVEAU STANDARD", "支払いリマインダー · 標準", "납부 리마인더 · 표준"],
+    rem_hint: ["Recommended stage for this invoice: {stage} · {basis}", "Empfohlene Stufe für diese Rechnung: {stage} · {basis}", "Niveau recommandé pour cette facture : {stage} · {basis}", "この請求書におすすめの段階：{stage} · {basis}", "이 청구서 추천 단계: {stage} · {basis}"],
+    rem_due_in: ["due in {n} days", "fällig in {n} Tagen", "échéance dans {n} jours", "期日まであと {n} 日", "기한까지 {n}일 남음"],
+    rem_due_today: ["due today", "heute fällig", "échéance aujourd'hui", "本日が支払期日", "오늘이 결제 기한"],
+    rem_overdue_n: ["{n} days overdue", "{n} Tage überfällig", "{n} jours de retard", "延滞 {n} 日", "{n}일 연체"],
+    rem_copy: ["Copy message", "Nachricht kopieren", "Copier le message", "メッセージをコピー", "메시지 복사"],
+    rem_copied: ["Reminder copied to the clipboard", "Erinnerung in die Zwischenablage kopiert", "Relance copiée dans le presse-papiers", "リマインダーをクリップボードにコピーしました", "리마인더를 클립보드에 복사했습니다"],
+    rem_client_fallback: ["there", "Damen und Herren", "Madame, Monsieur", "ご担当者", "담당자"],
+    t_standard_subject: [
+      "Payment reminder: invoice {invoice} is {days} days overdue",
+      "Zahlungserinnerung: Rechnung {invoice} ist seit {days} Tagen überfällig",
+      "Relance : facture {invoice} en retard de {days} jours",
+      "【お願い】請求書 {invoice} が {days} 日延滞しています",
+      "[납부 요청] 청구서 {invoice}, {days}일 연체되었습니다"
+    ],
+    t_standard_body: [
+      "Hello {client},\n\nInvoice {invoice} for {amount} was due on {due} and is now {days} days past due. Please arrange payment at your earliest convenience, or let me know if anything about the invoice needs checking.\n\nBest regards,\n{sender}",
+      "Guten Tag {client},\n\ndie Rechnung {invoice} über {amount} war am {due} fällig und ist inzwischen {days} Tage überfällig. Bitte veranlassen Sie die Zahlung zeitnah oder melden Sie sich, falls es eine Rückfrage zur Rechnung gibt.\n\nMit freundlichen Grüßen\n{sender}",
+      "Bonjour {client},\n\nLa facture {invoice} d'un montant de {amount}, échéance du {due}, est en retard de {days} jours. Merci d'effectuer le règlement dès que possible ou de me faire savoir si un point de la facture doit être vérifié.\n\nBien cordialement,\n{sender}",
+      "{client} 様\n\nいつもお世話になっております。\n請求書 {invoice}（ご請求額 {amount}）は {due} がお支払期日でしたが、現在 {days} 日が経過しております。ご確認のうえ、お早めにお振込みをお願いいたします。ご不明な点がございましたら、お気軽にお知らせください。\n\nよろしくお願いいたします。\n{sender}",
+      "{client} 님, 안녕하세요.\n\n청구서 {invoice}(청구 금액 {amount})의 결제 기한 {due}이 지나 현재 {days}일 연체된 상태입니다. 빠른 시일 내에 결제 부탁드리며, 청구 내용에 궁금한 점이 있으면 편하게 알려 주세요.\n\n감사합니다.\n{sender}"
+    ],
+
+    up_kicker: ["GO DEEPER", "MEHR DAZU", "ALLER PLUS LOIN", "さらに詳しく", "더 알아보기"],
+    up_title: ["This is the free preview. The full offline bundle keeps the whole ledger.", "Das ist die kostenlose Vorschau. Das komplette Offline-Paket führt das ganze Rechnungsbuch.", "Ceci est l'aperçu gratuit. Le pack hors ligne complet tient tout votre suivi de factures.", "これは無料プレビューです。フル版のオフラインパックは請求台帳を丸ごと扱えます。", "무료 미리보기입니다. 전체 오프라인 번들은 장부 전체를 관리합니다."],
+    up_note: ["InvoiceFlow Local is a single offline HTML file: write and print A4 invoices in five languages, track sent, paid and overdue invoices, and send the right reminder at the right stage.", "InvoiceFlow Local ist eine einzelne Offline-HTML-Datei: A4-Rechnungen in fünf Sprachen schreiben und drucken, versendete, bezahlte und überfällige Rechnungen verfolgen und die passende Mahnung zur passenden Stufe senden.", "InvoiceFlow Local est un seul fichier HTML hors ligne : rédigez et imprimez des factures A4 en cinq langues, suivez les factures envoyées, payées et en retard, et envoyez la bonne relance au bon niveau.", "InvoiceFlow Local は単一のオフラインHTMLファイルです。5言語でA4請求書を作成・印刷し、送付済み・支払済み・延滞を管理し、適切な段階のリマインダーを送れます。", "InvoiceFlow Local은 오프라인 HTML 파일 하나입니다. 5개 언어로 A4 인보이스를 작성·인쇄하고, 발송·결제·연체를 관리하고, 알맞은 단계의 리마인더를 보낼 수 있습니다."],
+    what_adds_label: ["WHAT THE FULL BUNDLE ADDS", "WAS DAS GESAMTPAKET ERGÄNZT", "CE QUE LE PACK COMPLET AJOUTE", "フル版が追加するもの", "풀 번들이 더하는 것"],
+    lock1: ["Invoice editor with an A4 preview and Print / Save as PDF", "Rechnungseditor mit A4-Vorschau und Druck / Als PDF speichern", "Éditeur de facture avec aperçu A4 et impression / enregistrement en PDF", "A4プレビューと印刷／PDF保存を備えた請求書エディター", "A4 미리보기와 인쇄/PDF 저장이 있는 인보이스 편집기"],
+    lock2: ["Saved invoices with draft, sent and paid status plus total billed, paid, outstanding and overdue KPIs", "Gespeicherte Rechnungen mit Status Entwurf, Versendet und Bezahlt sowie KPI für gestellt, bezahlt, offen und überfällig", "Factures enregistrées avec statut brouillon, envoyée et payée, plus les indicateurs facturé, payé, impayé et en retard", "下書き・送付済み・支払済みの状態と、請求総額・入金済み・未収・延滞の指標を備えた保存済み請求書", "초안·발송·결제 상태와 청구 총액·결제·미수·연체 지표를 갖춘 저장 인보이스"],
+    lock3: ["All three reminder stages — Soft, Standard and Firm — in five languages", "Alle drei Mahnstufen – Freundlich, Standard und Bestimmt – in fünf Sprachen", "Les trois niveaux de relance — Douce, Standard et Ferme — en cinq langues", "3段階のリマインダー（ソフト・標準・強め）を5言語で", "3단계 리마인더(부드럽게·표준·단호하게)를 5개 언어로"],
+    lock4: ["JSON backup and restore, CSV export, duplicate and delete", "JSON-Sicherung und -Wiederherstellung, CSV-Export, Duplizieren und Löschen", "Sauvegarde et restauration JSON, export CSV, duplication et suppression", "JSONバックアップと復元、CSV書き出し、複製・削除", "JSON 백업·복원, CSV 내보내기, 복제·삭제"],
+    lock5: ["Invoice document in English, German, French, Japanese and Korean · tax exempt and reverse charge wording", "Rechnungsdokument auf Englisch, Deutsch, Französisch, Japanisch und Koreanisch · Formulierungen für Steuerbefreiung und Steuerschuldumkehr", "Document de facture en anglais, allemand, français, japonais et coréen · mentions d'exonération et d'autoliquidation", "英語・ドイツ語・フランス語・日本語・韓国語の請求書帳票 · 非課税・リバースチャージの文言", "영어·독일어·프랑스어·일본어·한국어 인보이스 문서 · 면세·역과세 문구"],
+    lock_foot: ["Nothing on this page is hidden behind a wall — the locked lines are simply not part of the free version.", "Nichts auf dieser Seite ist hinter einer Wand versteckt – die gesperrten Zeilen gehören einfach nicht zur kostenlosen Version.", "Rien sur cette page n'est caché derrière un mur — les lignes verrouillées ne font simplement pas partie de la version gratuite.", "このページに隠された数字はありません。ロック行は無料版に含まれないだけです。", "이 페이지에 숨겨진 숫자는 없습니다. 잠긴 줄은 무료 버전에 포함되지 않을 뿐입니다."],
+    teaser1: ["Saved invoices & KPIs", "Gespeicherte Rechnungen & KPI", "Factures enregistrées & indicateurs", "保存済み請求書と指標", "저장 인보이스와 지표"],
+    teaser2: ["A4 print / PDF", "A4-Druck / PDF", "Impression A4 / PDF", "A4印刷／PDF", "A4 인쇄/PDF"],
+    teaser3: ["3 reminder stages", "3 Mahnstufen", "3 niveaux de relance", "3段階のリマインダー", "3단계 리마인더"],
+    buy_label: ["INVOICEFLOW LOCAL · OFFLINE BUNDLE", "INVOICEFLOW LOCAL · OFFLINE-PAKET", "INVOICEFLOW LOCAL · PACK HORS LIGNE", "INVOICEFLOW LOCAL · オフラインパック", "INVOICEFLOW LOCAL · 오프라인 번들"],
+    price_meta: ["USD · one-time · single offline HTML file + PDF quickstart guide", "USD · Einmalkauf · einzelne Offline-HTML-Datei + PDF-Schnellstart", "USD · paiement unique · fichier HTML hors ligne + guide de démarrage PDF", "USD · 買い切り · オフラインHTML1ファイル + PDFクイックスタート", "USD · 일회 결제 · 오프라인 HTML 1파일 + PDF 빠른 시작"],
+    buy1: ["Everything in this free calculator, plus:", "Alles aus diesem kostenlosen Rechner, plus:", "Tout ce que contient cette calculatrice gratuite, plus :", "この無料計算ツールのすべてに加えて：", "이 무료 계산기의 모든 기능에 더해:"],
+    buy2: ["A4 invoice editor, print/PDF, saved invoices and KPIs", "A4-Rechnungseditor, Druck/PDF, gespeicherte Rechnungen und KPI", "Éditeur de facture A4, impression/PDF, factures enregistrées et indicateurs", "A4請求書エディター、印刷／PDF、保存済み請求書と指標", "A4 인보이스 편집기, 인쇄/PDF, 저장 인보이스와 지표"],
+    buy3: ["Three reminder stages in five languages", "Drei Mahnstufen in fünf Sprachen", "Trois niveaux de relance en cinq langues", "3段階のリマインダーを5言語で", "3단계 리마인더를 5개 언어로"],
+    buy4: ["JSON backup, CSV export and import", "JSON-Backup, CSV-Export und -Import", "Sauvegarde JSON, export et import CSV", "JSONバックアップ、CSV書き出し・読み込み", "JSON 백업, CSV 내보내기·가져오기"],
+    buy5: ["Works offline in one file · no account, no server, no tracking", "Läuft offline in einer Datei · kein Konto, kein Server, kein Tracking", "Fonctionne hors ligne en un fichier · sans compte, sans serveur, sans suivi", "1ファイルでオフライン動作 · アカウント・サーバー・追跡なし", "파일 하나로 오프라인 작동 · 계정·서버·추적 없음"],
+    pending_tag: ["COMING SOON", "BALD VERFÜGBAR", "BIENTÔT DISPONIBLE", "近日公開", "출시 예정"],
+    pending_txt: ["Full offline bundle coming soon", "Komplettes Offline-Paket bald verfügbar", "Le pack hors ligne complet arrive bientôt", "フル版オフラインパックは近日公開", "전체 오프라인 번들 출시 예정"],
+    cta_btn: ["Get InvoiceFlow Local — $19", "InvoiceFlow Local sichern — 19 $", "Obtenir InvoiceFlow Local — 19 $", "InvoiceFlow Local を入手 — 19ドル", "InvoiceFlow Local 구매 — $19"],
+    cta_note: ["Full offline bundle coming soon — the button opens the LSB Creations store for now, and the link will point to the product page once it is live.", "Komplettes Offline-Paket bald verfügbar – der Button öffnet vorerst den LSB-Creations-Store; sobald das Angebot live ist, verweist der Link auf die Produktseite.", "Le pack hors ligne complet arrive bientôt — le bouton ouvre pour l'instant la boutique LSB Creations, et le lien pointera vers la page produit dès sa mise en ligne.", "フル版オフラインパックは近日公開 — 現在は LSB Creations ストアが開きます。公開後はこのリンクが商品ページに切り替わります。", "전체 오프라인 번들 출시 예정 — 지금은 LSB Creations 스토어가 열리며, 출시 후에는 이 링크가 상품 페이지로 연결됩니다."],
+    cta_quiet: ["See all free calculators", "Alle kostenlosen Rechner ansehen", "Voir toutes les calculatrices gratuites", "無料計算ツールをすべて見る", "무료 계산기 모두 보기"],
+    assume_label: ["HOW THESE NUMBERS ARE CALCULATED", "SO WERDEN DIESE ZAHLEN BERECHNET", "COMMENT CES CHIFFRES SONT CALCULÉS", "この数字の計算方法", "이 숫자의 계산 방식"],
+    assume1: ["Line amount = quantity (3 decimals) × unit price, rounded half-up to the cent. Subtotal = the sum of the line amounts.", "Positionsbetrag = Menge (3 Nachkommastellen) × Einzelpreis, kaufmännisch auf den Cent gerundet. Zwischensumme = Summe der Positionsbeträge.", "Montant de la ligne = quantité (3 décimales) × prix unitaire, arrondi au centime supérieur. Sous-total = somme des montants des lignes.", "明細金額 = 数量（小数第3位まで）× 単価を小数第3位で四捨五入。小計 = 明細金額の合計。", "항목 금액 = 수량(소수 셋째 자리) × 단가, 소수 셋째 자리에서 반올림. 소계 = 항목 금액의 합."],
+    assume2: ["Discount (percent or fixed amount) is taken off the subtotal, never below zero. Tax applies to the taxable amount (subtotal − discount) at 0–27%, rounded half-up to the cent; tax exempt and reverse charge set tax to zero.", "Der Rabatt (Prozent oder fester Betrag) wird von der Zwischensumme abgezogen, nie unter null. Die Steuer gilt für den Nettobetrag (Zwischensumme − Rabatt) mit 0–27 %, kaufmännisch auf den Cent gerundet; Steuerbefreiung und Steuerschuldumkehr setzen die Steuer auf null.", "La remise (pourcentage ou montant fixe) s'applique au sous-total, jamais en dessous de zéro. La taxe porte sur la base imposable (sous-total − remise) de 0 à 27 %, arrondie au centime supérieur ; l'exonération et l'autoliquidation mettent la taxe à zéro.", "割引（割合または固定額）は小計から差し引き、ゼロ未満にはなりません。税は課税対象額（小計 − 割引）に 0〜27% で適用し、小数第3位で四捨五入。非課税・リバースチャージでは税はゼロです。", "할인(비율 또는 고정 금액)은 소계에서 차감하며 0 아래로 내려가지 않습니다. 세금은 과세 대상액(소계 − 할인)에 0~27%로 적용하고 반올림합니다. 면세·역과세는 세금을 0으로 합니다."],
+    assume3: ["Days overdue = as-of date − due date, counted in whole days. Late interest = total due × annual rate × days ÷ 365, rounded half-up to the cent — simple interest, no compounding, 365-day year.", "Überfällige Tage = Stichtag − Fälligkeitsdatum in ganzen Tagen. Verzugszins = Gesamtbetrag × Jahressatz × Tage ÷ 365, kaufmännisch auf den Cent gerundet – einfacher Zins, keine Zinseszinsen, 365-Tage-Jahr.", "Jours de retard = date de référence − échéance, en jours entiers. Intérêts de retard = total dû × taux annuel × jours ÷ 365, arrondis au centime supérieur — intérêts simples, sans capitalisation, année de 365 jours.", "延滞日数 = 基準日 − 支払期日（整数日）。延滞利息 = ご請求額 × 年率 × 日数 ÷ 365 を小数第3位で四捨五入 — 単利・複利なし・365日基準。", "지연일수 = 기준일 − 결제 기한(정수 일수). 연체이자 = 청구 합계 × 연율 × 일수 ÷ 365, 반올림 — 단리, 복리 없음, 365일 기준."],
+    assume4: ["Reminder stage: Soft up to 6 days overdue, Standard 7–29 days, Firm 30 days and over. The preview above always shows the Standard template.", "Mahnstufe: Freundlich bis 6 Tage überfällig, Standard 7–29 Tage, Bestimmt ab 30 Tagen. Die Vorschau oben zeigt immer die Vorlage „Standard“.", "Niveau de relance : Douce jusqu'à 6 jours de retard, Standard 7–29 jours, Ferme à partir de 30 jours. L'aperçu ci-dessus montre toujours le modèle « Standard ».", "リマインダー段階：ソフトは延滞6日まで、標準は7〜29日、強めは30日以上。上の見本は常に「標準」テンプレートです。", "리마인더 단계: 부드럽게는 연체 6일까지, 표준은 7~29일, 단호하게는 30일 이상. 위 미리보기는 항상 '표준' 템플릿입니다."],
+    disclaimer: ["Estimates for invoicing and planning only — not tax, legal or accounting advice. Tax rates, tax labels and reverse-charge or exemption wording must be checked against the rules that apply to your business and your client. This is an independent tool and is not affiliated with any accounting software provider. Nothing you type is uploaded; the page makes no network requests.", "Nur Schätzungen für Rechnungsstellung und Planung – keine Steuer-, Rechts- oder Buchhaltungsberatung. Steuersätze, Steuerbezeichnungen sowie Formulierungen zur Steuerschuldumkehr oder Steuerbefreiung müssen mit den Regeln für Ihr Unternehmen und Ihren Kunden abgeglichen werden. Dies ist ein unabhängiges Werkzeug und steht in keiner Verbindung zu einem Buchhaltungssoftware-Anbieter. Ihre Eingaben werden nicht hochgeladen; die Seite stellt keine Netzwerkanfragen.", "Estimations pour la facturation et la planification uniquement — pas un conseil fiscal, juridique ou comptable. Les taux, mentions de taxe et formulations d'autoliquidation ou d'exonération doivent être vérifiés au regard des règles applicables à votre activité et à votre client. Outil indépendant, sans lien avec un éditeur de logiciel comptable. Rien de ce que vous saisissez n'est téléversé ; la page ne fait aucune requête réseau.", "請求・計画のための目安であり、税務・法務・会計の助言ではありません。税率、税の表示名、リバースチャージや非課税の文言は、自社と取引先に適用されるルールに照らして確認してください。本ツールは独立したもので、会計ソフトの提供元とは関係ありません。入力内容は送信されず、このページはネットワーク要求を行いません。", "청구·계획용 참고치이며 세무·법률·회계 자문이 아닙니다. 세율, 세금 표기, 역과세·면세 문구는 사업체와 거래 상대방에게 적용되는 규정에 맞는지 직접 확인해야 합니다. 독립 도구이며 어떤 회계 소프트웨어 제공자와도 무관합니다. 입력한 내용은 업로드되지 않으며 이 페이지는 네트워크 요청을 하지 않습니다."],
+    foot_left: ["Free mini calculator by LSB Creations · Invoice total & late interest · 2026", "Kostenloser Mini-Rechner von LSB Creations · Rechnungssumme & Verzugszins · 2026", "Mini-calculatrice gratuite par LSB Creations · Total de facture & intérêts de retard · 2026", "LSB Creations の無料ミニ計算ツール · 請求書合計と延滞利息 · 2026", "LSB Creations 무료 미니 계산기 · 인보이스 총액과 연체이자 · 2026"],
+    foot_all: ["All free calculators", "Alle kostenlosen Rechner", "Toutes les calculatrices gratuites", "無料計算ツール一覧", "무료 계산기 전체"],
+    foot_link: ["InvoiceFlow Local · $19 (coming soon)", "InvoiceFlow Local · 19 $ (bald verfügbar)", "InvoiceFlow Local · 19 $ (bientôt)", "InvoiceFlow Local · 19ドル（近日公開）", "InvoiceFlow Local · $19 (출시 예정)"]
+  };
+
+  /* ------------------------------------------------------------------
+     Shared helpers and the exact-integer invoice engine (minor units).
+     calcInvoice, parseMinor, formatMoney, fmtRate, dayDiff and fmtDate
+     follow the same rules as the full InvoiceFlow Local tracker.
+     ------------------------------------------------------------------ */
+  var LANGS = ['en', 'de', 'fr', 'ja', 'ko'];
+  var CURRENCIES = {
+    USD: { dp: 2, sym: '$' },
+    EUR: { dp: 2, sym: '€' },
+    GBP: { dp: 2, sym: '£' },
+    JPY: { dp: 0, sym: '¥' },
+    KRW: { dp: 0, sym: '₩' }
+  };
+  var LOCALE = {
+    en: { thou: ',', dec: '.', pre: true, space: '' },
+    de: { thou: '.', dec: ',', pre: false, space: ' ' },
+    fr: { thou: ' ', dec: ',', pre: false, space: ' ' },
+    ja: { thou: ',', dec: '.', pre: true, space: '' },
+    ko: { thou: ',', dec: '.', pre: true, space: '' }
+  };
+  var MONTHS = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function parseMinor(input, dp) {
+    if (input === null || input === undefined) return 0;
+    var s = String(input).trim().replace(/[\s\u00a0\u202f']/g, '');
+    if (!s) return 0;
+    if (s.indexOf(',') >= 0 && s.indexOf('.') >= 0) {
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+      else s = s.replace(/,/g, '');
+    } else if (s.indexOf(',') >= 0) {
+      s = s.replace(',', '.');
+    }
+    if (!/^-?(\d+)?(\.\d*)?$/.test(s) || s === '.' || s === '-') return 0;
+    var neg = s.charAt(0) === '-';
+    var body = neg ? s.slice(1) : s;
+    var parts = body.split('.');
+    var ip = parts[0] || '0';
+    var fp = parts[1] || '';
+    var factor = Math.pow(10, dp);
+    var units = (parseInt(ip, 10) || 0) * factor;
+    if (dp === 0) {
+      if (fp.charAt(0) >= '5') units += 1;
+    } else {
+      var take = (fp + '0000').slice(0, dp);
+      units += parseInt(take, 10) || 0;
+      var next = fp.charAt(dp) || '0';
+      if (next >= '5') units += 1;
+    }
+    return neg ? -units : units;
+  }
+
+  function calcInvoice(inv) {
+    var cur = CURRENCIES[inv && inv.currency] ? inv.currency : 'USD';
+    var dp = CURRENCIES[cur].dp;
+    var items = (inv && Array.isArray(inv.items)) ? inv.items : [];
+    var lineTotals = [];
+    for (var i = 0; i < items.length; i++) {
+      var q = Math.max(0, parseMinor(items[i].qty, 3));
+      var u = Math.max(0, parseMinor(items[i].unitPrice, dp));
+      lineTotals.push(Math.floor((q * u + 500) / 1000));
+    }
+    var subtotal = 0;
+    for (var j = 0; j < lineTotals.length; j++) subtotal += lineTotals[j];
+    var discount = 0;
+    if (inv && inv.discType === 'percent') {
+      var bp = Math.min(10000, Math.max(0, parseMinor(inv.discValue, 2)));
+      discount = Math.floor((subtotal * bp + 5000) / 10000);
+    } else if (inv && inv.discType === 'amount') {
+      discount = Math.max(0, parseMinor(inv.discValue, dp));
+    }
+    if (discount > subtotal) discount = subtotal;
+    var taxable = subtotal - discount;
+    var rateBp = 0;
+    if (inv && inv.taxMode === 'standard') {
+      rateBp = Math.min(2700, Math.max(0, parseMinor(inv.taxRate, 2)));
+    }
+    var tax = Math.floor((taxable * rateBp + 5000) / 10000);
+    var total = taxable + tax;
+    return { currency: cur, dp: dp, lineTotals: lineTotals, subtotal: subtotal, discount: discount, taxable: taxable, rateBp: rateBp, tax: tax, total: total };
+  }
+
+  function formatMoney(minor, currency, lg) {
+    var cur = CURRENCIES[currency] || CURRENCIES.USD;
+    var loc = LOCALE[lg] || LOCALE.en;
+    var neg = minor < 0;
+    var n = Math.abs(Math.round(minor));
+    var dp = cur.dp;
+    var factor = dp === 0 ? 1 : 100;
+    var intPart = String(Math.floor(n / factor));
+    var fracPart = dp === 0 ? '' : String(n % factor);
+    if (dp === 2 && fracPart.length < 2) fracPart = '0' + fracPart;
+    var grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, loc.thou);
+    var num = dp === 0 ? grouped : grouped + loc.dec + fracPart;
+    var out = loc.pre ? cur.sym + num : num + loc.space + cur.sym;
+    return (neg ? '-' : '') + out;
+  }
+
+  function fmtRate(bp, lg) {
+    bp = Math.round(bp);
+    var whole = Math.floor(bp / 100);
+    var frac = bp % 100;
+    if (frac === 0) return String(whole);
+    var f = String(frac);
+    if (f.length < 2) f = '0' + f;
+    f = f.replace(/0+$/, '');
+    var loc = LOCALE[lg] || LOCALE.en;
+    return whole + loc.dec + f;
+  }
+
+  function dayDiff(a, b) {
+    var A = Date.parse(a + 'T00:00:00Z');
+    var B = Date.parse(b + 'T00:00:00Z');
+    if (isNaN(A) || isNaN(B)) return 0;
+    return Math.round((A - B) / 86400000);
+  }
+
+  function fmtDate(iso, lg) {
+    if (!iso) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return String(iso);
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (lg === 'de') return d + '. ' + MONTHS.de[mo - 1] + ' ' + y;
+    if (lg === 'fr') return d + ' ' + MONTHS.fr[mo - 1] + ' ' + y;
+    if (lg === 'ja') return y + '年' + mo + '月' + d + '日';
+    if (lg === 'ko') return y + '년 ' + mo + '월 ' + d + '일';
+    return MONTHS.en[mo - 1] + ' ' + d + ', ' + y;
+  }
+
+  /* Simple late interest on the total due: total × annual rate × days ÷ 365,
+     rounded half-up to the currency's minor unit. */
+  function lateInterest(totalMinor, rateBp, days) {
+    if (totalMinor <= 0 || rateBp <= 0 || days <= 0) return 0;
+    if (days > 3650) days = 3650;
+    var den = 10000 * 365;
+    var num = totalMinor * rateBp * days;
+    if (num > 4e15) return Math.round(totalMinor * (rateBp / 10000) * days / 365);
+    return Math.floor((num + den / 2) / den);
+  }
+
+  function stageForDays(d) {
+    if (d >= 30) return 'firm';
+    if (d >= 7) return 'standard';
+    return 'soft';
+  }
+
+  function isoToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function addDays(iso, n) {
+    var p = String(iso).split('-').map(Number);
+    var t = Date.UTC(p[0], p[1] - 1, p[2]) + n * 86400000;
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  }
+
+  /* ------------------------------------------------------------------
+     State and language
+     ------------------------------------------------------------------ */
+  var lang = 'en';
+  var items = [{ qty: '2', unitPrice: '1200' }];
+
+  function t(key, vars) {
+    var row = TX[key];
+    if (!row) return key;
+    var s = row[LI[lang]];
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, k) {
+        return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+      });
+    }
+    return s;
+  }
+
+  function applyI18n() {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (TX[k]) nodes[i].textContent = TX[k][LI[lang]];
+    }
+    var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hk = htmlNodes[j].getAttribute('data-i18n-html');
+      if (TX[hk]) htmlNodes[j].innerHTML = TX[hk][LI[lang]];
+    }
+    document.documentElement.setAttribute('lang', lang);
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-lang') === lang;
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[b].classList.toggle('is-active', on);
+    }
+  }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) < 0) return;
+    lang = next;
+    applyI18n();
+    renderItems();
+    render();
+  }
+
+  /* ------------------------------------------------------------------
+     Line items
+     ------------------------------------------------------------------ */
+  function curSym() { return (CURRENCIES[$('currency').value] || CURRENCIES.USD).sym; }
+
+  function renderItems() {
+    var wrap = $('itemsList');
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      html += '<div class="item-row" data-i="' + i + '">' +
+        '<label class="field"><span class="field-label">' + esc(t('th_qty')) + '</span><span class="input-wrap"><input type="text" inputmode="decimal" class="it-qty" value="' + esc(items[i].qty) + '" aria-label="' + esc(t('th_qty')) + '"></span></label>' +
+        '<label class="field"><span class="field-label">' + esc(t('th_price')) + '</span><span class="input-wrap"><span class="prefix cur-sym">' + esc(curSym()) + '</span><input type="text" inputmode="decimal" class="it-price" value="' + esc(items[i].unitPrice) + '" aria-label="' + esc(t('th_price')) + '"></span></label>' +
+        '<button type="button" class="ghost it-del"' + (items.length > 1 ? '' : ' hidden') + ' aria-label="' + esc(t('btn_remove')) + '">×</button>' +
+        '</div>';
+    }
+    wrap.innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------
+     Snapshot and render
+     ------------------------------------------------------------------ */
+  function snapshot() {
+    var cur = $('currency').value;
+    var inv = {
+      currency: cur,
+      items: items.map(function (it) { return { qty: it.qty, unitPrice: it.unitPrice }; }),
+      discType: $('discType').value,
+      discValue: $('discValue').value,
+      taxMode: $('taxMode').value,
+      taxRate: $('taxRate').value
+    };
+    var c = calcInvoice(inv);
+    var due = $('dueDate').value;
+    var asof = $('asOfDate').value;
+    var days = (due && asof) ? dayDiff(asof, due) : 0;
+    var rateBp = Math.min(10000, Math.max(0, parseMinor($('lateRate').value, 2)));
+    var interest = lateInterest(c.total, rateBp, days);
+    return {
+      inv: inv, c: c, due: due, asof: asof, days: days,
+      rateBp: rateBp, interest: interest, totalWithInterest: c.total + interest,
+      stage: stageForDays(days)
+    };
+  }
+
+  function basisTxt(days) {
+    if (days > 0) return t('rem_overdue_n', { n: days });
+    if (days === 0) return t('rem_due_today');
+    return t('rem_due_in', { n: -days });
+  }
+
+  function reminderFor(s) {
+    var c = s.c;
+    var days = Math.max(0, s.days);
+    var vars = {
+      client: ($('clientName').value.trim() || t('rem_client_fallback')),
+      invoice: ($('invNumber').value.trim() || ''),
+      amount: formatMoney(c.total, c.currency, lang),
+      due: fmtDate(s.due, lang),
+      days: String(days),
+      sender: ($('senderName').value.trim() || '—')
+    };
+    function fill(str) {
+      return str.replace(/\{(\w+)\}/g, function (m, k) {
+        return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m;
+      });
+    }
+    return { subject: fill(TX.t_standard_subject[LI[lang]]), body: fill(TX.t_standard_body[LI[lang]]) };
+  }
+
+  function render() {
+    var s = snapshot();
+    var c = s.c;
+    var fm = function (m) { return formatMoney(m, c.currency, lang); };
+    var sym = (CURRENCIES[c.currency] || CURRENCIES.USD).sym;
+    var syms = document.querySelectorAll('.cur-sym');
+    for (var i = 0; i < syms.length; i++) syms[i].textContent = sym;
+
+    var invNo = $('invNumber').value.trim() || '—';
+    var client = $('clientName').value.trim() || t('rem_client_fallback');
+    $('resLabel').textContent = t('res_label', { inv: invNo });
+    $('resLine').textContent = t('res_line', { client: client });
+
+    var badge = $('dueBadge');
+    var badgeTxt, badgeCls = 'badge ';
+    if (!s.due || !s.asof) { badgeTxt = '—'; badgeCls += 'badge-out'; }
+    else if (s.days > 0) { badgeTxt = t('badge_overdue', { n: s.days }); badgeCls += 'badge-dom'; }
+    else if (s.days === 0) { badgeTxt = t('badge_due_today'); badgeCls += 'badge-oss'; }
+    else { badgeTxt = t('badge_due_in', { n: -s.days }); badgeCls += 'badge-rc'; }
+    badge.textContent = badgeTxt;
+    badge.className = badgeCls;
+
+    $('totalBig').textContent = fm(c.total);
+    $('totalSub').textContent = t('res_sub', { n: c.lineTotals.length, subtotal: fm(c.subtotal), tax: fm(c.tax) });
+    $('vSubtotal').textContent = fm(c.subtotal);
+    $('vDiscount').textContent = (c.discount > 0 ? '−' : '') + fm(c.discount);
+    $('vTaxable').textContent = fm(c.taxable);
+
+    var mode = $('taxMode').value;
+    var modeName = t(mode === 'standard' ? 'opt_standard' : (mode === 'exempt' ? 'opt_exempt' : 'opt_reverse'));
+    if (mode === 'standard') {
+      $('lblTax').textContent = t('tile_tax', { rate: fmtRate(c.rateBp, lang) });
+      $('subTax').textContent = t('sub_tax_standard');
+    } else {
+      $('lblTax').textContent = t('tile_tax_plain');
+      $('subTax').textContent = t('sub_tax_zero', { mode: modeName });
+    }
+    $('vTax').textContent = fm(c.tax);
+    $('vDays').textContent = s.days > 0 ? String(s.days) : '0';
+    $('subDays').textContent = s.days > 0 ? t('sub_days') : t('sub_days_notdue');
+    $('vInterest').textContent = fm(s.interest);
+    $('subInterest').textContent = s.days > 0 ? t('sub_interest', { rate: fmtRate(s.rateBp, lang) }) : t('sub_interest_zero');
+    $('beLabel').textContent = t('be_label', { date: fmtDate(s.asof, lang) || '—' });
+    $('beValue').textContent = fm(s.totalWithInterest);
+    $('beSub').textContent = t('be_sub', { total: fm(c.total), interest: fm(s.interest), stage: t('stage_' + s.stage) });
+    $('resExplain').textContent = t('explain');
+
+    var r = reminderFor(s);
+    $('remSubject').textContent = r.subject;
+    $('remBody').textContent = r.body;
+    $('remHint').textContent = t('rem_hint', { stage: t('stage_' + s.stage), basis: basisTxt(s.days) });
+  }
+
+  /* ------------------------------------------------------------------
+     Events
+     ------------------------------------------------------------------ */
+  function wire() {
+    var form = $('invForm');
+    form.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el && el.id === 'taxRate') {
+        var v = parseFloat(String(el.value).replace(',', '.'));
+        if (isFinite(v)) $('taxRange').value = String(Math.min(27, Math.max(0, v)));
+      }
+      if (el && el.classList && (el.classList.contains('it-qty') || el.classList.contains('it-price'))) {
+        var row = el.closest('.item-row');
+        var idx = row ? +row.getAttribute('data-i') : -1;
+        if (idx >= 0 && items[idx]) {
+          if (el.classList.contains('it-qty')) items[idx].qty = el.value; else items[idx].unitPrice = el.value;
+        }
+      }
+      render();
+    });
+    form.addEventListener('change', function (e) {
+      var el = e.target;
+      if (el && el.id === 'taxRange') $('taxRate').value = String(el.value);
+      if (el && el.id === 'currency') {
+        var syms = document.querySelectorAll('.cur-sym');
+        for (var i = 0; i < syms.length; i++) syms[i].textContent = curSym();
+      }
+      render();
+    });
+    $('itemsList').addEventListener('click', function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains('it-del')) return;
+      var row = el.closest('.item-row');
+      var idx = row ? +row.getAttribute('data-i') : -1;
+      if (idx < 0 || items.length <= 1) return;
+      items.splice(idx, 1);
+      renderItems();
+      render();
+    });
+    $('addItemBtn').addEventListener('click', function () {
+      if (items.length >= 6) return;
+      items.push({ qty: '1', unitPrice: '' });
+      renderItems();
+      render();
+    });
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < langBtns.length; i++) {
+      langBtns[i].addEventListener('click', function (e) { setLang(e.currentTarget.getAttribute('data-lang')); });
+    }
+    $('copyRemBtn').addEventListener('click', function () {
+      var r = reminderFor(snapshot());
+      var text = r.subject + '\n\n' + r.body;
+      function done() { $('copyStatus').textContent = t('rem_copied'); }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (err) {}
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+    $('resetBtn').addEventListener('click', function () {
+      var today = isoToday();
+      $('invNumber').value = 'INV-2026-014';
+      $('clientName').value = 'Acme Studio';
+      $('senderName').value = 'Your Studio';
+      $('currency').value = 'EUR';
+      $('discType').value = 'none';
+      $('discValue').value = '0';
+      $('taxMode').value = 'standard';
+      $('taxRate').value = '19';
+      $('taxRange').value = '19';
+      $('dueDate').value = addDays(today, -18);
+      $('asOfDate').value = today;
+      $('lateRate').value = '8';
+      items = [{ qty: '2', unitPrice: '1200' }];
+      $('copyStatus').textContent = '';
+      applyI18n();
+      renderItems();
+      render();
+    });
+  }
+
+  function init() {
+    var today = isoToday();
+    $('asOfDate').value = today;
+    $('dueDate').value = addDays(today, -18);
+    applyI18n();
+    renderItems();
+    render();
+    wire();
+  }
+
+  window.__LITE = {
+    TX: TX, LANGS: LANGS, CURRENCIES: CURRENCIES,
+    calcInvoice: calcInvoice, parseMinor: parseMinor, formatMoney: formatMoney,
+    fmtRate: fmtRate, fmtDate: fmtDate, dayDiff: dayDiff,
+    lateInterest: lateInterest, stageForDays: stageForDays,
+    snapshot: snapshot, reminderFor: reminderFor,
+    getLang: function () { return lang; },
+    setLang: setLang
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function(){
+  var qs = new URLSearchParams(window.location.search);
+  var inSrc = qs.get('utm_source');
+  if (!inSrc) return;
+  var inMed = qs.get('utm_medium') || '';
+  var inCmp = qs.get('utm_campaign') || '';
+  var inCon = qs.get('utm_content') || '';
+  var demo = 'invoice-tracker-lite';
+  var links = document.querySelectorAll('a[data-cta]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+      u.searchParams.set('utm_source', inSrc);
+      u.searchParams.set('utm_medium', inMed || 'free_tool');
+      u.searchParams.set('utm_campaign', inCmp || 'invoice_tracker_lite');
+      u.searchParams.set('utm_content', demo + '-' + a.getAttribute('data-cta') + (inCon ? '__' + inCon : ''));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
