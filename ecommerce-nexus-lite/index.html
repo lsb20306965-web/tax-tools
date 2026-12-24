@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars</title>
-<meta name="description" content="Free 2026 US economic nexus checker for online sellers: enter your sales and transactions into 15 major states and see which pass the threshold, how close the rest are, and where a registration review is due. Reflects the Illinois, Kentucky and Utah transaction-test repeals and the New York and Connecticut both-tests rule. No sign-up, works offline.">
+<title>Free Economic Nexus Checker 2026 — 15 US States, Thresholds</title>
+<meta name="description" content="Free 2026 economic nexus checker: sales and orders by state → which of 15 states cross the $100,000 or $500,000 line, progress, state tax. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars">
-<meta property="og:description" content="Your sales and transactions by state → triggered, approaching or safe against the 2026 economic nexus thresholds, with progress bars, the registration warning and the estimated state-rate tax.">
+<meta property="og:title" content="Free Economic Nexus Checker 2026 — 15 US States, Thresholds">
+<meta property="og:description" content="Free 2026 economic nexus checker: sales and orders by state → which of 15 states cross the $100,000 or $500,000 line, progress, state tax. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free E-Commerce Economic Nexus Scanner 2026 — 15 US States, Thresholds &amp; Progress Bars">
-<meta name="twitter:description" content="Your sales and transactions by state → triggered, approaching or safe against the 2026 economic nexus thresholds, with progress bars, the registration warning and the estimated state-rate tax.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_ecommerce-nexus-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Economic Nexus Checker 2026 — 0 of 15 states triggered, 2 approaching (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Economic Nexus Checker 2026 — 15 US States, Thresholds">
+<meta name="twitter:description" content="Free 2026 economic nexus checker: sales and orders by state → which of 15 states cross the $100,000 or $500,000 line, progress, state tax. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_ecommerce-nexus-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Economic Nexus Checker 2026 — 0 of 15 states triggered, 2 approaching (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5OPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -262,8 +268,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .st-tax b{color:var(--ink-2);font-family:var(--mono);font-weight:700}
 @media (max-width:860px){.state-grid{grid-template-columns:1fr}}
 @media (max-width:420px){.st-inputs{grid-template-columns:1fr}.st-field .input-wrap input{padding:9px 8px}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 03 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "E-Commerce Economic Nexus Scanner — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/", "description": "Free 2026 US economic nexus scanner for 15 major states: sales and transaction thresholds with OR / AND logic, progress bars, registration warning and estimated state-rate tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this free economic nexus checker scan, and which 15 states does it cover?","acceptedAnswer":{"@type":"Answer","text":"Enter your sales and order count for 15 major states and the scanner tests each state's 2026 economic nexus line: California, Texas and New York at $500,000; most other states at $100,000; and transaction tests where a state still counts orders — Ohio, Georgia and New Jersey at 200 transactions, New York at more than 100 sales (101+) and Connecticut at 200 retail sales. New York and Connecticut require both tests (AND). Illinois, Kentucky and Utah have removed their transaction tests (Illinois 1 January 2026, Kentucky 1 August 2026, Utah 1 July 2025), so a high order count with small sales no longer triggers them. Measurement periods differ by state: prior or current calendar year, the preceding 12 months, New York's four sales tax quarters or Connecticut's 12 months ending 30 September."}},{"@type":"Question","name":"How does the scanner decide whether a state is triggered, approaching or safe?","acceptedAnswer":{"@type":"Answer","text":"Progress is your sales divided by the dollar threshold for a sales-only state, the higher of the two tests for an OR state, and the lower for an AND state. Above 100% is triggered, 70% to 99.9% is approaching and below 70% is safe; an AND state is also shown as approaching when either test is met. Estimated state tax is tracked sales times the state base rate — a planning reference only. Marketplace sales count toward the threshold only where the state's table says included, and physical presence (an office, employee, representative or inventory) creates nexus regardless of these thresholds."}},{"@type":"Question","name":"Is the state-rate tax figure what I will actually owe, and what does the free scan leave out?","acceptedAnswer":{"@type":"Answer","text":"No — it is an estimate for planning only, not tax, legal or accounting advice. The state tax figure is tracked sales times the state base rate and leaves out local county, city and special district taxes, exemptions, product taxability and marketplace facilitator collection. The free scan covers 15 states and one year of sales with no CSV import, second channel or local rates; the full tracker covers all 51 jurisdictions. Confirm the current rule with the state revenue department or a sales tax professional before registering."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the scanner</a>
@@ -417,6 +434,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The nexus status, progress and state-rate tax use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · US E-COMMERCE ECONOMIC NEXUS · 2026</div>
+      <h2 id="faqTitle">Questions about the 15-state scan, the OR / AND rules and the tax estimate</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this free economic nexus checker scan, and which 15 states does it cover?</summary>
+          <p class="faq-answer">Enter your sales and order count for 15 major states and the scanner tests each state's 2026 economic nexus line: California, Texas and New York at $500,000; most other states at $100,000; and transaction tests where a state still counts orders — Ohio, Georgia and New Jersey at 200 transactions, New York at more than 100 sales (101+) and Connecticut at 200 retail sales. New York and Connecticut require both tests (AND). Illinois, Kentucky and Utah have removed their transaction tests (Illinois 1 January 2026, Kentucky 1 August 2026, Utah 1 July 2025), so a high order count with small sales no longer triggers them. Measurement periods differ by state: prior or current calendar year, the preceding 12 months, New York's four sales tax quarters or Connecticut's 12 months ending 30 September.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the scanner decide whether a state is triggered, approaching or safe?</summary>
+          <p class="faq-answer">Progress is your sales divided by the dollar threshold for a sales-only state, the higher of the two tests for an OR state, and the lower for an AND state. Above 100% is triggered, 70% to 99.9% is approaching and below 70% is safe; an AND state is also shown as approaching when either test is met. Estimated state tax is tracked sales times the state base rate — a planning reference only. Marketplace sales count toward the threshold only where the state's table says included, and physical presence (an office, employee, representative or inventory) creates nexus regardless of these thresholds.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the state-rate tax figure what I will actually owe, and what does the free scan leave out?</summary>
+          <p class="faq-answer">No — it is an estimate for planning only, not tax, legal or accounting advice. The state tax figure is tracked sales times the state base rate and leaves out local county, city and special district taxes, exemptions, product taxability and marketplace facilitator collection. The free scan covers 15 states and one year of sales with no CSV import, second channel or local rates; the full tracker covers all 51 jurisdictions. Confirm the current rule with the state revenue department or a sales tax professional before registering.</p>
+        </details>
       </div>
     </section>
   </div>

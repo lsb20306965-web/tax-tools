@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator — Schedule C Profit, SE Tax, QBI</title>
-<meta name="description" content="Free 2026 US freelancer tax calculator: gross income, platform fees and six Schedule C expense categories (with business-use % and the 50% meals limit) → net profit, self-employment tax, QBI deduction, federal income tax, the quarterly set-aside and the 2026 due dates. No sign-up, works offline.">
+<title>Free Freelancer Tax &amp; Quarterly Set-Aside Calculator 2026</title>
+<meta name="description" content="Free 2026 freelancer tax calculator: gross income, fees, six Schedule C costs → 15.3% SE tax, QBI, federal tax, quarterly set-aside. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator — Profit, SE Tax, QBI">
-<meta property="og:description" content="Gross income, fees and six Schedule C categories → net profit, self-employment tax, QBI and federal tax, and how much to set aside every quarter.">
+<meta property="og:title" content="Free Freelancer Tax &amp; Quarterly Set-Aside Calculator 2026">
+<meta property="og:description" content="Free 2026 freelancer tax calculator: gross income, fees, six Schedule C costs → 15.3% SE tax, QBI, federal tax, quarterly set-aside. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator">
-<meta name="twitter:description" content="Nobody withholds tax on freelance profit. Type the year → net profit, self-employment tax, QBI, federal income tax and the quarterly set-aside.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_freelancer-tax-setaside-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Freelancer Tax & Quarterly Set-Aside Calculator 2026 — $4,051 a quarter on $78,070 profit (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Freelancer Tax &amp; Quarterly Set-Aside Calculator 2026">
+<meta name="twitter:description" content="Free 2026 freelancer tax calculator: gross income, fees, six Schedule C costs → 15.3% SE tax, QBI, federal tax, quarterly set-aside. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_freelancer-tax-setaside-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Freelancer Tax & Quarterly Set-Aside Calculator 2026 — $4,051 a quarter on $78,070 profit (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5GPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -251,8 +257,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .blk-label:first-of-type{margin-top:4px}
 .q-big{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 03 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelancer Tax & Quarterly Set-Aside Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/", "description": "Free 2026 US freelancer tax calculator: Schedule C profit from gross income, platform fees and six expense categories with business-use % and the 50% meals limit, self-employment tax, QBI deduction, federal income tax and the quarterly set-aside.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is self-employment tax calculated on freelance profit?","acceptedAnswer":{"@type":"Answer","text":"The Schedule SE earnings base is 92.35% of net profit. Self-employment tax is 15.3%: 12.4% Social Security up to the $184,500 wage base (reduced by any W-2 wages entered on the same return) plus 2.9% Medicare on the full base, with 0.9% Additional Medicare on earnings above $200,000 single or head of household and $250,000 married filing jointly. Half of the self-employment tax is deductible above the line, so it reduces AGI before the standard deduction and QBI deduction."}},{"@type":"Question","name":"How do the business-use percentages and the 50% meals limit work?","acceptedAnswer":{"@type":"Answer","text":"For each of the six expense categories, the business amount is the amount spent times the business-use % (0–100). Meals then take a second cut: only 50% of the business portion is deductible under IRC §274(n), and the 2021–2022 restaurant 100% rule has ended. The free checker covers advertising and marketing (line 8), platform and payment fees (line 10), contract labor (line 11), office, software and subscriptions (line 18), supplies and equipment (line 22), travel (line 24a) and meals (line 24b). A mixed-use cost is deductible only for the business part; the personal part is not."}},{"@type":"Question","name":"What are the 2026 quarterly due dates, and what does the free check leave out?","acceptedAnswer":{"@type":"Answer","text":"2026 Form 1040-ES payments are due April 15, June 15 and September 15, 2026, and January 15, 2027. This free check divides the total estimate into four equal payments (total estimate ÷ 4; monthly amount = total ÷ 12); the safe harbor lets you pay 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). Not modelled: state and local income tax, itemized deductions and credits, retirement contributions (solo 401(k), SEP, IRA), the self-employed health insurance deduction and HSA, depreciation and §179, inventory and cost of goods sold, the standard mileage rate and home office at actual expense. The result is an estimate for planning only, not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -565,6 +582,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The federal figures follow IRS Rev. Proc. 2025-32, the 2026 Social Security wage base and IRC §199A as amended by P.L. 119-21. Your own return depends on facts this preview does not model. Confirm your numbers with a CPA or enrolled agent before you file or make estimated payments. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · FREELANCER TAX · SCHEDULE C · 2026</div>
+      <h2 id="faqTitle">Questions about SE tax, the 50% meals limit and the quarterly due dates</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is self-employment tax calculated on freelance profit?</summary>
+          <p class="faq-answer">The Schedule SE earnings base is 92.35% of net profit. Self-employment tax is 15.3%: 12.4% Social Security up to the $184,500 wage base (reduced by any W-2 wages entered on the same return) plus 2.9% Medicare on the full base, with 0.9% Additional Medicare on earnings above $200,000 single or head of household and $250,000 married filing jointly. Half of the self-employment tax is deductible above the line, so it reduces AGI before the standard deduction and QBI deduction.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do the business-use percentages and the 50% meals limit work?</summary>
+          <p class="faq-answer">For each of the six expense categories, the business amount is the amount spent times the business-use % (0–100). Meals then take a second cut: only 50% of the business portion is deductible under IRC §274(n), and the 2021–2022 restaurant 100% rule has ended. The free checker covers advertising and marketing (line 8), platform and payment fees (line 10), contract labor (line 11), office, software and subscriptions (line 18), supplies and equipment (line 22), travel (line 24a) and meals (line 24b). A mixed-use cost is deductible only for the business part; the personal part is not.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What are the 2026 quarterly due dates, and what does the free check leave out?</summary>
+          <p class="faq-answer">2026 Form 1040-ES payments are due April 15, June 15 and September 15, 2026, and January 15, 2027. This free check divides the total estimate into four equal payments (total estimate ÷ 4; monthly amount = total ÷ 12); the safe harbor lets you pay 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). Not modelled: state and local income tax, itemized deductions and credits, retirement contributions (solo 401(k), SEP, IRA), the self-employed health insurance deduction and HSA, depreciation and §179, inventory and cost of goods sold, the standard mileage rate and home office at actual expense. The result is an estimate for planning only, not tax, legal or accounting advice.</p>
+        </details>
       </div>
     </section>
   </div>

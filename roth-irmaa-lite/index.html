@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Roth Conversion, Backdoor Roth Pro-Rata &amp; IRMAA Cliff Checker 2026 (US)</title>
-<meta name="description" content="Free 2026 US Roth conversion checker: how much of a conversion or backdoor Roth is taxable under the pro-rata rule (Form 8606), your 2026 federal bracket cost, and the 2028 Medicare IRMAA cliff set by this year's MAGI — with the two-year lookback and the $1 warning. No sign-up, works offline.">
+<title>Free Roth Conversion &amp; Backdoor Pro-Rata Checker 2026</title>
+<meta name="description" content="Free 2026 Roth conversion calculator: pre-tax IRA, basis and conversion → Form 8606 pro-rata taxable share, 24% bracket, 2028 IRMAA cliff. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Roth Conversion, Backdoor Roth Pro-Rata &amp; IRMAA Cliff Checker 2026 (US)">
-<meta property="og:description" content="Your AGI, pre-tax IRA balance and conversion → the pro-rata taxable share, the 2026 federal tax, and how close your 2026 MAGI puts your 2028 Medicare premiums to the next IRMAA cliff. Free, offline.">
+<meta property="og:title" content="Free Roth Conversion &amp; Backdoor Pro-Rata Checker 2026">
+<meta property="og:description" content="Free 2026 Roth conversion calculator: pre-tax IRA, basis and conversion → Form 8606 pro-rata taxable share, 24% bracket, 2028 IRMAA cliff. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Roth Conversion, Backdoor Roth Pro-Rata &amp; IRMAA Cliff Checker 2026 (US)">
-<meta name="twitter:description" content="Your AGI, pre-tax IRA balance and conversion → the pro-rata taxable share, the 2026 federal tax, and how close your 2026 MAGI puts your 2028 Medicare premiums to the next IRMAA cliff. Free, offline.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_roth-irmaa-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Roth Conversion & Pro-Rata Checker 2026 — $1,668 all-in cost, 92.7% taxable (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Roth Conversion &amp; Backdoor Pro-Rata Checker 2026">
+<meta name="twitter:description" content="Free 2026 Roth conversion calculator: pre-tax IRA, basis and conversion → Form 8606 pro-rata taxable share, 24% bracket, 2028 IRMAA cliff. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_roth-irmaa-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Roth Conversion & Pro-Rata Checker 2026 — $1,668 all-in cost, 92.7% taxable (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5SPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -248,8 +254,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .ratio-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:6px}
 .ratio-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}.lg-head,.lg-row{gap:6px}.lg-row .v{font-size:12px}.lg-head{font-size:9px}.lg-head span:nth-child(2),.lg-head span:nth-child(3){font-size:9px;letter-spacing:.04em}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 03 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Roth Conversion, Backdoor Pro-Rata & IRMAA Cliff Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/", "description": "Free 2026 US Roth conversion checker: pro-rata taxable share under Form 8606, 2026 federal tax on the conversion, and the 2028 Medicare IRMAA cliff set by 2026 MAGI.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can a backdoor Roth be taxable under the pro-rata rule?","acceptedAnswer":{"@type":"Answer","text":"The pro-rata rule (IRC 408(d)(2), Form 8606) looks at every traditional, SEP and SIMPLE IRA you own on December 31, not just the account you convert. Your nontaxable share is total after-tax basis (existing basis plus this year's nondeductible contribution) divided by the December 31 value of all those IRAs plus the conversion. The 2026 IRA contribution limit is $7,500, or $8,600 at age 50 and older. Rolling a pre-tax IRA into a 401(k) before December 31 is the move that can take the taxable share to zero; this page shows that saving against the conversion you enter."}},{"@type":"Question","name":"How is the 2026 federal income tax on the conversion calculated?","acceptedAnswer":{"@type":"Answer","text":"The page applies the 2026 ordinary brackets and standard deduction from Rev. Proc. 2025-32: 10% to $12,400, 12% to $50,400, 22% to $105,700, 24% to $201,775, 32% to $256,225, 35% to $640,600 and 37% above for single filers, with a standard deduction of $16,100 single, $32,200 married filing jointly and $24,150 head of household. The federal tax on the conversion is the difference between the tax on your income and the tax on your income plus the taxable part of the conversion. Only ordinary income and the standard deduction are modelled — no QBI deduction, NIIT, credits, state tax or five-year clock."}},{"@type":"Question","name":"What is the 2028 IRMAA cliff, and which MAGI sets it?","acceptedAnswer":{"@type":"Answer","text":"Medicare sets your 2028 Part B and Part D premiums from the 2026 tax return, a two-year lookback, and your 2026 MAGI includes the taxable part of the conversion. The 2028 rate card is not published yet, so the page uses the 2026 CMS thresholds and add-ons as a planning proxy: single thresholds of $109,000 / $137,000 / $171,000 / $205,000 / $500,000 (joint $218,000 / $274,000 / $342,000 / $410,000 / $750,000) and a Part B standard premium of $202.90 a month. One dollar over a threshold moves you up a tier — the page shows the $1 cliff and the surcharge for one or two enrollees. This is an estimate for planning only, not tax, legal or investment advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -478,6 +495,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or investment advice. Confirm with a CPA or tax preparer. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or investment advice. The pro-rata share, the 2026 federal tax and the 2028 IRMAA estimate use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · ROTH CONVERSION · PRO-RATA · 2028 IRMAA</div>
+      <h2 id="faqTitle">Questions about the pro-rata rule, the 2026 bracket cost and the IRMAA cliff</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why can a backdoor Roth be taxable under the pro-rata rule?</summary>
+          <p class="faq-answer">The pro-rata rule (IRC 408(d)(2), Form 8606) looks at every traditional, SEP and SIMPLE IRA you own on December 31, not just the account you convert. Your nontaxable share is total after-tax basis (existing basis plus this year's nondeductible contribution) divided by the December 31 value of all those IRAs plus the conversion. The 2026 IRA contribution limit is $7,500, or $8,600 at age 50 and older. Rolling a pre-tax IRA into a 401(k) before December 31 is the move that can take the taxable share to zero; this page shows that saving against the conversion you enter.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the 2026 federal income tax on the conversion calculated?</summary>
+          <p class="faq-answer">The page applies the 2026 ordinary brackets and standard deduction from Rev. Proc. 2025-32: 10% to $12,400, 12% to $50,400, 22% to $105,700, 24% to $201,775, 32% to $256,225, 35% to $640,600 and 37% above for single filers, with a standard deduction of $16,100 single, $32,200 married filing jointly and $24,150 head of household. The federal tax on the conversion is the difference between the tax on your income and the tax on your income plus the taxable part of the conversion. Only ordinary income and the standard deduction are modelled — no QBI deduction, NIIT, credits, state tax or five-year clock.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the 2028 IRMAA cliff, and which MAGI sets it?</summary>
+          <p class="faq-answer">Medicare sets your 2028 Part B and Part D premiums from the 2026 tax return, a two-year lookback, and your 2026 MAGI includes the taxable part of the conversion. The 2028 rate card is not published yet, so the page uses the 2026 CMS thresholds and add-ons as a planning proxy: single thresholds of $109,000 / $137,000 / $171,000 / $205,000 / $500,000 (joint $218,000 / $274,000 / $342,000 / $410,000 / $750,000) and a Part B standard premium of $202.90 a month. One dollar over a threshold moves you up a tier — the page shows the $1 cliff and the surcharge for one or two enrollees. This is an estimate for planning only, not tax, legal or investment advice.</p>
+        </details>
       </div>
     </section>
   </div>

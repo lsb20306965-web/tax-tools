@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free B2B SaaS Fundraise KPI Calculator 2026 — Rule of 40, NDR, Magic Number, Burn Multiple &amp; Runway</title>
-<meta name="description" content="Free 2026 B2B SaaS investor KPI scorecard: starting MRR, new-logo growth, expansion, churn, gross margin, sales and marketing spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin, the 36-month runway and break-even month. No sign-up, works offline.">
+<title>Free SaaS Fundraise KPI Calculator 2026 — Rule of 40 &amp; NDR</title>
+<meta name="description" content="Free 2026 B2B SaaS KPI scorecard: MRR growth, NDR, Rule of 40, Magic Number, Burn Multiple and 36-month runway with a fundraise grade. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free B2B SaaS Fundraise KPI Calculator 2026 — Rule of 40, NDR, Magic Number &amp; Burn Multiple">
-<meta property="og:description" content="One month of MRR movement, S&amp;M spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, runway and an investor-readiness grade.">
+<meta property="og:title" content="Free SaaS Fundraise KPI Calculator 2026 — Rule of 40 &amp; NDR">
+<meta property="og:description" content="Free 2026 B2B SaaS KPI scorecard: MRR growth, NDR, Rule of 40, Magic Number, Burn Multiple and 36-month runway with a fundraise grade. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free B2B SaaS Fundraise KPI Calculator 2026 — Investor KPI Scorecard">
-<meta name="twitter:description" content="The seven numbers a B2B SaaS investor checks before the first call: ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin and runway — with a 36-month projection.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_saas-fundraise-kpi-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free SaaS Fundraise KPI Calculator 2026 — 16 / 21, Grade B fundable (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free SaaS Fundraise KPI Calculator 2026 — Rule of 40 &amp; NDR">
+<meta name="twitter:description" content="Free 2026 B2B SaaS KPI scorecard: MRR growth, NDR, Rule of 40, Magic Number, Burn Multiple and 36-month runway with a fundraise grade. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_saas-fundraise-kpi-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free SaaS Fundraise KPI Calculator 2026 — 16 / 21, Grade B fundable (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5LPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -251,8 +257,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .grade-letter{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1;color:var(--ink)}
 .grade-word{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 03 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "B2B SaaS Fundraise KPI Scorecard — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/", "description": "Free 2026 B2B SaaS investor KPI scorecard: MRR growth, expansion, churn, gross margin, sales and marketing spend, net burn and cash to annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, runway and a 36-month projection.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which seven investor KPIs does the scorecard check, and how is the grade set?","acceptedAnswer":{"@type":"Answer","text":"The seven checks are annualised ARR growth, net dollar retention (NDR), the Rule of 40, the Magic Number, the Burn Multiple, runway and break-even, with FCF margin feeding the Rule of 40. Each check is graded Strong (3 points), Healthy (2), Watch (1) or Needs work (0); a profitable month makes the Burn Multiple not applicable and leaves it out of the denominator. Grade A is 85% or more of the available points (investor-ready), B is 65% or more (fundable), C is 45% or more (watch list) and D is below that. The healthy bars are the private-SaaS benchmarks: ARR growth Strong at 100% or more, NDR at 110% or more, Rule of 40 at 40% or more, Magic Number at 1.0 or more, Burn Multiple at 1.5× or less, and runway Strong at 36+ months (or 24+)."}},{"@type":"Question","name":"How are annualised ARR growth, NDR, the Rule of 40 and the Magic Number calculated?","acceptedAnswer":{"@type":"Answer","text":"Net monthly growth is new-logo growth plus expansion minus churn; annualised ARR growth is (1 + net monthly growth)^12 − 1, and NDR is (1 + expansion − churn)^12. Net new MRR is MRR × net monthly growth. The Magic Number annualises net new MRR (× 12) and divides by monthly sales and marketing spend; FCF margin is −monthly net burn ÷ MRR; the Rule of 40 adds annualised ARR growth and FCF margin; the Burn Multiple divides monthly net burn by annualised net new ARR. A profitable month turns the Burn Multiple into not applicable."}},{"@type":"Question","name":"What does the 36-month projection assume, and what is not modelled?","acceptedAnswer":{"@type":"Answer","text":"The projection holds monthly operating cost at today's gross profit plus today's monthly net burn (opex = MRR × gross margin + net burn). Each month, new MRR = starting MRR × new-logo growth, expansion and churn apply to the base, ending MRR = max(0, starting + new + expansion − churned), gross profit = ending MRR × gross margin, free cash flow = gross profit − operating cost, and cash rolls forward. Runway is the month cash first goes below zero, interpolated inside the month, and 36+ means default alive. Not modelled: seasonality, headcount, cost inflation, ARPA, CAC, customers, ACV, LTV, LTV:CAC, CAC payback, quick ratio, GRR, net MRR churn, tax, interest on cash and financing events. The bands are planning benchmarks, not a promise of a valuation or a fundraise; not legal, tax or financial advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -515,6 +532,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not legal, tax or financial advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not legal, tax or financial advice. The benchmark bands are the private-SaaS planning benchmarks the full kit uses, not a promise of a valuation or a fundraise. Your own numbers depend on facts this preview does not model. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · B2B SAAS FUNDRAISE KPI · 2026</div>
+      <h2 id="faqTitle">Questions about the seven KPI checks, the formulas and the 36-month runway</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Which seven investor KPIs does the scorecard check, and how is the grade set?</summary>
+          <p class="faq-answer">The seven checks are annualised ARR growth, net dollar retention (NDR), the Rule of 40, the Magic Number, the Burn Multiple, runway and break-even, with FCF margin feeding the Rule of 40. Each check is graded Strong (3 points), Healthy (2), Watch (1) or Needs work (0); a profitable month makes the Burn Multiple not applicable and leaves it out of the denominator. Grade A is 85% or more of the available points (investor-ready), B is 65% or more (fundable), C is 45% or more (watch list) and D is below that. The healthy bars are the private-SaaS benchmarks: ARR growth Strong at 100% or more, NDR at 110% or more, Rule of 40 at 40% or more, Magic Number at 1.0 or more, Burn Multiple at 1.5× or less, and runway Strong at 36+ months (or 24+).</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are annualised ARR growth, NDR, the Rule of 40 and the Magic Number calculated?</summary>
+          <p class="faq-answer">Net monthly growth is new-logo growth plus expansion minus churn; annualised ARR growth is (1 + net monthly growth)^12 − 1, and NDR is (1 + expansion − churn)^12. Net new MRR is MRR × net monthly growth. The Magic Number annualises net new MRR (× 12) and divides by monthly sales and marketing spend; FCF margin is −monthly net burn ÷ MRR; the Rule of 40 adds annualised ARR growth and FCF margin; the Burn Multiple divides monthly net burn by annualised net new ARR. A profitable month turns the Burn Multiple into not applicable.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the 36-month projection assume, and what is not modelled?</summary>
+          <p class="faq-answer">The projection holds monthly operating cost at today's gross profit plus today's monthly net burn (opex = MRR × gross margin + net burn). Each month, new MRR = starting MRR × new-logo growth, expansion and churn apply to the base, ending MRR = max(0, starting + new + expansion − churned), gross profit = ending MRR × gross margin, free cash flow = gross profit − operating cost, and cash rolls forward. Runway is the month cash first goes below zero, interpolated inside the month, and 36+ means default alive. Not modelled: seasonality, headcount, cost inflation, ARPA, CAC, customers, ACV, LTV, LTV:CAC, CAC payback, quick ratio, GRR, net MRR churn, tax, interest on cash and financing events. The bands are planning benchmarks, not a promise of a valuation or a fundraise; not legal, tax or financial advice.</p>
+        </details>
       </div>
     </section>
   </div>
