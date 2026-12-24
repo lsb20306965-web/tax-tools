@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027</title>
-<meta name="description" content="Free 2026 Q4 estimated tax checker: enter your 2025 AGI and total tax, 2026 wages, profit, withholding and Q1–Q3 payments to see the smallest payment due January 15, 2027 under the 90% / 100% / 110% safe harbor — plus the projected underpayment interest if you skip it. No sign-up, works offline.">
+<title>Free Q4 Estimated Tax Checker 2026 — 90% / 110% Safe Harbor</title>
+<meta name="description" content="Free 2026 Q4 estimated tax checker: 2025 AGI, tax, 2026 income and withholding → payment due Jan 15, 2027 under the 90% / 110% safe harbor. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027">
-<meta property="og:description" content="Your 2025 AGI and total tax, 2026 wages and profit, withholding and Q1–Q3 payments → the Q4 minimum due January 15, 2027 under the 90% / 100% / 110% safe harbor and the interest if you skip it. Free, offline.">
+<meta property="og:title" content="Free Q4 Estimated Tax Checker 2026 — 90% / 110% Safe Harbor">
+<meta property="og:description" content="Free 2026 Q4 estimated tax checker: 2025 AGI, tax, 2026 income and withholding → payment due Jan 15, 2027 under the 90% / 110% safe harbor. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Q4 Estimated Tax &amp; Safe Harbor Checker 2026 — Form 1040-ES Due Jan 15, 2027">
-<meta name="twitter:description" content="Your 2025 AGI and total tax, 2026 wages and profit, withholding and Q1–Q3 payments → the Q4 minimum due January 15, 2027 under the 90% / 100% / 110% safe harbor and the interest if you skip it. Free, offline.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-q4-estimated-tax-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Q4 Estimated Tax Checker 2026 — $3,061 due Jan 15, 2027 on the 90% safe harbor (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Q4 Estimated Tax Checker 2026 — 90% / 110% Safe Harbor">
+<meta name="twitter:description" content="Free 2026 Q4 estimated tax checker: 2025 AGI, tax, 2026 income and withholding → payment due Jan 15, 2027 under the 90% / 110% safe harbor. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-q4-estimated-tax-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Q4 Estimated Tax Checker 2026 — $3,061 due Jan 15, 2027 on the 90% safe harbor (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5RPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -260,8 +266,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .lg-note strong{color:var(--ink)}
 @media (max-width:860px){.targets{grid-template-columns:1fr}}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}.lg-head,.lg-row{gap:6px}.lg-row .v{font-size:12px}.lg-head{font-size:9px}.lg-head span:nth-child(2),.lg-head span:nth-child(3){font-size:9px;letter-spacing:.04em}.lg-row .n{font-size:10.5px}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 02 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Q4 Estimated Tax & Safe Harbor Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/", "description": "Free 2026 Q4 estimated tax checker: the smallest payment due January 15, 2027 under the 90% / 100% / 110% safe harbor, from 2025 AGI and total tax, 2026 wages, profit, withholding and Q1–Q3 payments.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this Q4 estimated tax checker calculate?","acceptedAnswer":{"@type":"Answer","text":"Enter your 2025 AGI and total tax, your 2026 W-2 wages, Schedule C profit, S-Corp K-1 income, tax withheld and Q1–Q3 estimated payments. The checker runs both IRC 6654(d) safe harbors — 100% of your 2025 total tax (110% when 2025 AGI is over $150,000) and 90% of your projected 2026 federal tax — and shows the smallest Q4 payment due January 15, 2027, the balance due April 15, 2027 and the underpayment interest if you skip the payment."}},{"@type":"Question","name":"Which safe harbor applies to the January 15, 2027 payment?","acceptedAnswer":{"@type":"Answer","text":"Your required annual payment is the smaller of two targets: the prior-year target, which is 100% of 2025 total tax or 110% when 2025 AGI is over $150,000, and the current-year target, which is 90% of projected 2026 tax. Withholding is credited 25% per period and your Q1–Q3 estimate total is treated as three equal on-time payments. No estimated tax is required when 2026 tax minus withholding is under $1,000 (IRC 6654(e)(1)). The January 15 payment is not required if you file your 2026 return by February 1, 2027 and pay the balance with it."}},{"@type":"Question","name":"What interest applies if I skip the Q4 payment, and what does the projection leave out?","acceptedAnswer":{"@type":"Answer","text":"Interest is estimated at the IRS underpayment rate for each quarter — 2026 Q1 7%, Q2 6%, Q3 7%, Q4 7% and 2027 Q1 8% — compounded daily from each due date to January 15, 2027 or April 15, 2027. The 2026 projection uses the standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household, Rev. Proc. 2025-32) with no itemized deductions, no QBI deduction, no credits and no state tax. It is an estimate for planning only, not tax, legal or accounting advice; confirm payments with a CPA or enrolled agent."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -494,6 +511,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Confirm payments with a CPA or enrolled agent. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The safe harbor, the projected tax and the interest estimate use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · US QUARTERLY ESTIMATED TAX · Q4 2026</div>
+      <h2 id="faqTitle">Questions about the Q4 minimum, the two safe harbors and the January 15, 2027 due date</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this Q4 estimated tax checker calculate?</summary>
+          <p class="faq-answer">Enter your 2025 AGI and total tax, your 2026 W-2 wages, Schedule C profit, S-Corp K-1 income, tax withheld and Q1–Q3 estimated payments. The checker runs both IRC 6654(d) safe harbors — 100% of your 2025 total tax (110% when 2025 AGI is over $150,000) and 90% of your projected 2026 federal tax — and shows the smallest Q4 payment due January 15, 2027, the balance due April 15, 2027 and the underpayment interest if you skip the payment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which safe harbor applies to the January 15, 2027 payment?</summary>
+          <p class="faq-answer">Your required annual payment is the smaller of two targets: the prior-year target, which is 100% of 2025 total tax or 110% when 2025 AGI is over $150,000, and the current-year target, which is 90% of projected 2026 tax. Withholding is credited 25% per period and your Q1–Q3 estimate total is treated as three equal on-time payments. No estimated tax is required when 2026 tax minus withholding is under $1,000 (IRC 6654(e)(1)). The January 15 payment is not required if you file your 2026 return by February 1, 2027 and pay the balance with it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What interest applies if I skip the Q4 payment, and what does the projection leave out?</summary>
+          <p class="faq-answer">Interest is estimated at the IRS underpayment rate for each quarter — 2026 Q1 7%, Q2 6%, Q3 7%, Q4 7% and 2027 Q1 8% — compounded daily from each due date to January 15, 2027 or April 15, 2027. The 2026 projection uses the standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household, Rev. Proc. 2025-32) with no itemized deductions, no QBI deduction, no credits and no state tax. It is an estimate for planning only, not tax, legal or accounting advice; confirm payments with a CPA or enrolled agent.</p>
+        </details>
       </div>
     </section>
   </div>

@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary After Tax, SE Tax, QBI &amp; Benefits</title>
-<meta name="description" content="Free 2026 US W-2 vs 1099 calculator: salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits → the after-tax value of each and the 1099 revenue that matches your W-2 job. No sign-up, works offline.">
+<title>Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary</title>
+<meta name="description" content="Free 2026 W-2 vs 1099 calculator: salary, 401(k) match, health, HSA, PTO vs contract revenue, SE tax, QBI → the 1099 pay that matches. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — What Contract Revenue Matches Your Salary?">
-<meta property="og:description" content="Salary, 401(k) match, health cover, HSA and PTO against contract revenue, expenses, self-employment tax and QBI → the 1099 revenue that matches your W-2 job after tax.">
+<meta property="og:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary">
+<meta property="og:description" content="Free 2026 W-2 vs 1099 calculator: salary, 401(k) match, health, HSA, PTO vs contract revenue, SE tax, QBI → the 1099 pay that matches. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary After Tax">
-<meta name="twitter:description" content="Your $130,000 W-2 job is more than $130,000: 401(k) match, health cover, HSA and PTO. Type the 1099 offer and see the revenue that matches it after SE tax and QBI.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_w2-vs-1099-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free W-2 vs 1099 Take-Home Calculator 2026 — $165,669 1099 match (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary">
+<meta name="twitter:description" content="Free 2026 W-2 vs 1099 calculator: salary, 401(k) match, health, HSA, PTO vs contract revenue, SE tax, QBI → the 1099 pay that matches. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_w2-vs-1099-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free W-2 vs 1099 Take-Home Calculator 2026 — $165,669 1099 match (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5XPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -249,8 +255,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .split-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .split-chip{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:4px 6px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 02 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "W-2 vs 1099 Take-Home Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/", "description": "Free 2026 US W-2 vs 1099 take-home checker: salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits, plus the 1099 revenue that matches the W-2 job after tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this W-2 vs 1099 take-home checker compare?","acceptedAnswer":{"@type":"Answer","text":"It values a W-2 offer — salary, 401(k) deferral and match, employer health premium, HSA and paid days off — against a 1099 contract with revenue, business expenses, your own health premium, a solo 401(k) and HSA. On 2026 federal rules it returns the after-tax value of each side, the 1099 revenue and hourly rate that match the W-2 job, the premium over salary, your offer's after-tax value and the employer's all-in cost."}},{"@type":"Question","name":"How is the 1099 revenue that matches the W-2 salary calculated?","acceptedAnswer":{"@type":"Answer","text":"It is the smallest whole-dollar 1099 revenue whose after-tax value — net profit minus self-employment tax and federal income tax — equals the W-2 after-tax value: take-home cash plus the 401(k) deferral and match, HSA, health premium and paid days off (valued at salary ÷ 260 × paid days). The 1099 side is a sole proprietor on Schedule C: 15.3% self-employment tax on 92.35% of net profit with half deductible, the self-employed health insurance deduction and the §199A QBI deduction with its 2026 thresholds."}},{"@type":"Question","name":"Does the 2026 QBI deduction still apply to a 1099 contractor, and what is left out?","acceptedAnswer":{"@type":"Answer","text":"Yes. For 2026 the §199A deduction is 20% of qualified business income, capped at 20% of taxable income, with thresholds of $201,750 single and $403,500 married filing jointly and a $75,000 / $150,000 phase-in range (P.L. 119-21); a sole proprietor with no W-2 employees loses the deduction above the range. The free checker is 2026 federal only: no state tax, itemized deductions, credits or other income. It is an estimate for planning only, not tax, legal or accounting advice; confirm your numbers with a CPA or enrolled agent before you sign a contract."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -506,6 +523,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The federal figures follow IRS Rev. Proc. 2025-32, IRS Notice 2025-67, the 2026 Social Security wage base and IRC §199A as amended by P.L. 119-21. Your own contract, state and benefits depend on facts this preview does not model. Confirm your numbers with a CPA or enrolled agent before you sign a contract or make estimated payments. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · W-2 vs 1099 · 2026 FEDERAL</div>
+      <h2 id="faqTitle">Questions about the 1099 match, SE tax, QBI and benefits</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this W-2 vs 1099 take-home checker compare?</summary>
+          <p class="faq-answer">It values a W-2 offer — salary, 401(k) deferral and match, employer health premium, HSA and paid days off — against a 1099 contract with revenue, business expenses, your own health premium, a solo 401(k) and HSA. On 2026 federal rules it returns the after-tax value of each side, the 1099 revenue and hourly rate that match the W-2 job, the premium over salary, your offer's after-tax value and the employer's all-in cost.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the 1099 revenue that matches the W-2 salary calculated?</summary>
+          <p class="faq-answer">It is the smallest whole-dollar 1099 revenue whose after-tax value — net profit minus self-employment tax and federal income tax — equals the W-2 after-tax value: take-home cash plus the 401(k) deferral and match, HSA, health premium and paid days off (valued at salary ÷ 260 × paid days). The 1099 side is a sole proprietor on Schedule C: 15.3% self-employment tax on 92.35% of net profit with half deductible, the self-employed health insurance deduction and the §199A QBI deduction with its 2026 thresholds.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the 2026 QBI deduction still apply to a 1099 contractor, and what is left out?</summary>
+          <p class="faq-answer">Yes. For 2026 the §199A deduction is 20% of qualified business income, capped at 20% of taxable income, with thresholds of $201,750 single and $403,500 married filing jointly and a $75,000 / $150,000 phase-in range (P.L. 119-21); a sole proprietor with no W-2 employees loses the deduction above the range. The free checker is 2026 federal only: no state tax, itemized deductions, credits or other income. It is an estimate for planning only, not tax, legal or accounting advice; confirm your numbers with a CPA or enrolled agent before you sign a contract.</p>
+        </details>
       </div>
     </section>
   </div>

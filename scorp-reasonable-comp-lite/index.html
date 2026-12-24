@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free S-Corp Reasonable Compensation Calculator 2026 — Salary Ratio, Audit Band &amp; Solo 401(k)</title>
-<meta name="description" content="Free 2026 S-Corp reasonable compensation checker: your W-2 salary vs net profit → the salary ratio, the audit-risk band, SE tax vs payroll FICA and the Solo 401(k) employer contribution gap. Works offline, no sign-up.">
+<title>Free S-Corp Reasonable Comp Calculator 2026 — Salary Ratio</title>
+<meta name="description" content="Free 2026 S-Corp reasonable compensation checker: salary vs net profit → salary ratio, audit band, FICA vs SE tax, Solo 401(k) room. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/scorp-reasonable-comp-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free S-Corp Reasonable Compensation Calculator 2026 — Salary Ratio, Audit Band &amp; Solo 401(k)">
-<meta property="og:description" content="Your W-2 salary vs net profit → salary ratio, audit-risk band, SE tax vs FICA and the Solo 401(k) employer contribution gap. Free, offline, no sign-up.">
+<meta property="og:title" content="Free S-Corp Reasonable Comp Calculator 2026 — Salary Ratio">
+<meta property="og:description" content="Free 2026 S-Corp reasonable compensation checker: salary vs net profit → salary ratio, audit band, FICA vs SE tax, Solo 401(k) room. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/scorp-reasonable-comp-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free S-Corp Reasonable Compensation Calculator 2026 — Salary Ratio, Audit Band &amp; Solo 401(k)">
-<meta name="twitter:description" content="Your W-2 salary vs net profit → salary ratio, audit-risk band, SE tax vs FICA and the Solo 401(k) employer contribution gap. Free, offline, no sign-up.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_scorp-reasonable-comp-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free S-Corp Reasonable Compensation Calculator 2026 — 40.0% salary ratio (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free S-Corp Reasonable Comp Calculator 2026 — Salary Ratio">
+<meta name="twitter:description" content="Free 2026 S-Corp reasonable compensation checker: salary vs net profit → salary ratio, audit band, FICA vs SE tax, Solo 401(k) room. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_scorp-reasonable-comp-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free S-Corp Reasonable Compensation Calculator 2026 — 40.0% salary ratio (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5NPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -255,8 +261,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .band-leg .you{display:none;font:700 9px/1 var(--mono);letter-spacing:.08em;background:var(--ink);color:#F8F4EC;border-radius:4px;padding:2px 4px;margin-left:auto}
 .band-leg.is-on .you{display:inline-block}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}.band-legend{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-head,.lg-row{gap:6px}.lg-row .v{font-size:12px}.lg-head{font-size:9px}.lg-head span:nth-child(2),.lg-head span:nth-child(3){font-size:9px;letter-spacing:.04em}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 02 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "S-Corp Reasonable Compensation Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/scorp-reasonable-comp-lite/", "description": "Free 2026 S-Corp reasonable compensation checker: W-2 salary to net profit ratio, audit-risk band, self-employment tax vs payroll FICA and the Solo 401(k) employer contribution gap.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this S-Corp reasonable compensation calculator check?","acceptedAnswer":{"@type":"Answer","text":"Enter your annual net profit, the W-2 salary you plan to pay yourself, filing status, S-Corp running costs and whether the business is an SSTB. It returns the salary-to-profit ratio, the guardrail salary (the greater of $40,000 or 40% of net profit, capped at net profit), where the ratio sits in the audit-risk band, self-employment tax versus payroll FICA on the same profit, S-Corp take-home against a sole proprietor, and the Solo 401(k) employer contribution room on 2026 federal rules."}},{"@type":"Question","name":"What salary ratio does the IRS expect from an S-Corp owner?","acceptedAnswer":{"@type":"Answer","text":"The IRS has no published salary-to-profit percentage: reasonable compensation is a facts-and-circumstances test covering duties, training and experience, time devoted to the business, what comparable businesses pay, the salary history and the distributions taken instead of wages. This page's band is a planning heuristic around the guardrail: under 25% high scrutiny, 25% to under 40% watch, 40% to 60% within the guardrail and above 60% conservative. It is not an IRS rule — confirm your salary with a CPA or enrolled agent before setting payroll or electing S status."}},{"@type":"Question","name":"How do SE tax, payroll FICA and the 2026 Solo 401(k) limits compare?","acceptedAnswer":{"@type":"Answer","text":"A sole proprietor pays self-employment tax on 92.35% of net profit: 12.4% Social Security up to $184,500, 2.9% Medicare and 0.9% Additional Medicare above $200,000 single or $250,000 married filing jointly. An S-Corp owner pays payroll FICA on the W-2 salary only, and the rest is a distribution that carries no FICA. For 2026 the Solo 401(k) elective deferral is $24,500 and the overall defined-contribution limit is $72,000 (IRS Notice 2025-67); the employer share is 25% of W-2 salary for an S-Corp versus 20% of net SE earnings for a sole proprietor, capped at $47,500 after a full deferral. Catch-up contributions are not modeled. This is an estimate for planning only, not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -513,6 +530,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>This page is the federal, single-salary branch of the full simulator. It is an estimate for planning only — not tax, legal or accounting advice. Confirm your salary with a CPA or enrolled agent before setting payroll or electing S status. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. Reasonable compensation is a facts-and-circumstances test; the band shown is a heuristic, not an IRS threshold. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · S-CORP REASONABLE COMPENSATION · 2026</div>
+      <h2 id="faqTitle">Questions about the salary ratio, the guardrail and the Solo 401(k) room</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this S-Corp reasonable compensation calculator check?</summary>
+          <p class="faq-answer">Enter your annual net profit, the W-2 salary you plan to pay yourself, filing status, S-Corp running costs and whether the business is an SSTB. It returns the salary-to-profit ratio, the guardrail salary (the greater of $40,000 or 40% of net profit, capped at net profit), where the ratio sits in the audit-risk band, self-employment tax versus payroll FICA on the same profit, S-Corp take-home against a sole proprietor, and the Solo 401(k) employer contribution room on 2026 federal rules.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What salary ratio does the IRS expect from an S-Corp owner?</summary>
+          <p class="faq-answer">The IRS has no published salary-to-profit percentage: reasonable compensation is a facts-and-circumstances test covering duties, training and experience, time devoted to the business, what comparable businesses pay, the salary history and the distributions taken instead of wages. This page's band is a planning heuristic around the guardrail: under 25% high scrutiny, 25% to under 40% watch, 40% to 60% within the guardrail and above 60% conservative. It is not an IRS rule — confirm your salary with a CPA or enrolled agent before setting payroll or electing S status.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do SE tax, payroll FICA and the 2026 Solo 401(k) limits compare?</summary>
+          <p class="faq-answer">A sole proprietor pays self-employment tax on 92.35% of net profit: 12.4% Social Security up to $184,500, 2.9% Medicare and 0.9% Additional Medicare above $200,000 single or $250,000 married filing jointly. An S-Corp owner pays payroll FICA on the W-2 salary only, and the rest is a distribution that carries no FICA. For 2026 the Solo 401(k) elective deferral is $24,500 and the overall defined-contribution limit is $72,000 (IRS Notice 2025-67); the employer share is 25% of W-2 salary for an S-Corp versus 20% of net SE earnings for a sole proprietor, capped at $47,500 after a full deferral. Catch-up contributions are not modeled. This is an estimate for planning only, not tax, legal or accounting advice.</p>
+        </details>
       </div>
     </section>
   </div>

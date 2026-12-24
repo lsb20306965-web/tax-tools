@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator</title>
-<meta name="description" content="Free 2026 US SaaS runway and QSBS exit calculator: MRR, growth and burn to runway in months, plus a section 1202 exit at 3 / 4 / 5 years (50% / 75% / 100% excluded) after the 2025 OBBBA. No sign-up, works offline.">
+<title>Free SaaS Runway &amp; QSBS Section 1202 Exit Calculator 2026</title>
+<meta name="description" content="Free 2026 US SaaS runway &amp; QSBS exit calculator: MRR, growth, burn → months of cash, plus a section 1202 exit at 3 / 4 / 5 years. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator">
-<meta property="og:description" content="MRR, growth and burn to runway in months, plus a section 1202 QSBS exit at 3 / 4 / 5 years — free, no sign-up, works offline.">
+<meta property="og:title" content="Free SaaS Runway &amp; QSBS Section 1202 Exit Calculator 2026">
+<meta property="og:description" content="Free 2026 US SaaS runway &amp; QSBS exit calculator: MRR, growth, burn → months of cash, plus a section 1202 exit at 3 / 4 / 5 years. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free 2026 US SaaS Runway &amp; QSBS Exit Mini Calculator">
-<meta name="twitter:description" content="MRR, growth and burn to runway in months, plus a section 1202 QSBS exit at 3 / 4 / 5 years — free, no sign-up, works offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/saas-runway-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/saas-runway-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_saas-runway-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free SaaS Runway &amp; QSBS Exit Calculator 2026 — 20.3 months runway, 75% QSBS (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free SaaS Runway &amp; QSBS Section 1202 Exit Calculator 2026">
+<meta name="twitter:description" content="Free 2026 US SaaS runway &amp; QSBS exit calculator: MRR, growth, burn → months of cash, plus a section 1202 exit at 3 / 4 / 5 years. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_saas-runway-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free SaaS Runway &amp; QSBS Exit Calculator 2026 — 20.3 months runway, 75% QSBS (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_saas-runway-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
 <style>
@@ -202,8 +204,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .cmp-tag{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--outside);border:1px solid var(--outside);border-radius:5px;padding:2px 4px}
 .exit-head{margin-top:18px;padding-top:14px;border-top:1px dashed var(--rule)}
 @media (max-width:560px){.row-2,.row-3,.cmp3{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 02 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 US SaaS Runway & QSBS Exit Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/", "description": "Free 2026 US SaaS runway and QSBS section 1202 exit calculator: 36-month MRR, growth, churn and burn projection, plus 3 / 4 / 5-year QSBS exclusion after the 2025 OBBBA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this SaaS runway and QSBS exit calculator do?","acceptedAnswer":{"@type":"Answer","text":"It projects 36 monthly steps from starting cash, monthly MRR, growth, churn, gross margin and fixed costs to the month the cash runs out, and it prices a section 1202 QSBS exit at a 3-, 4- or 5-year holding period: the excluded gain, the 28% tax on the non-excluded gain, the 3.8% net investment income tax above $200,000 MAGI and the tax saved against a normal long-term capital gain."}},{"@type":"Question","name":"How is the runway calculated, and what does the free version leave out?","acceptedAnswer":{"@type":"Answer","text":"Each month gross profit is MRR × gross margin, new MRR is MRR × growth, churned MRR is (MRR + new MRR) × churn, and net cash is gross profit minus fixed costs; runway is the number of months until cash goes below zero, interpolated within the month. The free version fixes hires, cost inflation, state tax, M&A fees and preferred shares at zero, and assumes the founder owns the whole equity at exit. It is an estimate for planning only, not tax or legal advice; speak to a CPA or tax lawyer before making decisions."}},{"@type":"Question","name":"What are the 2026 section 1202 QSBS exclusion rules here?","acceptedAnswer":{"@type":"Answer","text":"The calculator follows the 2025 OBBBA (P.L. 119-21) rules: a US C-Corp, stock issued after 4 July 2025, original issuance, 80% qualified active business and gross assets under $75 million at issuance. Holding 3 years excludes 50% of the gain, 4 years 75% and 5 years 100%, with an exclusion cap of the greater of $15,000,000 or 10× stock basis. The non-excluded gain is taxed at a 28% maximum rate plus the 3.8% NIIT above $200,000 MAGI and no AMT or state tax is modeled."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -367,6 +380,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>No AMT, no state tax, no loss carryforwards, no 83(b) or option exercises. Not a valuation or a legal opinion.</li>
         </ul>
         <p class="disclaimer"><strong>Not tax advice.</strong> Estimates only, for general information. Federal figures follow IRS Rev. Proc. 2025-32 and the 2025 One Big Beautiful Bill Act (P.L. 119-21). Your own deal depends on facts this preview does not model. Speak to a CPA or tax lawyer before making decisions.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · SAAS RUNWAY &amp; QSBS · 2026</div>
+      <h2 id="faqTitle">Questions about the 36-month runway and the section 1202 exit</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this SaaS runway and QSBS exit calculator do?</summary>
+          <p class="faq-answer">It projects 36 monthly steps from starting cash, monthly MRR, growth, churn, gross margin and fixed costs to the month the cash runs out, and it prices a section 1202 QSBS exit at a 3-, 4- or 5-year holding period: the excluded gain, the 28% tax on the non-excluded gain, the 3.8% net investment income tax above $200,000 MAGI and the tax saved against a normal long-term capital gain.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the runway calculated, and what does the free version leave out?</summary>
+          <p class="faq-answer">Each month gross profit is MRR × gross margin, new MRR is MRR × growth, churned MRR is (MRR + new MRR) × churn, and net cash is gross profit minus fixed costs; runway is the number of months until cash goes below zero, interpolated within the month. The free version fixes hires, cost inflation, state tax, M&amp;A fees and preferred shares at zero, and assumes the founder owns the whole equity at exit. It is an estimate for planning only, not tax or legal advice; speak to a CPA or tax lawyer before making decisions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What are the 2026 section 1202 QSBS exclusion rules here?</summary>
+          <p class="faq-answer">The calculator follows the 2025 OBBBA (P.L. 119-21) rules: a US C-Corp, stock issued after 4 July 2025, original issuance, 80% qualified active business and gross assets under $75 million at issuance. Holding 3 years excludes 50% of the gain, 4 years 75% and 5 years 100%, with an exclusion cap of the greater of $15,000,000 or 10× stock basis. The non-excluded gain is taxed at a 28% maximum rate plus the 3.8% NIIT above $200,000 MAGI and no AMT or state tax is modeled.</p>
+        </details>
       </div>
     </section>
   </div>
