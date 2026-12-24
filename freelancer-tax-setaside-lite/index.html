@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator — Schedule C Profit, SE Tax, QBI</title>
+<meta name="description" content="Free 2026 US freelancer tax calculator: gross income, platform fees and six Schedule C expense categories (with business-use % and the 50% meals limit) → net profit, self-employment tax, QBI deduction, federal income tax, the quarterly set-aside and the 2026 due dates. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator — Profit, SE Tax, QBI">
+<meta property="og:description" content="Gross income, fees and six Schedule C categories → net profit, self-employment tax, QBI and federal tax, and how much to set aside every quarter.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free 2026 Freelancer Tax &amp; Quarterly Set-Aside Calculator">
+<meta name="twitter:description" content="Nobody withholds tax on freelance profit. Type the year → net profit, self-employment tax, QBI, federal income tax and the quarterly set-aside.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5GPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-2>*{min-width:0}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.is-warn{color:var(--inside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table tr.total td.is-warn{color:var(--inside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-on{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.sm-tag.is-gold{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+.exp-block{border:1px solid var(--rule);border-radius:11px;padding:11px 12px 1px;background:#fff;margin-bottom:10px}
+.exp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font:700 9.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.exp-out{letter-spacing:.04em;color:var(--ink-2);font-weight:700}
+.exp-block .field{margin-bottom:10px}
+.blk-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 9px;padding-top:13px;border-top:1px dashed var(--rule)}
+.blk-label:first-of-type{margin-top:4px}
+.q-big{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelancer Tax & Quarterly Set-Aside Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/", "description": "Free 2026 US freelancer tax calculator: Schedule C profit from gross income, platform fees and six expense categories with business-use % and the 50% meals limit, self-employment tax, QBI deduction, federal income tax and the quarterly set-aside.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · Freelancer tax · SE tax &amp; QBI · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · SCHEDULE C · SELF-EMPLOYMENT TAX · QBI · 2026 FEDERAL</div>
+      <h1 id="pageTitle">Nobody withholds tax on your freelance profit. Type the year and see what to set aside — <em>every quarter</em>.</h1>
+      <p class="lede">The full Freelancer &amp; Side-Hustle Tax, Expense &amp; Profit Tracker logs each payment once, maps every expense to its Schedule C line and keeps a live estimate of what you owe. This free checker turns your gross income, platform fees and six expense categories — with a business-use % and the 50% meals limit — into net profit, self-employment tax, the QBI deduction, federal income tax and the amount to move to a tax savings account each quarter.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · SCHEDULE C PROFIT → SELF-EMPLOYMENT TAX → 2026 FEDERAL INCOME TAX → THE QUARTERLY SET-ASIDE</div>
+      <h2 id="calcTitle">Type your income, fees and expenses. Read the amount to set aside each quarter.</h2>
+      <div class="grid-calc">
+        <form class="card" id="sForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · SOLE PROPRIETOR · SCHEDULE C · FEDERAL ONLY · STANDARD DEDUCTION</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="sChips">
+            <button type="button" class="chip is-active" data-preset="fulltime">Full-time · $96k gross</button>
+            <button type="button" class="chip" data-preset="sideHustle">Side hustle + W-2 · $28k</button>
+            <button type="button" class="chip" data-preset="highEarner">High earner · $320k</button>
+            <button type="button" class="chip" data-preset="mixedUse">Mixed-use costs · $140k</button>
+            <button type="button" class="chip" data-preset="lean">Lean year · $30k</button>
+          </div>
+
+          <div class="row-2">
+            <label class="field" for="status"><span class="field-label">Filing status <span class="unit">2026 brackets and standard deduction</span></span><span class="input-wrap select-wrap"><select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select></span></label>
+            <label class="field" for="gross"><span class="field-label">Gross freelance income <span class="unit">what clients and platforms paid you in 2026</span></span><span class="input-wrap"><span class="prefix">$</span><input id="gross" type="number" inputmode="decimal" min="0" step="1000" value="96000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="fees"><span class="field-label">Platform &amp; payment fees <span class="unit">Stripe, PayPal, Etsy, Upwork … · Schedule C line 10</span></span><span class="input-wrap"><span class="prefix">$</span><input id="fees" type="number" inputmode="decimal" min="0" step="100" value="2880"></span></label>
+            <label class="field" for="wages"><span class="field-label">W-2 wages on the same return <span class="unit">optional · a job or a spouse · W-2 Box 1</span></span><span class="input-wrap"><span class="prefix">$</span><input id="wages" type="number" inputmode="decimal" min="0" step="1000" value="0"></span></label>
+          </div>
+
+          <div class="blk-label">BUSINESS EXPENSES · AMOUNT × BUSINESS-USE % → DEDUCTIBLE</div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>ADVERTISING &amp; MARKETING · LINE 8</span><span class="exp-out" id="adOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="adAmt"><span class="field-label">Amount spent <span class="unit">ads, listings, sponsorships</span></span><span class="input-wrap"><span class="prefix">$</span><input id="adAmt" type="number" inputmode="decimal" min="0" step="100" value="2400"></span></label>
+              <label class="field" for="adUse"><span class="field-label">Business use <span class="unit">% of this spend that is for the business</span></span><span class="input-wrap"><input id="adUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>CONTRACT LABOR · LINE 11</span><span class="exp-out" id="contractOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="contractAmt"><span class="field-label">Amount paid <span class="unit">subcontractors, editors, VAs</span></span><span class="input-wrap"><span class="prefix">$</span><input id="contractAmt" type="number" inputmode="decimal" min="0" step="100" value="8000"></span></label>
+              <label class="field" for="contractUse"><span class="field-label">Business use</span><span class="input-wrap"><input id="contractUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>OFFICE, SOFTWARE &amp; SUBSCRIPTIONS · LINE 18</span><span class="exp-out" id="officeOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="officeAmt"><span class="field-label">Amount spent <span class="unit">software, hosting, coworking, supplies desk</span></span><span class="input-wrap"><span class="prefix">$</span><input id="officeAmt" type="number" inputmode="decimal" min="0" step="100" value="1800"></span></label>
+              <label class="field" for="officeUse"><span class="field-label">Business use</span><span class="input-wrap"><input id="officeUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>SUPPLIES &amp; EQUIPMENT · LINE 22</span><span class="exp-out" id="suppliesOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="suppliesAmt"><span class="field-label">Amount spent <span class="unit">equipment, materials, small gear</span></span><span class="input-wrap"><span class="prefix">$</span><input id="suppliesAmt" type="number" inputmode="decimal" min="0" step="100" value="900"></span></label>
+              <label class="field" for="suppliesUse"><span class="field-label">Business use</span><span class="input-wrap"><input id="suppliesUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>TRAVEL · LINE 24a</span><span class="exp-out" id="travelOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="travelAmt"><span class="field-label">Amount spent <span class="unit">flights, hotels, mileage for the business</span></span><span class="input-wrap"><span class="prefix">$</span><input id="travelAmt" type="number" inputmode="decimal" min="0" step="100" value="1200"></span></label>
+              <label class="field" for="travelUse"><span class="field-label">Business use</span><span class="input-wrap"><input id="travelUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <div class="exp-block">
+            <div class="exp-head"><span>MEALS — 50% LIMIT · LINE 24b</span><span class="exp-out" id="mealsOut">—</span></div>
+            <div class="row-2">
+              <label class="field" for="mealsAmt"><span class="field-label">Amount spent <span class="unit">business meals · deductible at 50% of the business portion</span></span><span class="input-wrap"><span class="prefix">$</span><input id="mealsAmt" type="number" inputmode="decimal" min="0" step="50" value="1500"></span></label>
+              <label class="field" for="mealsUse"><span class="field-label">Business use <span class="unit">IRC §274(n): 50% of this portion is deductible</span></span><span class="input-wrap"><input id="mealsUse" type="number" inputmode="decimal" min="0" max="100" step="5" value="100"><span class="suffix">%</span></span></label>
+            </div>
+          </div>
+
+          <p class="hint">Deductible = amount × business-use %, rounded to cents; meals are then limited to 50% of the business portion (IRC §274(n)). This free checker is 2026 federal only for a sole proprietor on Schedule C: standard deduction, QBI §199A, self-employment tax at 92.35% × 15.3% (12.4% Social Security up to the $184,500 wage base — reduced by any W-2 wages you enter — plus 2.9% Medicare and the 0.9% Additional Medicare tax over $200,000 single or head of household / $250,000 married joint). No state tax, no itemized deductions, no credits, no retirement or health insurance deduction, no depreciation.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">2026 FREELANCER TAX · SCHEDULE C · SE TAX · QBI · QUARTERLY SET-ASIDE</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">SET ASIDE EACH QUARTER · 4 EQUAL PAYMENTS</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Net profit · Schedule C line 31</span>
+              <span class="mini-value" id="vNetProfit">—</span>
+              <span class="mini-sub" id="vNetProfitSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Deductible expenses</span>
+              <span class="mini-value" id="vExpenses">—</span>
+              <span class="mini-sub" id="vExpensesSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Self-employment tax</span>
+              <span class="mini-value" id="vSeTax">—</span>
+              <span class="mini-sub" id="vSeTaxSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Federal income tax</span>
+              <span class="mini-value" id="vFedTax">—</span>
+              <span class="mini-sub" id="vFedTaxSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Total 2026 estimate</span>
+              <span class="mini-value" id="vTotalTax">—</span>
+              <span class="mini-sub" id="vTotalTaxSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">After-tax profit</span>
+              <span class="mini-value" id="vAfterTax">—</span>
+              <span class="mini-sub" id="vAfterTaxSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · THE QUARTERLY SET-ASIDE</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="walk" aria-labelledby="walkTitle">
+      <div class="section-kicker">02 · SCHEDULE C → SCHEDULE SE → FORM 1040 · LINE BY LINE</div>
+      <h2 id="walkTitle">From gross receipts to the quarterly set-aside, every line in between.</h2>
+      <p class="section-note">This is the same five-step walk the full tracker runs: profit and loss on Schedule C, self-employment tax on Schedule SE, then the 2026 federal income tax with the standard deduction and the QBI deduction. W-2 wages on the same return only change what the freelance profit adds — the federal tax on the wages alone is taken out of the federal line.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FREELANCER TAX WALK · YOUR NUMBERS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Schedule C and Schedule SE line-by-line walk">
+            <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Gross receipts<span>Schedule C line 1 · everything clients and platforms paid</span></td><td id="lnGross">—</td></tr>
+              <tr><td>Platform &amp; payment fees<span>Schedule C line 10 · commissions and fees</span></td><td id="lnFees">—</td></tr>
+              <tr><td>Advertising &amp; marketing<span>Schedule C line 8</span></td><td id="lnAd">—</td></tr>
+              <tr><td>Contract labor<span>Schedule C line 11</span></td><td id="lnContract">—</td></tr>
+              <tr><td>Office, software &amp; subscriptions<span>Schedule C line 18</span></td><td id="lnOffice">—</td></tr>
+              <tr><td>Supplies &amp; equipment<span>Schedule C line 22</span></td><td id="lnSupplies">—</td></tr>
+              <tr><td>Travel<span>Schedule C line 24a</span></td><td id="lnTravel">—</td></tr>
+              <tr><td>Meals — 50% limit<span>Schedule C line 24b · 50% of the business portion</span></td><td id="lnMeals">—</td></tr>
+              <tr class="total"><td>Total expenses<span>fees plus the six deductible categories</span></td><td id="lnExpenses">—</td></tr>
+              <tr class="total"><td>Net profit · Schedule C line 31<span>gross receipts − total expenses</span></td><td id="lnNetProfit">—</td></tr>
+              <tr><td>SE earnings base<span>92.35% of net profit · Schedule SE</span></td><td id="lnSeBase">—</td></tr>
+              <tr><td>Self-employment tax — Social Security 12.4%<span>on the SE base up to $184,500 less W-2 wages</span></td><td id="lnSeSs">—</td></tr>
+              <tr><td>Self-employment tax — Medicare 2.9%<span>on the full SE base</span></td><td id="lnSeMed">—</td></tr>
+              <tr><td>Additional Medicare 0.9%<span>on SE base + W-2 wages over $200,000 single / $250,000 married joint</span></td><td id="lnSeAddl">—</td></tr>
+              <tr class="total"><td>Self-employment tax<span>Schedule SE · Social Security + Medicare + Additional Medicare</span></td><td id="lnSeTax">—</td></tr>
+              <tr><td>Half SE tax deduction<span>Schedule 1 · above the line</span></td><td id="lnHalfSe">—</td></tr>
+              <tr><td>W-2 wages on the same return<span>optional · W-2 Box 1</span></td><td id="lnWages">—</td></tr>
+              <tr class="total"><td>Adjusted gross income<span>W-2 wages + net profit − half SE tax</span></td><td id="lnAgi">—</td></tr>
+              <tr><td>Standard deduction<span>2026: $16,100 single · $32,200 married joint · $24,150 head of household</span></td><td id="lnStd">—</td></tr>
+              <tr><td>QBI deduction (IRC §199A)<span>20% of QBI, capped at 20% of taxable income before the deduction</span></td><td id="lnQbi">—</td></tr>
+              <tr><td>Taxable income<span>AGI less the standard deduction and the QBI deduction</span></td><td id="lnTaxable">—</td></tr>
+              <tr><td>Federal income tax with the freelance profit<span>2026 brackets, Rev. Proc. 2025-32</span></td><td id="lnFedWith">—</td></tr>
+              <tr><td>Less federal income tax on the W-2 wages alone<span>what the wages would owe with no freelance profit</span></td><td id="lnBaseFed">—</td></tr>
+              <tr class="total"><td>Federal income tax on your freelance profit<span>the difference · the freelance share</span></td><td id="lnFedTax">—</td></tr>
+              <tr class="total"><td>Total 2026 estimate<span>self-employment tax + federal income tax on the freelance profit</span></td><td class="is-hi" id="lnTotalTax">—</td></tr>
+              <tr><td>Effective rate on net profit<span>total estimate ÷ net profit</span></td><td id="lnEffRate">—</td></tr>
+              <tr><td>After-tax profit<span>net profit − total estimate</span></td><td id="lnAfterTax">—</td></tr>
+              <tr class="total"><td>Quarterly set-aside<span>total estimate ÷ 4 · due April 15, June 15, September 15, 2026 and January 15, 2027</span></td><td class="is-hi" id="lnQuarterly">—</td></tr>
+              <tr><td>Monthly set-aside<span>total estimate ÷ 12</span></td><td id="lnMonthly">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="walkNote">—</p>
+      </div>
+    </section>
+
+    <section id="cats" aria-labelledby="catsTitle">
+      <div class="section-kicker">03 · THE SCHEDULE C CATEGORY CHECK — BUSINESS-USE % AND THE 50% MEALS LIMIT</div>
+      <h2 id="catsTitle">Every category: what you spent, the business share, and what actually deducts.</h2>
+      <p class="section-note">A mixed-use cost is deductible only for the part used in the business. Meals take a second cut: 50% of the business portion. The full tracker does this across 24 Schedule C categories and 400 rows and maps each one to its line.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">SCHEDULE C CATEGORY CHECK · YOUR NUMBERS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="Schedule C category check">
+            <thead><tr><th>Category</th><th>Line</th><th>Spent</th><th>Business use</th><th>Business amount</th><th>Deductible</th></tr></thead>
+            <tbody id="catBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="catNote">—</p>
+      </div>
+    </section>
+
+    <section id="quarterly" aria-labelledby="qTitle">
+      <div class="section-kicker">04 · THE 2026 QUARTERLY SET-ASIDE SCHEDULE</div>
+      <h2 id="qTitle">Four equal payments put the same amount aside on each Form 1040-ES date.</h2>
+      <p class="section-note">The simplest plan: divide the total estimate into four equal payments and move the monthly amount to a separate tax savings account as the income arrives. If your profit arrives unevenly, the safe harbor (90% of this year's tax or 100% / 110% of last year's) can lower the earlier payments — this free check divides the total into four equal payments.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FORM 1040-ES · FOUR EQUAL PAYMENTS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="2026 quarterly set-aside schedule">
+            <thead><tr><th>Quarter</th><th>Due date</th><th>Set aside</th><th>Share of the year</th></tr></thead>
+            <tbody id="qBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="qNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">05 · THE 2026 NUMBERS BEHIND THE ESTIMATE — THE RULES THIS CHECKER APPLIES</div>
+      <h2 id="rulesTitle">Brackets, self-employment tax, QBI and Schedule C lines — 2026 in eleven rows.</h2>
+      <p class="section-note">Everything here comes from the 2026 IRS guidance and the Social Security Administration's 2026 wage base. The 2026 tax year follows the One Big Beautiful Bill Act changes: the §199A deduction is permanent, its phase-in range is wider and it has a $400 minimum.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FREELANCER TAX RULES</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 freelancer tax rules">
+            <thead><tr><th>Rule</th><th>2026 position</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Federal brackets and standard deduction<span>single · married joint · head of household</span></td><td class="left">10% to <strong>$12,400</strong>, 12% to <strong>$50,400</strong>, 22% to <strong>$105,700</strong>, 24% to <strong>$201,775</strong>, 32% to <strong>$256,225</strong>, 35% to <strong>$640,600</strong>, 37% above (double the bands for joint filers). Standard deduction <strong>$16,100</strong> / <strong>$32,200</strong> / <strong>$24,150</strong></td><td class="left">IRS Rev. Proc. 2025-32 §4.01 and §4.14</td></tr>
+              <tr><td>Self-employment tax<span>Schedule SE</span></td><td class="left"><strong>15.3%</strong> (12.4% Social Security up to $184,500 + 2.9% Medicare) on <strong>92.35%</strong> of net earnings. Half of the tax is deductible above the line</td><td class="left">IRC §1401, §1402, §164(f) · Schedule SE (Form 1040)</td></tr>
+              <tr><td>Social Security wage base<span>2026</span></td><td class="left"><strong>$184,500</strong>. W-2 wages on the same return use the base first, so the 12.4% part applies only to what is left of the base</td><td class="left">SSA 2026 wage base (24 Oct 2025) · Schedule SE line 8a</td></tr>
+              <tr><td>Additional Medicare Tax<span>0.9%</span></td><td class="left"><strong>0.9%</strong> on wages + self-employment earnings above <strong>$200,000</strong> single or head of household and <strong>$250,000</strong> married filing jointly</td><td class="left">IRC §1401(b)(2), §3101(b)(2) · Form 8959</td></tr>
+              <tr><td>QBI deduction (§199A)<span>20% of qualified business income</span></td><td class="left">20% of QBI, capped at 20% of taxable income before the deduction. 2026 thresholds <strong>$201,750</strong> single and head of household, <strong>$403,500</strong> married joint; the phase-in range is <strong>$75,000</strong> / <strong>$150,000</strong>. A sole proprietor with no W-2 employees has no W-2 wages, so the 50% wage limit phases the deduction to zero above the range</td><td class="left">IRC §199A · P.L. 119-21 §70105(a) · Rev. Proc. 2025-32 §4.26</td></tr>
+              <tr><td>QBI minimum deduction<span>2026</span></td><td class="left">The deduction is the greater of the computed amount or <strong>$400</strong> when active QBI is at least <strong>$1,000</strong></td><td class="left">IRC §199A(i) · P.L. 119-21 §70105(b) · Form 8995 instructions (2026)</td></tr>
+              <tr><td>Schedule C lines used here<span>the six categories plus fees</span></td><td class="left">Advertising <strong>line 8</strong> · Commissions &amp; fees <strong>line 10</strong> · Contract labor <strong>line 11</strong> · Office expense <strong>line 18</strong> · Supplies <strong>line 22</strong> · Travel <strong>line 24a</strong> · Meals <strong>line 24b</strong> · Expenses for business use of home <strong>line 30</strong> · Net profit <strong>line 31</strong></td><td class="left">Form 1040 Schedule C (2026)</td></tr>
+              <tr><td>Business-use %<span>mixed-use costs</span></td><td class="left">Only the business portion of a mixed-use cost is deductible; the personal part is not. Enter the business-use % and the page applies it before anything else</td><td class="left">IRC §162 · Publication 535</td></tr>
+              <tr><td>Meals — 50% limit<span>Schedule C line 24b</span></td><td class="left"><strong>50%</strong> of the business portion of a business meal is deductible (the full meal is not). The 2021–2022 restaurant 100% rule has ended</td><td class="left">IRC §274(n) · Publication 463</td></tr>
+              <tr><td>Platform and payment fees<span>commissions &amp; fees</span></td><td class="left">Merchant, marketplace and payment-processing fees on your income are ordinary business expenses — deduct them once, on Schedule C line 10</td><td class="left">Schedule C line 10 · Publication 334</td></tr>
+              <tr><td>Estimated tax dates and safe harbor<span>Form 1040-ES</span></td><td class="left">2026 payments are due <strong>April 15</strong>, <strong>June 15</strong> and <strong>September 15, 2026</strong>, and <strong>January 15, 2027</strong>. No penalty if you pay <strong>90%</strong> of this year's tax or <strong>100%</strong> of last year's (<strong>110%</strong> if last year's AGI was over $150,000)</td><td class="left">IRC §6654 · Form 1040-ES (2026)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free single-year check. The full tracker logs every payment and purchase, maps 24 Schedule C categories to their lines and keeps the estimate live all year.</h2>
+      <p class="section-note">The free checker runs gross income, platform fees and six expense categories through Schedule C, Schedule SE and the 2026 federal brackets. The full tracker is the 2026 US Freelancer &amp; Side-Hustle Tax, Expense &amp; Profit Tracker — a formula-driven Excel and Google Sheets workbook with a 300-row income log, a 400-row expense log, an invoice tracker, a monthly summary, a five-step tax estimate and a Quick-Start PDF.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL TRACKER ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Income Log — 300 pre-wired rows: date, client, income type, invoice #, payment method, status, gross amount, platform fees and net received, with Paid / Pending / Overdue colour coding</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Expense Log — 400 pre-wired rows with 24 Schedule C categories in a dropdown, your business-use % for mixed-use items, the deductible amount calculated for you and meals automatically limited to 50%</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Invoices Tracker — 150 rows with issue date, due date, amount, status, paid date, balance due and days outstanding from a live TODAY() formula; overdue invoices flagged red and anything over 30 days highlighted</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Monthly Summary — January through December: income, fees, expenses, profit, margin and cumulative profit, every column a SUMIFS formula; a dashboard with income-vs-profit chart, top 5 expense categories and the 2026 due dates</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Tax Estimate — a five-step walkthrough: your profile, profit &amp; loss (Schedule C line 31), self-employment tax (Schedule SE with the 2026 $184,500 cap), federal income tax (2026 standard deduction, QBI and the 2026 brackets for all filing statuses), then total estimate, effective rate and the set-aside per quarter and per month with the 2026 due dates</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Categories &amp; Lists with every Schedule C line and your biggest deductions ranked, the 2026 Tax Tables from IRS Rev. Proc. 2025-32, pre-loaded sample data and the 2-page Quick-Start PDF</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>300-row income + 400-row expense log</span><span class="t-bar" style="--w:74%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>24 Schedule C categories &amp; invoices</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>12-month summary &amp; live tax estimate</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The Schedule C math, the business-use and 50% meals rules, self-employment tax, the 2026 standard deduction, QBI and the quarterly set-aside on this page match the full tracker's rules. The 300-row income log, 400-row expense log, invoice tracker, monthly summary, categories and the 2026 tax tables live only in the full workbook.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL TRACKER · 2026 US FREELANCER &amp; SIDE-HUSTLE TAX, EXPENSE &amp; PROFIT TRACKER</div>
+          <div class="price-row">
+            <span class="price">$19</span>
+            <span class="price-meta">USD · one-time · Excel / Google Sheets workbook (.xlsx) + 2-page PDF quick-start</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full tracker is live on Gumroad: the 2026 US Freelancer &amp; Side-Hustle Tax, Expense &amp; Profit Tracker.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>The 300-row income log, the 400-row expense log with 24 Schedule C categories, the 150-row invoice tracker, the monthly summary, the five-step tax estimate, the categories list, the 2026 tax tables and the Quick-Start PDF</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/freelancer-tax-tracker?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=freelancer-tax-setaside-lite" rel="noopener">Get the full freelancer tax tracker — $19<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026 US Freelancer &amp; Side-Hustle Tax, Expense &amp; Profit Tracker on Gumroad ($19, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 federal brackets and the standard deduction come from IRS Rev. Proc. 2025-32: $16,100 single, $32,200 married filing jointly, $24,150 head of household; the 10% to 37% bands are the 2026 inflation-adjusted bands, doubled for joint filers.</li>
+          <li>Each expense category: business amount = amount × business-use % (0–100), rounded to cents; deductible = the business amount, except meals where deductible = 50% of the business amount (IRC §274(n)). Total expenses = platform &amp; payment fees + the six deductible amounts. Net profit = gross receipts − total expenses.</li>
+          <li>Self-employment tax: earnings base = 92.35% × max(0, net profit). Social Security = 12.4% × min(base, $184,500 − W-2 wages, not below zero); Medicare = 2.9% × base; Additional Medicare = 0.9% × max(0, base + W-2 wages − $200,000 single or head of household / $250,000 married joint). Half the self-employment tax is deducted above the line.</li>
+          <li>Adjusted gross income = max(0, W-2 wages + net profit − half SE tax). Standard deduction as above. QBI = max(0, net profit − half SE tax). The QBI deduction is the lesser of 20% of QBI and 20% of taxable income before the deduction, reduced linearly to zero across the phase-in range ($201,750 to $276,750 single and head of household, $403,500 to $553,500 married joint) because a sole proprietor has no W-2 wages to support the 50% wage limit; it is raised to $400 when active QBI is at least $1,000 and the computed amount is smaller, never above taxable income.</li>
+          <li>Federal income tax = 2026 brackets on taxable income (AGI − standard deduction − QBI deduction). The federal tax on the W-2 wages alone (wages − standard deduction, no QBI) is subtracted, so the federal line is only what the freelance profit adds. Total 2026 estimate = self-employment tax + that federal share.</li>
+          <li>Effective rate = total estimate ÷ net profit. After-tax profit = net profit − total estimate. Quarterly set-aside = total estimate ÷ 4; monthly set-aside = total estimate ÷ 12. The four 2026 Form 1040-ES dates are April 15, June 15 and September 15, 2026, and January 15, 2027.</li>
+          <li>Not modelled: state and local income tax, itemized deductions and credits, retirement contributions (solo 401(k), SEP, IRA), the self-employed health insurance deduction and HSA, depreciation and §179, inventory and cost of goods sold, business mileage at the standard rate, home office at actual expense, and the QBI wage limit for a business with W-2 employees.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The federal figures follow IRS Rev. Proc. 2025-32, the 2026 Social Security wage base and IRC §199A as amended by P.L. 119-21. Your own return depends on facts this preview does not model. Confirm your numbers with a CPA or enrolled agent before you file or make estimated payments. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · Freelancer Tax &amp; Quarterly Set-Aside · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/freelancer-tax-tracker?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=freelancer-tax-setaside-lite" rel="noopener">Full tracker · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 US Freelancer Tax & Quarterly Set-Aside Checker.
+     2026 brackets & standard deduction: IRS Rev. Proc. 2025-32.
+     SE tax: IRC §1401/§1402 — 15.3% on 92.35% of net earnings,
+     12.4% Social Security up to the $184,500 wage base, 2.9% Medicare,
+     0.9% Additional Medicare over $200,000/$250,000; half deductible.
+     QBI: IRC §199A (P.L. 119-21 §70105), $400 minimum, 2026 phase-in.
+     Meals: IRC §274(n) 50% limit. Federal only.
+     ------------------------------------------------------------------ */
+  var STATUSES = ['single', 'mfj', 'hoh'];
+  var STATUS_LABEL = { single: 'Single', mfj: 'Married filing jointly', hoh: 'Head of household' };
+  var BRACKETS = {
+    single: [[0, 12400, 10], [12400, 50400, 12], [50400, 105700, 22], [105700, 201775, 24], [201775, 256225, 32], [256225, 640600, 35], [640600, null, 37]],
+    mfj: [[0, 24800, 10], [24800, 100800, 12], [100800, 211400, 22], [211400, 403550, 24], [403550, 512450, 32], [512450, 768700, 35], [768700, null, 37]],
+    hoh: [[0, 17700, 10], [17700, 67450, 12], [67450, 105700, 22], [105700, 201750, 24], [201750, 256200, 32], [256200, 640600, 35], [640600, null, 37]]
+  };
+  var STD = { single: 16100, mfj: 32200, hoh: 24150 };
+  var ADDL_THRESHOLD = { single: 200000, mfj: 250000, hoh: 200000 };
+  var QBI_THRESHOLD = { single: 201750, mfj: 403500, hoh: 201750 };
+  var QBI_PHASEIN = { single: 75000, mfj: 150000, hoh: 75000 };
+  var QBI_MIN_ACTIVE = 1000, QBI_MIN_DED = 400;
+  var SS_WAGE_BASE = 184500, SE_SS_RATE = 0.124, SE_MEDICARE_RATE = 0.029, SE_ADDL_RATE = 0.009, SE_FACTOR = 0.9235, MEALS_LIMIT = 0.5;
+
+  var CATS = [
+    { key: 'ad', name: 'Advertising & marketing', line: 'Line 8', meals: false, outId: 'adOut' },
+    { key: 'contract', name: 'Contract labor', line: 'Line 11', meals: false, outId: 'contractOut' },
+    { key: 'office', name: 'Office, software & subscriptions', line: 'Line 18', meals: false, outId: 'officeOut' },
+    { key: 'supplies', name: 'Supplies & equipment', line: 'Line 22', meals: false, outId: 'suppliesOut' },
+    { key: 'travel', name: 'Travel', line: 'Line 24a', meals: false, outId: 'travelOut' },
+    { key: 'meals', name: 'Meals (50% limit)', line: 'Line 24b', meals: true, outId: 'mealsOut' }
+  ];
+  var QUARTERS = [
+    { label: 'Q1', due: 'April 15, 2026' }, { label: 'Q2', due: 'June 15, 2026' },
+    { label: 'Q3', due: 'September 15, 2026' }, { label: 'Q4', due: 'January 15, 2027' }
+  ];
+
+  function mkPreset(status, gross, fees, wages, exps) {
+    var d = { status: status, gross: gross, fees: fees, wages: wages };
+    for (var i = 0; i < CATS.length; i++) {
+      d[CATS[i].key + 'Amt'] = exps[i][0];
+      d[CATS[i].key + 'Use'] = exps[i][1];
+    }
+    return d;
+  }
+
+  var PRESETS = {
+    fulltime: mkPreset('single', 96000, 2880, 0, [[2400, 100], [8000, 100], [1800, 100], [900, 100], [1200, 100], [1500, 100]]),
+    sideHustle: mkPreset('mfj', 28000, 840, 110000, [[600, 100], [0, 100], [480, 100], [300, 100], [250, 100], [400, 100]]),
+    highEarner: mkPreset('single', 320000, 9600, 0, [[18000, 100], [24000, 100], [4800, 100], [3600, 100], [6000, 100], [4800, 100]]),
+    mixedUse: mkPreset('single', 140000, 4200, 0, [[3000, 100], [12000, 100], [2400, 100], [1500, 70], [3600, 80], [2800, 100]]),
+    lean: mkPreset('single', 30000, 900, 0, [[300, 100], [0, 100], [1200, 100], [600, 100], [400, 100], [500, 100]])
+  };
+  var DEFAULT_PRESET = 'fulltime';
+  var FIELD_IDS = ['status', 'gross', 'fees', 'wages'];
+  for (var ci = 0; ci < CATS.length; ci++) FIELD_IDS.push(CATS[ci].key + 'Amt', CATS[ci].key + 'Use');
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { if (typeof v === 'boolean') return v ? 1 : 0; var n = Number(v); return isFinite(n) ? n : 0; }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '−$' : '$') + s;
+  }
+  function pct2(v) { var n = round2(v); return (n < 0 ? '−' : '') + Math.abs(n).toFixed(2) + '%'; }
+
+  function ordinaryTax(taxable, status) {
+    if (!(taxable > 0)) return 0;
+    var total = 0, bands = BRACKETS[status];
+    for (var i = 0; i < bands.length; i++) {
+      var lo = bands[i][0], hi = bands[i][1], rate = bands[i][2];
+      if (taxable <= lo) break;
+      var top = hi === null ? taxable : Math.min(taxable, hi);
+      total += (top - lo) * rate / 100;
+    }
+    return total;
+  }
+  function marginalRate(taxable, status) {
+    var rate = 0, bands = BRACKETS[status];
+    for (var i = 0; i < bands.length; i++) if (taxable > bands[i][0]) rate = bands[i][2];
+    return rate;
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var status = String(inputs.status || 'single').trim().toLowerCase();
+    if (STATUSES.indexOf(status) === -1) status = 'single';
+
+    var gross = round2(Math.max(0, num(inputs.gross)));
+    var fees = round2(Math.max(0, num(inputs.fees)));
+    var wages = round2(Math.max(0, num(inputs.wages)));
+
+    var cats = [];
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      var amt = round2(Math.max(0, num(inputs[c.key + 'Amt'])));
+      var use = round2(clamp(num(inputs[c.key + 'Use']), 0, 100));
+      var business = round2(amt * use / 100);
+      var deductible = c.meals ? round2(business * MEALS_LIMIT) : business;
+      cats.push({ key: c.key, name: c.name, line: c.line, meals: c.meals, amount: amt, usePct: use,
+        businessAmount: business, deductible: deductible });
+    }
+    var catDeductible = 0;
+    for (var j = 0; j < cats.length; j++) catDeductible += cats[j].deductible;
+    catDeductible = round2(catDeductible);
+    var totalExpenses = round2(catDeductible + fees);
+    var netProfit = round2(gross - totalExpenses);
+    var profitMargin = gross > 0 ? round2(netProfit / gross * 100) : 0;
+
+    var seEarnings = Math.max(0, netProfit);
+    var seBase = 0, seSs = 0, seMedicare = 0, seAddl = 0, seTax = 0;
+    if (seEarnings > 0) {
+      seBase = round2(SE_FACTOR * seEarnings);
+      var ssRoom = Math.max(0, SS_WAGE_BASE - Math.min(wages, SS_WAGE_BASE));
+      seSs = round2(SE_SS_RATE * Math.min(seBase, ssRoom));
+      seMedicare = round2(SE_MEDICARE_RATE * seBase);
+      seAddl = round2(SE_ADDL_RATE * Math.max(0, seBase + wages - ADDL_THRESHOLD[status]));
+      seTax = round2(seSs + seMedicare + seAddl);
+    }
+    var halfSe = round2(seTax / 2);
+
+    var agi = round2(Math.max(0, wages + netProfit - halfSe));
+    var std = STD[status];
+    var taxableBefore = round2(Math.max(0, agi - std));
+    var qbi = round2(Math.max(0, netProfit - halfSe));
+    var qbiDed, qbiZone;
+    if (qbi <= 0) { qbiDed = 0; qbiZone = 'none'; }
+    else {
+      var base = Math.min(0.20 * qbi, 0.20 * taxableBefore);
+      var thr = QBI_THRESHOLD[status], phase = QBI_PHASEIN[status];
+      if (taxableBefore <= thr) { qbiDed = base; qbiZone = 'full'; }
+      else if (taxableBefore < thr + phase) { qbiDed = base * (1.0 - (taxableBefore - thr) / phase); qbiZone = 'phasein'; }
+      else { qbiDed = 0; qbiZone = 'wage'; }
+      if (qbi >= QBI_MIN_ACTIVE && qbiDed < QBI_MIN_DED) qbiDed = Math.min(QBI_MIN_DED, taxableBefore);
+      qbiDed = round2(qbiDed);
+    }
+    var taxable = round2(Math.max(0, taxableBefore - qbiDed));
+    var fedTaxWith = round2(ordinaryTax(taxable, status));
+    var baselineTaxable = round2(Math.max(0, wages - std));
+    var baselineFed = round2(ordinaryTax(baselineTaxable, status));
+    var fedTax = round2(Math.max(0, fedTaxWith - baselineFed));
+    var totalTax = round2(seTax + fedTax);
+
+    var effectiveRate = netProfit > 0 ? round2(totalTax / netProfit * 100) : 0;
+    var afterTaxProfit = round2(netProfit - totalTax);
+    var keepRate = netProfit > 0 ? round2(afterTaxProfit / netProfit * 100) : 0;
+    var quarterly = round2(totalTax / 4);
+    var monthly = round2(totalTax / 12);
+    var verdict;
+    if (gross <= 0) verdict = 'empty';
+    else if (netProfit < 0) verdict = 'loss';
+    else verdict = 'profit';
+
+    var out = { status: status, statusLabel: STATUS_LABEL[status], gross: gross, fees: fees, wages: wages,
+      catDeductible: catDeductible, totalExpenses: totalExpenses, netProfit: netProfit, profitMargin: profitMargin,
+      seBase: seBase, seSs: seSs, seMedicare: seMedicare, seAddl: seAddl, seTax: seTax, halfSe: halfSe,
+      agi: agi, std: std, taxableBeforeQbi: taxableBefore, qbi: qbi, qbiDed: qbiDed, qbiZone: qbiZone,
+      taxable: taxable, fedTaxWith: fedTaxWith, baselineFed: baselineFed, fedTax: fedTax, totalTax: totalTax,
+      effectiveRate: effectiveRate, afterTaxProfit: afterTaxProfit, keepRate: keepRate,
+      quarterly: quarterly, monthly: monthly, marginalPct: marginalRate(taxable, status), verdict: verdict,
+      cats: cats, quarters: QUARTERS.map(function (q) { return { label: q.label, due: q.due, amount: quarterly }; }) };
+    for (var k = 0; k < cats.length; k++) {
+      out[cats[k].key + 'Deductible'] = cats[k].deductible;
+      out[cats[k].key + 'Business'] = cats[k].businessAmount;
+    }
+    return out;
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      map[id] = e ? e.value : '';
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (e) e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function qbiZoneText(r) {
+    var thr = QBI_THRESHOLD[r.status];
+    if (r.qbiZone === 'full') return 'full 20%, inside the $' + thr.toLocaleString('en-US') + ' threshold';
+    if (r.qbiZone === 'phasein') return 'inside the phase-in range, the wage limit is phasing it down';
+    if (r.qbiZone === 'wage') return r.qbiDed > 0 ? 'above the phase-in range — raised to the $400 minimum' : 'above the phase-in range, $0 (no W-2 wages to support it)';
+    return 'none — no positive QBI';
+  }
+
+  function render() {
+    var inputs = readInputs();
+    var r = calculate(inputs);
+
+    for (var ci = 0; ci < r.cats.length; ci++) {
+      var cr = r.cats[ci];
+      var out = el(CATS[ci].outId);
+      if (out) {
+        if (cr.amount <= 0) out.textContent = 'no spend';
+        else if (cr.meals) out.textContent = '50% → ' + money2(cr.deductible);
+        else out.textContent = 'deduct ' + money2(cr.deductible);
+      }
+    }
+
+    if (r.verdict === 'empty') setText('badge', 'ENTER YOUR GROSS FREELANCE INCOME TO START');
+    else if (r.verdict === 'loss') setText('badge', 'A LOSS ON SCHEDULE C · $0 SELF-EMPLOYMENT TAX · $0 TO SET ASIDE');
+    else setText('badge', 'SET ASIDE ' + money2(r.quarterly) + ' EVERY QUARTER · ' + money2(r.totalTax) + ' TOTAL 2026 TAX');
+
+    setText('bigLine', 'SET ASIDE EACH QUARTER · 4 EQUAL PAYMENTS');
+    setText('bigValue', money0(r.quarterly));
+
+    var sub;
+    if (r.verdict === 'empty') {
+      sub = 'Enter gross freelance income, fees and expenses above: the page works out net profit, self-employment tax, the QBI deduction, federal income tax and the amount to set aside each quarter.';
+    } else if (r.verdict === 'loss') {
+      sub = 'Net profit on Schedule C line 31 is ' + money2(r.netProfit) + ': there is no self-employment tax and no federal income tax on the loss — $0 to set aside for 2026. ' +
+        (r.wages > 0 ? 'Your ' + money0(r.wages) + ' of W-2 wages are taxed on their own on Form 1040.' : 'A loss can offset other income on the same return.');
+    } else {
+      sub = 'Total 2026 estimate ' + money2(r.totalTax) + ' — self-employment tax ' + money2(r.seTax) + ' + federal income tax ' + money2(r.fedTax) +
+        (r.wages > 0 ? ' (the freelance share on top of the W-2 tax)' : '') + ' on ' + money2(r.netProfit) + ' net profit. ' +
+        'That is ' + money2(r.monthly) + ' a month and ' + pct2(r.effectiveRate) + ' of your profit. Due April 15, June 15 and September 15, 2026, and January 15, 2027.';
+    }
+    setText('subValue', sub);
+
+    setText('vNetProfit', money0(r.netProfit));
+    setText('vNetProfitSub', r.verdict === 'loss'
+      ? 'gross ' + money0(r.gross) + ' − fees ' + money0(r.fees) + ' − expenses ' + money0(r.catDeductible) + ' · a loss this year'
+      : 'gross ' + money0(r.gross) + ' − fees ' + money0(r.fees) + ' − expenses ' + money0(r.catDeductible) + ' · ' + pct2(r.profitMargin) + ' margin');
+    setText('vExpenses', money0(r.totalExpenses));
+    setText('vExpensesSub', 'fees ' + money2(r.fees) + ' + six categories ' + money2(r.catDeductible) + ' · meals at 50%');
+    setText('vSeTax', money0(r.seTax));
+    setText('vSeTaxSub', r.seTax > 0
+      ? '92.35% × 15.3% on ' + money2(r.seBase) + ' · half ' + money2(r.halfSe) + ' deductible'
+      : 'no self-employment tax without a profit');
+    setText('vFedTax', money0(r.fedTax));
+    setText('vFedTaxSub', r.verdict === 'loss'
+      ? 'a loss year: $0 federal income tax on the freelance profit'
+      : (r.wages > 0
+        ? 'taxable ' + money0(r.taxable) + ' after ' + money0(r.std) + ' standard deduction and ' + money0(r.qbiDed) + ' QBI · the W-2 tax is taken out'
+        : 'taxable ' + money0(r.taxable) + ' after ' + money0(r.std) + ' standard deduction and ' + money0(r.qbiDed) + ' QBI deduction'));
+    setText('vTotalTax', money0(r.totalTax));
+    setText('vTotalTaxSub', 'SE tax ' + money0(r.seTax) + ' + federal ' + money0(r.fedTax) + ' · effective ' + pct2(r.effectiveRate) + ' of net profit');
+    setText('vAfterTax', money0(r.afterTaxProfit));
+    setText('vAfterTaxSub', r.verdict === 'loss' ? 'nothing to keep on a loss year' : pct2(r.keepRate) + ' of net profit kept after tax · ' + money0(round2(r.afterTaxProfit / 12)) + ' a month');
+
+    if (r.verdict === 'empty') {
+      setText('beLabel', 'WHAT TO DO NEXT · START WITH THE YEAR');
+      setText('beValue', 'ENTER YOUR GROSS FREELANCE INCOME');
+      setText('beSub', 'Add fees and six expense categories, and the page returns the Schedule C profit, self-employment tax, QBI, the federal tax and the quarterly set-aside.');
+    } else if (r.verdict === 'loss') {
+      setText('beLabel', 'WHAT TO DO NEXT · A LOSS YEAR');
+      setText('beValue', 'NO SE TAX · $0 TO SET ASIDE');
+      setText('beSub', 'Net profit is ' + money2(r.netProfit) + ' on ' + money2(r.gross) + ' of gross income. The loss is not subject to self-employment tax; it may offset other income on the return — confirm with your preparer.');
+    } else if (r.wages > 0) {
+      setText('beLabel', 'WHAT TO DO NEXT · THE QUARTERLY SET-ASIDE');
+      setText('beValue', 'SET ASIDE ' + money2(r.quarterly) + ' EACH QUARTER');
+      setText('beSub', 'Your ' + money0(r.wages) + ' W-2 job has withholding of its own — the share above is only what the freelance profit adds. Move ' + money2(r.monthly) + ' a month to a separate tax savings account; four equal payments fall due April 15, June 15 and September 15, 2026, and January 15, 2027.');
+    } else {
+      setText('beLabel', 'WHAT TO DO NEXT · THE QUARTERLY SET-ASIDE');
+      setText('beValue', 'SET ASIDE ' + money2(r.quarterly) + ' EACH QUARTER');
+      setText('beSub', 'Four equal payments of ' + money2(r.quarterly) + ': April 15, June 15 and September 15, 2026, and January 15, 2027. Move ' + money2(r.monthly) + ' to a separate tax savings account every month and the quarters pay themselves.');
+    }
+
+    var e;
+    if (r.verdict === 'empty') {
+      e = 'Type your gross freelance income and the expenses you paid to see the 2026 Schedule C profit, self-employment tax, QBI deduction, federal income tax and quarterly set-aside.';
+    } else if (r.verdict === 'loss') {
+      e = 'Gross receipts ' + money2(r.gross) + ' less ' + money2(r.totalExpenses) + ' of expenses leaves a Schedule C loss of ' + money2(r.netProfit) + '. With no positive net earnings, self-employment tax is $0 and the freelance profit adds $0 of federal income tax; a loss can offset other income on the return.';
+    } else {
+      e = 'You billed ' + money2(r.gross) + ' and claimed ' + money2(r.totalExpenses) + ' of business expenses — ' + money2(r.fees) + ' of platform and payment fees plus ' + money2(r.catDeductible) + ' across six Schedule C categories (meals ' + money2(r.cats[5].amount) + ' at 50% = ' + money2(r.cats[5].deductible) + '). ' +
+        'Net profit on Schedule C line 31 is ' + money2(r.netProfit) + ' (' + pct2(r.profitMargin) + ' margin). ' +
+        'Self-employment tax is ' + money2(r.seTax) + ': 12.4% Social Security on ' + money2(r.seBase) + ' (' + money2(r.seSs) + ') + 2.9% Medicare (' + money2(r.seMedicare) + ')' +
+        (r.seAddl > 0 ? ' + 0.9% Additional Medicare (' + money2(r.seAddl) + ')' : '') + '. Half of it, ' + money2(r.halfSe) + ', is deductible above the line. ' +
+        'AGI is ' + money2(r.agi) + (r.wages > 0 ? ' including ' + money2(r.wages) + ' of W-2 wages' : '') + '; after the ' + money0(r.std) + ' standard deduction, the QBI deduction is ' + money2(r.qbiDed) + ' (' + qbiZoneText(r) + '), taxable income is ' + money2(r.taxable) + ' and federal income tax is ' + money2(r.fedTaxWith) + ' at the ' + r.marginalPct + '% marginal rate. ' ;
+      if (r.wages > 0) e += 'The tax on the W-2 wages alone is ' + money2(r.baselineFed) + ', so the freelance profit adds ' + money2(r.fedTax) + ' of federal income tax. ';
+      e += 'Total 2026 estimate ' + money2(r.totalTax) + ' — set aside ' + money2(r.quarterly) + ' a quarter (' + money2(r.monthly) + ' a month).';
+    }
+    setText('resExplain', e);
+
+    // walk table
+    setText('lnGross', money2(r.gross));
+    setText('lnFees', money2(r.fees));
+    setText('lnAd', money2(r.cats[0].deductible));
+    setText('lnContract', money2(r.cats[1].deductible));
+    setText('lnOffice', money2(r.cats[2].deductible));
+    setText('lnSupplies', money2(r.cats[3].deductible));
+    setText('lnTravel', money2(r.cats[4].deductible));
+    setText('lnMeals', money2(r.cats[5].deductible) + (r.cats[5].amount > 0 ? ' (' + money2(r.cats[5].businessAmount) + ' × 50%)' : ''));
+    setText('lnExpenses', money2(r.totalExpenses));
+    setText('lnNetProfit', money2(r.netProfit));
+    setText('lnSeBase', money2(r.seBase));
+    setText('lnSeSs', money2(r.seSs));
+    setText('lnSeMed', money2(r.seMedicare));
+    setText('lnSeAddl', money2(r.seAddl));
+    setText('lnSeTax', money2(r.seTax));
+    setText('lnHalfSe', '−' + money2(r.halfSe));
+    setText('lnWages', money2(r.wages));
+    setText('lnAgi', money2(r.agi));
+    setText('lnStd', '−' + money2(r.std));
+    setText('lnQbi', money2(r.qbiDed) + ' (' + r.qbiZone + ')');
+    setText('lnTaxable', money2(r.taxable));
+    setText('lnFedWith', money2(r.fedTaxWith));
+    setText('lnBaseFed', r.baselineFed > 0 ? '−' + money2(r.baselineFed) : money2(0));
+    setText('lnFedTax', money2(r.fedTax));
+    setText('lnTotalTax', money2(r.totalTax));
+    setText('lnEffRate', pct2(r.effectiveRate));
+    setText('lnAfterTax', money2(r.afterTaxProfit));
+    setText('lnQuarterly', money2(r.quarterly));
+    setText('lnMonthly', money2(r.monthly));
+
+    var wn;
+    if (r.verdict === 'empty') {
+      wn = 'Enter gross income and expenses above and every line fills in: gross receipts, the six Schedule C categories, net profit, Schedule SE, the standard deduction, the QBI deduction, taxable income, federal income tax and the quarterly set-aside.';
+    } else if (r.verdict === 'loss') {
+      wn = 'Gross receipts ' + money2(r.gross) + ' less total expenses ' + money2(r.totalExpenses) + ' is a Schedule C loss of ' + money2(r.netProfit) + '. Self-employment tax is $0, the QBI deduction is $0 (no positive QBI) and the freelance profit adds $0 of federal income tax.';
+    } else {
+      wn = 'Net profit ' + money2(r.netProfit) + ' → SE base ' + money2(r.seBase) + ' → self-employment tax ' + money2(r.seTax) + ' (half ' + money2(r.halfSe) + ' deducted) → AGI ' + money2(r.agi) + ' → taxable before QBI ' + money2(r.taxableBeforeQbi) +
+        ' → QBI ' + money2(r.qbi) + ' → QBI deduction ' + money2(r.qbiDed) + ' (' + qbiZoneText(r) + ') → taxable income ' + money2(r.taxable) + ' at the ' + r.marginalPct + '% marginal rate → federal income tax ' + money2(r.fedTaxWith) +
+        (r.wages > 0 ? ' less the ' + money2(r.baselineFed) + ' on the W-2 wages alone = ' + money2(r.fedTax) : '') +
+        ' → total estimate ' + money2(r.totalTax) + ' → ' + money2(r.quarterly) + ' a quarter.';
+    }
+    setText('walkNote', wn);
+
+    // category table
+    var ch = '';
+    for (var ki = 0; ki < r.cats.length; ki++) {
+      var cc = r.cats[ki];
+      ch += '<tr><td>' + cc.name + '<span>' + cc.line + (cc.meals ? ' · IRC §274(n)' : ' · business portion only') + '</span></td>' +
+        '<td>' + cc.line.replace('Line ', '') + '</td>' +
+        '<td>' + money2(cc.amount) + '</td>' +
+        '<td>' + cc.usePct.toFixed(0) + '%</td>' +
+        '<td>' + money2(cc.businessAmount) + '</td>' +
+        '<td class="' + (cc.meals ? 'is-warn' : 'is-hi') + '">' + money2(cc.deductible) + '</td></tr>';
+    }
+    ch += '<tr><td>Platform &amp; payment fees<span>Line 10 · commissions and fees</span></td><td>10</td><td>' + money2(r.fees) + '</td><td>100%</td><td>' + money2(r.fees) + '</td><td class="is-hi">' + money2(r.fees) + '</td></tr>';
+    var spent = r.fees;
+    for (var sk = 0; sk < r.cats.length; sk++) spent += r.cats[sk].amount;
+    spent = round2(spent);
+    ch += '<tr class="total"><td>Total<span>fees + six categories · what you spent against what deducts</span></td><td></td><td>' + money2(spent) + '</td><td></td><td></td><td class="is-hi">' + money2(r.totalExpenses) + '</td></tr>';
+    el('catBody').innerHTML = ch;
+    setText('catNote', 'Deductible expenses total ' + money2(r.totalExpenses) + ' (' + pct2(r.gross > 0 ? r.totalExpenses / r.gross * 100 : 0) + ' of gross receipts): ' + money2(r.fees) + ' of platform and payment fees plus ' + money2(r.catDeductible) + ' from the six categories. ' +
+      'Meals of ' + money2(r.cats[5].amount) + ' × ' + r.cats[5].usePct.toFixed(0) + '% business use = ' + money2(r.cats[5].businessAmount) + ' business portion, and 50% of that = ' + money2(r.cats[5].deductible) + ' deductible. The personal share of any mixed-use cost is never deducted.');
+
+    // quarters table
+    var qh = '';
+    for (var qi = 0; qi < r.quarters.length; qi++) {
+      var qr = r.quarters[qi];
+      qh += '<tr><td>' + qr.label + '<span>Form 1040-ES · 25% of the year</span></td><td class="left">' + qr.due + '</td><td class="is-hi">' + money2(qr.amount) + '</td><td>25%</td></tr>';
+    }
+    qh += '<tr class="total"><td>Total 2026<span>4 equal payments</span></td><td></td><td class="is-hi">' + money2(r.totalTax) + '</td><td>100%</td></tr>';
+    el('qBody').innerHTML = qh;
+    setText('qNote', 'Each payment is ' + money2(r.quarterly) + ' (the total estimate ' + money2(r.totalTax) + ' ÷ 4) and the monthly amount to move aside is ' + money2(r.monthly) + ' (÷ 12). ' +
+      (r.wages > 0 ? 'Your W-2 withholding already covers the tax on the W-2 wages; these payments are for the freelance profit only. ' : '') +
+      'If profit arrives unevenly, the annualized income method or the safe harbor (90% of current-year tax or 100% / 110% of prior-year tax) can lower the earlier payments — this free check keeps the simple four equal payments.');
+
+    setText('rulesNote', '2026 standard deduction: $16,100 single, $32,200 married filing jointly, $24,150 head of household. The Social Security wage base is $184,500; ' +
+      (r.wages > 0 ? money0(r.wages) + ' of W-2 wages uses the base first, leaving ' + money2(Math.max(0, SS_WAGE_BASE - Math.min(r.wages, SS_WAGE_BASE))) + ' for the 12.4% self-employment part. ' : 'with no W-2 wages the full base applies to self-employment earnings. ') +
+      'QBI thresholds are $201,750 single and head of household and $403,500 married joint, with a $75,000 / $150,000 phase-in range and a $400 minimum when active QBI is at least $1,000. The four 2026 Form 1040-ES dates are April 15, June 15 and September 15, 2026, and January 15, 2027.');
+  }
+
+  var fe = el('sForm');
+  if (fe) { fe.addEventListener('input', onEdit); fe.addEventListener('change', onEdit); }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#sChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (err) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>

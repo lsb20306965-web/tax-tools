@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Twenty-nine browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Thirty-one browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`29 free calculators` · `25 country tax calculators` · `5 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
+`31 free calculators` · `25 country tax calculators` · `6 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,7 +16,7 @@
 
 ---
 
-## All 32 free tools
+## All 34 free tools
 
 ### Country tax calculators (25)
 
@@ -39,6 +39,7 @@
 | [ACA premium tax credit — 400% FPL cliff & HSA](https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/) | Household income, family size, benchmark silver premium and advance credit → the 2026 applicable figure (2.10%–9.96%), Form 8962 line 8a and the annual credit, repayment of excess advance payments with no cap, and the 2026 HSA limit, its tax saving and the MAGI it takes back | **$29** · [2026 US Freelancer Healthcare, ACA Subsidy & HSA Tax Simulator](https://lsbcreations.gumroad.com/l/freelancer-healthcare-aca-hsa-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-aca-hsa-lite-full) · Live |
 | [Wash sale & tax-loss harvest — the 61-day window](https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/) | Sale price, basis, acquisition date and any repurchase inside 30 days before or after → the loss disallowed by IRC §1091, the new basis and holding period of the replacement shares (or a lost loss in an IRA), the safe re-buy date, Schedule D netting, the $3,000 limit and the 2026 federal tax | **$29** · [2026 US Tax-Loss Harvesting & Wash Sale Simulator](https://lsbcreations.gumroad.com/l/tax-loss-harvesting-wash-sale-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-wash-sale-lite-full) · Live |
 | [W-2 vs 1099 — what contract revenue matches your salary?](https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/) | Salary, 401(k) match, health cover, HSA and paid days off against contract revenue, expenses, self-employment tax, QBI and benefits → the after-tax value of each and the 1099 revenue (and hourly rate) that matches the W-2 job | **$27** · [2026 W-2 vs. 1099 Total Compensation & Take-Home Simulator](https://lsbcreations.gumroad.com/l/w2-vs-1099-take-home-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=w2-vs-1099-lite-full) · Live |
+| [Freelancer tax & quarterly set-aside — what to put aside every quarter](https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/) | Gross income, platform fees and six Schedule C categories with business-use % and the 50% meals limit → net profit, self-employment tax, the QBI deduction, 2026 federal income tax and the quarterly set-aside | **$19** · [2026 US Freelancer & Side-Hustle Tax, Expense & Profit Tracker](https://lsbcreations.gumroad.com/l/freelancer-tax-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=freelancer-tax-setaside-lite-full) · Live |
 
 #### United Kingdom — 2026/27
 
@@ -69,7 +70,7 @@
 | [Australia sole trader — Stage 3, Medicare & super](https://lsb20306965-web.github.io/tax-tools/australia-sole-trader-lite/) | Turnover, expenses and super → take-home after the 15% Stage 3 bracket, 2% Medicare levy and GST, plus the 12% super benchmark (FY 2026–27) | **A$36** · [2026 Australia Sole Trader PAYG, Stage 3 Tax, Medicare Levy & Super Simulator](https://lsbcreations.gumroad.com/l/australia-sole-trader-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=australia-sole-trader-full) · Live |
 | [Japan Kakutei Shinkoku — blue vs white](https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/) | Revenue and expenses → income tax, 2.1% surtax and inhabitant tax, and the take-home gap between a ¥650,000 blue return and a white return (日本語 / EN) | **¥3,400** · [Store — launching soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=jp-kakutei-full) |
 
-### Business & remote-team tools (5)
+### Business & remote-team tools (6)
 
 | Free calculator | What you get | Full version |
 | --- | --- | --- |
@@ -78,6 +79,7 @@
 | [Invoice total, tax & late interest](https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/) | Line items, discount and tax → subtotal and total due, plus days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese and Korean | **$19** · [InvoiceFlow Local — 5-Language Invoice & Receivables Tracker (Offline HTML App)](https://lsbcreations.gumroad.com/l/invoiceflow-local?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=invoiceflow-local) · Live |
 | [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/) | One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic | **$29** · [SaaS Churn, LTV & Pricing Tier Optimizer](https://lsbcreations.gumroad.com/l/saas-churn-ltv-pricing-optimizer?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) · Live |
 | [B2B SaaS fundraise KPI scorecard — Rule of 40 & runway](https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/) | One month of MRR movement, S&M spend, net burn and cash → annualised ARR growth, NDR, gross margin, Rule of 40, Magic Number, Burn Multiple and the 36-month runway, with a 7-check investor-readiness grade | **$49** · [2026 B2B SaaS IR Pitch Deck & KPI Kit — 14-Slide Editable Deck, 36-Month Model, CSV & Playbook](https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-fundraise-kpi-lite-full) · Live |
+| [Subscription audit & 50/30/20 budget — what your plans really cost a year](https://lsb20306965-web.github.io/tax-tools/subscription-budget-lite/) | Up to six subscriptions by weekly, monthly, quarterly or yearly cycle → true annual cost, the never-used cut list, the 50/30/20 budget check and a 12-month net worth ladder | **$15** · [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=subscription-budget-lite-full) · Live |
 
 ### Reference tools — non-tax (3)
 
@@ -121,6 +123,8 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [2026 US Tax-Loss Harvesting & Wash Sale Simulator](https://lsbcreations.gumroad.com/l/tax-loss-harvesting-wash-sale-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-wash-sale-full) | Every lot with ticker and account, every wash sale across the 61-day window, replacement basis and holding period per conflict, the safe re-buy timeline, IRA warning, Schedule D netting and carryforward, 0% / 15% / 20% gains and NIIT, charts, five scenarios, CSV export and print | $29 | Live on Gumroad |
 | [2026 W-2 vs. 1099 Total Compensation & Take-Home Simulator](https://lsbcreations.gumroad.com/l/w2-vs-1099-take-home-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=w2-vs-1099-full) | All 50 states + DC with state tax and CA SDI, the Form 1040-ES quarterly calendar, the match curve from $40,000 to $300,000, the line-by-line ledger of both returns, business mileage, CSV export, print / PDF report and a three-page quickstart guide | $27 | Live on Gumroad |
 | [2026 B2B SaaS IR Pitch Deck & KPI Kit — 14-Slide Editable Deck, 36-Month Model, CSV & Playbook](https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-fundraise-kpi-lite-full) | A 14-slide 16:9 pitch deck you edit in the browser, the live 36-month KPI and financial model with ARPA, CAC, LTV and CAC payback, three presets, charts, the formula CSV template, a 7-page Investor Deck Playbook, CSV exports and print / PDF | $49 | Live on Gumroad |
+| [2026 US Freelancer & Side-Hustle Tax, Expense & Profit Tracker](https://lsbcreations.gumroad.com/l/freelancer-tax-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=freelancer-tax-setaside-full) | A 300-row income log, a 400-row expense log with 24 Schedule C categories, business-use % and the 50% meals limit, a 150-row invoice tracker, a SUMIFS monthly summary, the five-step tax estimate, the 2026 tax tables and a 2-page Quick-Start PDF | $19 | Live on Gumroad |
+| [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=subscription-budget-full) | A 100-row subscription log with 27 pre-loaded U.S. subscriptions, a 19-category 50/30/20 budget, fixed bills, a 400-row transaction log, a 12-month net worth tracker with a line chart, the annual summary and a Quick-Start PDF | $15 | Live on Gumroad |
 
 **[Browse the LSB Creations store on Gumroad →](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)**
 

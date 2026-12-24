@@ -20,6 +20,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [ACA premium tax credit — 400% FPL cliff & HSA](https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/): Household income, family size, benchmark silver premium and advance credit → the 2026 applicable figure (2.10%–9.96%), Form 8962 line 8a and the annual credit, repayment of excess advance payments with no cap, and the 2026 HSA limit, tax saving and the MAGI it takes back.
 - [Wash sale & tax-loss harvest — the 61-day window](https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/): Sale price, basis, acquisition date and any repurchase inside 30 days before or after → the loss disallowed by IRC §1091, the new basis and holding period of the replacement shares (or a lost loss in an IRA), the safe re-buy date, Schedule D netting, the $3,000 limit and the 2026 federal tax.
 - [W-2 vs 1099 take-home — SE tax, QBI & benefits](https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/): Salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits → the after-tax value of each and the 1099 revenue (and hourly rate) that matches your W-2 job.
+- [Freelancer tax & quarterly set-aside — what to put aside every quarter](https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/): Gross income, platform fees and six Schedule C categories with business-use % and the 50% meals limit → net profit, self-employment tax, the QBI deduction, 2026 federal income tax and the quarterly set-aside.
 
 ## United Kingdom — 2026/27
 
@@ -53,6 +54,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/): One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic.
 - [B2B SaaS fundraise KPI scorecard — Rule of 40, NDR, Magic Number & burn multiple](https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/): Starting MRR, new-logo growth, expansion, churn, gross margin, S&M spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin, the 36-month runway and break-even month, with a 7-check investor-readiness grade.
 - [Economic nexus scanner — 15 states](https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/): Sales and transactions by state → triggered, approaching or safe against 2026 US economic nexus thresholds, with progress bars, the registration warning and the state-rate tax.
+- [Subscription audit & 50/30/20 budget — what your plans really cost a year](https://lsb20306965-web.github.io/tax-tools/subscription-budget-lite/): Up to six subscriptions by weekly, monthly, quarterly or yearly cycle → true annual cost, the never-used cut list, the 50/30/20 budget check and a 12-month net worth ladder.
 
 ## Free reference tools
 
@@ -83,6 +85,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [InvoiceFlow Local — 5-Language Invoice & Receivables Tracker (Offline HTML App)](https://lsbcreations.gumroad.com/l/invoiceflow-local) — $19
 - [SaaS Churn, LTV & Pricing Tier Optimizer — Offline HTML App (2026 Edition)](https://lsbcreations.gumroad.com/l/saas-churn-ltv-pricing-optimizer) — $29
 - [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool) — $29; offline single-file HTML app that finds 12 types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes, then re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG.
+- [2026 US Freelancer & Side-Hustle Tax, Expense & Profit Tracker](https://lsbcreations.gumroad.com/l/freelancer-tax-tracker) — $19
+- [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget) — $15
 
 ## Notes
 
