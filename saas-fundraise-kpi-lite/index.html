@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free B2B SaaS Fundraise KPI Calculator 2026 — Rule of 40, NDR, Magic Number, Burn Multiple &amp; Runway</title>
+<meta name="description" content="Free 2026 B2B SaaS investor KPI scorecard: starting MRR, new-logo growth, expansion, churn, gross margin, sales and marketing spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin, the 36-month runway and break-even month. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free B2B SaaS Fundraise KPI Calculator 2026 — Rule of 40, NDR, Magic Number &amp; Burn Multiple">
+<meta property="og:description" content="One month of MRR movement, S&amp;M spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, runway and an investor-readiness grade.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free B2B SaaS Fundraise KPI Calculator 2026 — Investor KPI Scorecard">
+<meta name="twitter:description" content="The seven numbers a B2B SaaS investor checks before the first call: ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin and runway — with a 36-month projection.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5LPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.is-warn{color:var(--inside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table tr.total td.is-warn{color:var(--inside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-strong{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.sm-tag.is-healthy{background:#E4F0ED;color:var(--outside);border-color:#C9E1DC}
+.sm-tag.is-watch{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.sm-tag.is-weak{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-neutral{background:var(--paper-3);color:var(--muted)}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-2>*{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+.grade-box{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.grade-letter{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1;color:var(--ink)}
+.grade-word{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "B2B SaaS Fundraise KPI Scorecard — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/", "description": "Free 2026 B2B SaaS investor KPI scorecard: MRR growth, expansion, churn, gross margin, sales and marketing spend, net burn and cash to annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, runway and a 36-month projection.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">SaaS · fundraise KPI scorecard · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · B2B SaaS · 2026 FUNDRAISE KPI SCORECARD — RULE OF 40, NDR, MAGIC NUMBER, BURN MULTIPLE &amp; RUNWAY</div>
+      <h1 id="pageTitle">Seven numbers a B2B SaaS investor checks before the first call — on one <em>scorecard</em>.</h1>
+      <p class="lede">Enter one month of MRR movement, your sales and marketing spend, monthly net burn and starting cash. This free scorecard turns them into annualised ARR growth, net dollar retention (NDR), the Rule of 40, the Magic Number, the Burn Multiple, FCF margin, the 36-month runway and the break-even month — the same metric formulas as the full KPI model — and grades your fundraise readiness from A to D. It works offline and nothing you type leaves the page.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · ONE MONTH OF MRR → THE SEVEN INVESTOR KPI CHECKS, A SCORE AND A 36-MONTH RUNWAY</div>
+      <h2 id="calcTitle">Type your MRR movement, S&amp;M spend, burn and cash. Read your fundraise readiness.</h2>
+      <div class="grid-calc">
+        <form class="card" id="sForm" novalidate autocomplete="off">
+          <div class="card-label">2026 B2B SAAS KPI SCORECARD · MONTHLY RATES · SAME ENGINE AS THE FULL KPI MODEL</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="sChips">
+            <button type="button" class="chip" data-preset="preseed">Pre-Seed</button>
+            <button type="button" class="chip is-active" data-preset="seed">Seed</button>
+            <button type="button" class="chip" data-preset="seriesa">Series A</button>
+            <button type="button" class="chip" data-preset="bootstrapped">Bootstrapped · profitable</button>
+            <button type="button" class="chip" data-preset="churnRisk">Churn risk</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="mrr"><span class="field-label">Starting MRR <span class="unit">this month's recurring revenue</span></span><span class="input-wrap"><span class="prefix">$</span><input id="mrr" type="number" inputmode="decimal" min="0" step="500" value="28500"></span></label>
+            <label class="field" for="growth"><span class="field-label">New-logo growth <span class="unit">new MRR won from new customers, per month</span></span><span class="input-wrap"><input id="growth" type="number" inputmode="decimal" step="0.1" value="8.5"><span class="suffix">%/mo</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="expansion"><span class="field-label">Expansion <span class="unit">upgrades and seat growth, per month</span></span><span class="input-wrap"><input id="expansion" type="number" inputmode="decimal" step="0.1" value="3.2"><span class="suffix">%/mo</span></span></label>
+            <label class="field" for="churn"><span class="field-label">Churn <span class="unit">cancellations and downgrades, per month</span></span><span class="input-wrap"><input id="churn" type="number" inputmode="decimal" step="0.1" value="2.2"><span class="suffix">%/mo</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="gm"><span class="field-label">Gross margin <span class="unit">after hosting, payment fees and support</span></span><span class="input-wrap"><input id="gm" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"><span class="suffix">%</span></span></label>
+            <label class="field" for="sm"><span class="field-label">Sales &amp; marketing spend <span class="unit">monthly · the Magic Number denominator</span></span><span class="input-wrap"><span class="prefix">$</span><input id="sm" type="number" inputmode="decimal" min="0" step="500" value="32000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="burn"><span class="field-label">Monthly net burn <span class="unit">negative = profitable · the Burn Multiple and Rule of 40 input</span></span><span class="input-wrap"><span class="prefix">$</span><input id="burn" type="number" inputmode="decimal" step="500" value="95000"></span></label>
+            <label class="field" for="cash"><span class="field-label">Starting cash <span class="unit">bank balance today · the 36-month runway input</span></span><span class="input-wrap"><span class="prefix">$</span><input id="cash" type="number" inputmode="decimal" min="0" step="10000" value="1900000"></span></label>
+          </div>
+          <p class="hint">This free scorecard is one month of MRR movement plus the four investor inputs. Growth, expansion and churn are monthly rates that compound over the 36-month projection (new-logo growth adds new MRR, expansion and churn apply to the whole base); gross profit = ending MRR × gross margin; monthly operating cost is held at today's gross profit plus today's net burn, so free cash flow = gross profit − that cost and break-even is the first month it turns positive. Cash rolls forward month by month; runway is the month cash first crosses zero, interpolated inside the month, and 36+ means the company is default alive within the projection.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">2026 B2B SAAS FUNDRAISE KPI SCORECARD · 7 CHECKS · 36-MONTH RUNWAY</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">FUNDRAISE READINESS SCORE · 7 INVESTOR KPI CHECKS</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Annualised ARR growth</span>
+              <span class="mini-value" id="vGrowth">—</span>
+              <span class="mini-sub" id="vGrowthSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">NDR · net dollar retention</span>
+              <span class="mini-value" id="vNdr">—</span>
+              <span class="mini-sub" id="vNdrSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Rule of 40</span>
+              <span class="mini-value" id="vRule40">—</span>
+              <span class="mini-sub" id="vRule40Sub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Magic Number</span>
+              <span class="mini-value" id="vMagic">—</span>
+              <span class="mini-sub" id="vMagicSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Burn Multiple</span>
+              <span class="mini-value" id="vBurnMult">—</span>
+              <span class="mini-sub" id="vBurnMultSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Runway · break-even</span>
+              <span class="mini-value" id="vRunway">—</span>
+              <span class="mini-sub" id="vRunwaySub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · THE WEAKEST CHECK</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks" aria-labelledby="checksTitle">
+      <div class="section-kicker">02 · THE SEVEN INVESTOR KPI CHECKS — YOUR NUMBER AGAINST THE HEALTHY BAR</div>
+      <h2 id="checksTitle">One grade, seven checks. See which ones an investor would question.</h2>
+      <p class="section-note">Each check is compared with the benchmark band the full KPI model colours its cards with: Strong is where a B2B SaaS investor leans forward, Healthy is fundable, Watch is the first question in diligence, and Needs work is the number to fix before the raise. A negative net burn (a profitable month) makes the Burn Multiple not applicable instead of a failure.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FUNDRAISE KPI SCORECARD · YOUR NUMBERS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="The seven investor KPI checks">
+            <thead><tr><th>Check · what it answers</th><th>Your number</th><th>Healthy bar</th><th>Status</th></tr></thead>
+            <tbody id="checksBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="checksNote">—</p>
+      </div>
+    </section>
+
+    <section id="projection" aria-labelledby="projectionTitle">
+      <div class="section-kicker">03 · THE 36-MONTH PROJECTION — ARR, FREE CASH FLOW AND THE MONTH CASH RUNS OUT</div>
+      <h2 id="projectionTitle">What the current MRR movement does to ARR and the bank balance over three years.</h2>
+      <p class="section-note">The projection holds monthly operating cost at today's gross profit plus today's net burn. Each month the ending MRR becomes next month's starting MRR, gross profit is ending MRR × gross margin, free cash flow is gross profit − that cost, and the cash balance rolls forward. The table shows the milestones; the summary below is the number a fundraise plan is built on.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">36-MONTH MILESTONES · MRR, ARR, FREE CASH FLOW &amp; CASH</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="36-month milestone projection">
+            <thead><tr><th>Month</th><th>Ending MRR</th><th>ARR</th><th>Gross profit</th><th>Monthly FCF</th><th>Cash at month end</th></tr></thead>
+            <tbody id="projBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-scroll" style="margin-top:14px">
+          <table class="lim-table wide" aria-label="Projection summary">
+            <thead><tr><th>Projection summary</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>ARR at month 12<span>ending MRR × 12</span></td><td id="psArr12">—</td></tr>
+              <tr><td>ARR at month 24<span>ending MRR × 12</span></td><td id="psArr24">—</td></tr>
+              <tr><td>ARR at month 36<span>ending MRR × 12</span></td><td id="psArr36">—</td></tr>
+              <tr><td>Monthly operating cost held in the model<span>today's gross profit + today's net burn</span></td><td id="psOpex">—</td></tr>
+              <tr><td>Lowest cash balance<span>the trough before break-even</span></td><td id="psLowest">—</td></tr>
+              <tr><td>Cash at month 36<span>end of the projection</span></td><td id="psEnding">—</td></tr>
+              <tr><td>Total cash burned over 36 months<span>sum of negative FCF months</span></td><td id="psBurn">—</td></tr>
+              <tr class="total"><td>Break-even month<span>first month with positive free cash flow</span></td><td class="is-hi" id="psBreakEven">—</td></tr>
+              <tr class="total"><td>Runway in months<span>cash first turns negative · 36+ = default alive</span></td><td class="is-hi" id="psRunway">—</td></tr>
+              <tr><td>Zero-cash month<span>the month cash goes below zero</span></td><td id="psZeroMonth">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="projNote">—</p>
+      </div>
+    </section>
+
+    <section id="formulas" aria-labelledby="formulasTitle">
+      <div class="section-kicker">04 · HOW EACH KPI IS CALCULATED — THE ARITHMETIC ON YOUR NUMBERS</div>
+      <h2 id="formulasTitle">Every formula, with your numbers in it.</h2>
+      <p class="section-note">These are the metric definitions the 2026 B2B SaaS IR Pitch Deck &amp; KPI Kit's KPI model uses. Monthly rates are compounded to the year (1 + monthly rate)^12 − 1; the Magic Number annualises net new MRR and divides by monthly S&amp;M spend; the Burn Multiple divides monthly net burn by annualised net new ARR.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">KPI WORKSHEET · YOUR NUMBERS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="KPI formula worksheet">
+            <thead><tr><th>Line</th><th>Your number</th></tr></thead>
+            <tbody>
+              <tr><td>ARR today<span>starting MRR × 12</span></td><td id="wsArr">—</td></tr>
+              <tr><td>Net monthly growth<span>new-logo growth + expansion − churn</span></td><td id="wsNetGrowth">—</td></tr>
+              <tr><td>Annualised ARR growth<span>(1 + net monthly growth)^12 − 1</span></td><td id="wsAnnualGrowth">—</td></tr>
+              <tr><td>NDR, annualised<span>(1 + expansion − churn)^12</span></td><td id="wsNdr">—</td></tr>
+              <tr><td>Net new MRR this month<span>MRR × net monthly growth</span></td><td id="wsNetNew">—</td></tr>
+              <tr><td>Magic Number<span>annualised net new MRR ÷ monthly sales &amp; marketing spend</span></td><td id="wsMagic">—</td></tr>
+              <tr><td>FCF margin<span>−monthly net burn ÷ MRR</span></td><td id="wsFcfMargin">—</td></tr>
+              <tr class="total"><td>Rule of 40<span>annualised ARR growth + FCF margin</span></td><td class="is-hi" id="wsRule40">—</td></tr>
+              <tr class="total"><td>Burn Multiple<span>monthly net burn ÷ annualised net new ARR</span></td><td class="is-hi" id="wsBurnMult">—</td></tr>
+              <tr><td>Monthly operating cost<span>gross profit + monthly net burn</span></td><td id="wsOpex">—</td></tr>
+              <tr><td>Runway<span>months until cash first turns negative</span></td><td id="wsRunway">—</td></tr>
+              <tr><td>Break-even month<span>first month free cash flow ≥ 0</span></td><td id="wsBreakEven">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="formulasNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">05 · THE INVESTOR KPI BENCHMARKS THIS SCORECARD APPLIES</div>
+      <h2 id="rulesTitle">What "healthy" means for each of the seven checks — in ten rows.</h2>
+      <p class="section-note">The bands are the private-SaaS benchmarks the full kit's Investor Deck Playbook and KPI model use: the same thresholds, the same status labels. They are planning benchmarks, not a valuation or an offer.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 B2B SAAS FUNDRAISE KPI BENCHMARKS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 fundraise KPI benchmarks">
+            <thead><tr><th>KPI</th><th>Healthy band</th><th>What it answers</th></tr></thead>
+            <tbody>
+              <tr><td>Annualised ARR growth<span>net new-logo + expansion − churn, compounded</span></td><td class="left">Strong <strong>≥ 100%</strong> · Healthy <strong>≥ 50%</strong> · Watch <strong>≥ 25%</strong> · below that Needs work</td><td class="left">How fast the recurring revenue base doubles. An investor reads this first, then checks it against burn.</td></tr>
+              <tr><td>Net dollar retention (NDR)<span>expansion − churn, annualised</span></td><td class="left">Strong <strong>≥ 110%</strong> · Healthy <strong>≥ 100%</strong> · Watch <strong>≥ 90%</strong> · below that Needs work</td><td class="left">Whether the customers you already have spend more next year without a single new logo.</td></tr>
+              <tr><td>Gross margin<span>after hosting, fees and support</span></td><td class="left">Strong <strong>≥ 80%</strong> · Healthy <strong>≥ 70%</strong> · Watch <strong>≥ 60%</strong> · below that Needs work</td><td class="left">How much of each revenue dollar is left to pay for sales, product and G&amp;A.</td></tr>
+              <tr><td>Rule of 40<span>ARR growth + FCF margin</span></td><td class="left">Strong <strong>≥ 40%</strong> · Healthy <strong>≥ 30%</strong> · Watch <strong>≥ 20%</strong> · below that Needs work</td><td class="left">Growth plus profitability: the trade-off an investor prices. Fast growth at a deep loss and slow growth at a profit both fail it.</td></tr>
+              <tr><td>Magic Number<span>annualised net new MRR ÷ monthly S&amp;M</span></td><td class="left">Strong <strong>≥ 1.0</strong> · Healthy <strong>≥ 0.75</strong> · Watch <strong>≥ 0.5</strong> · below that Needs work</td><td class="left">How much new ARR each sales-and-marketing dollar buys — whether to spend more here.</td></tr>
+              <tr><td>Burn Multiple<span>monthly net burn ÷ annualised net new ARR</span></td><td class="left">Strong <strong>≤ 1.5×</strong> · Healthy <strong>≤ 2.0×</strong> · Watch <strong>≤ 3.0×</strong> · above that Needs work; a profitable month is n/a</td><td class="left">How many dollars of cash it takes to add one dollar of net new ARR — efficiency of the whole engine.</td></tr>
+              <tr><td>Runway<span>months until cash first turns negative</span></td><td class="left">Strong <strong>36+ (default alive) or ≥ 24</strong> · Healthy <strong>≥ 18</strong> · Watch <strong>≥ 12</strong> · below that Needs work</td><td class="left">How many months the bank balance buys — the first question after the metrics.</td></tr>
+              <tr><td>FCF margin<span>−monthly net burn ÷ MRR</span></td><td class="left">Feeds the Rule of 40; it is not a check of its own</td><td class="left">The cash profit on each dollar of revenue at today's burn — the profitability half of the Rule of 40.</td></tr>
+              <tr><td>The 36-month projection<span>opex held at today's gross profit + burn</span></td><td class="left">Ending MRR rolls forward each month; gross profit = ending MRR × gross margin; FCF = gross profit − operating cost; cash rolls forward</td><td class="left">The simple, auditable model an investor re-builds from your numbers: does ARR reach the plan and does the cash last until it is needed.</td></tr>
+              <tr><td>Reading the grade<span>A to D from the seven checks</span></td><td class="left">A <strong>≥ 85%</strong> of the available points (investor-ready) · B <strong>≥ 65%</strong> (fundable) · C <strong>≥ 45%</strong> (watch list) · D below that (fix first)</td><td class="left">Strong = 3 points, Healthy = 2, Watch = 1, Needs work = 0; a not-applicable Burn Multiple is left out of the denominator. One check alone never decides the grade.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free KPI scorecard. The full kit adds the 14-slide pitch deck and the full 36-month model.</h2>
+      <p class="section-note">The free scorecard shows the seven investor KPIs and the 36-month runway from eight inputs. The full edition is the 2026 B2B SaaS IR Pitch Deck &amp; KPI Kit — one offline kit with a 14-slide 16:9 deck you edit in your browser, the live 36-month KPI and financial model, a formula CSV template and a 7-page investor playbook.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL KIT ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>A 14-slide, 16:9 pitch deck you edit directly in the browser: cover, problem, solution, product and workflow, market size, business model, traction, unit economics, go-to-market, competition, team, financial projections, use of funds and the ask — click any text and type, then print or save a PDF with one 16:9 page per slide</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The live KPI and financial model with the full 36-row monthly table and the inputs this preview leaves out: ARPA, CAC, customers, ACV, LTV, LTV : CAC, CAC payback and new customers — plus three presets (Pre-Seed, Seed, Series A) and the sample company RelayOps</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Three inline SVG charts: MRR growth over 36 months with ARR callouts, the cash balance with monthly FCF bars, and unit economics against the benchmark — plus the full milestone table and the ending ARR, cash trough and burn each month</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Two CSV exports (the 36-month projection and the KPI summary), the formula CSV template 2026_SaaS_KPI_Template.csv with every metric formula and the Seed sample data, JSON backup and a print / PDF report of the dashboard</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The 7-page Investor Deck Playbook written from the investor's side of the table: what a partner looks for in the first 90 seconds, how to write each slide, the KPI benchmark medians from 2025 private-SaaS surveys, the model formulas, a data-room checklist, diligence questions and a 20-minute first-meeting agenda</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Every input, assumption and result on one offline page: no account, no server, no tracking, nothing leaves the file</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>14-slide editable pitch deck</span><span class="t-bar" style="--w:76%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Full 36-row model with ARPA, CAC &amp; LTV</span><span class="t-bar" style="--w:66%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Playbook, CSV template &amp; print report</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The seven KPI formulas, the benchmark bands and the 36-month projection on this page use the same engine as the full kit's KPI model: the numbers on these cards match the full model at the same inputs, to the dollar. The deck, the extra inputs (ARPA, CAC, customers, LTV), the charts, CSV exports, presets and the playbook live only in the full kit.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL KIT · 2026 B2B SAAS IR PITCH DECK &amp; KPI KIT — 14-SLIDE EDITABLE DECK, 36-MONTH MODEL, CSV &amp; PLAYBOOK</div>
+          <div class="price-row">
+            <span class="price">$49</span>
+            <span class="price-meta">USD · one-time · two offline HTML apps + CSV template + 7-page PDF playbook</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free scorecard stays free — no sign-up, works offline.</li>
+            <li>The full kit is live on Gumroad: the 2026 B2B SaaS IR Pitch Deck &amp; KPI Kit.</li>
+            <li>Everything in this free scorecard, plus:</li>
+            <li>The 14-slide editable pitch deck, the live 36-month KPI and financial model with ARPA, CAC and LTV, three presets, three charts, the CSV template, the 7-page investor playbook, CSV exports and print / PDF</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=saas-fundraise-kpi-lite" rel="noopener">Get the full IR Pitch Deck &amp; KPI Kit — $49<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026 B2B SaaS IR Pitch Deck &amp; KPI Kit on Gumroad ($49, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Net monthly growth = new-logo growth + expansion − churn. Annualised ARR growth = (1 + net monthly growth)^12 − 1, floored at zero inside the power. NDR (annualised net dollar retention) = (1 + expansion − churn)^12, also floored at zero. Both use the monthly rates you enter for every one of the 12 months.</li>
+          <li>Net new MRR = MRR × net monthly growth. Magic Number = annualised net new MRR (net new MRR × 12) ÷ monthly sales and marketing spend; it is 0 when S&amp;M spend is 0. FCF margin = −monthly net burn ÷ MRR; a negative burn (a profitable month) makes it positive. Rule of 40 = annualised ARR growth + FCF margin. Burn Multiple = monthly net burn ÷ annualised net new ARR (net new MRR × 12); it is 0 when net new MRR is not positive, and a Burn Multiple of 0 or less (a profitable month) is shown as not applicable.</li>
+          <li>The 36-month projection holds monthly operating cost at today's gross profit plus today's monthly net burn (opex = MRR × gross margin + net burn). Each month: new MRR = starting MRR × new-logo growth, expansion MRR = starting MRR × expansion, churned MRR = starting MRR × churn, ending MRR = max(0, starting + new + expansion − churned), gross profit = ending MRR × gross margin, free cash flow = gross profit − operating cost, cash end = cash start + free cash flow, cumulative burn adds the negative FCF months.</li>
+          <li>Runway: 0 if starting cash is 0 or less (depleted); otherwise the month cash first goes below zero, interpolated inside that month as (month − 1) + cash at the start of that month ÷ the size of that month's negative FCF; shown as 36+ (default alive) when cash never turns negative in 36 months. Break-even month is the first month with free cash flow of 0 or more; the zero-cash month is the first month with cash below zero.</li>
+          <li>The score: each of the seven checks is Strong (3 points), Healthy (2), Watch (1) or Needs work (0); a not-applicable Burn Multiple (a profitable month) is left out of the denominator. Grade A is 85% or more of the available points (investor-ready), B is 65% or more (fundable), C is 45% or more (watch list) and D is below that (fix first).</li>
+          <li>Not modelled: seasonality or month-to-month changes in any rate, headcount and hiring plans, cost inflation, ARPA, CAC, customers, ACV, LTV, LTV : CAC, CAC payback, quick ratio, GRR, net MRR churn, tax, interest on cash, financing events, churn of the new cohort inside the same month, and any valuation or round size. The full kit adds ARPA, CAC and the full monthly table.</li>
+          <li>An estimate for planning only — not legal, tax or financial advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not legal, tax or financial advice. The benchmark bands are the private-SaaS planning benchmarks the full kit uses, not a promise of a valuation or a fundraise. Your own numbers depend on facts this preview does not model. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · B2B SaaS Fundraise KPI Scorecard · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=saas-fundraise-kpi-lite" rel="noopener">Full kit · $49</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 B2B SaaS fundraise KPI scorecard — the same metric formulas
+     as the 2026 B2B SaaS IR Pitch Deck & KPI Kit's KPI model.
+     All monthly rates are decimals (0.085 = 8.5% a month).
+     ------------------------------------------------------------------ */
+  var MONTHS = 36;
+  var PRESETS = {
+    preseed: { mrr: 9500, growth: 0.060, expansion: 0.015, churn: 0.025, gm: 0.78, sm: 3000, burn: 14000, cash: 160000 },
+    seed: { mrr: 28500, growth: 0.085, expansion: 0.032, churn: 0.022, gm: 0.80, sm: 32000, burn: 95000, cash: 1900000 },
+    seriesa: { mrr: 210000, growth: 0.045, expansion: 0.025, churn: 0.010, gm: 0.81, sm: 200000, burn: 100000, cash: 5200000 },
+    bootstrapped: { mrr: 42000, growth: 0.030, expansion: 0.020, churn: 0.015, gm: 0.86, sm: 4000, burn: -8000, cash: 600000 },
+    churnRisk: { mrr: 60000, growth: 0.055, expansion: 0.010, churn: 0.045, gm: 0.74, sm: 40000, burn: 60000, cash: 500000 }
+  };
+  var DEFAULT_PRESET = 'seed';
+  var FIELD_IDS = ['mrr', 'growth', 'expansion', 'churn', 'gm', 'sm', 'burn', 'cash'];
+  var PCT_IDS = ['growth', 'expansion', 'churn', 'gm'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { if (typeof v === 'boolean') return v ? 1 : 0; var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(x) {
+    if (x >= 0) return Math.floor(x * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-x * 100 + 0.5 + 1e-9) / 100;
+  }
+  function round4(x) {
+    if (x >= 0) return Math.floor(x * 10000 + 0.5 + 1e-9) / 10000;
+    return -Math.floor(-x * 10000 + 0.5 + 1e-9) / 10000;
+  }
+  function pow12(x) { var x2 = x * x; var x4 = x2 * x2; var x8 = x4 * x4; return x8 * x4; }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function p1(v) {
+    var s = (Math.round(num(v) * 1000) / 10).toFixed(1);
+    if (Number(s) === 0) s = '0.0';
+    return s.replace('-', '−') + '%';
+  }
+  function p1s(v) {
+    var n = Math.round(num(v) * 1000) / 10;
+    if (n === 0) return '0.0%';
+    return (n < 0 ? '−' : '+') + Math.abs(n).toFixed(1) + '%';
+  }
+  function mult2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    return n.toFixed(2).replace('-', '−') + '×';
+  }
+
+  function project(inp) {
+    var mrr = Math.max(0, num(inp.mrr));
+    var growth = num(inp.growth);
+    var expansion = num(inp.expansion);
+    var churn = num(inp.churn);
+    var gm = num(inp.gm);
+    var burn = num(inp.burn);
+    var cash = num(inp.cash);
+
+    var opex = burn + mrr * gm;
+    var rows = [];
+    var prev = mrr;
+    var cashBal = cash;
+    var cumBurn = 0;
+    var zeroMonth = null, zeroPrevCash = null, zeroFcf = null, breakEven = null;
+    for (var m = 1; m <= MONTHS; m++) {
+      var newM = prev * growth;
+      var expM = prev * expansion;
+      var churnM = prev * churn;
+      var ending = Math.max(0, prev + newM + expM - churnM);
+      var gp = ending * gm;
+      var fcf = gp - opex;
+      var cashStart = cashBal;
+      var cashEnd = cashBal + fcf;
+      if (fcf < 0) cumBurn += -fcf;
+      if (zeroMonth === null && cashEnd < 0 && cashStart >= 0) { zeroMonth = m; zeroPrevCash = cashStart; zeroFcf = fcf; }
+      if (breakEven === null && fcf >= 0) breakEven = m;
+      rows.push({ month: m, beginningMrr: round2(prev), newMrr: round2(newM), expansionMrr: round2(expM),
+        churnedMrr: round2(churnM), endingMrr: round2(ending), arr: round2(ending * 12),
+        grossProfit: round2(gp), opex: round2(opex), fcf: round2(fcf), cashStart: round2(cashStart),
+        cashEnd: round2(cashEnd), cumulativeBurn: round2(cumBurn) });
+      prev = ending;
+      cashBal = cashEnd;
+    }
+    var runway = null, runwayFlag = '36plus';
+    if (cash <= 0) { runway = 0; runwayFlag = 'depleted'; }
+    else if (zeroMonth !== null) {
+      runway = (zeroMonth - 1) + (zeroFcf < 0 ? (zeroPrevCash / (-zeroFcf)) : 0);
+      runwayFlag = 'finite';
+    }
+    var lowestCash = cash;
+    for (var i = 0; i < rows.length; i++) if (rows[i].cashEnd < lowestCash) lowestCash = rows[i].cashEnd;
+    return { rows: rows, opexMonthly: round2(opex), zeroCashMonth: zeroMonth,
+      runwayMonths: runway === null ? null : round2(runway), runwayFlag: runwayFlag,
+      breakEvenMonth: breakEven, endingCash: rows[MONTHS - 1].cashEnd, endingArr: rows[MONTHS - 1].arr,
+      arr12: rows[11].arr, arr24: rows[23].arr, arr36: rows[35].arr,
+      lowestCash: round2(lowestCash), totalBurn: rows[MONTHS - 1].cumulativeBurn };
+  }
+
+  function statusGrowth(v) { if (v >= 1.0) return 'strong'; if (v >= 0.5) return 'healthy'; if (v >= 0.25) return 'watch'; return 'weak'; }
+  function statusNdr(v) { if (v >= 1.10) return 'strong'; if (v >= 1.0) return 'healthy'; if (v >= 0.9) return 'watch'; return 'weak'; }
+  function statusGm(v) { if (v >= 0.80) return 'strong'; if (v >= 0.70) return 'healthy'; if (v >= 0.60) return 'watch'; return 'weak'; }
+  function statusRule40(v) { if (v >= 0.40) return 'strong'; if (v >= 0.30) return 'healthy'; if (v >= 0.20) return 'watch'; return 'weak'; }
+  function statusMagic(v) { if (v >= 1.0) return 'strong'; if (v >= 0.75) return 'healthy'; if (v >= 0.5) return 'watch'; return 'weak'; }
+  function statusBurnMult(v) { if (v <= 0) return 'neutral'; if (v <= 1.5) return 'strong'; if (v <= 2.0) return 'healthy'; if (v <= 3.0) return 'watch'; return 'weak'; }
+  function statusRunway(flag, months) {
+    if (flag === '36plus') return 'strong';
+    if (flag === 'depleted') return 'weak';
+    if (months !== null && months >= 24) return 'strong';
+    if (months !== null && months >= 18) return 'healthy';
+    if (months !== null && months >= 12) return 'watch';
+    return 'weak';
+  }
+
+  function calculate(inp) {
+    inp = inp || {};
+    var mrr = Math.max(0, num(inp.mrr));
+    var growth = num(inp.growth);
+    var expansion = num(inp.expansion);
+    var churn = num(inp.churn);
+    var gm = num(inp.gm);
+    var sm = Math.max(0, num(inp.sm));
+    var burn = num(inp.burn);
+    var cash = num(inp.cash);
+
+    var netGrowth = growth + expansion - churn;
+    var annualGrowth = pow12(Math.max(0, 1 + netGrowth)) - 1;
+    var ndr = pow12(Math.max(0, 1 + expansion - churn));
+    var arr = mrr * 12;
+    var netNew = mrr * netGrowth;
+    var magic = sm > 0 ? (netNew * 12) / sm : 0;
+    var fcfMargin = mrr > 0 ? -burn / mrr : 0;
+    var rule40 = annualGrowth + fcfMargin;
+    var burnMult = netNew > 0 ? burn / (netNew * 12) : 0;
+    var proj = project(inp);
+
+    var st = {
+      growth: statusGrowth(annualGrowth), ndr: statusNdr(ndr), gm: statusGm(gm),
+      rule40: statusRule40(rule40), magic: statusMagic(magic), burnmult: statusBurnMult(burnMult),
+      runway: statusRunway(proj.runwayFlag, proj.runwayMonths)
+    };
+    var keys = ['growth', 'ndr', 'gm', 'rule40', 'magic', 'burnmult', 'runway'];
+    var counts = { strong: 0, healthy: 0, watch: 0, weak: 0 };
+    var neutral = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var s = st[keys[i]];
+      if (s === 'neutral') neutral++; else counts[s]++;
+    }
+    var checkCount = 7 - neutral;
+    var score = 3 * counts.strong + 2 * counts.healthy + 1 * counts.watch;
+    var maxScore = 3 * checkCount;
+    var ratio = maxScore > 0 ? score / maxScore : 0;
+    var grade, verdict;
+    if (ratio >= 0.85) { grade = 'A'; verdict = 'ready'; }
+    else if (ratio >= 0.65) { grade = 'B'; verdict = 'fundable'; }
+    else if (ratio >= 0.45) { grade = 'C'; verdict = 'watch'; }
+    else { grade = 'D'; verdict = 'fix'; }
+
+    return { mrr: round2(mrr), arr: round2(arr), annualGrowth: round4(annualGrowth),
+      monthlyNetGrowth: round4(netGrowth), ndr: round4(ndr), netNewMrr: round2(netNew),
+      magicNumber: round4(magic), fcfMargin: round4(fcfMargin), ruleOf40: round4(rule40),
+      burnMultiple: round4(burnMult), opexMonthly: proj.opexMonthly, runwayMonths: proj.runwayMonths,
+      runwayFlag: proj.runwayFlag, zeroCashMonth: proj.zeroCashMonth, breakEvenMonth: proj.breakEvenMonth,
+      endingCash: proj.endingCash, endingArr: proj.endingArr, arr12: proj.arr12, arr24: proj.arr24,
+      arr36: proj.arr36, lowestCash: proj.lowestCash, totalBurn: proj.totalBurn,
+      growthStatus: st.growth, ndrStatus: st.ndr, gmStatus: st.gm, rule40Status: st.rule40,
+      magicStatus: st.magic, burnMultStatus: st.burnmult, runwayStatus: st.runway,
+      strongCount: counts.strong, healthyCount: counts.healthy, watchCount: counts.watch,
+      weakCount: counts.weak, neutralCount: neutral, checkCount: checkCount, score: score,
+      maxScore: maxScore, grade: grade, verdict: verdict, rows: proj.rows };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) { map[id] = 0; continue; }
+      map[id] = num(e.value);
+      if (PCT_IDS.indexOf(id) !== -1) map[id] = map[id] / 100;
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) continue;
+      var val = v[id];
+      if (PCT_IDS.indexOf(id) !== -1) val = Math.round(val * 100 * 100) / 100;
+      e.value = val;
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  var STATUS_WORD = { strong: 'STRONG', healthy: 'HEALTHY', watch: 'WATCH', weak: 'NEEDS WORK', neutral: 'N/A' };
+  var STATUS_CLASS = { strong: 'is-strong', healthy: 'is-healthy', watch: 'is-watch', weak: 'is-weak', neutral: 'is-neutral' };
+
+  function runwayText(r) {
+    if (r.runwayFlag === '36plus') return '36+ months';
+    if (r.runwayFlag === 'depleted') return '0 months';
+    return r.runwayMonths.toFixed(1) + ' months';
+  }
+  function runwayShort(r) {
+    if (r.runwayFlag === '36plus') return '36+ mo';
+    if (r.runwayFlag === 'depleted') return '0 mo';
+    return r.runwayMonths.toFixed(1) + ' mo';
+  }
+
+  function badgeText(r) {
+    var green = r.strongCount + r.healthyCount;
+    var word = r.verdict === 'ready' ? 'INVESTOR-READY' : (r.verdict === 'fundable' ? 'FUNDABLE' : (r.verdict === 'watch' ? 'WATCH LIST' : 'FIX FIRST'));
+    return 'GRADE ' + r.grade + ' · ' + word + ' · ' + green + ' OF ' + r.checkCount + ' CHECKS GREEN';
+  }
+
+  function renderChecks(r) {
+    var rows = [
+      ['Annualised ARR growth', 'new-logo + expansion − churn, compounded ×12', p1(r.annualGrowth), '≥ 100% strong · ≥ 50% healthy · ≥ 25% watch', r.growthStatus],
+      ['NDR · net dollar retention', 'expansion − churn, compounded ×12', p1(r.ndr), '≥ 110% strong · ≥ 100% healthy · ≥ 90% watch', r.ndrStatus],
+      ['Gross margin', 'after hosting, fees and support', p1(num(readInputs().gm)), '≥ 80% strong · ≥ 70% healthy · ≥ 60% watch', r.gmStatus],
+      ['Rule of 40', 'annualised ARR growth + FCF margin', p1(r.ruleOf40), '≥ 40% strong · ≥ 30% healthy · ≥ 20% watch', r.rule40Status],
+      ['Magic Number', 'annualised net new MRR ÷ monthly S&amp;M', mult2(r.magicNumber), '≥ 1.0 strong · ≥ 0.75 healthy · ≥ 0.5 watch', r.magicStatus],
+      ['Burn Multiple', 'monthly net burn ÷ annualised net new ARR', r.burnMultStatus === 'neutral' ? 'n/a' : mult2(r.burnMultiple), '≤ 1.5× strong · ≤ 2.0× healthy · ≤ 3.0× watch', r.burnMultStatus],
+      ['Runway', 'months until cash first turns negative', runwayShort(r), '36+ default alive · ≥ 24 strong · ≥ 18 healthy · ≥ 12 watch', r.runwayStatus]
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var x = rows[i];
+      html += '<tr><td>' + x[0] + '<span>' + x[1] + '</span></td><td>' + x[2] + '</td><td class="left">' + x[3] + '</td>' +
+        '<td><span class="sm-tag ' + STATUS_CLASS[x[4]] + '">' + STATUS_WORD[x[4]] + '</span></td></tr>';
+    }
+    el('checksBody').innerHTML = html;
+    var green = r.strongCount + r.healthyCount;
+    setText('checksNote', 'Score ' + r.score + ' of ' + r.maxScore + ' points: ' + r.strongCount + ' strong, ' + r.healthyCount + ' healthy, ' + r.watchCount + ' watch, ' + r.weakCount + ' needs work' +
+      (r.neutralCount > 0 ? ' (' + r.neutralCount + ' not applicable, left out of the denominator)' : '') + ' → grade ' + r.grade + ' (' + green + ' of ' + r.checkCount + ' checks green). ' +
+      (r.verdict === 'ready' ? 'An investor would see a fundable profile: keep the weak check visible in the deck.' :
+        r.verdict === 'fundable' ? 'A fundable profile — the watch and needs-work checks are the ones the first call will probe.' :
+        r.verdict === 'watch' ? 'On the watch list: fix the needs-work checks before opening the data room.' :
+        'Fix the needs-work checks first: at this profile the metrics, not the deck, are the blocker.'));
+  }
+
+  function renderProjection(r) {
+    var marks = [0, 6, 12, 18, 24, 30, 36];
+    var html = '';
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (m === 0) {
+        html += '<tr><td>Month 0 · today</td><td>' + money0(r.mrr) + '</td><td>' + money0(r.arr) + '</td><td>' + money0(r.mrr * num(readInputs().gm)) + '</td><td>—</td><td>' + money0(num(readInputs().cash)) + '</td></tr>';
+      } else {
+        var row = r.rows[m - 1];
+        html += '<tr' + (m === r.breakEvenMonth ? ' class="is-current"' : '') + '><td>Month ' + m + (m === r.breakEvenMonth ? ' · break-even' : '') + '</td><td>' + money0(row.endingMrr) + '</td><td>' + money0(row.arr) +
+          '</td><td>' + money0(row.grossProfit) + '</td><td>' + money0(row.fcf) + '</td><td>' + money0(row.cashEnd) + '</td></tr>';
+      }
+    }
+    el('projBody').innerHTML = html;
+    setText('psArr12', money0(r.arr12));
+    setText('psArr24', money0(r.arr24));
+    setText('psArr36', money0(r.arr36));
+    setText('psOpex', money0(r.opexMonthly));
+    setText('psLowest', money0(r.lowestCash));
+    setText('psEnding', money0(r.endingCash));
+    setText('psBurn', money0(r.totalBurn));
+    setText('psBreakEven', r.breakEvenMonth === null ? 'not inside 36 months' : ('month ' + r.breakEvenMonth));
+    setText('psRunway', runwayText(r) + (r.runwayFlag === '36plus' ? ' · default alive' : (r.runwayFlag === 'depleted' ? ' · depleted' : '')));
+    setText('psZeroMonth', r.zeroCashMonth === null ? 'none inside 36 months' : ('month ' + r.zeroCashMonth));
+    setText('projNote', 'Operating cost is held at ' + money0(r.opexMonthly) + ' a month (today\'s gross profit + today\'s net burn). ' +
+      (r.runwayFlag === '36plus' ? 'Cash never turns negative inside 36 months: the company is default alive on these inputs.' :
+        (r.runwayFlag === 'depleted' ? 'Starting cash is 0 or less: the runway is depleted today.' :
+          'Cash turns negative in month ' + r.zeroCashMonth + ' — runway ' + r.runwayMonths.toFixed(1) + ' months.')) + ' ' +
+      (r.breakEvenMonth === null ? 'Free cash flow does not turn positive inside 36 months.' : 'Free cash flow turns positive in month ' + r.breakEvenMonth + '.') +
+      ' ARR ends the projection at ' + money0(r.endingArr) + ' (' + money0(r.arr12) + ' at month 12).');
+  }
+
+  function renderFormulas(r) {
+    setText('wsArr', money0(r.arr));
+    setText('wsNetGrowth', p1s(r.monthlyNetGrowth));
+    setText('wsAnnualGrowth', p1(r.annualGrowth));
+    setText('wsNdr', p1(r.ndr));
+    setText('wsNetNew', money0(r.netNewMrr));
+    setText('wsMagic', mult2(r.magicNumber));
+    setText('wsFcfMargin', p1(r.fcfMargin));
+    setText('wsRule40', p1(r.ruleOf40));
+    setText('wsBurnMult', r.burnMultStatus === 'neutral' ? 'n/a · profitable month' : mult2(r.burnMultiple));
+    setText('wsOpex', money0(r.opexMonthly));
+    setText('wsRunway', runwayText(r) + (r.runwayFlag === '36plus' ? ' · default alive' : ''));
+    setText('wsBreakEven', r.breakEvenMonth === null ? 'not inside 36 months' : ('month ' + r.breakEvenMonth));
+    setText('formulasNote', 'Net monthly growth = new-logo ' + p1s(num(readInputs().growth)) + ' + expansion ' + p1s(num(readInputs().expansion)) + ' − churn ' + p1s(num(readInputs().churn)) + ' = ' + p1s(r.monthlyNetGrowth) +
+      '. Annualised ARR growth = (1 + ' + r.monthlyNetGrowth.toFixed(4) + ')^12 − 1 = ' + p1(r.annualGrowth) +
+      '. NDR = (1 + expansion − churn)^12 = ' + p1(r.ndr) +
+      '. Magic Number = ' + money0(r.netNewMrr) + ' × 12 ÷ ' + money0(num(readInputs().sm)) + ' = ' + mult2(r.magicNumber) +
+      '. Burn Multiple = ' + money0(num(readInputs().burn)) + ' ÷ (' + money0(r.netNewMrr) + ' × 12) = ' + (r.burnMultStatus === 'neutral' ? 'n/a' : mult2(r.burnMultiple)) + '.');
+  }
+
+  function weakest(r) {
+    var order = ['rule40', 'growth', 'ndr', 'gm', 'magic', 'burnmult', 'runway'];
+    var statusOf = { rule40: r.rule40Status, growth: r.growthStatus, ndr: r.ndrStatus, gm: r.gmStatus, magic: r.magicStatus, burnmult: r.burnMultStatus, runway: r.runwayStatus };
+    var i;
+    for (i = 0; i < order.length; i++) if (statusOf[order[i]] === 'weak') return order[i];
+    for (i = 0; i < order.length; i++) if (statusOf[order[i]] === 'watch') return order[i];
+    return null;
+  }
+
+  function render() {
+    var inputs = readInputs();
+    var r = calculate(inputs);
+    setText('badge', badgeText(r));
+    setText('bigLine', 'FUNDRAISE READINESS SCORE · 7 INVESTOR KPI CHECKS');
+    setText('bigValue', r.score + ' / ' + r.maxScore);
+    var word = r.verdict === 'ready' ? 'investor-ready' : (r.verdict === 'fundable' ? 'fundable' : (r.verdict === 'watch' ? 'watch list' : 'fix first'));
+    setText('subValue', 'Grade ' + r.grade + ' — ' + word + ' · ' + r.strongCount + ' strong · ' + r.healthyCount + ' healthy · ' + r.watchCount + ' watch · ' + r.weakCount + ' needs work' +
+      (r.neutralCount > 0 ? ' · ' + r.neutralCount + ' n/a' : '') + '. ' +
+      'ARR ' + money0(r.arr) + ' · growth ' + p1(r.annualGrowth) + ' · NDR ' + p1(r.ndr) + ' · Rule of 40 ' + p1(r.ruleOf40) + ' · runway ' + runwayShort(r) + '.');
+
+    setText('vGrowth', p1(r.annualGrowth));
+    setText('vGrowthSub', 'new-logo ' + p1(num(inputs.growth)) + ' + expansion ' + p1(num(inputs.expansion)) + ' − churn ' + p1(num(inputs.churn)) + ' → ' + p1s(r.monthlyNetGrowth) + ' a month · ' + STATUS_WORD[r.growthStatus].toLowerCase());
+    setText('vNdr', p1(r.ndr));
+    setText('vNdrSub', 'expansion ' + p1s(num(inputs.expansion)) + ' − churn ' + p1(num(inputs.churn)) + ' = ' + p1s(num(inputs.expansion) - num(inputs.churn)) + ' a month · ' + STATUS_WORD[r.ndrStatus].toLowerCase());
+    setText('vRule40', p1(r.ruleOf40));
+    setText('vRule40Sub', 'growth ' + p1(r.annualGrowth) + ' + FCF margin ' + p1(r.fcfMargin) + ' · ' + STATUS_WORD[r.rule40Status].toLowerCase());
+    setText('vMagic', mult2(r.magicNumber));
+    setText('vMagicSub', 'annualised net new MRR ' + money0(r.netNewMrr * 12) + ' ÷ S&M ' + money0(num(inputs.sm)) + ' · ' + STATUS_WORD[r.magicStatus].toLowerCase());
+
+    if (r.burnMultStatus === 'neutral') setText('vBurnMult', 'n/a');
+    else setText('vBurnMult', mult2(r.burnMultiple));
+    setText('vBurnMultSub', 'monthly net burn ' + money0(num(inputs.burn)) + ' ÷ annualised net new ARR ' + money0(r.netNewMrr * 12) + ' · ' + STATUS_WORD[r.burnMultStatus].toLowerCase());
+    setText('vRunway', runwayShort(r));
+    setText('vRunwaySub', (r.runwayFlag === '36plus' ? 'default alive · break-even month ' + (r.breakEvenMonth === null ? '—' : r.breakEvenMonth) : (r.runwayFlag === 'depleted' ? 'cash is depleted' : 'cash runs out in month ' + r.zeroCashMonth)) + ' · ARR at month 12 ' + money0(r.arr12));
+
+    var w = weakest(r);
+    if (w === null) {
+      setText('beLabel', 'WHAT TO DO NEXT · EVERY CHECK GREEN');
+      setText('beValue', 'ALL SEVEN CHECKS IN THE HEALTHY ZONE');
+      setText('beSub', 'Keep the 36-month table and the cohort data ready: an investor will test whether ' + p1(r.annualGrowth) + ' growth and ' + p1(r.ndr) + ' NDR hold at the next round. The full kit turns these numbers into the deck.');
+    } else if (w === 'rule40') {
+      setText('beLabel', 'WHAT TO DO NEXT · RULE OF 40');
+      var gap40 = 0.40 - r.ruleOf40;
+      setText('beValue', 'RULE OF 40 ' + p1(r.ruleOf40) + ' · ' + p1s(gap40) + ' TO 40%');
+      var burnTarget = r.mrr * (r.annualGrowth - 0.40);
+      var sub40;
+      if (r.annualGrowth > 0.40) {
+        sub40 = 'At ' + money0(r.mrr) + ' MRR and ' + p1(r.annualGrowth) + ' growth, monthly net burn must be at most ' + money0(burnTarget) + ' to reach a 40% Rule of 40' + (num(inputs.burn) > burnTarget ? ' — cut burn by ' + money0(num(inputs.burn) - burnTarget) + ' a month.' : '.');
+      } else {
+        sub40 = 'Growth alone (' + p1(r.annualGrowth) + ') does not reach 40%: the gap is ' + p1s(gap40) + '. Lift annualised ARR growth above 40% or turn the month profitable (today FCF margin is ' + p1(r.fcfMargin) + ').';
+      }
+      setText('beSub', sub40);
+    } else if (w === 'growth') {
+      setText('beLabel', 'WHAT TO DO NEXT · ARR GROWTH');
+      setText('beValue', 'GROWTH ' + p1(r.annualGrowth) + ' · ' + p1s(0.50 - r.annualGrowth) + ' TO 50%');
+      setText('beSub', 'Net monthly growth is ' + p1s(r.monthlyNetGrowth) + ' (new-logo ' + p1s(num(inputs.growth)) + ' + expansion ' + p1s(num(inputs.expansion)) + ' − churn ' + p1(num(inputs.churn)) + '). To reach a 50% annualised ARR growth from today\'s rates, net monthly growth must be about ' + p1s(Math.pow(1.5, 1 / 12) - 1) + ' — raise new-logo growth or cut churn.');
+    } else if (w === 'ndr') {
+      setText('beLabel', 'WHAT TO DO NEXT · NET DOLLAR RETENTION');
+      setText('beValue', 'NDR ' + p1(r.ndr) + ' · ' + p1s(1.0 - r.ndr) + ' TO 100%');
+      setText('beSub', 'Expansion ' + p1s(num(inputs.expansion)) + ' minus churn ' + p1(num(inputs.churn)) + ' is negative on retention: to reach 100% NDR, monthly expansion must beat churn by zero (today ' + p1s(num(inputs.expansion) - num(inputs.churn)) + '). Raise expansion or cut churn; the full kit shows the cohort curve behind it.');
+    } else if (w === 'gm') {
+      setText('beLabel', 'WHAT TO DO NEXT · GROSS MARGIN');
+      setText('beValue', 'GROSS MARGIN ' + p1(num(inputs.gm)) + ' · ' + p1s(0.70 - num(inputs.gm)) + ' TO 70%');
+      setText('beSub', 'Every point of gross margin is a point of FCF margin. At ' + money0(r.mrr) + ' MRR, moving gross margin to 70% adds ' + money0(r.mrr * (0.70 - num(inputs.gm))) + ' a month of gross profit.');
+    } else if (w === 'magic') {
+      setText('beLabel', 'WHAT TO DO NEXT · MAGIC NUMBER');
+      setText('beValue', 'MAGIC NUMBER ' + mult2(r.magicNumber) + ' · ' + mult2(0.75 - r.magicNumber) + ' TO 0.75');
+      setText('beSub', 'At ' + money0(num(inputs.sm)) + ' a month of S&M spend, annualised net new MRR of ' + money0(r.netNewMrr * 12) + ' buys ' + mult2(r.magicNumber) + ' of new ARR per dollar. To reach 0.75 at this S&M spend, annualised net new MRR must be ' + money0(0.75 * num(inputs.sm)) + ' (' + money0(0.75 * num(inputs.sm) - r.netNewMrr * 12) + ' more).');
+    } else if (w === 'burnmult') {
+      setText('beLabel', 'WHAT TO DO NEXT · BURN MULTIPLE');
+      setText('beValue', 'BURN MULTIPLE ' + mult2(r.burnMultiple) + ' · CUT BURN TO ' + money0(2.0 * r.netNewMrr * 12));
+      setText('beSub', 'For a 2.0× Burn Multiple at ' + money0(r.netNewMrr * 12) + ' of annualised net new ARR, monthly net burn must be at most ' + money0(2.0 * r.netNewMrr * 12) + ' — ' + money0(num(inputs.burn) - 2.0 * r.netNewMrr * 12) + ' less than today\'s ' + money0(num(inputs.burn)) + '.');
+    } else {
+      setText('beLabel', 'WHAT TO DO NEXT · RUNWAY');
+      setText('beValue', 'RUNWAY ' + runwayText(r).toUpperCase() + ' · ' + p1s(18 - (r.runwayMonths === null ? 36 : r.runwayMonths)) + ' IN MONTHS TO 18');
+      setText('beSub', 'At a ' + money0(num(inputs.burn)) + ' monthly net burn and ' + money0(num(inputs.cash)) + ' of cash, cash runs out in month ' + r.zeroCashMonth + '. Cutting net burn to ' + money0(num(inputs.cash) / 18) + ' a month (or raising cash) buys 18 months of runway.');
+    }
+
+    var e = 'Starting MRR ' + money0(r.mrr) + ' (ARR ' + money0(r.arr) + '). Net monthly growth = new-logo ' + p1s(num(inputs.growth)) + ' + expansion ' + p1s(num(inputs.expansion)) + ' − churn ' + p1(num(inputs.churn)) + ' = ' + p1s(r.monthlyNetGrowth) +
+      ' a month, which compounds to ' + p1(r.annualGrowth) + ' a year; NDR is ' + p1(r.ndr) + '. Annualised net new MRR is ' + money0(r.netNewMrr * 12) + ' against ' + money0(num(inputs.sm)) + ' of monthly S&M → a Magic Number of ' + mult2(r.magicNumber) + '. ';
+    e += 'A ' + money0(num(inputs.burn)) + ' monthly net burn is a ' + p1(r.fcfMargin) + ' FCF margin, so the Rule of 40 is ' + p1(r.ruleOf40) + ' and the Burn Multiple is ' + (r.burnMultStatus === 'neutral' ? 'not applicable' : mult2(r.burnMultiple)) + '. ';
+    e += 'On ' + money0(num(inputs.cash)) + ' of cash the runway is ' + runwayText(r) + (r.breakEvenMonth === null ? '; free cash flow does not turn positive inside 36 months.' : '; free cash flow turns positive in month ' + r.breakEvenMonth + '.');
+    setText('resExplain', e);
+
+    renderChecks(r);
+    renderProjection(r);
+    renderFormulas(r);
+    setText('rulesNote', 'Assessment: ' + r.strongCount + ' strong, ' + r.healthyCount + ' healthy, ' + r.watchCount + ' watch, ' + r.weakCount + ' needs work → ' + r.score + ' of ' + r.maxScore + ' points, grade ' + r.grade + '. The full kit\'s Investor Deck Playbook adds the 2025 private-SaaS survey medians beside these bands.');
+  }
+
+  var fe = el('sForm');
+  if (fe) { fe.addEventListener('input', onEdit); fe.addEventListener('change', onEdit); }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#sChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (err) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>

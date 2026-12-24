@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary After Tax, SE Tax, QBI &amp; Benefits</title>
+<meta name="description" content="Free 2026 US W-2 vs 1099 calculator: salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits → the after-tax value of each and the 1099 revenue that matches your W-2 job. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — What Contract Revenue Matches Your Salary?">
+<meta property="og:description" content="Salary, 401(k) match, health cover, HSA and PTO against contract revenue, expenses, self-employment tax and QBI → the 1099 revenue that matches your W-2 job after tax.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free W-2 vs 1099 Take-Home Calculator 2026 — Match a Salary After Tax">
+<meta name="twitter:description" content="Your $130,000 W-2 job is more than $130,000: 401(k) match, health cover, HSA and PTO. Type the 1099 offer and see the revenue that matches it after SE tax and QBI.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5XPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.is-warn{color:var(--inside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table tr.total td.is-warn{color:var(--inside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-met{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-close{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-2>*{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+.checkline-2{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;background:#fff}
+.checkline-2 input{margin-top:2px;accent-color:var(--inside)}
+.split-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.split-chip{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:4px 6px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "W-2 vs 1099 Take-Home Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/", "description": "Free 2026 US W-2 vs 1099 take-home checker: salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits, plus the 1099 revenue that matches the W-2 job after tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · W-2 vs 1099 · SE tax, QBI &amp; benefits · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · 2026 FEDERAL, FICA, SELF-EMPLOYMENT TAX, QBI &amp; BENEFITS</div>
+      <h1 id="pageTitle">Your $130,000 W-2 job is not a $130,000 job — and a 1099 contract has to pay more to be worth the <em>same</em>.</h1>
+      <p class="lede">One side gets a 401(k) match, a health premium paid for them, an HSA and paid days off. The other pays self-employment tax, buys the benefits out of gross revenue and tries to hold on to a QBI deduction that phases out above the 2026 thresholds. Enter the W-2 offer and the contract you were offered: this free checker values both after 2026 federal tax, FICA, self-employment tax, QBI and benefits, and solves the 1099 revenue — and the hourly rate — that leaves you equally well off.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · W-2 PACKAGE vs 1099 CONTRACT → THE AFTER-TAX VALUE OF EACH AND THE MATCH REVENUE</div>
+      <h2 id="calcTitle">Type your salary, benefits and the contract revenue. See what the 1099 side must pay.</h2>
+      <div class="grid-calc">
+        <form class="card" id="sForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · FEDERAL ONLY · SINGLE EARNER · STANDARD DEDUCTION</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="sChips">
+            <button type="button" class="chip is-active" data-preset="classic">Single · $130k W-2 · offer</button>
+            <button type="button" class="chip" data-preset="highEarner">Single · $250k · above wage base</button>
+            <button type="button" class="chip" data-preset="family">Married · $180k · family cover</button>
+            <button type="button" class="chip" data-preset="lowOffer">Single · $95k · low offer</button>
+            <button type="button" class="chip" data-preset="age50">Age 50+ · catch-up</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="status"><span class="field-label">Filing status <span class="unit">2026 brackets and standard deduction</span></span><span class="input-wrap select-wrap"><select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select></span></label>
+            <label class="field" for="salary"><span class="field-label">W-2 salary <span class="unit">gross pay for 2026</span></span><span class="input-wrap"><span class="prefix">$</span><input id="salary" type="number" inputmode="decimal" min="0" step="1000" value="130000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="deferral"><span class="field-label">Your 401(k) deferral <span class="unit">pre-tax · 2026 limit $24,500 + $8,000 at 50+</span></span><span class="input-wrap"><span class="prefix">$</span><input id="deferral" type="number" inputmode="decimal" min="0" step="500" value="10000"></span></label>
+            <label class="field" for="matchRate"><span class="field-label">Employer match <span class="unit">% of every dollar you defer</span></span><span class="input-wrap"><input id="matchRate" type="number" inputmode="decimal" min="0" max="100" step="5" value="50"><span class="suffix">%</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="matchCap"><span class="field-label">Match cap <span class="unit">% of salary the match is capped at</span></span><span class="input-wrap"><input id="matchCap" type="number" inputmode="decimal" min="0" max="100" step="1" value="6"><span class="suffix">%</span></span></label>
+            <label class="field" for="health"><span class="field-label">Employer-paid health premium <span class="unit">annual · what the employer pays for your cover</span></span><span class="input-wrap"><span class="prefix">$</span><input id="health" type="number" inputmode="decimal" min="0" step="100" value="9600"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="w2Hsa"><span class="field-label">HSA through payroll <span class="unit">2026 limit $4,400 self-only + $1,000 at 55+ · avoids income tax and FICA</span></span><span class="input-wrap"><span class="prefix">$</span><input id="w2Hsa" type="number" inputmode="decimal" min="0" step="100" value="4400"></span></label>
+            <label class="field" for="ptoDays"><span class="field-label">Paid days off <span class="unit">vacation and sick days a year · valued at salary ÷ 260</span></span><span class="input-wrap"><input id="ptoDays" type="number" inputmode="numeric" min="0" max="260" step="1" value="15"><span class="suffix">days</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="revenue"><span class="field-label">1099 contract revenue offered <span class="unit">gross for 2026 · enter 0 to see only the match number</span></span><span class="input-wrap"><span class="prefix">$</span><input id="revenue" type="number" inputmode="decimal" min="0" step="1000" value="157619"></span></label>
+            <label class="field" for="expenses"><span class="field-label">1099 business expenses <span class="unit">deductible costs of the contract · Schedule C</span></span><span class="input-wrap"><span class="prefix">$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="500" value="6000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="selfHealth"><span class="field-label">Your own health premium <span class="unit">annual · self-employed health insurance deduction (IRC §162(l))</span></span><span class="input-wrap"><span class="prefix">$</span><input id="selfHealth" type="number" inputmode="decimal" min="0" step="100" value="9600"></span></label>
+            <label class="field" for="solo401k"><span class="field-label">Solo 401(k) contribution <span class="unit">deferral + profit sharing · 2026 total limit $72,000</span></span><span class="input-wrap"><span class="prefix">$</span><input id="solo401k" type="number" inputmode="decimal" min="0" step="500" value="24500"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="cHsa"><span class="field-label">Your own HSA contribution <span class="unit">above-the-line deduction · 2026 limit $4,400 + $1,000 at 55+</span></span><span class="input-wrap"><span class="prefix">$</span><input id="cHsa" type="number" inputmode="decimal" min="0" step="100" value="4400"></span></label>
+            <label class="field" for="hours"><span class="field-label">Billable hours a year <span class="unit">the hourly rate the match equals</span></span><span class="input-wrap"><input id="hours" type="number" inputmode="numeric" min="1" step="50" value="1800"><span class="suffix">hrs</span></span></label>
+          </div>
+          <label class="checkline-2" for="age50"><input id="age50" type="checkbox"> <span>Age 50 or older in 2026 — allow the $8,000 401(k) catch-up and the $1,000 HSA catch-up</span></label>
+          <p class="hint">This free checker is 2026 federal only: one earner, the standard deduction, traditional (pre-tax) 401(k) deferrals, no state income tax, no itemized deductions, no other income. The employer match follows your formula (match rate × your deferral, capped at the cap % of salary). The 1099 side is a sole proprietor on Schedule C: self-employment tax at 92.35% × 15.3%, half of it deductible, the self-employed health insurance deduction, the solo 401(k) cap of 20% of net earnings after half SE tax, and the §199A QBI deduction with its 2026 thresholds and phase-in.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">2026 W-2 vs 1099 · FEDERAL TAX, FICA, SE TAX, QBI &amp; BENEFITS</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">1099 REVENUE THAT MATCHES YOUR W-2 PACKAGE</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">W-2 value after tax</span>
+              <span class="mini-value" id="vW2Value">—</span>
+              <span class="mini-sub" id="vW2ValueSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">1099 revenue to match</span>
+              <span class="mini-value" id="vMatch">—</span>
+              <span class="mini-sub" id="vMatchSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">1099 premium over salary</span>
+              <span class="mini-value" id="vPremium">—</span>
+              <span class="mini-sub" id="vPremiumSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">W-2 employer all-in cost</span>
+              <span class="mini-value" id="vEmployerCost">—</span>
+              <span class="mini-sub" id="vEmployerCostSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Your 1099 offer after tax</span>
+              <span class="mini-value" id="vOfferValue">—</span>
+              <span class="mini-sub" id="vOfferValueSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Offer vs the W-2 job</span>
+              <span class="mini-value" id="vEdge">—</span>
+              <span class="mini-sub" id="vEdgeSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · THE MATCH NUMBER</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger" aria-labelledby="ledgerTitle">
+      <div class="section-kicker">02 · WHERE EVERY DOLLAR GOES — W-2 OFFER NEXT TO THE 1099 CONTRACT</div>
+      <h2 id="ledgerTitle">Line by line: salary and benefits against contract revenue and Schedule C.</h2>
+      <p class="section-note">The W-2 column starts from your salary and adds what the employer pays on top: the 401(k) match, the health premium and the cash value of paid days off. The 1099 column starts from contract revenue, takes business expenses, the self-employment tax, the QBI deduction and the benefits you now buy yourself. The bottom line is the after-tax value of each.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FEDERAL TAX LEDGER · YOUR NUMBERS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="W-2 vs 1099 line by line ledger">
+            <thead><tr><th>Line</th><th>W-2 job</th><th>1099 contract</th></tr></thead>
+            <tbody>
+              <tr><td>Gross pay / contract revenue<span>what the employer pays you, or the client pays your business</span></td><td id="lnW2Gross">—</td><td id="lnRev">—</td></tr>
+              <tr><td>Less business expenses<span>Schedule C costs · 0 on the W-2 side</span></td><td id="lnW2Exp">—</td><td id="lnExp">—</td></tr>
+              <tr><td>401(k) deferral<span>pre-tax employee deferral · solo 401(k) on the 1099 side</span></td><td id="lnW2Def">—</td><td id="lnSolo">—</td></tr>
+              <tr><td>Employer 401(k) match<span>employer money, not in Box 1</span></td><td id="lnW2Match">—</td><td>—</td></tr>
+              <tr><td>HSA contribution<span>payroll HSA avoids FICA · a contractor's HSA is an above-the-line deduction</span></td><td id="lnW2Hsa">—</td><td id="lnCHsa">—</td></tr>
+              <tr><td>Health cover<span>employer-paid premium · your own premium on the 1099 side</span></td><td id="lnW2Health">—</td><td id="lnSelfHealth">—</td></tr>
+              <tr><td>Paid days off<span>salary ÷ 260 × paid days · a contractor bills only the hours worked</span></td><td id="lnW2Pto">—</td><td>—</td></tr>
+              <tr class="total"><td>Adjusted gross income<span>after deferral, HSA, half SE tax, health deduction and retirement</span></td><td id="lnW2Agi">—</td><td id="lnCAgi">—</td></tr>
+              <tr><td>Standard deduction<span>2026: $16,100 single · $32,200 married joint · $24,150 head of household</span></td><td id="lnW2Std">—</td><td id="lnCStd">—</td></tr>
+              <tr><td>QBI deduction (IRC §199A)<span>20% of QBI, capped at 20% of taxable income; $400 minimum above $1,000 of active QBI</span></td><td>—</td><td id="lnQbi">—</td></tr>
+              <tr><td>Taxable income<span>AGI less the standard deduction and the QBI deduction</span></td><td id="lnW2Taxable">—</td><td id="lnCTaxable">—</td></tr>
+              <tr><td>Federal income tax<span>2026 brackets, Rev. Proc. 2025-32</span></td><td id="lnW2Fed">—</td><td id="lnCFed">—</td></tr>
+              <tr><td>Social Security<span>6.2% employee up to the $184,500 wage base · 12.4% self-employed on 92.35%</span></td><td id="lnW2Ss">—</td><td id="lnSeSs">—</td></tr>
+              <tr><td>Medicare<span>1.45% employee · 2.9% self-employed on 92.35%</span></td><td id="lnW2Med">—</td><td id="lnSeMed">—</td></tr>
+              <tr><td>Additional Medicare<span>0.9% over $200,000 single or HOH · $250,000 married joint</span></td><td id="lnW2Addl">—</td><td id="lnSeAddl">—</td></tr>
+              <tr><td>Self-employment tax<span>Social Security + Medicare + Additional Medicare on 92.35% of net profit</span></td><td>—</td><td id="lnSeTax">—</td></tr>
+              <tr class="total"><td>Total federal + payroll tax<span>income tax plus FICA or self-employment tax</span></td><td id="lnW2TotalTax">—</td><td id="lnCTotalTax">—</td></tr>
+              <tr><td>Take-home cash<span>what lands in your bank account after tax and before benefits you buy</span></td><td id="lnW2Cash">—</td><td id="lnCCash">—</td></tr>
+              <tr class="total"><td>After-tax value<span>take-home + retirement + HSA + health cover (+ PTO on the W-2 side)</span></td><td class="is-hi" id="lnW2Value">—</td><td class="is-hi" id="lnCValue">—</td></tr>
+              <tr><td>Employer all-in cost<span>salary + match + health + employer FICA 6.2% + 1.45%</span></td><td id="lnW2EmployerCost">—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="ledgerNote">—</p>
+      </div>
+    </section>
+
+    <section id="curve" aria-labelledby="curveTitle">
+      <div class="section-kicker">03 · THE MATCH CURVE — WHAT A 1099 CONTRACT MUST PAY AT EVERY SALARY</div>
+      <h2 id="curveTitle">The premium does not grow evenly: the Social Security wage base bends the curve.</h2>
+      <p class="section-note">Every row keeps your other inputs — the 401(k) formula, health premium, HSA, paid days off, business expenses, solo 401(k), HSA and billable hours — and changes only the W-2 salary. Below the $184,500 wage base the contractor pays 12.4% Social Security on top of the employee's lost 6.2% and the employer's match; above it the employee's 6.2% stops, so the premium percentage eases.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">1099 REVENUE THAT MATCHES A W-2 SALARY · 2026 FEDERAL</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="W-2 salary to matching 1099 revenue curve">
+            <thead><tr><th>W-2 salary</th><th>W-2 value after tax</th><th>1099 revenue to match</th><th>Premium over salary</th><th>Premium %</th></tr></thead>
+            <tbody id="curveBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="curveNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">04 · THE 2026 NUMBERS BEHIND THE MATCH — THE RULES THIS CHECKER APPLIES</div>
+      <h2 id="rulesTitle">Brackets, FICA, self-employment tax, QBI and benefits — 2026 in ten rows.</h2>
+      <p class="section-note">Everything here comes from the 2026 IRS guidance and the Social Security Administration's 2026 wage base. The 2026 tax year follows the One Big Beautiful Bill Act changes: the §199A deduction is permanent, its phase-in range is wider and it has a $400 minimum.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 W-2 vs 1099 RULES</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 W-2 vs 1099 rules">
+            <thead><tr><th>Rule</th><th>2026 position</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Federal brackets and standard deduction<span>single · married joint · head of household</span></td><td class="left">10% to <strong>$12,400</strong>, 12% to <strong>$50,400</strong>, 22% to <strong>$105,700</strong>, 24% to <strong>$201,775</strong>, 32% to <strong>$256,225</strong>, 35% to <strong>$640,600</strong>, 37% above (double the bands for joint filers). Standard deduction <strong>$16,100</strong> / <strong>$32,200</strong> / <strong>$24,150</strong></td><td class="left">IRS Rev. Proc. 2025-32 §4.01 and §4.14</td></tr>
+              <tr><td>Employee FICA<span>on the W-2 side</span></td><td class="left">Social Security <strong>6.2%</strong> up to the <strong>$184,500</strong> wage base, Medicare <strong>1.45%</strong>, Additional Medicare <strong>0.9%</strong> above <strong>$200,000</strong> single or head of household and <strong>$250,000</strong> married joint. A pre-tax 401(k) deferral is still FICA wages; a payroll HSA is not</td><td class="left">IRC §3101 · SSA 2026 wage base (24 Oct 2025) · IRC §3101(b)(2)</td></tr>
+              <tr><td>Employer FICA<span>part of the employer's all-in cost</span></td><td class="left">Social Security <strong>6.2%</strong> up to the wage base and Medicare <strong>1.45%</strong> on the same FICA wages — money the employer pays and the contractor never sees</td><td class="left">IRC §3111 · IRS Publication 15 (2026)</td></tr>
+              <tr><td>Self-employment tax<span>on the 1099 side</span></td><td class="left"><strong>15.3%</strong> (12.4% Social Security up to $184,500 + 2.9% Medicare) on <strong>92.35%</strong> of net earnings, plus the 0.9% Additional Medicare above the threshold — and <strong>half of SE tax</strong> is deductible above the line</td><td class="left">IRC §1401, §1402, §164(f) · Schedule SE (Form 1040)</td></tr>
+              <tr><td>401(k) and catch-up<span>2026 limits</span></td><td class="left">Elective deferral <strong>$24,500</strong>, catch-up <strong>$8,000</strong> at age 50+ (11,250 at ages 60–63), total defined-contribution limit <strong>$72,000</strong>. For a contractor, profit sharing is capped at <strong>20%</strong> of net earnings after half SE tax, on top of the deferral</td><td class="left">IRS Notice 2025-67 · IRC §402(g), §404(h), §415(c)</td></tr>
+              <tr><td>HSA<span>2026 limits</span></td><td class="left"><strong>$4,400</strong> self-only (<strong>$8,750</strong> family) plus <strong>$1,000</strong> at 55+. Through payroll it skips income tax and FICA; a contractor's contribution is deductible above the line but saves no FICA</td><td class="left">IRC §223 · Rev. Proc. 2025-19 · Publication 969</td></tr>
+              <tr><td>QBI deduction (§199A)<span>20% of qualified business income</span></td><td class="left">20% of QBI, capped at 20% of taxable income before the deduction. 2026 thresholds <strong>$201,750</strong> single and head of household, <strong>$403,500</strong> married joint; the phase-in range is now <strong>$75,000</strong> / <strong>$150,000</strong>. A sole proprietor with no W-2 employees has no W-2 wages, so the 50% wage limit phases the deduction to zero above the range</td><td class="left">IRC §199A · P.L. 119-21 §70105(a) · Rev. Proc. 2025-32 §4.26</td></tr>
+              <tr><td>QBI minimum deduction<span>new for 2026</span></td><td class="left">The deduction is the greater of the computed amount or <strong>$400</strong> when aggregate QBI from active trades or businesses is at least <strong>$1,000</strong> (material participation) — the $400 and $1,000 index after 2026</td><td class="left">IRC §199A(i) · P.L. 119-21 §70105(b) · Form 8995 instructions (2026)</td></tr>
+              <tr><td>Self-employed health insurance<span>IRC §162(l)</span></td><td class="left">Your own health premium is deductible above the line, limited to net earnings after half SE tax and retirement contributions — worth more than the same premium taken as an itemized medical expense</td><td class="left">IRC §162(l) · Publication 535 · Form 1040 Schedule 1</td></tr>
+              <tr><td>Paid days off and the hourly rate<span>how the match is priced per hour</span></td><td class="left">Paid days are valued at salary ÷ <strong>260</strong> working days. The matching revenue is divided by your <strong>billable hours</strong>: a contractor who takes 15 paid days off has to bill them back, and an unpaid day off is a day without revenue</td><td class="left">IRC §61 (gross income) · planning convention on 260 working days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free 2026 federal match check. The full simulator adds all 50 states, the quarterly calendar and the full ledger.</h2>
+      <p class="section-note">The free checker covers one earner, the 2026 federal brackets, FICA, self-employment tax, QBI and the main benefits. The full edition is the 2026 W-2 vs. 1099 Total Compensation &amp; Take-Home Simulator — one offline HTML file with all 50 states + DC, the Form 1040-ES quarterly calendar, the match curve from $40,000 to $300,000 and a CSV and print report.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>All 50 states + DC with 2026 brackets, flat rates, standard deductions and personal exemptions, state tax and CA SDI 1.3% with no wage cap — including the nine states with no wage income tax — and the state-by-state ranking of what your W-2 offer keeps and the 1099 gross needed in each state</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The 2026 Form 1040-ES quarterly calendar: the four due dates (15 April, 15 June, 15 September 2026 and 15 January 2027) with exact installment amounts, the 90% / 100% / 110% safe harbor, the annualized income method and the state set-aside</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The full match curve from $40,000 to $300,000 with your position marked, the W-2 pay line for reference and a tooltip on hover; an editable 1099 revenue field and slider with a bar showing where every revenue dollar goes</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Every line of both returns side by side: salary and bonus vs contract revenue, business expenses, 401(k) deferral and match, HSA, health premium, AGI, standard deduction, QBI, federal income tax, Social Security, Medicare, Additional Medicare, state tax, CA SDI, take-home cash, retirement, HSA and the employer side</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Business mileage at 72.5¢ a mile January–June and 76¢ July–December 2026, employer match formulas, the HSA limits, the solo 401(k) 20% employer rule and the 0.9% Additional Medicare threshold</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV export of every input, line item, quarterly payment, state table and the full match curve, plus a print / PDF report and a three-page PDF quickstart guide with a worked example, the 2026 limits table and sources</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>50 states + DC and CA SDI</span><span class="t-bar" style="--w:74%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Form 1040-ES quarterly calendar</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Match curve $40k → $300k</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 federal brackets, FICA, self-employment tax, the QBI deduction with its phase-in, the benefit values and the federal match number on this page match the full engine. State tax, the quarterly calendar, the match curve, the full ledger, CSV export and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · 2026 W-2 VS. 1099 TOTAL COMPENSATION &amp; TAKE-HOME SIMULATOR</div>
+          <div class="price-row">
+            <span class="price">$27</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + three-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is live on Gumroad: the 2026 W-2 vs. 1099 Total Compensation &amp; Take-Home Simulator.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>All 50 states + DC, state tax and CA SDI, the Form 1040-ES quarterly calendar, the full match curve from $40,000 to $300,000, the line-by-line ledger of both returns, CSV export, print / PDF report and the guide</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/w2-vs-1099-take-home-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=w2-vs-1099-lite" rel="noopener">Get the full W-2 vs 1099 simulator — $27<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026 W-2 vs. 1099 Total Compensation &amp; Take-Home Simulator on Gumroad ($27, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 federal brackets and the standard deduction come from IRS Rev. Proc. 2025-32: $16,100 single, $32,200 married filing jointly, $24,150 head of household; the 10% to 37% bands are the 2026 inflation-adjusted bands, doubled for joint filers.</li>
+          <li>W-2 side: Box 1 wages = salary − employee 401(k) deferral − payroll HSA (the deferral is capped at $24,500, plus $8,000 at age 50+, and at the salary; the HSA at $4,400 self-only, plus $1,000 at age 55+). The employer match is min(match rate × deferral, match cap % × salary, $72,000 − deferral). FICA wages = salary − payroll HSA: Social Security 6.2% up to the $184,500 wage base, Medicare 1.45%, Additional Medicare 0.9% above $200,000 single or head of household and $250,000 married joint. Federal income tax runs on Box 1 minus the standard deduction.</li>
+          <li>Paid days off are valued at salary ÷ 260 × paid days (up to 260). The employer's all-in cost is salary + match + health premium + employer FICA (6.2% up to the wage base + 1.45%).</li>
+          <li>1099 side: net profit = revenue − business expenses; self-employment tax = 12.4% of min(92.35% × net profit, $184,500) + 2.9% of 92.35% × net profit + 0.9% of 92.35% × net profit above the Additional Medicare threshold; half the SE tax is deducted above the line. The solo 401(k) is capped at min(deferral limit + catch-up + 20% of net profit after half SE tax, $72,000 + catch-up, net profit). The HSA is capped at $4,400 + $1,000; the self-employed health insurance deduction at net profit after half SE tax and retirement contributions.</li>
+          <li>QBI = net profit − half SE tax − self-employed health insurance deduction − solo 401(k); AGI = QBI − HSA; taxable income before QBI = AGI − standard deduction. The QBI deduction is the lesser of 20% of QBI and 20% of taxable income before the deduction, reduced linearly to zero across the phase-in range ($201,750 to $276,750 single and head of household, $403,500 to $553,500 married joint) because there are no W-2 wages to support the 50% wage limit; it is raised to $400 when active QBI is at least $1,000 and the computed amount is smaller (the 2026 minimum), never above taxable income.</li>
+          <li>The match is the smallest whole-dollar 1099 revenue whose after-tax value (net profit − SE tax − federal income tax) equals the W-2 after-tax value (take-home cash + 401(k) deferral and match + HSA + health premium + paid days off), solved by bisection to the dollar. The hourly rate is that revenue divided by your billable hours.</li>
+          <li>Not modelled: state and local income tax (the full edition has all 50 states + DC), itemized deductions, credits, a spouse's income, other income or a second job, Roth 401(k) and IRA contributions, 83(b) or equity, the 0.9% Additional Medicare coordination with wages on the 1099 side, the QBI wage limit for a business with W-2 employees, and the last-month HSA rule.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The federal figures follow IRS Rev. Proc. 2025-32, IRS Notice 2025-67, the 2026 Social Security wage base and IRC §199A as amended by P.L. 119-21. Your own contract, state and benefits depend on facts this preview does not model. Confirm your numbers with a CPA or enrolled agent before you sign a contract or make estimated payments. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · W-2 vs 1099 Take-Home · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/w2-vs-1099-take-home-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=w2-vs-1099-lite" rel="noopener">Full edition · $27</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 W-2 vs 1099 — Rev. Proc. 2025-32, Notice 2025-67, SSA 2026
+     wage base $184,500, IRC §1401/§1402, §199A (P.L. 119-21 §70105),
+     §162(l), §223. Federal only.
+     ------------------------------------------------------------------ */
+  var STATUSES = ['single', 'mfj', 'hoh'];
+  var STATUS_LABEL = { single: 'Single', mfj: 'Married filing jointly', hoh: 'Head of household' };
+  var BRACKETS = {
+    single: [[0, 12400, 10], [12400, 50400, 12], [50400, 105700, 22], [105700, 201775, 24], [201775, 256225, 32], [256225, 640600, 35], [640600, null, 37]],
+    mfj: [[0, 24800, 10], [24800, 100800, 12], [100800, 211400, 22], [211400, 403550, 24], [403550, 512450, 32], [512450, 768700, 35], [768700, null, 37]],
+    hoh: [[0, 17700, 10], [17700, 67450, 12], [67450, 105700, 22], [105700, 201750, 24], [201750, 256200, 32], [256200, 640600, 35], [640600, null, 37]]
+  };
+  var STD = { single: 16100, mfj: 32200, hoh: 24150 };
+  var ADDL_THRESHOLD = { single: 200000, mfj: 250000, hoh: 200000 };
+  var QBI_THRESHOLD = { single: 201750, mfj: 403500, hoh: 201750 };
+  var QBI_PHASEIN = { single: 75000, mfj: 150000, hoh: 75000 };
+  var QBI_MIN_ACTIVE = 1000, QBI_MIN_DED = 400;
+  var SS_WAGE_BASE = 184500, SS_RATE = 0.062, MEDICARE_RATE = 0.0145, ADDL_MEDICARE_RATE = 0.009;
+  var SE_SS_RATE = 0.124, SE_MEDICARE_RATE = 0.029, SE_FACTOR = 0.9235;
+  var DEFERRAL_LIMIT = 24500, CATCHUP_50 = 8000, DC_LIMIT = 72000;
+  var HSA_SELF = 4400, HSA_CATCHUP = 1000, DAYS_PER_YEAR = 260, PROFIT_SHARE_RATE = 0.20;
+
+  var PRESETS = {
+    classic: { status: 'single', salary: 130000, deferral: 10000, matchRate: 50, matchCap: 6, health: 9600, w2Hsa: 4400, ptoDays: 15, revenue: 157619, expenses: 6000, selfHealth: 9600, solo401k: 24500, cHsa: 4400, hours: 1800, age50: 0 },
+    highEarner: { status: 'single', salary: 250000, deferral: 24500, matchRate: 50, matchCap: 6, health: 12000, w2Hsa: 4400, ptoDays: 20, revenue: 320000, expenses: 12000, selfHealth: 12000, solo401k: 40000, cHsa: 4400, hours: 2000, age50: 0 },
+    family: { status: 'mfj', salary: 180000, deferral: 20000, matchRate: 100, matchCap: 4, health: 18000, w2Hsa: 4400, ptoDays: 20, revenue: 230000, expenses: 9000, selfHealth: 18000, solo401k: 24500, cHsa: 4400, hours: 1900, age50: 0 },
+    lowOffer: { status: 'single', salary: 95000, deferral: 6000, matchRate: 50, matchCap: 5, health: 8400, w2Hsa: 2000, ptoDays: 10, revenue: 100000, expenses: 4000, selfHealth: 8400, solo401k: 12000, cHsa: 2000, hours: 1800, age50: 0 },
+    age50: { status: 'single', salary: 160000, deferral: 32500, matchRate: 50, matchCap: 6, health: 10800, w2Hsa: 5400, ptoDays: 25, revenue: 200000, expenses: 7000, selfHealth: 10800, solo401k: 32500, cHsa: 5400, hours: 1700, age50: 1 }
+  };
+  var DEFAULT_PRESET = 'classic';
+  var FIELD_IDS = ['status', 'salary', 'deferral', 'matchRate', 'matchCap', 'health', 'w2Hsa', 'ptoDays', 'revenue', 'expenses', 'selfHealth', 'solo401k', 'cHsa', 'hours', 'age50'];
+  var CHECK_IDS = ['age50'];
+  var NUMERIC_IDS = ['salary', 'deferral', 'matchRate', 'matchCap', 'health', 'w2Hsa', 'ptoDays', 'revenue', 'expenses', 'selfHealth', 'solo401k', 'cHsa', 'hours'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { if (typeof v === 'boolean') return v ? 1 : 0; var n = Number(v); return isFinite(n) ? n : 0; }
+  function flag(v) {
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'string') { var s = v.trim().toLowerCase(); return (s === '1' || s === 'true' || s === 'on' || s === 'yes') ? 1 : 0; }
+    return num(v) !== 0 ? 1 : 0;
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '−$' : '$') + s;
+  }
+  function signed0(v) {
+    var n = Math.round(num(v)); if (n === 0) return '$0';
+    return (n < 0 ? '−$' : '+$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+
+  function ordinaryTax(taxable, status) {
+    if (!(taxable > 0)) return 0;
+    var total = 0, bands = BRACKETS[status];
+    for (var i = 0; i < bands.length; i++) {
+      var lo = bands[i][0], hi = bands[i][1], rate = bands[i][2];
+      if (taxable <= lo) break;
+      var top = hi === null ? taxable : Math.min(taxable, hi);
+      total += (top - lo) * rate / 100;
+    }
+    return total;
+  }
+
+  function w2Side(status, salaryIn, deferralIn, matchRateIn, matchCapIn, healthIn, w2hsaIn, ptoDaysIn, age50) {
+    var std = STD[status];
+    var salary = round2(Math.max(0, num(salaryIn)));
+    var deferralCap = DEFERRAL_LIMIT + (age50 ? CATCHUP_50 : 0);
+    var deferral = round2(Math.min(Math.max(0, num(deferralIn)), deferralCap, salary));
+    var matchRate = clamp(num(matchRateIn), 0, 100);
+    var matchCap = clamp(num(matchCapIn), 0, 100);
+    var match = round2(Math.min(matchRate / 100 * deferral, matchCap / 100 * salary, Math.max(0, DC_LIMIT - deferral)));
+    var hsaLimit = HSA_SELF + (age50 ? HSA_CATCHUP : 0);
+    var w2hsa = round2(Math.min(Math.max(0, num(w2hsaIn)), hsaLimit, Math.max(0, salary - deferral)));
+    var ptoDays = clamp(num(ptoDaysIn), 0, DAYS_PER_YEAR);
+    var ptoValue = round2(salary / DAYS_PER_YEAR * ptoDays);
+    var health = round2(Math.max(0, num(healthIn)));
+    var ficaWages = round2(Math.max(0, salary - w2hsa));
+    var ss = round2(SS_RATE * Math.min(ficaWages, SS_WAGE_BASE));
+    var med = round2(MEDICARE_RATE * ficaWages);
+    var addl = round2(ADDL_MEDICARE_RATE * Math.max(0, ficaWages - ADDL_THRESHOLD[status]));
+    var fica = round2(ss + med + addl);
+    var agi = round2(Math.max(0, salary - deferral - w2hsa));
+    var taxable = round2(Math.max(0, agi - std));
+    var fed = round2(ordinaryTax(taxable, status));
+    var cash = round2(salary - deferral - w2hsa - fica - fed);
+    var retirement = round2(deferral + match);
+    var value = round2(cash + retirement + w2hsa + health + ptoValue);
+    var employerFica = round2(SS_RATE * Math.min(ficaWages, SS_WAGE_BASE) + MEDICARE_RATE * ficaWages);
+    var employerCost = round2(salary + match + health + employerFica);
+    return { std: std, salary: salary, deferralCap: round2(deferralCap), deferral: deferral,
+      matchRate: matchRate, matchCap: matchCap, match: match, hsaLimit: round2(hsaLimit),
+      hsa: w2hsa, ptoDays: ptoDays, ptoValue: ptoValue, health: health,
+      ficaWages: ficaWages, ss: ss, med: med, addl: addl, fica: fica, agi: agi,
+      taxable: taxable, fed: fed, cash: cash, retirement: retirement, value: value,
+      employerFica: employerFica, employerCost: employerCost, totalTax: round2(fica + fed) };
+  }
+
+  function contractorSide(status, revenue, expenses, selfHealth, soloIn, chsaIn, age50) {
+    var std = STD[status];
+    revenue = round2(Math.max(0, num(revenue)));
+    expenses = round2(Math.max(0, num(expenses)));
+    var net = round2(Math.max(0, revenue - expenses));
+    var seBase = SE_FACTOR * net;
+    var seSs = round2(SE_SS_RATE * Math.min(seBase, SS_WAGE_BASE));
+    var seMed = round2(SE_MEDICARE_RATE * seBase);
+    var seAddl = round2(ADDL_MEDICARE_RATE * Math.max(0, seBase - ADDL_THRESHOLD[status]));
+    var seTax = round2(seSs + seMed + seAddl);
+    var halfSe = round2(seTax / 2);
+
+    var deferralCap = DEFERRAL_LIMIT + (age50 ? CATCHUP_50 : 0);
+    var dcCap = DC_LIMIT + (age50 ? CATCHUP_50 : 0);
+    var profitShareMax = round2(PROFIT_SHARE_RATE * Math.max(0, net - halfSe));
+    var soloMax = round2(Math.min(deferralCap + profitShareMax, dcCap, net));
+    var solo = round2(Math.min(Math.max(0, num(soloIn)), soloMax));
+    var soloDeferral = round2(Math.min(solo, deferralCap));
+    var soloPs = round2(Math.max(0, solo - soloDeferral));
+
+    var healthPaid = round2(Math.max(0, num(selfHealth)));
+    var healthCap = Math.max(0, net - halfSe - solo);
+    var healthDed = round2(Math.min(healthPaid, healthCap));
+
+    var hsaLimit = HSA_SELF + (age50 ? HSA_CATCHUP : 0);
+    var chsa = round2(Math.min(Math.max(0, num(chsaIn)), hsaLimit));
+
+    var qbi = round2(Math.max(0, net - halfSe - healthDed - solo));
+    var agi = round2(Math.max(0, qbi - chsa));
+    var taxableBefore = round2(Math.max(0, agi - std));
+
+    var base = Math.min(0.20 * qbi, 0.20 * taxableBefore);
+    var thr = QBI_THRESHOLD[status], phase = QBI_PHASEIN[status];
+    var qbiDed, qbiZone;
+    if (taxableBefore <= thr) { qbiDed = base; qbiZone = 'full'; }
+    else if (taxableBefore < thr + phase) { qbiDed = base * (1 - (taxableBefore - thr) / phase); qbiZone = 'phasein'; }
+    else { qbiDed = 0; qbiZone = 'wage'; }
+    if (qbi >= QBI_MIN_ACTIVE && qbiDed < QBI_MIN_DED) qbiDed = Math.min(QBI_MIN_DED, taxableBefore);
+    qbiDed = round2(qbiDed);
+    var taxable = round2(Math.max(0, taxableBefore - qbiDed));
+    var fed = round2(ordinaryTax(taxable, status));
+    var cash = round2(net - solo - chsa - seTax - fed - healthPaid);
+    var value = round2(net - seTax - fed);
+    return { std: std, revenue: revenue, expenses: expenses, netProfit: net,
+      seBase: round2(seBase), seSs: seSs, seMedicare: seMed, seAddl: seAddl,
+      seTax: seTax, halfSe: halfSe, solo401k: solo, soloMax: soloMax,
+      soloDeferral: soloDeferral, soloProfitShare: soloPs, profitShareMax: profitShareMax,
+      cHsa: chsa, cHsaLimit: round2(hsaLimit), selfHealth: healthPaid, selfHealthDed: healthDed,
+      qbi: qbi, cAgi: agi, taxableBeforeQbi: taxableBefore, qbiDed: qbiDed, qbiZone: qbiZone,
+      cTaxable: taxable, cFedTax: fed, cCash: cash, cValue: value,
+      cRetirement: solo, cTotalTax: round2(seTax + fed), cTakeHome: cash };
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var status = String(inputs.status || 'single').toLowerCase();
+    if (STATUSES.indexOf(status) === -1) status = 'single';
+    var age50 = flag(inputs.age50);
+
+    var w = w2Side(status, inputs.salary, inputs.deferral, inputs.matchRate, inputs.matchCap,
+      inputs.health, inputs.w2Hsa, inputs.ptoDays, age50);
+    var revenue = round2(Math.max(0, num(inputs.revenue)));
+    var hours = Math.max(1, num(inputs.hours));
+
+    var target = w.value;
+    var matchRevenue = 0;
+    if (target > 0) {
+      var gap = function (r) {
+        return contractorSide(status, r, inputs.expenses, inputs.selfHealth, inputs.solo401k, inputs.cHsa, age50).cValue - target;
+      };
+      var lo = 0, hi = 1, k = 0;
+      while (gap(hi) < 0 && hi < 1e9 && k < 64) { hi *= 2; k++; }
+      for (var i = 0; i < 80; i++) {
+        var mid = (lo + hi) / 2;
+        if (gap(mid) >= 0) hi = mid; else lo = mid;
+      }
+      matchRevenue = Math.ceil(hi - 1e-9);
+    }
+    matchRevenue = round2(matchRevenue);
+
+    var c = contractorSide(status, revenue, inputs.expenses, inputs.selfHealth, inputs.solo401k, inputs.cHsa, age50);
+
+    var verdict;
+    if (revenue <= 0) verdict = 'empty';
+    else if (c.cValue >= target) verdict = 'beats';
+    else verdict = 'short';
+    var edge = round2(c.cValue - target);
+    var premium = round2(matchRevenue - w.salary);
+    var premiumPct = w.salary > 0 ? round2((matchRevenue / w.salary - 1) * 100) : 0;
+
+    var out = { status: status, statusLabel: STATUS_LABEL[status], age50: age50,
+      revenue: revenue, hours: round2(hours),
+      matchRevenue: matchRevenue, hourlyRate: round2(matchRevenue / hours),
+      premiumOverSalary: premium, premiumPct: premiumPct,
+      offerValue: c.cValue, edge: edge, verdict: verdict,
+      offerHourly: round2(revenue / hours) };
+    var wk = ['std', 'salary', 'deferralCap', 'deferral', 'matchRate', 'matchCap', 'match', 'hsaLimit',
+      'hsa', 'ptoDays', 'ptoValue', 'health', 'ficaWages', 'ss', 'med', 'addl', 'fica', 'agi',
+      'taxable', 'fed', 'cash', 'retirement', 'value', 'employerFica', 'employerCost', 'totalTax'];
+    for (var j = 0; j < wk.length; j++) out['w2' + wk[j].charAt(0).toUpperCase() + wk[j].slice(1)] = w[wk[j]];
+    var ck = ['std', 'revenue', 'expenses', 'netProfit', 'seBase', 'seSs', 'seMedicare', 'seAddl', 'seTax',
+      'halfSe', 'solo401k', 'soloMax', 'soloDeferral', 'soloProfitShare', 'profitShareMax', 'cHsa',
+      'cHsaLimit', 'selfHealth', 'selfHealthDed', 'qbi', 'cAgi', 'taxableBeforeQbi', 'qbiDed', 'qbiZone',
+      'cTaxable', 'cFedTax', 'cCash', 'cValue', 'cRetirement', 'cTotalTax', 'cTakeHome'];
+    for (var n = 0; n < ck.length; n++) out[ck[n]] = c[ck[n]];
+    return out;
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) { map[id] = ''; continue; }
+      if (CHECK_IDS.indexOf(id) !== -1) map[id] = e.checked ? 1 : 0;
+      else map[id] = e.value;
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) continue;
+      if (CHECK_IDS.indexOf(id) !== -1) e.checked = !!v[id];
+      else e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function badgeText(r) {
+    if (r.verdict === 'empty') return 'ENTER THE 1099 CONTRACT REVENUE YOU WERE OFFERED';
+    if (r.verdict === 'beats') return '1099 OFFER BEATS THE W-2 JOB BY ' + money0(r.edge);
+    return '1099 OFFER SHORT BY ' + money0(-r.edge) + ' · NEED ' + money0(r.matchRevenue) + ' TO MATCH';
+  }
+
+  var CURVE_SALARIES = [60000, 90000, 120000, 150000, 180000, 210000, 250000, 300000];
+
+  function renderCurve(inputs) {
+    var html = '';
+    var sal = num(inputs.salary);
+    var bestIdx = 0, bestD = Math.abs(CURVE_SALARIES[0] - sal);
+    for (var j = 1; j < CURVE_SALARIES.length; j++) {
+      var dd = Math.abs(CURVE_SALARIES[j] - sal);
+      if (dd < bestD) { bestD = dd; bestIdx = j; }
+    }
+    for (var i = 0; i < CURVE_SALARIES.length; i++) {
+      var s = CURVE_SALARIES[i];
+      var inp = {};
+      for (var k in inputs) inp[k] = inputs[k];
+      inp.salary = s;
+      var r = calculate(inp);
+      html += '<tr' + (i === bestIdx ? ' class="is-current"' : '') + '>' +
+        '<td>' + money0(s) + '</td>' +
+        '<td>' + money0(r.w2Value) + '</td>' +
+        '<td class="is-hi">' + money0(r.matchRevenue) + '</td>' +
+        '<td>' + signed0(r.premiumOverSalary) + '</td>' +
+        '<td>' + (r.premiumPct >= 0 ? '+' : '') + r.premiumPct.toFixed(1) + '%</td></tr>';
+    }
+    el('curveBody').innerHTML = html;
+    var cur = calculate(inputs);
+    setText('curveNote', 'At a ' + money0(cur.w2Salary) + ' W-2 salary the matching 1099 revenue is ' + money0(cur.matchRevenue) +
+      ' (' + money2(cur.hourlyRate) + '/hour at ' + comma(cur.hours) + ' billable hours) — ' + signed0(cur.premiumOverSalary) +
+      ', ' + (cur.premiumPct >= 0 ? '+' : '') + cur.premiumPct.toFixed(1) + '% over the salary. The highlighted step is the one nearest your salary; the same formula runs at any salary you type in the table above.');
+  }
+
+  function render() {
+    var inputs = readInputs();
+    var r = calculate(inputs);
+    setText('badge', badgeText(r));
+    setText('bigLine', '1099 REVENUE THAT MATCHES YOUR W-2 PACKAGE AFTER TAX');
+    setText('bigValue', money0(r.matchRevenue));
+    var sub = 'At ' + comma(r.hours) + ' billable hours that is ' + money2(r.hourlyRate) + '/hour · ' +
+      signed0(r.premiumOverSalary) + ' (' + (r.premiumPct >= 0 ? '+' : '') + r.premiumPct.toFixed(1) + '%) vs the ' + money0(r.w2Salary) + ' salary. ';
+    if (r.verdict === 'empty') sub += 'Your W-2 package is worth ' + money0(r.w2Value) + ' after tax (cash, retirement, HSA, health and PTO).';
+    else if (r.verdict === 'beats') sub += 'Your ' + money0(r.revenue) + ' offer is worth ' + money0(r.offerValue) + ' after tax vs ' + money0(r.w2Value) + ' for the W-2 job — ahead by ' + money0(r.edge) + '.';
+    else sub += 'Your ' + money0(r.revenue) + ' offer is worth ' + money0(r.offerValue) + ' after tax vs ' + money0(r.w2Value) + ' for the W-2 job — short by ' + money0(-r.edge) + '.';
+    setText('subValue', sub);
+
+    setText('vW2Value', money0(r.w2Value));
+    setText('vW2ValueSub', 'take-home ' + money0(r.w2Cash) + ' + retirement ' + money0(r.w2Retirement) + ' + HSA ' + money0(r.w2Hsa) + ' + health ' + money0(r.w2Health) + ' + PTO ' + money0(r.w2PtoValue));
+    setText('vMatch', money0(r.matchRevenue));
+    setText('vMatchSub', money2(r.hourlyRate) + '/hour at ' + comma(r.hours) + ' billable hours · smallest revenue that matches');
+    setText('vPremium', signed0(r.premiumOverSalary));
+    setText('vPremiumSub', (r.premiumPct >= 0 ? '+' : '') + r.premiumPct.toFixed(1) + '% over the ' + money0(r.w2Salary) + ' salary · ' + money0(r.matchRevenue) + ' vs ' + money0(r.w2Salary));
+    setText('vEmployerCost', money0(r.w2EmployerCost));
+    setText('vEmployerCostSub', 'salary + match ' + money0(r.w2Match) + ' + health ' + money0(r.w2Health) + ' + employer FICA ' + money0(r.w2EmployerFica));
+    setText('vOfferValue', money0(r.offerValue));
+    setText('vOfferValueSub', r.revenue > 0 ? (money0(r.revenue) + ' offer after SE tax and federal tax · ' + money2(r.offerHourly) + '/hour') : 'enter the 1099 revenue offered');
+    if (r.verdict === 'empty') {
+      setText('vEdge', '—');
+      setText('vEdgeSub', 'enter the contract revenue offered to compare');
+    } else if (r.verdict === 'beats') {
+      setText('vEdge', signed0(r.edge));
+      setText('vEdgeSub', 'ahead of the ' + money0(r.w2Value) + ' W-2 value after tax');
+    } else {
+      setText('vEdge', signed0(r.edge));
+      setText('vEdgeSub', 'short of the ' + money0(r.w2Value) + ' W-2 value after tax');
+    }
+
+    if (r.verdict === 'empty') {
+      setText('beLabel', 'WHAT TO DO NEXT · THE MATCH NUMBER');
+      setText('beValue', 'ASK FOR ' + money0(r.matchRevenue));
+      setText('beSub', 'Enter the 1099 revenue in the table to compare it. At ' + comma(r.hours) + ' billable hours the contract needs ' + money2(r.hourlyRate) + '/hour to leave you as well off as the ' + money0(r.w2Salary) + ' W-2 job.');
+    } else if (r.verdict === 'beats') {
+      setText('beLabel', 'WHAT TO DO NEXT · YOUR OFFER IS AHEAD');
+      setText('beValue', 'AHEAD BY ' + money0(r.edge) + ' AFTER TAX');
+      setText('beSub', 'Your ' + money0(r.revenue) + ' contract is worth ' + money0(r.offerValue) + ' after tax vs ' + money0(r.w2Value) + ' for the W-2 job. Anything at or above ' + money0(r.matchRevenue) + ' (' + money2(r.hourlyRate) + '/hour) matches it; you have ' + money0(r.edge) + ' of room to negotiate down.');
+    } else {
+      setText('beLabel', 'WHAT TO DO NEXT · RAISE THE CONTRACT');
+      setText('beValue', 'ASK FOR ' + money0(r.matchRevenue) + ' · ' + money0(r.matchRevenue - r.revenue) + ' MORE');
+      setText('beSub', 'Your ' + money0(r.revenue) + ' offer is ' + money0(-r.edge) + ' short after tax. The matching revenue is ' + money0(r.matchRevenue) + ' (' + money2(r.hourlyRate) + '/hour) — ' + money0(r.matchRevenue - r.revenue) + ' more than offered.');
+    }
+
+    var e;
+    if (r.w2Salary <= 0 && r.revenue <= 0) {
+      e = 'Enter the W-2 salary and the 1099 contract revenue offered to compare the two after tax.';
+    } else {
+      e = 'The W-2 job pays ' + money0(r.w2Salary) + ': Box 1 wages ' + money0(r.w2Agi) + ' after the ' + money0(r.w2Deferral) + ' 401(k) deferral and ' + money0(r.w2Hsa) +
+        ' payroll HSA, federal income tax ' + money0(r.w2Fed) + ', FICA ' + money0(r.w2Fica) + ' (Social Security ' + money0(r.w2Ss) + ' + Medicare ' + money0(r.w2Med) +
+        (r.w2Addl > 0 ? ' + Additional Medicare ' + money0(r.w2Addl) : '') + ') → take-home cash ' + money0(r.w2Cash) +
+        '. Add the employer match ' + money0(r.w2Match) + ', health cover ' + money0(r.w2Health) + ', HSA ' + money0(r.w2Hsa) + ' and paid days off ' + money0(r.w2PtoValue) +
+        ' and the W-2 package is worth ' + money0(r.w2Value) + ' after tax. ';
+      e += 'A 1099 contract has to pay ' + money0(r.matchRevenue) + ' (' + money2(r.hourlyRate) + '/hour) to match: at that revenue, net profit ' + money0(r.matchRevenue - r.expenses) +
+        ' less self-employment tax and federal income tax leaves the same ' + money0(r.w2Value) + '. ';
+      if (r.verdict !== 'empty') {
+        e += 'Your ' + money0(r.revenue) + ' offer gives net profit ' + money0(r.netProfit) + ', self-employment tax ' + money0(r.seTax) + ', QBI deduction ' + money0(r.qbiDed) +
+          ' and federal income tax ' + money0(r.cFedTax) + ' → ' + money0(r.offerValue) + ' after tax, ' +
+          (r.verdict === 'beats' ? 'ahead of the W-2 job by ' + money0(r.edge) + '.' : 'short of the W-2 job by ' + money0(-r.edge) + '.');
+      }
+    }
+    setText('resExplain', e);
+
+    // ledger
+    setText('lnW2Gross', money2(r.w2Salary)); setText('lnRev', money2(r.revenue));
+    setText('lnW2Exp', '$0.00'); setText('lnExp', money2(r.expenses));
+    setText('lnW2Def', money2(r.w2Deferral)); setText('lnSolo', money2(r.solo401k) + (r.solo401k < num(inputs.solo401k) ? ' (capped)' : ''));
+    setText('lnW2Match', money2(r.w2Match));
+    setText('lnW2Hsa', money2(r.w2Hsa)); setText('lnCHsa', money2(r.cHsa));
+    setText('lnW2Health', money2(r.w2Health)); setText('lnSelfHealth', money2(r.selfHealth) + (r.selfHealthDed < r.selfHealth ? ' (deductible ' + money2(r.selfHealthDed) + ')' : ''));
+    setText('lnW2Pto', money2(r.w2PtoValue));
+    setText('lnW2Agi', money2(r.w2Agi)); setText('lnCAgi', money2(r.cAgi));
+    setText('lnW2Std', money2(r.w2Std)); setText('lnCStd', money2(r.std));
+    setText('lnQbi', money2(r.qbiDed) + ' (' + r.qbiZone + ')');
+    setText('lnW2Taxable', money2(r.w2Taxable)); setText('lnCTaxable', money2(r.cTaxable));
+    setText('lnW2Fed', money2(r.w2Fed)); setText('lnCFed', money2(r.cFedTax));
+    setText('lnW2Ss', money2(r.w2Ss)); setText('lnSeSs', money2(r.seSs));
+    setText('lnW2Med', money2(r.w2Med)); setText('lnSeMed', money2(r.seMedicare));
+    setText('lnW2Addl', money2(r.w2Addl)); setText('lnSeAddl', money2(r.seAddl));
+    setText('lnSeTax', money2(r.seTax));
+    setText('lnW2TotalTax', money2(r.w2TotalTax)); setText('lnCTotalTax', money2(r.cTotalTax));
+    setText('lnW2Cash', money2(r.w2Cash)); setText('lnCCash', money2(r.cCash));
+    setText('lnW2Value', money2(r.w2Value)); setText('lnCValue', money2(r.cValue));
+    setText('lnW2EmployerCost', money2(r.w2EmployerCost));
+
+    var note = 'W-2 after-tax value ' + money2(r.w2Value) + ' vs 1099 ' + money2(r.cValue) + ' at the ' + money0(r.revenue) + ' offer. The QBI deduction is ' + money2(r.qbiDed) + ' (' + (r.qbiZone === 'full' ? 'inside the 2026 threshold, full 20%' : (r.qbiZone === 'phasein' ? 'inside the phase-in range, wage limit phased in' : 'above the phase-in range, $0' + (r.qbiDed > 0 ? ' — raised to the $400 minimum' : ''))) + '). The self-employed health insurance deduction is ' + money2(r.selfHealthDed) + '; the solo 401(k) is capped at ' + money0(r.soloMax) + ' (profit sharing room ' + money0(r.profitShareMax) + ').';
+    setText('ledgerNote', note);
+    setText('rulesNote', 'The 2026 standard deduction is $16,100 for a single filer, $32,200 married filing jointly and $24,150 head of household. The Social Security wage base is $184,500 and the 401(k) deferral limit is $24,500 (+$8,000 at 50+). QBI thresholds are $201,750 single and head of household and $403,500 married joint, with a $75,000 / $150,000 phase-in range.');
+    renderCurve(inputs);
+  }
+
+  var fe = el('sForm');
+  if (fe) { fe.addEventListener('input', onEdit); fe.addEventListener('change', onEdit); }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#sChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (err) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>

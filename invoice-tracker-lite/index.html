@@ -415,10 +415,9 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
             <li data-i18n="buy4">JSON backup, CSV export and import</li>
             <li data-i18n="buy5">Works offline in one file · no account, no server, no tracking</li>
           </ul>
-          <div class="pending-row"><span class="pending-tag" data-i18n="pending_tag">COMING SOON</span><span data-i18n="pending_txt">Full offline bundle coming soon</span></div>
-          <!-- CTA-SWAP: when the InvoiceFlow Local listing is live on Gumroad, replace the href of the upgrade-card button and the footer-link with the product URL, keeping utm_source=tax_tools, utm_medium=free_tool and utm_campaign=invoice_tracker_lite. -->
-          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=invoice_tracker_lite" rel="noopener"><span data-i18n="cta_btn">Get InvoiceFlow Local — $19</span><span class="arrow" aria-hidden="true">→</span></a>
-          <p class="cta-note" data-i18n="cta_note">Full offline bundle coming soon — the button opens the LSB Creations store for now, and the link will point to the product page once it is live.</p>
+          <!-- CTA-LIVE: live InvoiceFlow Local Gumroad product URL (https://lsbcreations.gumroad.com/l/invoiceflow-local), verified HTTP 200 2026-12-25. The data-cta attributes stay for UTM pass-through. -->
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/invoiceflow-local?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=invoice-tracker-lite" rel="noopener"><span data-i18n="cta_btn">Get InvoiceFlow Local — $19</span><span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note" data-i18n="cta_note">The button opens the InvoiceFlow Local product page on Gumroad.</p>
           <a class="cta-quiet" href="../" data-i18n="cta_quiet">See all free calculators</a>
         </div>
       </div>
@@ -441,7 +440,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     <span data-i18n="foot_left">Free mini calculator by LSB Creations · Invoice total &amp; late interest · 2026</span>
     <span class="foot-links">
       <a href="../" data-i18n="foot_all">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com?utm_source=tax_tools&amp;utm_medium=free_tool&amp;utm_campaign=invoice_tracker_lite" rel="noopener" data-i18n="foot_link">InvoiceFlow Local · $19 (coming soon)</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/invoiceflow-local?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=invoice-tracker-lite" rel="noopener" data-i18n="foot_link">InvoiceFlow Local · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
@@ -567,10 +566,8 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     buy3: ["Three reminder stages in five languages", "Drei Mahnstufen in fünf Sprachen", "Trois niveaux de relance en cinq langues", "3段階のリマインダーを5言語で", "3단계 리마인더를 5개 언어로"],
     buy4: ["JSON backup, CSV export and import", "JSON-Backup, CSV-Export und -Import", "Sauvegarde JSON, export et import CSV", "JSONバックアップ、CSV書き出し・読み込み", "JSON 백업, CSV 내보내기·가져오기"],
     buy5: ["Works offline in one file · no account, no server, no tracking", "Läuft offline in einer Datei · kein Konto, kein Server, kein Tracking", "Fonctionne hors ligne en un fichier · sans compte, sans serveur, sans suivi", "1ファイルでオフライン動作 · アカウント・サーバー・追跡なし", "파일 하나로 오프라인 작동 · 계정·서버·추적 없음"],
-    pending_tag: ["COMING SOON", "BALD VERFÜGBAR", "BIENTÔT DISPONIBLE", "近日公開", "출시 예정"],
-    pending_txt: ["Full offline bundle coming soon", "Komplettes Offline-Paket bald verfügbar", "Le pack hors ligne complet arrive bientôt", "フル版オフラインパックは近日公開", "전체 오프라인 번들 출시 예정"],
     cta_btn: ["Get InvoiceFlow Local — $19", "InvoiceFlow Local sichern — 19 $", "Obtenir InvoiceFlow Local — 19 $", "InvoiceFlow Local を入手 — 19ドル", "InvoiceFlow Local 구매 — $19"],
-    cta_note: ["Full offline bundle coming soon — the button opens the LSB Creations store for now, and the link will point to the product page once it is live.", "Komplettes Offline-Paket bald verfügbar – der Button öffnet vorerst den LSB-Creations-Store; sobald das Angebot live ist, verweist der Link auf die Produktseite.", "Le pack hors ligne complet arrive bientôt — le bouton ouvre pour l'instant la boutique LSB Creations, et le lien pointera vers la page produit dès sa mise en ligne.", "フル版オフラインパックは近日公開 — 現在は LSB Creations ストアが開きます。公開後はこのリンクが商品ページに切り替わります。", "전체 오프라인 번들 출시 예정 — 지금은 LSB Creations 스토어가 열리며, 출시 후에는 이 링크가 상품 페이지로 연결됩니다."],
+    cta_note: ["The button opens the InvoiceFlow Local product page on Gumroad.", "Der Button öffnet die Produktseite von InvoiceFlow Local auf Gumroad.", "Le bouton ouvre la page produit d'InvoiceFlow Local sur Gumroad.", "ボタンは Gumroad の InvoiceFlow Local 商品ページを開きます。", "버튼은 Gumroad의 InvoiceFlow Local 상품 페이지를 엽니다."],
     cta_quiet: ["See all free calculators", "Alle kostenlosen Rechner ansehen", "Voir toutes les calculatrices gratuites", "無料計算ツールをすべて見る", "무료 계산기 모두 보기"],
     assume_label: ["HOW THESE NUMBERS ARE CALCULATED", "SO WERDEN DIESE ZAHLEN BERECHNET", "COMMENT CES CHIFFRES SONT CALCULÉS", "この数字の計算方法", "이 숫자의 계산 방식"],
     assume1: ["Line amount = quantity (3 decimals) × unit price, rounded half-up to the cent. Subtotal = the sum of the line amounts.", "Positionsbetrag = Menge (3 Nachkommastellen) × Einzelpreis, kaufmännisch auf den Cent gerundet. Zwischensumme = Summe der Positionsbeträge.", "Montant de la ligne = quantité (3 décimales) × prix unitaire, arrondi au centime supérieur. Sous-total = somme des montants des lignes.", "明細金額 = 数量（小数第3位まで）× 単価を小数第3位で四捨五入。小計 = 明細金額の合計。", "항목 금액 = 수량(소수 셋째 자리) × 단가, 소수 셋째 자리에서 반올림. 소계 = 항목 금액의 합."],
@@ -580,7 +577,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     disclaimer: ["Estimates for invoicing and planning only — not tax, legal or accounting advice. Tax rates, tax labels and reverse-charge or exemption wording must be checked against the rules that apply to your business and your client. This is an independent tool and is not affiliated with any accounting software provider. Nothing you type is uploaded; the page makes no network requests.", "Nur Schätzungen für Rechnungsstellung und Planung – keine Steuer-, Rechts- oder Buchhaltungsberatung. Steuersätze, Steuerbezeichnungen sowie Formulierungen zur Steuerschuldumkehr oder Steuerbefreiung müssen mit den Regeln für Ihr Unternehmen und Ihren Kunden abgeglichen werden. Dies ist ein unabhängiges Werkzeug und steht in keiner Verbindung zu einem Buchhaltungssoftware-Anbieter. Ihre Eingaben werden nicht hochgeladen; die Seite stellt keine Netzwerkanfragen.", "Estimations pour la facturation et la planification uniquement — pas un conseil fiscal, juridique ou comptable. Les taux, mentions de taxe et formulations d'autoliquidation ou d'exonération doivent être vérifiés au regard des règles applicables à votre activité et à votre client. Outil indépendant, sans lien avec un éditeur de logiciel comptable. Rien de ce que vous saisissez n'est téléversé ; la page ne fait aucune requête réseau.", "請求・計画のための目安であり、税務・法務・会計の助言ではありません。税率、税の表示名、リバースチャージや非課税の文言は、自社と取引先に適用されるルールに照らして確認してください。本ツールは独立したもので、会計ソフトの提供元とは関係ありません。入力内容は送信されず、このページはネットワーク要求を行いません。", "청구·계획용 참고치이며 세무·법률·회계 자문이 아닙니다. 세율, 세금 표기, 역과세·면세 문구는 사업체와 거래 상대방에게 적용되는 규정에 맞는지 직접 확인해야 합니다. 독립 도구이며 어떤 회계 소프트웨어 제공자와도 무관합니다. 입력한 내용은 업로드되지 않으며 이 페이지는 네트워크 요청을 하지 않습니다."],
     foot_left: ["Free mini calculator by LSB Creations · Invoice total & late interest · 2026", "Kostenloser Mini-Rechner von LSB Creations · Rechnungssumme & Verzugszins · 2026", "Mini-calculatrice gratuite par LSB Creations · Total de facture & intérêts de retard · 2026", "LSB Creations の無料ミニ計算ツール · 請求書合計と延滞利息 · 2026", "LSB Creations 무료 미니 계산기 · 인보이스 총액과 연체이자 · 2026"],
     foot_all: ["All free calculators", "Alle kostenlosen Rechner", "Toutes les calculatrices gratuites", "無料計算ツール一覧", "무료 계산기 전체"],
-    foot_link: ["InvoiceFlow Local · $19 (coming soon)", "InvoiceFlow Local · 19 $ (bald verfügbar)", "InvoiceFlow Local · 19 $ (bientôt)", "InvoiceFlow Local · 19ドル（近日公開）", "InvoiceFlow Local · $19 (출시 예정)"]
+    foot_link: ["InvoiceFlow Local · $19", "InvoiceFlow Local · 19 $", "InvoiceFlow Local · 19 $", "InvoiceFlow Local · 19ドル", "InvoiceFlow Local · $19"]
   };
 
   /* ------------------------------------------------------------------
