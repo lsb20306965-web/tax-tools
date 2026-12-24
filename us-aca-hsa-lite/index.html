@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff, Form 8962 &amp; HSA Limits</title>
+<meta name="description" content="Free 2026 US ACA premium tax credit calculator: household income, family size and benchmark silver premium → the 400% FPL cliff, the 2026 applicable figure (2.10%–9.96%), Form 8962 line 8a and line 11, advance credit repayment with no cap, and the 2026 HSA limit and tax saving. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff &amp; Form 8962">
+<meta property="og:description" content="Household income, family size and benchmark silver premium → the 2026 premium tax credit, the 400% FPL cliff, excess advance payment repayment and the HSA limit that lowers MAGI.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff &amp; Form 8962">
+<meta name="twitter:description" content="Your 2026 MAGI, family size and silver premium → the premium tax credit, the cliff, the advance-payment repayment and the HSA move that brings the credit back.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5BPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.is-warn{color:var(--inside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table tr.total td.is-warn{color:var(--inside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-met{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-close{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-2>*{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+.cliff-track{position:relative;height:38px;margin:30px 4px 26px;border-radius:8px;background:linear-gradient(90deg,#E4F0ED 0%,#E4F0ED 79.4%,#F7E2D9 80%,#F7E2D9 100%);border:1px solid var(--rule)}
+.cliff-tick{position:absolute;top:9px;transform:translateX(-50%);font:700 9.5px/1 var(--mono);letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+.cliff-tick.is-cliff{color:var(--inside)}
+.cliff-marker{position:absolute;top:-6px;width:3px;height:48px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.cliff-marker.is-over{background:var(--inside)}
+.cliff-flag{position:absolute;top:-26px;transform:translateX(-50%);font:700 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.cliff-flag.is-over{color:var(--inside)}
+.cliff-legend{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.checkline-2{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;background:#fff}
+.checkline-2 input{margin-top:2px;accent-color:var(--inside)}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ACA Premium Tax Credit & HSA Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/", "description": "Free 2026 US ACA premium tax credit and HSA checker: household income, family size and benchmark silver premium to the 400% FPL cliff, the 2026 applicable figure, Form 8962 line 8a and line 11, excess advance payment repayment with no cap, and the 2026 HSA limit and tax saving.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · ACA premium tax credit &amp; HSA · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · 2026 PREMIUM TAX CREDIT, 400% FPL CLIFF, FORM 8962 &amp; HSA</div>
+      <h1 id="pageTitle">The 400% FPL cliff is back for 2026 — one dollar over can cost your whole <em>premium tax credit</em>.</h1>
+      <p class="lede">The enhanced premium tax credit expired on 31 December 2025. For tax year 2026 the Marketplace credit runs only from 100% to 400% of the federal poverty line, the applicable percentage runs from 2.10% to 9.96% (Rev. Proc. 2025-25), and the cap on repaying excess advance payments is gone (P.L. 119-21). Enter your household income, family size, benchmark silver premium and advance credit: this free checker runs the 2026 Form 8962 annual calculation, shows the cliff to the dollar, reconciles the advance payments, and adds your 2026 HSA limit, its tax saving and the MAGI move that can bring the credit back.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR 2026 MAGI → THE CLIFF, THE APPLICABLE FIGURE, THE CREDIT, THE HSA ROOM</div>
+      <h2 id="calcTitle">Type income, family size and premiums. See whether you are inside or over the cliff.</h2>
+      <div class="grid-calc">
+        <form class="card" id="sForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · FORM 8962 LINE 1–11 (ANNUAL) · HSA LIMITS REV. PROC. 2025-19</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="sChips">
+            <button type="button" class="chip is-active" data-preset="singleCliff">Single · $85k · over the cliff</button>
+            <button type="button" class="chip" data-preset="familyEdge">Family of 4 · cliff edge</button>
+            <button type="button" class="chip" data-preset="insideCredit">Single · $45k · credit</button>
+            <button type="button" class="chip" data-preset="repayCliff">Over the cliff with APTC</button>
+            <button type="button" class="chip" data-preset="alaskaFamily">Alaska family · $90k</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="income"><span class="field-label">2026 household income (MAGI) <span class="unit">before the HSA deduction · Form 8962 line 3</span></span><span class="input-wrap"><span class="prefix">$</span><input id="income" type="number" inputmode="decimal" min="0" step="1000" value="85000"></span></label>
+            <label class="field" for="family"><span class="field-label">Family size <span class="unit">tax family on Form 8962 line 1 · 1–12 people</span></span><span class="input-wrap"><input id="family" type="number" inputmode="numeric" min="1" max="12" step="1" value="1"><span class="suffix">people</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="region"><span class="field-label">State group <span class="unit">two poverty tables of their own: Alaska and Hawaii</span></span><span class="input-wrap select-wrap"><select id="region">
+              <option value="us" selected>48 contiguous states + DC</option>
+              <option value="ak">Alaska</option>
+              <option value="hi">Hawaii</option>
+            </select></span></label>
+            <label class="field" for="slcsp"><span class="field-label">Benchmark silver plan (SLCSP) <span class="unit">monthly premium for your family · Form 1095-A line 33 column B</span></span><span class="input-wrap"><span class="prefix">$</span><input id="slcsp" type="number" inputmode="decimal" min="0" step="10" value="780"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="plan"><span class="field-label">Your enrolled plan's monthly premium <span class="unit">Form 1095-A line 33 column A · the credit is capped at this amount</span></span><span class="input-wrap"><span class="prefix">$</span><input id="plan" type="number" inputmode="decimal" min="0" step="10" value="780"></span></label>
+            <label class="field" for="aptc"><span class="field-label">Advance credit (APTC) received in 2026 <span class="unit">total for the year · Form 1095-A line 33 column C · enter 0 if none</span></span><span class="input-wrap"><span class="prefix">$</span><input id="aptc" type="number" inputmode="decimal" min="0" step="100" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="hsaCov"><span class="field-label">HSA coverage this year <span class="unit">an HDHP that qualifies you for a health savings account</span></span><span class="input-wrap select-wrap"><select id="hsaCov">
+              <option value="none">No HSA (not on an HDHP)</option>
+              <option value="self" selected>Self-only HDHP</option>
+              <option value="family">Family HDHP</option>
+            </select></span></label>
+            <label class="field" for="hsaContrib"><span class="field-label">HSA contribution for 2026 <span class="unit">you or your family · can still be made until 15 April 2027</span></span><span class="input-wrap"><span class="prefix">$</span><input id="hsaContrib" type="number" inputmode="decimal" min="0" step="100" value="4400"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="rate"><span class="field-label">Your marginal federal tax rate <span class="unit">the rate the HSA deduction saves at</span></span><span class="input-wrap select-wrap"><select id="rate">
+              <option value="10">10%</option>
+              <option value="12">12%</option>
+              <option value="22" selected>22%</option>
+              <option value="24">24%</option>
+              <option value="32">32%</option>
+              <option value="35">35%</option>
+              <option value="37">37%</option>
+            </select></span></label>
+            <div class="field">
+              <span class="field-label">Quick switch <span class="unit">optional</span></span>
+              <label class="checkline-2" for="age55"><input id="age55" type="checkbox"> <span>Age 55 or older — add the $1,000 HSA catch-up</span></label>
+            </div>
+          </div>
+          <label class="checkline-2" for="payroll"><input id="payroll" type="checkbox"> <span>HSA goes through payroll (cafeteria plan) — the contribution also avoids FICA</span></label>
+          <p class="hint">The credit is figured on household income: your 2026 modified adjusted gross income (Form 1040 line 11 plus tax-exempt interest and the other add-backs Form 8962 asks for). A contribution to an HSA for 2026 is deducted on Form 8889 and lowers that income, so it can also raise the premium tax credit — the two halves below are shown together because they pull on the same number. The checker assumes one policy, the same family and the same premium for all 12 months, and that every month is eligible coverage.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">2026 PREMIUM TAX CREDIT · FORM 8962 ANNUAL METHOD · 400% FPL CLIFF</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">2026 PREMIUM TAX CREDIT</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Household income · FPL %</span>
+              <span class="mini-value" id="vMagi">—</span>
+              <span class="mini-sub" id="vMagiSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">400% FPL cliff</span>
+              <span class="mini-value" id="vCliff">—</span>
+              <span class="mini-sub" id="vCliffSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Applicable figure · line 7</span>
+              <span class="mini-value" id="vFig">—</span>
+              <span class="mini-sub" id="vFigSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Required contribution · line 8a</span>
+              <span class="mini-value" id="vContrib">—</span>
+              <span class="mini-sub" id="vContribSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">2026 premium tax credit</span>
+              <span class="mini-value" id="vPtc">—</span>
+              <span class="mini-sub" id="vPtcSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Advance credit vs credit</span>
+              <span class="mini-value" id="vRecon">—</span>
+              <span class="mini-sub" id="vReconSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · THE CLIFF</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ladder" aria-labelledby="ladderTitle">
+      <div class="section-kicker">02 · THE 100%–400% FPL LADDER FOR YOUR FAMILY</div>
+      <h2 id="ladderTitle">Where your income sits on the 2026 poverty ladder.</h2>
+      <p class="section-note">Form 8962 uses the 2025 federal poverty guidelines (published 15 January 2025) for 2026 coverage — $15,650 for one person in the 48 contiguous states and DC, $32,150 for a family of four, with Alaska and Hawaii on higher tables. Income as a percentage of the line is taken with the decimals dropped (Form 8962 line 5). Below 100% there is normally no credit; 100%–138% is the Medicaid expansion line in expansion states; 400% is the cliff.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">FEDERAL POVERTY LINE FOR YOUR FAMILY SIZE AND REGION · 2026 COVERAGE YEAR</div>
+        <div class="cliff-track" id="cliffTrack" aria-hidden="true">
+          <span class="cliff-tick" style="left:20%">100%</span>
+          <span class="cliff-tick" style="left:40%">200%</span>
+          <span class="cliff-tick" style="left:60%">300%</span>
+          <span class="cliff-tick is-cliff" style="left:80%">400% CLIFF</span>
+          <span class="cliff-tick" style="left:100%;transform:translateX(-100%)">500%</span>
+          <span class="cliff-marker" id="cliffMarker" style="left:88.9%"></span>
+          <span class="cliff-flag" id="cliffFlag" style="left:88.9%">YOU</span>
+        </div>
+        <div class="cliff-legend"><span>Left: inside the credit zone (100%–400% FPL)</span><span>Right: over the cliff — no credit</span></div>
+        <div class="tbl-scroll" style="margin-top:14px">
+          <table class="lim-table" aria-label="2026 federal poverty line ladder for your family">
+            <thead><tr><th>Line · what it does</th><th>% of FPL</th><th>Income for your family</th></tr></thead>
+            <tbody id="ladderBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="ladderNote">—</p>
+      </div>
+    </section>
+
+    <section id="tiers" aria-labelledby="tiersTitle">
+      <div class="section-kicker">03 · THE 2026 APPLICABLE PERCENTAGE TABLE (REV. PROC. 2025-25) IN YOUR DOLLARS</div>
+      <h2 id="tiersTitle">What share of your income the benchmark silver plan is expected to cost.</h2>
+      <p class="section-note">Form 8962 line 7 is a decimal called the applicable figure. It rises in six steps as income climbs from 100% to 400% of the poverty line. Multiplying your household income by that figure (line 8a, rounded to the whole dollar) gives the contribution you are expected to make toward the benchmark silver plan; the premium tax credit is what is left of the benchmark premium after that contribution. For 2026 the printed Table 2 in the Form 8962 instructions carries 167 values for income from 133% to 299% of FPL and 9.96% for the whole 300%–400% band — this checker uses those printed values, not a shortcut.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 APPLICABLE FIGURE BY INCOME BAND · YOUR FAMILY AND REGION</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 applicable percentage table in your dollars">
+            <thead><tr><th>Income band · % of FPL</th><th>Applicable figure</th><th>Income for your family</th><th>Your position</th></tr></thead>
+            <tbody id="tierBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="tierNote">—</p>
+      </div>
+    </section>
+
+    <section id="sheet" aria-labelledby="sheetTitle">
+      <div class="section-kicker">04 · THE FORM 8962 WORKSHEET · FROM LINE 3 TO LINE 27</div>
+      <h2 id="sheetTitle">Every line of the 2026 premium tax credit on one screen.</h2>
+      <p class="section-note">This is the annual method of Form 8962 (line 11, columns (a)–(f)), which you may use when you were enrolled in the same plan for all 12 months and the premium amounts do not change month to month. If the Marketplace paid advance credit during the year, line 11 column (f) is the advance amount and line 27 is what you settle on your 2026 return.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">FORM 8962 · PREMIUM TAX CREDIT · 2026</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Form 8962 premium tax credit worksheet">
+            <thead><tr><th>Form 8962 line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Line 3 · Household income (MAGI)<span>what you entered, before the HSA deduction</span></td><td id="wsIncome">—</td></tr>
+              <tr><td>Line 4 · Federal poverty line<span>family size and region · 2025 guidelines used for 2026</span></td><td id="wsFpl">—</td></tr>
+              <tr><td>Line 5 · Household income as a % of FPL<span>decimals dropped; 401 = more than 400% of FPL</span></td><td id="wsPct">—</td></tr>
+              <tr><td>Line 7 · Applicable figure<span>2026 Table 2, Rev. Proc. 2025-25</span></td><td id="wsFig">—</td></tr>
+              <tr class="total"><td>Line 8a · Required annual contribution<span>income × applicable figure, rounded to the dollar</span></td><td id="wsContrib">—</td></tr>
+              <tr><td>Line 11 column (b) · Annual applicable SLCSP<span>benchmark silver monthly × 12</span></td><td id="wsSlcsp">—</td></tr>
+              <tr><td>Line 11 column (a) · Annual enrollment premium<span>your plan monthly × 12</span></td><td id="wsPlan">—</td></tr>
+              <tr><td>Line 11 column (d) · Column (b) minus column (c)<span>benchmark premium less the contribution · not below 0</span></td><td id="wsLineD">—</td></tr>
+              <tr class="total"><td>Line 11 column (e) = line 24 · 2026 premium tax credit<span>the lesser of column (a) and column (d)</span></td><td class="is-hi" id="wsPtc">—</td></tr>
+              <tr><td>Line 25 · Advance payments of the credit (APTC)<span>what the Marketplace paid your insurer in 2026</span></td><td id="wsAptc">—</td></tr>
+              <tr class="total"><td>Line 26 · Excess advance payment to repay<span>2026: no repayment cap — the full excess is repaid</span></td><td class="is-warn" id="wsExcess">—</td></tr>
+              <tr class="total"><td>Net premium tax credit you can claim<span>credit less advance payments · line 26 negative</span></td><td class="is-hi" id="wsNetCredit">—</td></tr>
+              <tr><td>What one dollar over the 400% line costs<span>the credit you would get at exactly 400% of FPL</span></td><td id="wsCliffCost">—</td></tr>
+              <tr><td>Annual premium after the credit<span>enrollment premium less the credit</span></td><td id="wsNetPremium">—</td></tr>
+              <tr><td>Effective monthly premium after the credit<span>annual net premium ÷ 12</span></td><td id="wsEffMonthly">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="wsNote">—</p>
+      </div>
+    </section>
+
+    <section id="hsa" aria-labelledby="hsaTitle">
+      <div class="section-kicker">05 · THE 2026 HSA · LIMITS, HDHP TEST AND WHAT THE CONTRIBUTION SAVES</div>
+      <h2 id="hsaTitle">The other half of the healthcare bill: what an HSA can take off your MAGI.</h2>
+      <p class="section-note">An HSA is the one account that is deductible going in, grows tax-free and comes out tax-free for qualified medical costs. For 2026 the IRS sets the contribution limit at $4,400 for self-only HDHP coverage and $8,750 for family coverage, plus a $1,000 catch-up at age 55 or older (Rev. Proc. 2025-19). The contribution for 2026 can still be made until 15 April 2027. A contribution over the limit is an excess contribution and carries a 6% excise tax for each year it stays in.</p>
+      <div class="tbl-scroll card" style="margin-top:16px;padding:18px 18px 8px">
+        <div class="card-label" style="padding:0 4px">2026 HSA AND HDHP LIMITS · REV. PROC. 2025-19</div>
+        <table class="lim-table" aria-label="2026 HSA and HDHP limits">
+          <thead><tr><th>Item</th><th>Self-only</th><th>Family</th></tr></thead>
+          <tbody>
+            <tr><td>HSA contribution limit<span>age 54 and under for the whole year</span></td><td>$4,400</td><td>$8,750</td></tr>
+            <tr><td>Extra catch-up contribution<span>age 55 or older at the end of 2026</span></td><td>$1,000</td><td>$1,000</td></tr>
+            <tr><td>HDHP minimum annual deductible<span>a plan with a lower deductible is not an HDHP</span></td><td>$1,700</td><td>$3,400</td></tr>
+            <tr><td>HDHP maximum out-of-pocket<span>deductibles, co-pays and other amounts — not premiums</span></td><td>$8,500</td><td>$17,000</td></tr>
+            <tr><td>Excepted-benefit HRA maximum<span>plan years beginning in 2026</span></td><td colspan="2">$2,200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-label">YOUR 2026 HSA WORKSHEET · LIMIT, ROOM, TAX SAVED, EFFECT ON MAGI</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="HSA worksheet">
+            <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Coverage and 2026 HSA limit<span>base limit plus the age-55 catch-up if you ticked it</span></td><td id="wsHsaLimit">—</td></tr>
+              <tr><td>Contribution you entered for 2026<span>yours plus any employer or family contribution</span></td><td id="wsHsaContrib">—</td></tr>
+              <tr><td>Unused 2026 HSA room<span>limit less contributions · can still be made until 15 April 2027</span></td><td id="wsHsaRoom">—</td></tr>
+              <tr><td>Excess contribution over the limit<span>6% excise tax for each year it remains in the account</span></td><td id="wsHsaExcess">—</td></tr>
+              <tr><td>Federal income tax saved<span>deductible contribution × your marginal rate</span></td><td id="wsHsaIncomeSaved">—</td></tr>
+              <tr><td>FICA saved through payroll (cafeteria plan)<span>6.2% Social Security up to the $184,500 wage base + 1.45% Medicare</span></td><td id="wsHsaFicaSaved">—</td></tr>
+              <tr class="total"><td>= Total tax saved by the HSA contribution<span>income tax plus payroll FICA, if through payroll</span></td><td class="is-hi" id="wsHsaTotal">—</td></tr>
+              <tr><td>MAGI after the HSA contribution<span>income less the deductible part of the contribution</span></td><td id="wsHsaMagi">—</td></tr>
+              <tr><td>Premium tax credit after the HSA contribution<span>the same Form 8962 calculation on the lower MAGI</span></td><td id="wsHsaPtcAfter">—</td></tr>
+              <tr class="total"><td>= Extra premium tax credit unlocked by the HSA<span>credit after HSA less credit before HSA</span></td><td class="is-hi" id="wsHsaGain">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="hsaNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">06 · WHAT CHANGED FOR 2026 — THE RULES THIS CHECKER APPLIES</div>
+      <h2 id="rulesTitle">The cliff, the rates and the repayment — 2026 in ten rows.</h2>
+      <p class="section-note">Everything here comes from the 2026 IRS guidance for the premium tax credit and health savings accounts. The 2021–2025 expansion of the credit is over; tax year 2026 runs on the original ACA formula with 2026 inflation figures.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 PREMIUM TAX CREDIT AND HSA RULES</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 premium tax credit rules">
+            <thead><tr><th>Rule</th><th>2026 position</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Income ceiling<span>the 400% FPL cliff is back</span></td><td class="left">Credit only when household income is at least <strong>100%</strong> and no more than <strong>400%</strong> of the federal poverty line for your family size. One dollar over and the credit is $0</td><td class="left">IRC §36B(c)(1) · Instructions for Form 8962 (2026), "What’s New" · FS-2025-10 (Dec. 23, 2025)</td></tr>
+              <tr><td>Applicable percentage<span>2026 Table 2</span></td><td class="left"><strong>2.10%</strong> below 133% FPL → <strong>3.14%–4.19%</strong> (133–150%) → <strong>4.19%–6.60%</strong> (150–200%) → <strong>6.60%–8.44%</strong> (200–250%) → <strong>8.44%–9.96%</strong> (250–300%) → <strong>9.96%</strong> (300–400%)</td><td class="left">Rev. Proc. 2025-25 · Form 8962 (2026) Table 2</td></tr>
+              <tr><td>Required contribution percentage<span>employer coverage affordability test</span></td><td class="left"><strong>9.96%</strong> of household income for plan years beginning in 2026</td><td class="left">Rev. Proc. 2025-25 §3.02 · IRC §36B(c)(2)(C)(i)(II)</td></tr>
+              <tr><td>Repayment of excess advance credit<span>no cap for 2026</span></td><td class="left">If the advance credit paid in 2026 exceeds the credit allowed, the <strong>full excess is repaid</strong> on the 2026 return. The old income-based repayment limits do not apply</td><td class="left">P.L. 119-21 · FS-2025-10 Q1 and Q31 · Instructions for Form 8962 (2026)</td></tr>
+              <tr><td>Federal poverty line used<span>for 2026 coverage</span></td><td class="left">The 2025 HHS guidelines: 48 states + DC <strong>$15,650</strong> (1), <strong>$21,150</strong> (2), <strong>$26,650</strong> (3), <strong>$32,150</strong> (4) to <strong>$54,150</strong> (8), +$5,500 each; Alaska $19,550 to $67,710, +$6,880; Hawaii $17,990 to $62,300, +$6,330</td><td class="left">Instructions for Form 8962 (2026), Tables 1-1 to 1-3 · 90 FR 5917</td></tr>
+              <tr><td>Below 100% FPL<span>the floor</span></td><td class="left">Normally no credit. Exception: if the Marketplace estimated your income at 100%–400% FPL when you enrolled and paid APTC, you may still qualify on the return</td><td class="left">Form 8962 instructions, "Estimated household income at least 100% of the federal poverty line"</td></tr>
+              <tr><td>100%–138% FPL<span>Medicaid line</span></td><td class="left">In states that expanded Medicaid, adults under 65 under 138% FPL usually qualify for Medicaid rather than the credit; in the other states the Marketplace credit applies from 100% FPL</td><td class="left">IRC §36B · 42 CFR §435.603 · state Medicaid expansion status</td></tr>
+              <tr><td>How the credit is figured<span>Form 8962</span></td><td class="left">Applicable figure × household income = required contribution (line 8a); credit = lesser of the enrollment premium and the benchmark SLCSP premium less that contribution (line 11 columns (a)–(e)). Reported on the 2026 return due <strong>15 April 2027</strong></td><td class="left">IRC §36B(b) · Form 8962 (2026) · Form 1095-A</td></tr>
+              <tr><td>HSA limits and HDHP test<span>Rev. Proc. 2025-19</span></td><td class="left"><strong>$4,400</strong> self-only / <strong>$8,750</strong> family, + <strong>$1,000</strong> at 55+; HDHP minimum deductible $1,700 / $3,400; out-of-pocket maximum $8,500 / $17,000</td><td class="left">Rev. Proc. 2025-19 · IRC §223 · Publication 969 (2025)</td></tr>
+              <tr><td>HSA tax treatment<span>and the MAGI link</span></td><td class="left">Contributions are deductible (Form 8889) even if you do not itemize and reduce the household income the credit uses; payroll contributions under a cafeteria plan also avoid the 6.2% Social Security (up to the $184,500 wage base) and 1.45% Medicare. Excess contributions carry a 6% excise tax</td><td class="left">IRC §223 · Publication 969 (2025) · Form 8889 · Form 1040 Schedule 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free cliff check. The full edition solves the whole freelancer health-and-tax picture.</h2>
+      <p class="section-note">The free checker covers one household, the annual Form 8962 method, the 2026 applicable figure and the 2026 HSA limit. The full edition is the 2026 US Freelancer Healthcare, ACA Subsidy &amp; HSA Tax Simulator — one offline HTML file with the cliff radar chart, the HSA, Solo 401(k) and Traditional IRA rescue plan, Form 7206 and the S corporation comparison.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>The cliff radar: your household income on a 100%–450% FPL ladder with the 2026 credit curve, the 138% Medicaid line, the 150 / 200 / 250 / 300% rate steps and the 400% cliff — with MAGI before and after the self-employed health insurance deduction, and a chart that sweeps profit across the cliff</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The rescue plan: the unused room in an HSA, a Solo 401(k) / SEP-IRA and a Traditional IRA, and the smallest combination that brings MAGI back to 400% — the credit it unlocks, the income-tax change and the cash kept, applied in one click</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Form 8962 line by line and Form 7206: the self-employed health insurance deduction solved for the circular rule (the deduction lowers MAGI, which raises the credit, which lowers the deduction), with the earned-income limit from net profit and retirement contributions</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>HSA, HDHP and retirement: the 2026 401(k) limits ($24,500 deferral, $8,000 catch-up, $11,250 at ages 60–63, $72,000 total), the 20%-of-net-earnings employer formula for a sole proprietor, and the IRA limits — each showing its effect on MAGI and the credit</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Sole proprietor vs S corporation 2% shareholder: SE tax against FICA, Box 1 and Box 5 wages, the Form 7206 cap, AGI, MAGI, the credit, QBI and after-tax cash in both structures</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>SE tax, QBI and the 2026 brackets (Rev. Proc. 2025-32), three worked scenarios, a 16-point before-you-file checklist, 29 editable 2026 parameters, CSV export, a print report and a four-page PDF quickstart guide</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Cliff radar &amp; rescue plan</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Form 7206 circular deduction</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Sole proprietor vs S-Corp 2% shareholder</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 applicable percentage table, the 400% cliff, the repayment rule, the HSA limits and the Form 8962 annual lines on this page match the full engine. The cliff radar, the rescue plan, Form 7206, the retirement levers, the S corporation comparison, the scenarios, CSV export and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · 2026 US FREELANCER HEALTHCARE, ACA SUBSIDY &amp; HSA TAX SIMULATOR</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + four-page PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is live on Gumroad: the 2026 US Freelancer Healthcare, ACA Subsidy &amp; HSA Tax Simulator.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>The cliff radar chart, the HSA / Solo 401(k) / Traditional IRA rescue plan, Form 8962 and Form 7206 line by line, the HSA and HDHP test, the S corporation comparison, 2026 SE tax and QBI, three scenarios, CSV export and print</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/freelancer-healthcare-aca-hsa-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-aca-hsa-lite" rel="noopener">Get the full ACA &amp; HSA simulator — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026 US Freelancer Healthcare, ACA Subsidy &amp; HSA Tax Simulator on Gumroad ($29, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>The 2026 applicable percentage table and the 9.96% required contribution percentage come from IRS Rev. Proc. 2025-25. The 167 printed values of Table 2 in the 2026 Instructions for Form 8962 (income from 133% to 299% of FPL) are reproduced exactly; below 133% the figure is 2.10% and for 300%–400% it is 9.96%.</li>
+          <li>The federal poverty lines are the 2025 HHS guidelines used for 2026 coverage, as printed in Tables 1-1, 1-2 and 1-3 of the 2026 Form 8962 instructions: $15,650 for one person in the 48 contiguous states and DC up to $54,150 for eight, plus $5,500 for each additional person; Alaska and Hawaii use their own tables. Family size is capped at 12 people here.</li>
+          <li>Household income as a percentage of FPL drops the decimals, as Form 8962 line 5 instructs. An income above 4 × FPL is shown as 401 and gets no credit.</li>
+          <li>The credit is the annual Form 8962 line 11 method: the required contribution is income × applicable figure rounded to the nearest dollar (line 8a); the credit is the lesser of the annual enrollment premium and the annual benchmark SLCSP premium less that contribution. It assumes one policy, the same family and the same premium for all 12 months.</li>
+          <li>Advance credit (APTC) is compared with the credit allowed. For 2026 there is no repayment cap: any excess is repaid in full, and any credit above the advance payments is a net credit on the return. The below-100%-of-FPL estimated-income exception is described but not modelled: below 100% the checker shows a $0 credit and the full advance payment as repayable.</li>
+          <li>HSA limits, the HDHP deductible and out-of-pocket tests and the $1,000 catch-up are from Rev. Proc. 2025-19. The contribution is assumed to be made for 2026 and to be deductible on Form 8889; the tax saving is at the marginal federal rate you select, and the payroll FICA saving uses 6.2% Social Security only up to the remaining $184,500 wage base plus 1.45% Medicare. The 0.9% Additional Medicare tax, state income tax and credits are not modelled.</li>
+          <li>Not modelled: the self-employed health insurance deduction on Form 7206 and its circular interaction with the credit, itemized deductions, capital gains, the 0.9% Additional Medicare tax, state Marketplace rules and state income tax, month-by-month coverage changes, policy allocation between tax families, the year-of-marriage alternative calculation, Medicaid eligibility screening, the last-month rule and the HSA testing period.</li>
+          <li>An estimate for planning only — not tax, legal or insurance advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal, insurance or benefits advice. The premium tax credit and HSA figures use the simplified inputs this page asks for and the published 2026 federal tables. Confirm your numbers with a licensed tax professional or the Marketplace before you enroll, contribute or file. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · ACA Premium Tax Credit &amp; HSA · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/freelancer-healthcare-aca-hsa-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-aca-hsa-lite" rel="noopener">Full edition · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 premium tax credit — IRS Rev. Proc. 2025-25, Instructions for
+     Form 8962 (2026), FS-2025-10. HSA — Rev. Proc. 2025-19.
+     ------------------------------------------------------------------ */
+  var REGIONS = ['us', 'ak', 'hi'];
+  var HSA_COVS = ['none', 'self', 'family'];
+  var RATES = [10, 12, 22, 24, 32, 35, 37];
+  var FPL_TABLE = {
+    us: [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150],
+    ak: [19550, 26430, 33310, 40190, 47070, 53950, 60830, 67710],
+    hi: [17990, 24320, 30650, 36980, 43310, 49640, 55970, 62300]
+  };
+  var FPL_ADD = { us: 5500, ak: 6880, hi: 6330 };
+  var REGION_LABEL = { us: '48 contiguous states + DC', ak: 'Alaska', hi: 'Hawaii' };
+  var HSA_COV_LABEL = { none: 'No HSA (not on an HDHP)', self: 'Self-only HDHP', family: 'Family HDHP' };
+  var FIG_BP_133_299 = [314, 320, 326, 333, 339, 345, 351, 357, 363, 370, 376, 382, 388, 394, 400, 407, 413, 419, 424, 429, 433, 438, 443, 448, 453, 458, 462, 467, 472, 477, 482, 486, 491, 496, 501, 506, 511, 515, 520, 525, 530, 535, 540, 544, 549, 554, 559, 564, 568, 573, 578, 583, 588, 593, 597, 602, 607, 612, 617, 621, 626, 631, 636, 641, 646, 650, 655, 660, 664, 667, 671, 675, 678, 682, 686, 689, 693, 697, 700, 704, 708, 712, 715, 719, 723, 726, 730, 734, 737, 741, 745, 748, 752, 756, 759, 763, 767, 770, 774, 778, 781, 785, 789, 792, 796, 800, 804, 807, 811, 815, 818, 822, 826, 829, 833, 837, 840, 844, 847, 850, 853, 856, 859, 862, 865, 868, 871, 874, 877, 880, 884, 887, 890, 893, 896, 899, 902, 905, 908, 911, 914, 917, 920, 923, 926, 929, 932, 935, 938, 941, 944, 947, 950, 953, 956, 960, 963, 966, 969, 972, 975, 978, 981, 984, 987, 990, 993];
+  var HSA_LIMIT = { none: 0, self: 4400, family: 8750 };
+  var HSA_CATCH_UP = 1000, SS_WAGE_BASE = 184500, SS_RATE = 0.062, MEDICARE_RATE = 0.0145;
+
+  var PRESETS = {
+    singleCliff: { income: 85000, family: 1, region: 'us', slcsp: 780, plan: 780, aptc: 0, hsaCov: 'self', age55: 0, hsaContrib: 4400, rate: 22, payroll: 0 },
+    familyEdge: { income: 128600, family: 4, region: 'us', slcsp: 1900, plan: 1900, aptc: 0, hsaCov: 'family', age55: 0, hsaContrib: 8750, rate: 22, payroll: 0 },
+    insideCredit: { income: 45000, family: 1, region: 'us', slcsp: 650, plan: 600, aptc: 3000, hsaCov: 'self', age55: 0, hsaContrib: 2000, rate: 12, payroll: 0 },
+    repayCliff: { income: 95000, family: 2, region: 'us', slcsp: 1400, plan: 1400, aptc: 8000, hsaCov: 'self', age55: 1, hsaContrib: 4400, rate: 24, payroll: 1 },
+    alaskaFamily: { income: 90000, family: 3, region: 'ak', slcsp: 1600, plan: 1500, aptc: 4000, hsaCov: 'family', age55: 1, hsaContrib: 6000, rate: 24, payroll: 0 }
+  };
+  var DEFAULT_PRESET = 'singleCliff';
+  var FIELD_IDS = ['income', 'family', 'region', 'slcsp', 'plan', 'aptc', 'hsaCov', 'age55', 'hsaContrib', 'rate', 'payroll'];
+  var CHECK_IDS = ['age55', 'payroll'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function round0(v) {
+    if (v >= 0) return Math.floor(v + 0.5 + 1e-9);
+    return -Math.floor(-v + 0.5 + 1e-9);
+  }
+  function flag(v) {
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'string') { var s = v.trim().toLowerCase(); return (s === '1' || s === 'true' || s === 'on' || s === 'yes') ? 1 : 0; }
+    return num(v) !== 0 ? 1 : 0;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '−$' : '$') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function pct2(v) { return (Math.round(num(v) * 100) / 100).toFixed(2) + '%'; }
+  function pct1(v) { var s = (Math.round(num(v) * 10) / 10).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function fplFor(family, region) {
+    var fam = Math.trunc(family);
+    if (fam < 1) fam = 1;
+    if (fam > 12) fam = 12;
+    var base = FPL_TABLE[region];
+    if (fam <= 8) return base[fam - 1];
+    return base[7] + FPL_ADD[region] * (fam - 8);
+  }
+  function figBp(fplPct) {
+    if (fplPct < 133) return 210;
+    if (fplPct >= 300) return 996;
+    return FIG_BP_133_299[fplPct - 133];
+  }
+  function fplPctOf(income, fpl) {
+    if (income > 4 * fpl) return 401;
+    var pct = Math.floor(income / fpl * 100 + 1e-7);
+    if (pct < 0) pct = 0;
+    if (pct > 400) pct = 400;
+    return pct;
+  }
+  function ptcCore(income, fpl, annualSlcsp, annualPlan) {
+    var pct = fplPctOf(income, fpl);
+    var cliffContrib = round0(4 * fpl * 0.0996);
+    var cliffCost = Math.min(annualPlan, Math.max(0, annualSlcsp - cliffContrib));
+    if (pct < 100 || pct > 400) {
+      return { pct: pct, fig: figBp(Math.min(pct, 400)), contribution: 0, ptc: 0, cliffCost: round2(cliffCost) };
+    }
+    var fig = figBp(pct);
+    var contribution = round0(income * fig / 10000);
+    var ptc = Math.min(annualPlan, Math.max(0, annualSlcsp - contribution));
+    return { pct: pct, fig: fig, contribution: contribution, ptc: round2(ptc), cliffCost: round2(cliffCost) };
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var income = round2(Math.max(0, num(inputs.income)));
+    var family = Math.trunc(num(inputs.family));
+    if (family < 1) family = 1;
+    if (family > 12) family = 12;
+    var region = String(inputs.region || 'us').toLowerCase();
+    if (REGIONS.indexOf(region) === -1) region = 'us';
+    var slcsp = round2(Math.max(0, num(inputs.slcsp)));
+    var plan = round2(Math.max(0, num(inputs.plan)));
+    var aptc = round2(Math.max(0, num(inputs.aptc)));
+    var hsaCov = String(inputs.hsaCov || 'none').toLowerCase();
+    if (HSA_COVS.indexOf(hsaCov) === -1) hsaCov = 'none';
+    var age55 = flag(inputs.age55);
+    var hsaContrib = round2(Math.max(0, num(inputs.hsaContrib)));
+    var rate = num(inputs.rate);
+    if (RATES.indexOf(rate) === -1) {
+      if (rate > 0) {
+        var best = RATES[0], bd = Math.abs(RATES[0] - rate);
+        for (var ri = 1; ri < RATES.length; ri++) { var dd = Math.abs(RATES[ri] - rate); if (dd < bd) { bd = dd; best = RATES[ri]; } }
+        rate = best;
+      } else rate = 22;
+    }
+    var payroll = flag(inputs.payroll);
+
+    var fpl = fplFor(family, region);
+    var annualSlcsp = round2(slcsp * 12);
+    var annualPlan = round2(plan * 12);
+    var core = ptcCore(income, fpl, annualSlcsp, annualPlan);
+    var pct = core.pct, fig = core.fig, contribution = core.contribution, ptc = core.ptc, cliffCost = core.cliffCost;
+    var figPct = round2(fig / 100);
+
+    var verdict;
+    if (income <= 0) { verdict = 'empty'; ptc = 0; contribution = 0; }
+    else if (pct === 401) verdict = 'over';
+    else if (pct < 100) verdict = 'below';
+    else verdict = 'eligible';
+
+    var four = 4 * fpl;
+    var overBy = round2(Math.max(0, income - four));
+    var belowBy = round2(Math.max(0, fpl - income));
+    if (verdict === 'over') { ptc = 0; contribution = 0; }
+    var excessAptc = round2(Math.max(0, aptc - ptc));
+    var netCredit = round2(Math.max(0, ptc - aptc));
+    var netAnnualPremium = round2(Math.max(0, annualPlan - ptc));
+    var effMonthly = round2(netAnnualPremium / 12);
+
+    var hsaBase = HSA_LIMIT[hsaCov];
+    var hsaCatch = (age55 && hsaBase > 0) ? HSA_CATCH_UP : 0;
+    var hsaLimit = hsaBase + hsaCatch;
+    var hsaEffective = round2(Math.min(hsaContrib, hsaLimit));
+    var hsaRoom = round2(Math.max(0, hsaLimit - hsaContrib));
+    var hsaExcess = round2(Math.max(0, hsaContrib - hsaLimit));
+    var hsaIncomeSaved = round2(hsaEffective * rate / 100);
+    var hsaFicaSaved = 0;
+    if (payroll && hsaEffective > 0 && hsaLimit > 0) {
+      var ssSaved = SS_RATE * Math.min(hsaEffective, Math.max(0, SS_WAGE_BASE - income));
+      var medSaved = MEDICARE_RATE * hsaEffective;
+      hsaFicaSaved = round2(ssSaved + medSaved);
+    }
+    var hsaTotalSaved = round2(hsaIncomeSaved + hsaFicaSaved);
+    var hsaVerdict;
+    if (hsaLimit === 0) hsaVerdict = 'none';
+    else if (hsaExcess > 0) hsaVerdict = 'excess';
+    else if (hsaRoom > 0) hsaVerdict = 'room';
+    else hsaVerdict = 'full';
+
+    var magiAfter = round2(Math.max(0, income - hsaEffective));
+    var afterCore = ptcCore(magiAfter, fpl, annualSlcsp, annualPlan);
+    var ptcAfter = magiAfter <= 0 ? 0 : afterCore.ptc;
+    var ptcGain = round2(Math.max(0, ptcAfter - ptc));
+    var magiFullHsa = round2(Math.max(0, income - hsaLimit));
+    var fullCore = ptcCore(magiFullHsa, fpl, annualSlcsp, annualPlan);
+    var ptcFullHsa = magiFullHsa <= 0 ? 0 : fullCore.ptc;
+    var fplPctRaw = income > 0 ? Math.floor(income / fpl * 100 + 1e-7) : 0;
+
+    return {
+      income: income, family: family, region: region, regionLabel: REGION_LABEL[region],
+      fpl: round2(fpl), fplPct: pct, fplPctRaw: fplPctRaw, figBp: fig, figPct: figPct,
+      fourFpl: round2(four), overBy: overBy, belowBy: belowBy,
+      contribution: round2(contribution), annualSlcsp: annualSlcsp, annualPlan: annualPlan,
+      monthlySlcsp: slcsp, monthlyPlan: plan,
+      ptc: round2(ptc), cliffCost: cliffCost, aptc: aptc,
+      excessAptc: excessAptc, netCredit: netCredit, repay: excessAptc,
+      netAnnualPremium: netAnnualPremium, effectiveMonthly: effMonthly,
+      verdict: verdict, hsaCov: hsaCov, hsaCovLabel: HSA_COV_LABEL[hsaCov],
+      age55: age55, hsaContrib: hsaContrib, hsaBase: hsaBase, hsaCatchUp: hsaCatch, hsaLimit: hsaLimit,
+      hsaEffective: hsaEffective, hsaRoom: hsaRoom, hsaExcess: hsaExcess,
+      rate: rate, payroll: payroll, hsaIncomeSaved: hsaIncomeSaved, hsaFicaSaved: hsaFicaSaved,
+      hsaTotalSaved: hsaTotalSaved, hsaVerdict: hsaVerdict,
+      magiAfterHsa: magiAfter, fplPctAfterHsa: afterCore.pct, contributionAfterHsa: round2(afterCore.contribution),
+      ptcAfterHsa: round2(ptcAfter), ptcGainFromHsa: ptcGain,
+      magiAtFullHsa: magiFullHsa, ptcAtFullHsa: round2(ptcFullHsa),
+      ladder: {
+        p100: round2(fpl * 1.00), p133: round2(fpl * 1.33), p138: round2(fpl * 1.38),
+        p150: round2(fpl * 1.50), p200: round2(fpl * 2.00), p250: round2(fpl * 2.50),
+        p300: round2(fpl * 3.00), p400: round2(fpl * 4.00)
+      }
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) { map[id] = ''; continue; }
+      if (CHECK_IDS.indexOf(id) !== -1) map[id] = e.checked ? 1 : 0;
+      else map[id] = e.value;
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (!e) continue;
+      if (CHECK_IDS.indexOf(id) !== -1) e.checked = !!v[id];
+      else e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function tierLabel(pct) {
+    if (pct === 401) return 'above the 400% cliff';
+    if (pct < 133) return 'below 133% FPL';
+    if (pct < 150) return '133–150% FPL';
+    if (pct < 200) return '150–200% FPL';
+    if (pct < 250) return '200–250% FPL';
+    if (pct < 300) return '250–300% FPL';
+    return '300–400% FPL';
+  }
+
+  function badgeText(r) {
+    if (r.verdict === 'empty') return 'ENTER YOUR HOUSEHOLD INCOME';
+    if (r.verdict === 'over') return 'OVER THE 400% FPL CLIFF · ' + money0(r.overBy) + ' OVER · CREDIT $0';
+    if (r.verdict === 'below') return 'BELOW 100% FPL · NO CREDIT · REPAY ' + money0(r.excessAptc);
+    return 'UNDER THE CLIFF · ' + pct2(r.figPct) + ' FIGURE · ' + (r.ptc > 0 ? 'CREDIT ' + money0(r.ptc) : 'NO CREDIT ON THIS PREMIUM');
+  }
+
+  var LADDER_ROWS = [
+    { key: 'p100', pct: '100%', what: 'Floor for the premium tax credit<span>below this line there is normally no credit</span>' },
+    { key: 'p138', pct: '138%', what: 'Medicaid expansion line<span>adults under 65 in expansion states usually go to Medicaid below it</span>' },
+    { key: 'p150', pct: '150%', what: 'Applicable figure step<span>4.19% at 150%, rising to 6.60% at 200%</span>' },
+    { key: 'p200', pct: '200%', what: 'Applicable figure step<span>6.60% at 200%, rising to 8.44% at 250%</span>' },
+    { key: 'p250', pct: '250%', what: 'Applicable figure step<span>8.44% at 250%, rising to 9.96% at 300%</span>' },
+    { key: 'p300', pct: '300%', what: 'Top band starts<span>9.96% of income from 300% to 400% FPL</span>' },
+    { key: 'p400', pct: '400%', what: 'THE CLIFF<span>one dollar over and the premium tax credit is $0</span>' }
+  ];
+  var TIER_ROWS = [
+    { lo: 0, hi: 133, fig: '2.10%', note: 'below 133%' },
+    { lo: 133, hi: 150, fig: '3.14% – 4.19%', note: '133% – 150%' },
+    { lo: 150, hi: 200, fig: '4.19% – 6.60%', note: '150% – 200%' },
+    { lo: 200, hi: 250, fig: '6.60% – 8.44%', note: '200% – 250%' },
+    { lo: 250, hi: 300, fig: '8.44% – 9.96%', note: '250% – 300%' },
+    { lo: 300, hi: 401, fig: '9.96%', note: '300% – 400%' }
+  ];
+
+  function renderLadder(r) {
+    var html = '';
+    for (var i = 0; i < LADDER_ROWS.length; i++) {
+      var row = LADDER_ROWS[i];
+      var dollar = r.ladder[row.key];
+      var current = false;
+      if (r.income > 0) {
+        if (i === LADDER_ROWS.length - 1) current = r.fplPctRaw >= 400;
+        else current = r.fplPctRaw >= parseInt(row.pct, 10) && r.fplPctRaw < parseInt(LADDER_ROWS[i + 1].pct, 10);
+      }
+      html += '<tr' + (current ? ' class="is-current"' : '') + '><td>' + row.pct + ' · ' + row.what + '</td>' +
+        '<td>' + row.pct + '</td><td>' + money0(dollar) + '</td></tr>';
+    }
+    el('ladderBody').innerHTML = html;
+    var pos = Math.max(0, Math.min(99, r.income > 0 ? r.fplPctRaw / 5 : 0));
+    var marker = el('cliffMarker'), flagEl = el('cliffFlag');
+    var over = r.verdict === 'over';
+    marker.style.left = pos + '%'; flagEl.style.left = pos + '%';
+    flagEl.style.transform = pos > 82 ? 'translateX(-104%)' : (pos < 14 ? 'translateX(4%)' : 'translateX(-50%)');
+    marker.classList.toggle('is-over', over); flagEl.classList.toggle('is-over', over);
+    flagEl.textContent = r.income > 0 ? ('YOU · ' + comma(r.fplPctRaw) + '%') : 'YOU';
+    setText('ladderNote', r.income > 0 ?
+      ('Family of ' + r.family + ' in ' + r.regionLabel + ': 100% FPL ' + money0(r.fpl) + ' · 138% ' + money0(r.ladder.p138) +
+       ' · 150% ' + money0(r.ladder.p150) + ' · 200% ' + money0(r.ladder.p200) + ' · 250% ' + money0(r.ladder.p250) +
+       ' · 300% ' + money0(r.ladder.p300) + ' · 400% ' + money0(r.ladder.p400) + '. Your MAGI of ' + money0(r.income) +
+       ' is ' + comma(r.fplPctRaw) + '% of FPL' + (over ? ' — over the cliff by ' + money0(r.overBy) + '.' : '.')) :
+      'Enter household income to place yourself on the ladder.');
+  }
+
+  function renderTiers(r) {
+    var html = '';
+    for (var i = 0; i < TIER_ROWS.length; i++) {
+      var t = TIER_ROWS[i];
+      var loD = Math.round(r.fpl * t.lo / 100);
+      var hiD = Math.round(r.fpl * t.hi / 100);
+      var inBand = (r.income > 0 && r.fplPctRaw >= t.lo && r.fplPctRaw < t.hi) || (t.hi === 401 && r.fplPctRaw >= 401);
+      var figShow = t.fig;
+      if (r.verdict === 'eligible' && inBand) figShow = pct2(r.figPct);
+      var rangeText = (t.hi === 133 ? 'under ' + money0(hiD) : (t.hi === 401 ? money0(loD) + ' – ' + money0(r.fourFpl) : money0(loD) + ' – ' + money0(hiD)));
+      html += '<tr' + (inBand ? ' class="is-current"' : '') + '><td>' + t.note + '</td><td>' + figShow + '</td><td>' + rangeText + '</td>' +
+        '<td>' + (inBand ? '<span class="sm-tag ' + (r.verdict === 'over' ? 'is-met' : 'is-close') + '">' + (r.verdict === 'over' && t.hi === 401 ? 'ABOVE THE CLIFF' : 'YOUR BAND') + '</span>' : '') + '</td></tr>';
+    }
+    el('tierBody').innerHTML = html;
+    setNoteTier(r);
+  }
+  function setNoteTier(r) {
+    if (r.verdict === 'over') {
+      setText('tierNote', 'You are above 400% of FPL, where no column applies: the premium tax credit is $0 and every advance payment is repaid. At exactly ' + money0(r.fourFpl) + ' your applicable figure would be 9.96%, a required contribution of ' + money0(round0(r.fourFpl * 0.0996)) + '.');
+    } else if (r.verdict === 'below') {
+      setText('tierNote', 'Below 100% of FPL (' + money0(r.fpl) + ') the applicable figure would still be 2.10%, but there is normally no credit unless the Marketplace estimated your income at 100%–400% of FPL and paid advance credit.');
+    } else if (r.verdict === 'eligible') {
+      setText('tierNote', 'Your income is ' + comma(r.fplPctRaw) + '% of FPL, ' + tierLabel(r.fplPct) + ': the Table 2 applicable figure is ' + r.figPct.toFixed(2) + '%. Multiply ' + money0(r.income) + ' by ' + r.figPct.toFixed(2) + '% = ' + money2(r.income * r.figBp / 10000) + ', rounded to ' + money0(r.contribution) + ' on line 8a.');
+    } else {
+      setText('tierNote', 'Enter household income to see which band applies.');
+    }
+  }
+
+  function renderWorksheet(r) {
+    setText('wsIncome', money2(r.income));
+    setText('wsFpl', money2(r.fpl) + ' · family of ' + r.family + ' · ' + r.regionLabel);
+    setText('wsPct', r.income > 0 ? (r.verdict === 'over' ? '401% (more than 400%)' : comma(r.fplPctRaw) + '%') : '—');
+    setText('wsFig', pct2(r.figPct) + (r.verdict === 'eligible' ? '' : ' · not usable'));
+    setText('wsContrib', r.verdict === 'eligible' ? money2(r.contribution) : '$0.00');
+    setText('wsSlcsp', money2(r.annualSlcsp));
+    setText('wsPlan', money2(r.annualPlan));
+    var d = Math.max(0, r.annualSlcsp - r.contribution);
+    setText('wsLineD', r.verdict === 'eligible' ? money2(d) : '$0.00');
+    setText('wsPtc', money2(r.ptc));
+    setText('wsAptc', money2(r.aptc));
+    setText('wsExcess', r.excessAptc > 0 ? money2(r.excessAptc) + ' to repay' : '$0.00');
+    setText('wsNetCredit', r.netCredit > 0 ? money2(r.netCredit) + ' back' : '$0.00');
+    setText('wsCliffCost', money2(r.cliffCost));
+    setText('wsNetPremium', money2(r.netAnnualPremium));
+    setText('wsEffMonthly', money2(r.effectiveMonthly));
+    var note;
+    if (r.verdict === 'over') {
+      note = 'Your household income is ' + money0(r.overBy) + ' above the 400% FPL line, so the credit is $0 and all ' + money0(r.aptc) + ' of advance credit is repaid in full — no cap for 2026. At exactly ' + money0(r.fourFpl) + ' the credit would have been ' + money0(r.cliffCost) + '.';
+    } else if (r.verdict === 'below') {
+      note = 'Household income is below the 100% FPL line of ' + money0(r.fpl) + '. Normally the credit is $0 and all ' + money0(r.aptc) + ' of advance credit is repaid; the estimated-income exception on Form 8962 can help when the Marketplace paid advance credit because it expected your income to be at least 100%.';
+    } else if (r.verdict === 'eligible') {
+      note = 'Required contribution ' + money2(r.contribution) + ' · benchmark silver premium ' + money2(r.annualSlcsp) + ' − contribution = ' + money2(d) + ' · enrollment premium ' + money2(r.annualPlan) + ' → credit ' + money2(r.ptc) + '. Advance credit paid ' + money2(r.aptc) + ' → ' + (r.netCredit > 0 ? money2(r.netCredit) + ' net credit on the return.' : (r.excessAptc > 0 ? money2(r.excessAptc) + ' to repay, in full.' : 'the advance payments match the credit.'));
+    } else {
+      note = 'Enter household income to run Form 8962.';
+    }
+    setText('wsNote', note);
+  }
+
+  function renderHsa(r) {
+    setText('wsHsaLimit', r.hsaLimit > 0 ? (money2(r.hsaLimit) + ' · ' + r.hsaCovLabel + (r.hsaCatchUp > 0 ? ' + $1,000 catch-up' : '')) : 'No HSA — not on an HDHP');
+    setText('wsHsaContrib', money2(r.hsaContrib));
+    setText('wsHsaRoom', money2(r.hsaRoom));
+    setText('wsHsaExcess', r.hsaExcess > 0 ? money2(r.hsaExcess) + ' · 6% excise' : '$0.00');
+    setText('wsHsaIncomeSaved', money2(r.hsaIncomeSaved) + ' at ' + r.rate + '%');
+    setText('wsHsaFicaSaved', r.payroll ? money2(r.hsaFicaSaved) : '$0.00 · not through payroll');
+    setText('wsHsaTotal', money2(r.hsaTotalSaved));
+    setText('wsHsaMagi', money2(r.magiAfterHsa) + ' · ' + comma(r.fplPctAfterHsa === 401 ? Math.floor(r.magiAfterHsa / r.fpl * 100 + 1e-7) : r.fplPctAfterHsa) + '% of FPL');
+    setText('wsHsaPtcAfter', money2(r.ptcAfterHsa));
+    setText('wsHsaGain', r.ptcGainFromHsa > 0 ? '+' + money2(r.ptcGainFromHsa) : '$0.00');
+    var note;
+    if (r.hsaLimit === 0) note = 'No HDHP coverage entered, so no HSA contribution is allowed for 2026.';
+    else if (r.hsaExcess > 0) note = 'Your contribution is ' + money0(r.hsaExcess) + ' over the 2026 limit. Remove the excess and its earnings by your tax-filing deadline, or the 6% excise tax applies for each year it stays in.';
+    else if (r.hsaRoom > 0) note = 'You have ' + money0(r.hsaRoom) + ' of unused 2026 HSA room, and the contribution can still be made until 15 April 2027. Contributing it lowers MAGI to ' + money0(r.magiAtFullHsa) + ' and would make the credit ' + money0(r.ptcAtFullHsa) + '.';
+    else note = 'Your 2026 HSA is fully funded at the limit. A payroll contribution also avoids 6.2% Social Security up to the $184,500 wage base and 1.45% Medicare.';
+    setText('hsaNote', note);
+  }
+
+  function explain(r) {
+    if (r.verdict === 'empty') return 'Enter your 2026 household income, family size and monthly silver premiums to see the premium tax credit and the cliff.';
+    if (r.verdict === 'over') {
+      var s = 'Household income of ' + money0(r.income) + ' is ' + comma(r.fplPctRaw) + '% of the ' + money0(r.fpl) + ' poverty line for a family of ' + r.family + ' — ' +
+        money0(r.overBy) + ' past the 400% cliff of ' + money0(r.fourFpl) + '. The premium tax credit is $0, and because the repayment cap ended after 2025, all ' + money0(r.aptc) +
+        ' of advance credit paid for 2026 comes back on the return. At exactly ' + money0(r.fourFpl) + ' the credit would have been ' + money0(r.cliffCost) +
+        ', so one more dollar of MAGI costs ' + money0(r.cliffCost) + '. ';
+      if (r.ptcAfterHsa > 0) s += 'Your ' + money0(r.hsaEffective) + ' HSA contribution already drops MAGI to ' + money0(r.magiAfterHsa) + ' and brings back ' + money0(r.ptcAfterHsa) + ' of credit; the full HSA limit of ' + money0(r.hsaLimit) + ' puts MAGI at ' + money0(r.magiAtFullHsa) + ' and the credit at ' + money0(r.ptcAtFullHsa) + '. ';
+      else s += 'An HSA contribution, a Solo 401(k) or a Traditional IRA lowers MAGI; the full edition finds the smallest mix that gets back under ' + money0(r.fourFpl) + '. ';
+      return s;
+    }
+    if (r.verdict === 'below') {
+      return 'Household income of ' + money0(r.income) + ' is below the 100% FPL line of ' + money0(r.fpl) + ' for a family of ' + r.family + '. Normally there is no premium tax credit and all ' + money0(r.aptc) +
+        ' of advance credit is repaid. The Form 8962 exception can still allow the credit when the Marketplace estimated your income at 100%–400% of FPL and paid advance payments — check the exception in the instructions.';
+    }
+    var e = 'Household income of ' + money0(r.income) + ' is ' + comma(r.fplPctRaw) + '% of FPL for a family of ' + r.family + ' (' + r.regionLabel + '), inside the 400% cliff at ' +
+      money0(r.fourFpl) + '. The 2026 applicable figure is ' + r.figPct.toFixed(2) + '%, so the required contribution is ' + money0(r.contribution) +
+      ' (line 8a). Against the ' + money0(r.annualSlcsp) + ' benchmark silver premium the credit is ' + money0(r.ptc) + '. With ' + money0(r.aptc) + ' of advance credit paid, ' +
+      (r.netCredit > 0 ? money0(r.netCredit) + ' is a net credit on the return' : (r.excessAptc > 0 ? money0(r.excessAptc) + ' must be repaid in full (no repayment cap)' : 'the advance payments match the credit')) +
+      '. You have ' + money0(Math.max(0, r.fourFpl - r.income)) + ' of room before the cliff. ' +
+      (r.hsaLimit > 0 ? (r.hsaExcess > 0 ? 'The HSA contribution is ' + money0(r.hsaExcess) + ' over the ' + money0(r.hsaLimit) + ' limit.' : 'HSA room for 2026: ' + money0(r.hsaRoom) + '; contributing it cuts MAGI to ' + money0(r.magiAtFullHsa) + '.') : '');
+    return e;
+  }
+
+  function render() {
+    var r = calculate(readInputs());
+    setText('badge', badgeText(r));
+    var bigLabel, bigVal;
+    if (r.verdict === 'empty') { bigLabel = '2026 PREMIUM TAX CREDIT (FORM 8962)'; bigVal = '$0'; }
+    else if (r.verdict === 'over') { bigLabel = 'WHAT $1 OVER THE 400% FPL CLIFF COSTS YOU'; bigVal = money0(r.cliffCost); }
+    else if (r.verdict === 'below') { bigLabel = '2026 PREMIUM TAX CREDIT (BELOW 100% FPL)'; bigVal = '$0'; }
+    else { bigLabel = '2026 PREMIUM TAX CREDIT (FORM 8962, LINE 11)'; bigVal = money0(r.ptc); }
+    setText('bigLine', bigLabel);
+    setText('bigValue', bigVal);
+
+    if (r.verdict === 'empty') setText('subValue', 'Enter household income and premiums to start.');
+    else if (r.verdict === 'over') setText('subValue', 'MAGI ' + money0(r.income) + ' vs the 400% FPL line ' + money0(r.fourFpl) + ' — ' + money0(r.overBy) + ' over. Credit $0 · advance payments ' + money0(r.aptc) + ' repaid in full.');
+    else if (r.verdict === 'below') setText('subValue', 'MAGI ' + money0(r.income) + ' is below the 100% FPL line of ' + money0(r.fpl) + '. Credit $0 · advance payments ' + money0(r.aptc) + ' repaid in full.');
+    else setText('subValue', 'Required contribution ' + money0(r.contribution) + ' · credit ' + money0(r.ptc) + ' · advance paid ' + money0(r.aptc) + ' · ' + (r.netCredit > 0 ? 'refund ' + money0(r.netCredit) : (r.excessAptc > 0 ? 'repay ' + money0(r.excessAptc) : 'matches')));
+
+    setText('vMagi', money0(r.income));
+    setText('vMagiSub', comma(r.fplPctRaw) + '% of the ' + money0(r.fpl) + ' FPL · family of ' + r.family + ' · ' + r.regionLabel);
+    setText('vCliff', money0(r.fourFpl));
+    setText('vCliffSub', r.verdict === 'over' ? money0(r.overBy) + ' over the line · credit $0' : money0(Math.max(0, r.fourFpl - r.income)) + ' of room left before the cliff');
+    setText('vFig', pct2(r.figPct));
+    setText('vFigSub', '2026 Table 2 · ' + tierLabel(r.fplPct));
+    setText('vContrib', money0(r.contribution));
+    setText('vContribSub', r.verdict === 'eligible' ? money0(r.income) + ' × ' + r.figPct.toFixed(2) + '% · line 8a, rounded' : 'not used — no credit in this band');
+    setText('vPtc', money0(r.ptc));
+    setText('vPtcSub', r.verdict === 'eligible' ? 'min(enrollment ' + money0(r.annualPlan) + ', SLCSP ' + money0(r.annualSlcsp) + ' − ' + money0(r.contribution) + ')' : 'credit $0 in this band');
+    if (r.netCredit > 0) { setText('vRecon', money0(r.netCredit) + ' refund'); setText('vReconSub', 'advance ' + money0(r.aptc) + ' < credit ' + money0(r.ptc) + ' · claimed on the 2026 return'); }
+    else if (r.excessAptc > 0) { setText('vRecon', money0(r.excessAptc) + ' to repay'); setText('vReconSub', 'advance ' + money0(r.aptc) + ' > credit ' + money0(r.ptc) + ' · full repayment, no cap in 2026'); }
+    else { setText('vRecon', '$0'); setText('vReconSub', 'advance ' + money0(r.aptc) + ' vs credit ' + money0(r.ptc) + ' · nothing to settle'); }
+
+    if (r.verdict === 'over') {
+      setText('beLabel', 'WHAT TO DO NEXT · GET BACK UNDER THE 400% FPL LINE');
+      setText('beValue', 'REDUCE MAGI BY ' + money0(r.overBy));
+      if (r.ptcAfterHsa > 0) setText('beSub', 'Your ' + money0(r.hsaEffective) + ' HSA contribution already brings MAGI to ' + money0(r.magiAfterHsa) + ' → credit ' + money0(r.ptcAfterHsa) + '. The full HSA limit of ' + money0(r.hsaLimit) + ' puts MAGI at ' + money0(r.magiAtFullHsa) + ' → credit ' + money0(r.ptcAtFullHsa) + '.');
+      else if (r.hsaRoom > 0) setText('beSub', 'You have ' + money0(r.hsaRoom) + ' of unused 2026 HSA room; the full limit of ' + money0(r.hsaLimit) + ' puts MAGI at ' + money0(r.magiAtFullHsa) + '. An HSA, Solo 401(k) or Traditional IRA contribution can close the rest.');
+      else setText('beSub', 'An HSA, Solo 401(k) or Traditional IRA contribution lowers MAGI dollar for dollar. The full edition solves the smallest combination that gets you back to ' + money0(r.fourFpl) + '.');
+    } else if (r.verdict === 'eligible') {
+      setText('beLabel', 'WHAT TO DO NEXT · STAY UNDER ' + money0(r.fourFpl));
+      setText('beValue', 'ROOM TO THE CLIFF: ' + money0(Math.max(0, r.fourFpl - r.income)));
+      setText('beSub', r.netCredit > 0 ? ('The advance credit underpaid the credit by ' + money0(r.netCredit) + ' — claim it on the 2026 return by 15 April 2027. Every extra dollar of MAGI above ' + money0(r.fourFpl) + ' drops the credit to $0.') : (r.excessAptc > 0 ? ('Repay ' + money0(r.excessAptc) + ' in full on the 2026 return. Keeping MAGI at or under ' + money0(r.fourFpl) + ' protects the credit.') : ('The credit matches the advance payments. Keep MAGI at or under ' + money0(r.fourFpl) + ' — a dollar over costs the whole ' + money0(r.cliffCost) + '.')));
+    } else if (r.verdict === 'below') {
+      setText('beLabel', 'WHAT TO DO NEXT · CHECK THE 100% FPL LINE');
+      setText('beValue', 'ADD ' + money0(r.belowBy) + ' OF INCOME');
+      setText('beSub', 'Below ' + money0(r.fpl) + ' there is normally no credit and all ' + money0(r.aptc) + ' of advance credit is repaid. If the Marketplace paid advance credit because it estimated your income at 100%–400% FPL, the Form 8962 exception may still apply.');
+    } else {
+      setText('beLabel', 'WHAT TO DO NEXT · THE CLIFF'); setText('beValue', '—'); setText('beSub', 'Enter your household income to see your position against the 400% FPL cliff.');
+    }
+    setText('resExplain', explain(r));
+
+    renderLadder(r);
+    renderTiers(r);
+    renderWorksheet(r);
+    renderHsa(r);
+  }
+
+  var fe = el('sForm');
+  if (fe) { fe.addEventListener('input', onEdit); fe.addEventListener('change', onEdit); }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#sChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (e) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>

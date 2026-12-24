@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Twenty-five browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Twenty-seven browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`25 free calculators` · `21 country tax calculators` · `4 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
+`27 free calculators` · `23 country tax calculators` · `4 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,9 +16,9 @@
 
 ---
 
-## All 28 free tools
+## All 30 free tools
 
-### Country tax calculators (21)
+### Country tax calculators (23)
 
 #### United States — 2026 federal
 
@@ -36,6 +36,8 @@
 | [1099-K threshold & payout adjustment](https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/) | Box 1a gross and sales count → the $20,000 / 200-sale federal test, nine jurisdictions with a lower floor, and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers | **$29** · [Store — full edition not listed yet](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-1099k-payment-fee-lite-full) |
 | [Rental depreciation — 27.5 vs 39 years](https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/) | Purchase price, land share, closing costs, repairs and improvements → the Publication 946 Table A-6 or A-7a first-year rate for your placed-in-service month, the 27.5-year or 39-year schedule and the year-1 Schedule E deduction | **$29** · [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rental-depreciation-lite-full) · Live |
 | [RSU vest & bonus tax withholding — 22% vs your rate](https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/) | RSU vest value, other wages and filing status → the real 2026 federal tax the vest adds, what payroll withheld at the flat 22% (37% above $1,000,000), the gap to set aside and the FICA withheld at the $184,500 wage base | **$29** · [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rsu-tax-withholding-lite-full) · Live |
+| [ACA premium tax credit — 400% FPL cliff & HSA](https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/) | Household income, family size, benchmark silver premium and advance credit → the 2026 applicable figure (2.10%–9.96%), Form 8962 line 8a and the annual credit, repayment of excess advance payments with no cap, and the 2026 HSA limit, its tax saving and the MAGI it takes back | **$29** · [2026 US Freelancer Healthcare, ACA Subsidy & HSA Tax Simulator](https://lsbcreations.gumroad.com/l/freelancer-healthcare-aca-hsa-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-aca-hsa-lite-full) · Live |
+| [Wash sale & tax-loss harvest — the 61-day window](https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/) | Sale price, basis, acquisition date and any repurchase inside 30 days before or after → the loss disallowed by IRC §1091, the new basis and holding period of the replacement shares (or a lost loss in an IRA), the safe re-buy date, Schedule D netting, the $3,000 limit and the 2026 federal tax | **$29** · [2026 US Tax-Loss Harvesting & Wash Sale Simulator](https://lsbcreations.gumroad.com/l/tax-loss-harvesting-wash-sale-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-wash-sale-lite-full) · Live |
 
 #### United Kingdom — 2026/27
 
@@ -113,6 +115,8 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=pdf-safeguard) | 12 detector types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes; re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG | $29 | Live on Gumroad |
 | [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rental-full) | Schedule E line by line, the $25,000 passive-loss allowance and Form 8582, the real estate professional switch, sixteen lender metrics with a full amortization schedule, the recapture / capital-gain / NIIT exit model, three scenarios, CSV export and print | $29 | Live on Gumroad |
 | [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rsu-full) | Vest-by-vest RSU and hold, ESPP qualifying vs disqualifying, the 0% / 15% / 20% gain ladder and NIIT, harvesting with the 30-day wash-sale rule, ISO exercises and AMT, 50 states + DC, three scenarios, CSV export and print | $29 | Live on Gumroad |
+| [2026 US Freelancer Healthcare, ACA Subsidy & HSA Tax Simulator](https://lsbcreations.gumroad.com/l/freelancer-healthcare-aca-hsa-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-aca-hsa-full) | The cliff radar chart (100%–450% FPL), the HSA / Solo 401(k) / Traditional IRA rescue plan, Form 8962 and Form 7206 line by line, the HSA and HDHP test, the S corporation 2% shareholder comparison, 2026 SE tax and QBI, three scenarios, CSV export and print | $29 | Live on Gumroad |
+| [2026 US Tax-Loss Harvesting & Wash Sale Simulator](https://lsbcreations.gumroad.com/l/tax-loss-harvesting-wash-sale-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-wash-sale-full) | Every lot with ticker and account, every wash sale across the 61-day window, replacement basis and holding period per conflict, the safe re-buy timeline, IRA warning, Schedule D netting and carryforward, 0% / 15% / 20% gains and NIIT, charts, five scenarios, CSV export and print | $29 | Live on Gumroad |
 
 **[Browse the LSB Creations store on Gumroad →](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)**
 
