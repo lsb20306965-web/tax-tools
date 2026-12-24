@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State, Fees, Refunds, Personal Transfers</title>
-<meta name="description" content="Free 2026 Form 1099-K checker for freelancers and online sellers: the $20,000 and 200-transaction federal test, nine jurisdictions with a lower floor (Massachusetts $600, Illinois $1,000 + 4 sales, Vermont $2,000 and more), and a Box 1a to Schedule C adjustment worksheet for fees, refunds, sales tax and personal transfers. No sign-up, works offline.">
+<title>Free 1099-K Calculator 2026 — Threshold &amp; Schedule C Income</title>
+<meta name="description" content="Free 2026 Form 1099-K calculator: $48,500 Box 1a → $6,115 removed, $42,385 Schedule C gross receipts, federal $20,000 + 200 sale test. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State">
-<meta property="og:description" content="Box 1a of your 2026 Form 1099-K → the federal test, your state's lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.">
+<meta property="og:title" content="Free 1099-K Calculator 2026 — Threshold &amp; Schedule C Income">
+<meta property="og:description" content="Free 2026 Form 1099-K calculator: $48,500 Box 1a → $6,115 removed, $42,385 Schedule C gross receipts, federal $20,000 + 200 sale test. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State">
-<meta name="twitter:description" content="Box 1a of your 2026 Form 1099-K → the federal test, your state's lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-1099k-payment-fee-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 2026 Form 1099-K Calculator — $48,500 Box 1a → $42,385 Schedule C gross receipts, $6,115 removed (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 1099-K Calculator 2026 — Threshold &amp; Schedule C Income">
+<meta name="twitter:description" content="Free 2026 Form 1099-K calculator: $48,500 Box 1a → $6,115 removed, $42,385 Schedule C gross receipts, federal $20,000 + 200 sale test. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-1099k-payment-fee-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 Form 1099-K Calculator — $48,500 Box 1a → $42,385 Schedule C gross receipts, $6,115 removed (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5LPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -243,8 +249,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .assume-card{margin-top:18px}
 .row-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 10px;line-height:1.4}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 05 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099-K Threshold & Payout Adjustment Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/", "description": "Free 2026 Form 1099-K threshold checker: federal $20,000 and 200-transaction test, nine jurisdictions with a lower floor, and a Box 1a to Schedule C adjustment worksheet for fees, refunds, sales tax and personal transfers.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 2026 federal Form 1099-K threshold, and which states set a lower floor?","acceptedAnswer":{"@type":"Answer","text":"A payment app or online marketplace (a third-party settlement organization) must file Form 1099-K when gross reportable payments exceed $20,000 and there are more than 200 transactions — the pre-2022 test restored by the One, Big, Beautiful Bill (P.L. 119-21) and confirmed in IRS FS-2025-08 and the 2026 instructions. Payment card payments are reported at any amount. On the default $48,500 Box 1a and 312 sales both tests are met. Below the federal line, nine jurisdictions set a lower floor: Massachusetts $600, Illinois $1,000 plus 4 sales, Vermont $2,000, Virginia and Maryland $600 (sources conflict), District of Columbia $600, Montana $600, New Jersey $1,000 and Arkansas $2,500. The threshold decides whether a form is filed, not whether the income is taxable."}},{"@type":"Question","name":"How do you adjust Box 1a down to the Schedule C line 1 gross receipts?","acceptedAnswer":{"@type":"Answer","text":"Box 1a is a gross payment total before fees and refunds, not profit. In the default example $48,500 Box 1a less $2,425 platform and processing fees, $1,150 refunds and chargebacks, $1,940 sales tax collected and remitted, and $600 of personal transfers removes $6,115 that was never income, leaving $42,385 for Schedule C line 1. After $18,000 of other business expenses the net profit is $24,385, with estimated self-employment tax of $3,445 (92.35% × 15.3% up to the $184,500 Social Security wage base). Reporting the whole Box 1a would overstate income by $6,115 — about $2,209 of extra tax at the 22% rate ($864 self-employment tax plus $1,345 income tax)."}},{"@type":"Question","name":"How do personal items, shared card terminals and a wrong form change the answer?","acceptedAnswer":{"@type":"Answer","text":"Personal items sold at a loss can be zeroed out on Schedule 1 (top entry space) or reported on Form 8949 and Schedule D; for personal items sold at a gain only the gain is taxable. A shared card terminal means you may owe the other seller their own 1099-K or 1099-MISC. If the form is wrong, ask the issuer for a corrected 1099-K and file on time — do not wait for the correction. This free checker handles one 1099-K, one state and one adjustment pass. The full $29 edition adds up to eight forms across platforms, a month-by-month state tracker, a personal-item gain and loss split, QBI and income tax estimates, CSV import and export. Estimates for planning only — not tax or legal advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -474,6 +491,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The threshold status, the Box 1a adjustments and the self-employment tax use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · US FORM 1099-K · $20,000 + 200 TEST · SCHEDULE C · 2026</div>
+      <h2 id="faqTitle">Questions about the 1099-K threshold, Box 1a adjustments and Schedule C</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is the 2026 federal Form 1099-K threshold, and which states set a lower floor?</summary>
+          <p class="faq-answer">A payment app or online marketplace (a third-party settlement organization) must file Form 1099-K when gross reportable payments exceed $20,000 and there are more than 200 transactions — the pre-2022 test restored by the One, Big, Beautiful Bill (P.L. 119-21) and confirmed in IRS FS-2025-08 and the 2026 instructions. Payment card payments are reported at any amount. On the default $48,500 Box 1a and 312 sales both tests are met. Below the federal line, nine jurisdictions set a lower floor: Massachusetts $600, Illinois $1,000 plus 4 sales, Vermont $2,000, Virginia and Maryland $600 (sources conflict), District of Columbia $600, Montana $600, New Jersey $1,000 and Arkansas $2,500. The threshold decides whether a form is filed, not whether the income is taxable.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do you adjust Box 1a down to the Schedule C line 1 gross receipts?</summary>
+          <p class="faq-answer">Box 1a is a gross payment total before fees and refunds, not profit. In the default example $48,500 Box 1a less $2,425 platform and processing fees, $1,150 refunds and chargebacks, $1,940 sales tax collected and remitted, and $600 of personal transfers removes $6,115 that was never income, leaving $42,385 for Schedule C line 1. After $18,000 of other business expenses the net profit is $24,385, with estimated self-employment tax of $3,445 (92.35% × 15.3% up to the $184,500 Social Security wage base). Reporting the whole Box 1a would overstate income by $6,115 — about $2,209 of extra tax at the 22% rate ($864 self-employment tax plus $1,345 income tax).</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do personal items, shared card terminals and a wrong form change the answer?</summary>
+          <p class="faq-answer">Personal items sold at a loss can be zeroed out on Schedule 1 (top entry space) or reported on Form 8949 and Schedule D; for personal items sold at a gain only the gain is taxable. A shared card terminal means you may owe the other seller their own 1099-K or 1099-MISC. If the form is wrong, ask the issuer for a corrected 1099-K and file on time — do not wait for the correction. This free checker handles one 1099-K, one state and one adjustment pass. The full $29 edition adds up to eight forms across platforms, a month-by-month state tracker, a personal-item gain and loss split, QBI and income tax estimates, CSV import and export. Estimates for planning only — not tax or legal advice.</p>
+        </details>
       </div>
     </section>
   </div>

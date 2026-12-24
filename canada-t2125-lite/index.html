@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST</title>
-<meta name="description" content="Free 2026 calculator for Canadian freelancers: pick your province, enter revenue and expenses to see T2125 net income, CPP/CPP2, income tax and GST/HST take-home in one number.">
+<title>Free 2026 Canada T2125 Tax Calculator — CPP &amp; GST/HST</title>
+<meta name="description" content="Free 2026 Canada T2125 calculator: $96,000 revenue and $16,000 expenses → $57,874 take-home after income tax and CPP. Four provinces. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST">
-<meta property="og:description" content="Self-employed in Canada? See what you keep after 2026 tax, CPP and GST/HST — free, four provinces, works offline.">
+<meta property="og:title" content="Free 2026 Canada T2125 Tax Calculator — CPP &amp; GST/HST">
+<meta property="og:description" content="Free 2026 Canada T2125 calculator: $96,000 revenue and $16,000 expenses → $57,874 take-home after income tax and CPP. Four provinces. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/">
 <meta property="og:locale" content="en_CA">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Canada T2125 Tax Calculator 2026 — CPP &amp; GST/HST">
-<meta name="twitter:description" content="Self-employed in Canada? See what you keep after 2026 tax, CPP and GST/HST — free, four provinces, works offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/canada-t2125-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/canada-t2125-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_canada-t2125-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free 2026 Canada T2125 Tax Calculator — $57,874 take-home on $96,000 revenue, $13,234 income tax, $8,893 CPP/CPP2 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 2026 Canada T2125 Tax Calculator — CPP &amp; GST/HST">
+<meta name="twitter:description" content="Free 2026 Canada T2125 calculator: $96,000 revenue and $16,000 expenses → $57,874 take-home after income tax and CPP. Four provinces. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_canada-t2125-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 Canada T2125 Tax Calculator — $57,874 take-home on $96,000 revenue, $13,234 income tax, $8,893 CPP/CPP2 (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_canada-t2125-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
 <style>
@@ -182,8 +184,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 @media (max-width:480px){
   .mini-grid{grid-template-columns:1fr}
 }
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 05 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 Canada T2125, CPP/CPP2 & GST/HST Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/", "description": "Free 2026 calculator for Canadian freelancers: pick your province, enter revenue and expenses to see T2125 net income, CPP/CPP2, income tax and GST/HST take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 2026 T2125 take-home of $57,874 worked out?","acceptedAnswer":{"@type":"Answer","text":"T2125 net income is revenue minus expenses — $96,000 − $16,000 = $80,000. The calculator applies 2026 federal and provincial brackets for the province you pick (Ontario by default), the $16,452 basic personal amount (phased down to $14,829) and CPP/CPP2, giving $13,234 of income tax. Take-home is $57,874 after $13,234 income tax and $8,893 CPP/CPP2 on the default Ontario inputs."}},{"@type":"Question","name":"How are CPP and CPP2 calculated for a self-employed sole proprietor?","acceptedAnswer":{"@type":"Answer","text":"A self-employed person pays both halves: 11.9% on pensionable earnings from $3,500 to $74,600, then 8% CPP2 on the band to $85,000 (Quebec uses 12.6% for QPP). On the default $80,000 net income that comes to $8,893 of CPP/CPP2. The free calculator assumes no other income, no spouse or dependants, and revenue minus expenses as your T2125 net income with no business-use-of-home or capital cost allowance adjustments."}},{"@type":"Question","name":"What does the calculator assume about GST/HST, and what does the full CA$32 simulator add?","acceptedAnswer":{"@type":"Answer","text":"GST/HST is registered at the 2026 rate for your province: Ontario HST at 13% on $96,000 is $12,480 collected, less $2,080 of input tax credits on the $16,000 of expenses, so $10,400 is remitted. The $30,000 small-supplier threshold is built in, British Columbia PST is not modelled and Quebec shows GST + QST. The full CA$32 simulator adds the complete T2125 ledger, the CPP/CPP2 line 22200 deduction and line 31000 credit, all four provinces, a sole proprietor vs CCPC comparison and CSV export. Estimates only, not formal tax advice — check your own figure with a qualified accountant."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -305,6 +318,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>Federal and provincial 2026 brackets, the $16,452 basic personal amount (phased down to $14,829) and the $30,000 small-supplier threshold are built in.</li>
         </ul>
         <p class="disclaimer">Estimates only, not formal tax advice. Canadian tax rules and rates can change. Check your own figure with a qualified accountant before filing or making decisions.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · CANADA T2125 · CPP/CPP2 · HST 13% · 2026</div>
+      <h2 id="faqTitle">Questions about T2125 take-home, CPP/CPP2 and GST/HST</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is the 2026 T2125 take-home of $57,874 worked out?</summary>
+          <p class="faq-answer">T2125 net income is revenue minus expenses — $96,000 − $16,000 = $80,000. The calculator applies 2026 federal and provincial brackets for the province you pick (Ontario by default), the $16,452 basic personal amount (phased down to $14,829) and CPP/CPP2, giving $13,234 of income tax. Take-home is $57,874 after $13,234 income tax and $8,893 CPP/CPP2 on the default Ontario inputs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are CPP and CPP2 calculated for a self-employed sole proprietor?</summary>
+          <p class="faq-answer">A self-employed person pays both halves: 11.9% on pensionable earnings from $3,500 to $74,600, then 8% CPP2 on the band to $85,000 (Quebec uses 12.6% for QPP). On the default $80,000 net income that comes to $8,893 of CPP/CPP2. The free calculator assumes no other income, no spouse or dependants, and revenue minus expenses as your T2125 net income with no business-use-of-home or capital cost allowance adjustments.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the calculator assume about GST/HST, and what does the full CA$32 simulator add?</summary>
+          <p class="faq-answer">GST/HST is registered at the 2026 rate for your province: Ontario HST at 13% on $96,000 is $12,480 collected, less $2,080 of input tax credits on the $16,000 of expenses, so $10,400 is remitted. The $30,000 small-supplier threshold is built in, British Columbia PST is not modelled and Quebec shows GST + QST. The full CA$32 simulator adds the complete T2125 ledger, the CPP/CPP2 line 22200 deduction and line 31000 credit, all four provinces, a sole proprietor vs CCPC comparison and CSV export. Estimates only, not formal tax advice — check your own figure with a qualified accountant.</p>
+        </details>
       </div>
     </section>
   </div>

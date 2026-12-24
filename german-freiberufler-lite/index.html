@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli</title>
-<meta name="description" content="Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.">
+<title>Free 2026 German Freiberufler Tax Calculator — EÜR &amp; ESt</title>
+<meta name="description" content="Free 2026 German Freiberufler calculator: €110,000 revenue, €16,000 expenses → €60,524 take-home after €25,556 income tax and health cover. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli">
-<meta property="og:description" content="€110,000 revenue? See what a German Freiberufler actually keeps in 2026 — EÜR profit, income tax, Soli and take-home, free and offline.">
+<meta property="og:title" content="Free 2026 German Freiberufler Tax Calculator — EÜR &amp; ESt">
+<meta property="og:description" content="Free 2026 German Freiberufler calculator: €110,000 revenue, €16,000 expenses → €60,524 take-home after €25,556 income tax and health cover. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free German Freiberufler Tax Calculator 2026 — EÜR, ESt &amp; Soli">
-<meta name="twitter:description" content="€110,000 revenue? See what a German Freiberufler actually keeps in 2026 — EÜR profit, income tax, Soli and take-home, free and offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/german-freiberufler-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/german-freiberufler-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_german-freiberufler-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free 2026 German Freiberufler Tax Calculator — €60,524 take-home on €110,000 revenue, €25,556 income tax + Soli (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 2026 German Freiberufler Tax Calculator — EÜR &amp; ESt">
+<meta name="twitter:description" content="Free 2026 German Freiberufler calculator: €110,000 revenue, €16,000 expenses → €60,524 take-home after €25,556 income tax and health cover. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_german-freiberufler-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 German Freiberufler Tax Calculator — €60,524 take-home on €110,000 revenue, €25,556 income tax + Soli (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_german-freiberufler-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7igqw8L3RleHQ+PC9zdmc+">
 <style>
@@ -182,8 +184,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 @media (max-width:480px){
   .mini-grid{grid-template-columns:1fr}
 }
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 05 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 German Freiberufler Tax Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/", "description": "Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator get from €110,000 revenue to the €60,524 take-home?","acceptedAnswer":{"@type":"Answer","text":"EÜR profit is revenue minus cash-basis expenses — €110,000 − €16,000 = €94,000. After €7,956 of Vorsorge and allowances the zvE is €86,044. The 2026 § 32a tariff gives €25,002 of Einkommensteuer plus €554 Solidaritätszuschlag, €25,556 in all. Deducting the €7,920 of health and long-term care premiums (KV + PV) leaves €60,524 for the year."}},{"@type":"Question","name":"What assumptions does the free German Freiberufler calculator make?","acceptedAnswer":{"@type":"Answer","text":"It is a single filer on the 2026 § 32a EStG tariff, with no church tax and no joint filing (Splitting). Health and long-term care premiums you enter are treated as fully deductible basic cover under § 10 EStG, and the €36 Sonderausgaben-Pauschbetrag applies automatically. Standard VAT at 19% is shown on a net basis and the small-business (Kleinunternehmer) rule is not applied; there is no pension or other Vorsorge, no other special expenses and no other income. EÜR profit is revenue minus expenses on a cash basis, and VAT is a pass-through, not part of profit."}},{"@type":"Question","name":"What does the full €24 simulator add, and is this formal tax advice?","acceptedAnswer":{"@type":"Answer","text":"The full €24 simulator adds the complete deduction chain with the €2,800 and €30,826 Vorsorge caps, joint filing, church tax at 8% or 9%, the Soli Milderungszone, § 19 UStG Kleinunternehmer checks at €25,000 and €100,000, 19% and 7% VAT with input VAT, other income, a what-if profit of +€10,000, charts and CSV export. This free preview is an estimate for general information only — not formal tax advice. German rates and rules can change, so check your own figure with a qualified Steuerberater before filing."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -300,6 +313,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>EÜR profit is revenue minus expenses on a cash basis; VAT is a pass-through and is not part of profit.</li>
         </ul>
         <p class="disclaimer">Estimates only, not formal tax advice. German tax rules and rates can change. Check your own figure with a qualified Steuerberater before filing or making decisions.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · GERMAN FREIBERUFLER · EÜR · § 32a TARIFF · SOLI</div>
+      <h2 id="faqTitle">Questions about EÜR profit, the 2026 tariff and health cover</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does the calculator get from €110,000 revenue to the €60,524 take-home?</summary>
+          <p class="faq-answer">EÜR profit is revenue minus cash-basis expenses — €110,000 − €16,000 = €94,000. After €7,956 of Vorsorge and allowances the zvE is €86,044. The 2026 § 32a tariff gives €25,002 of Einkommensteuer plus €554 Solidaritätszuschlag, €25,556 in all. Deducting the €7,920 of health and long-term care premiums (KV + PV) leaves €60,524 for the year.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What assumptions does the free German Freiberufler calculator make?</summary>
+          <p class="faq-answer">It is a single filer on the 2026 § 32a EStG tariff, with no church tax and no joint filing (Splitting). Health and long-term care premiums you enter are treated as fully deductible basic cover under § 10 EStG, and the €36 Sonderausgaben-Pauschbetrag applies automatically. Standard VAT at 19% is shown on a net basis and the small-business (Kleinunternehmer) rule is not applied; there is no pension or other Vorsorge, no other special expenses and no other income. EÜR profit is revenue minus expenses on a cash basis, and VAT is a pass-through, not part of profit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the full €24 simulator add, and is this formal tax advice?</summary>
+          <p class="faq-answer">The full €24 simulator adds the complete deduction chain with the €2,800 and €30,826 Vorsorge caps, joint filing, church tax at 8% or 9%, the Soli Milderungszone, § 19 UStG Kleinunternehmer checks at €25,000 and €100,000, 19% and 7% VAT with input VAT, other income, a what-if profit of +€10,000, charts and CSV export. This free preview is an estimate for general information only — not formal tax advice. German rates and rules can change, so check your own figure with a qualified Steuerberater before filing.</p>
+        </details>
       </div>
     </section>
   </div>

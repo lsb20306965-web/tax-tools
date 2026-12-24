@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test, £88,000 Deregistration, £150,000 Flat Rate</title>
-<meta name="description" content="Free 2026/27 UK VAT checker for freelancers and small businesses: enter your rolling 12-month taxable turnover and the next 30 days to see whether you must register for VAT (£90,000), the date to tell HMRC, whether you can deregister (£88,000), and whether the Flat Rate Scheme (£150,000 join limit, 16.5% limited cost rate) beats standard VAT. No sign-up, works offline.">
+<title>Free UK VAT Threshold &amp; Flat Rate Checker 2026/27 — £90,000</title>
+<meta name="description" content="Free 2026/27 UK VAT checker: £96,400 rolling turnover → £6,400 over the £90,000 line, tell HMRC by 30 Jan 2027, £88,000 deregistration. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test">
-<meta property="og:description" content="Your last 12 months and next 30 days of taxable turnover → the £90,000 VAT registration test, the deadline and effective date, the £88,000 deregistration line, and whether the flat rate beats standard VAT.">
+<meta property="og:title" content="Free UK VAT Threshold &amp; Flat Rate Checker 2026/27 — £90,000">
+<meta property="og:description" content="Free 2026/27 UK VAT checker: £96,400 rolling turnover → £6,400 over the £90,000 line, tell HMRC by 30 Jan 2027, £88,000 deregistration. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test">
-<meta name="twitter:description" content="Your last 12 months and next 30 days of taxable turnover → the £90,000 VAT registration test, the deadline and effective date, the £88,000 deregistration line, and whether the flat rate beats standard VAT.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_uk-vat-threshold-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 2026/27 UK VAT Threshold Checker — £96,400 rolling turnover, £6,400 over the £90,000 line, tell HMRC by 30 Jan 2027 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free UK VAT Threshold &amp; Flat Rate Checker 2026/27 — £90,000">
+<meta name="twitter:description" content="Free 2026/27 UK VAT checker: £96,400 rolling turnover → £6,400 over the £90,000 line, tell HMRC by 30 Jan 2027, £88,000 deregistration. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_uk-vat-threshold-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026/27 UK VAT Threshold Checker — £96,400 rolling turnover, £6,400 over the £90,000 line, tell HMRC by 30 Jan 2027 (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5WPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -238,8 +244,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .lg-note strong{color:var(--ink)}
 .assume-card{margin-top:18px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 05 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK VAT Threshold & Flat Rate Scheme Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/", "description": "Free 2026/27 UK VAT checker: £90,000 rolling 12-month and 30-day registration tests, £88,000 deregistration threshold, and a Flat Rate Scheme comparison with the 16.5% limited cost rate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the £90,000 rolling 12-month VAT test work?","acceptedAnswer":{"@type":"Answer","text":"At the end of every month you add up the taxable turnover of the previous 12 months. If it goes over £90,000, you must tell HMRC within 30 days of that month end, and registration takes effect from the first day of the second month after the month you went over. In the default example the 12 months to 31 December 2026 come to £96,400 — £6,400 over the £90,000 line — so you tell HMRC by 30 Jan 2027 and account for VAT from 1 February 2027. Taxable turnover includes zero-rated and reduced-rated sales; exempt supplies and capital assets you sold are left out."}},{"@type":"Question","name":"What is the 30-day forward test, and when is the £88,000 deregistration line relevant?","acceptedAnswer":{"@type":"Answer","text":"The 30-day test looks forward separately: if you expect taxable turnover to go over £90,000 in the next 30 days alone, register by the end of that 30-day period, effective from the date you realised. In the default case expected next-30-day turnover is £8,000, leaving £82,000 of room. The £88,000 line is the deregistration limit: if you are VAT registered and expect the next 12 months to stay below £88,000 you can apply to cancel, and if a rise was temporary you can apply for an exception from registration. Here the next 12 months are expected at £112,000, which is £24,000 above the £88,000 line, so the checker says stay registered."}},{"@type":"Question","name":"Is the Flat Rate Scheme cheaper than standard VAT on these numbers?","acceptedAnswer":{"@type":"Answer","text":"It can be joined if expected VAT-taxable turnover for the next 12 months is £150,000 or less, and the default £112,000 is within that limit. Your relevant goods of £1,200 are below the £2,688 threshold (the higher of 2% of VAT-inclusive turnover or £1,000 a year), so the 16.5% limited cost rate applies; the first-year reduction of 1 percentage point makes it 15.5%. On £134,400 of VAT-inclusive turnover the flat rate pays £20,832 a year, while standard VAT is £22,400 output VAT less £2,400 input VAT = £20,000, so standard VAT saves £832. The scheme has a £230,000 leaving line on the anniversary, and HMRC may allow you to stay if the next 12 months will be £191,500 or less. Estimates for planning only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -514,6 +531,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The threshold test, the dates and the flat-rate comparison use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · UK VAT THRESHOLD · £90,000 · £88,000 · FLAT RATE · 2026/27</div>
+      <h2 id="faqTitle">Questions about the £90,000 test, the deadline and the Flat Rate Scheme</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does the £90,000 rolling 12-month VAT test work?</summary>
+          <p class="faq-answer">At the end of every month you add up the taxable turnover of the previous 12 months. If it goes over £90,000, you must tell HMRC within 30 days of that month end, and registration takes effect from the first day of the second month after the month you went over. In the default example the 12 months to 31 December 2026 come to £96,400 — £6,400 over the £90,000 line — so you tell HMRC by 30 Jan 2027 and account for VAT from 1 February 2027. Taxable turnover includes zero-rated and reduced-rated sales; exempt supplies and capital assets you sold are left out.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the 30-day forward test, and when is the £88,000 deregistration line relevant?</summary>
+          <p class="faq-answer">The 30-day test looks forward separately: if you expect taxable turnover to go over £90,000 in the next 30 days alone, register by the end of that 30-day period, effective from the date you realised. In the default case expected next-30-day turnover is £8,000, leaving £82,000 of room. The £88,000 line is the deregistration limit: if you are VAT registered and expect the next 12 months to stay below £88,000 you can apply to cancel, and if a rise was temporary you can apply for an exception from registration. Here the next 12 months are expected at £112,000, which is £24,000 above the £88,000 line, so the checker says stay registered.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the Flat Rate Scheme cheaper than standard VAT on these numbers?</summary>
+          <p class="faq-answer">It can be joined if expected VAT-taxable turnover for the next 12 months is £150,000 or less, and the default £112,000 is within that limit. Your relevant goods of £1,200 are below the £2,688 threshold (the higher of 2% of VAT-inclusive turnover or £1,000 a year), so the 16.5% limited cost rate applies; the first-year reduction of 1 percentage point makes it 15.5%. On £134,400 of VAT-inclusive turnover the flat rate pays £20,832 a year, while standard VAT is £22,400 output VAT less £2,400 input VAT = £20,000, so standard VAT saves £832. The scheme has a £230,000 leaving line on the anniversary, and HMRC may allow you to stay if the next 12 months will be £191,500 or less. Estimates for planning only — not tax, legal or accounting advice.</p>
+        </details>
       </div>
     </section>
   </div>
