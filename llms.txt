@@ -15,6 +15,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Roth conversion, backdoor pro-rata & IRMAA cliff](https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/): 2026 AGI, pre-tax IRA balance and a conversion → the Form 8606 pro-rata taxable share, the 2026 federal tax and the 2028 Medicare IRMAA cliff set by this year's MAGI.
 - [Solo 401(k) vs SEP-IRA vs defined benefit](https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/): Profit, age and S-Corp W-2 salary → Solo 401(k) ($24,500 deferral, $72,000 total), SEP-IRA and cash balance estimates with the 415(c) stack.
 - [1099-K threshold & payout adjustment](https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/): Box 1a gross and sales count → the $20,000 / 200-sale federal test, nine jurisdictions with a lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.
+- [Rental depreciation — 27.5 vs 39 years](https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/): Purchase price, land share, closing costs, repairs and improvements → the Publication 946 Table A-6 or A-7a first-year rate for your placed-in-service month, the 27.5-year or 39-year schedule and the year-1 Schedule E deduction.
+- [RSU vest & bonus tax withholding — 22% vs your rate](https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/): RSU vest value, other wages and filing status → the real 2026 federal tax the vest adds, what payroll withheld at the flat 22% (37% above $1,000,000), the gap to set aside and the FICA withheld at the $184,500 wage base.
 
 ## United Kingdom — 2026/27
 
@@ -67,6 +69,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [2026 German Freelancer (Freiberufler) EÜR, Einkommensteuer & Soli Take-Home Simulator](https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator) — €24
 - [2026 Canada Self-Employed T2125, CPP/CPP2 & GST/HST Simulator](https://lsbcreations.gumroad.com/l/canada-self-employed-t2125-cpp-gst-hst-simulator) — CA$32
 - [2026 Australia Sole Trader PAYG, Stage 3 Tax, Medicare Levy & Super Simulator](https://lsbcreations.gumroad.com/l/australia-sole-trader-tax-simulator) — A$36
+- [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator) — $29
+- [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator) — $29
 - [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool) — $29; offline single-file HTML app that finds 12 types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes, then re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG.
 
 ## Notes
@@ -76,4 +80,4 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - Results are general estimates for planning only — not tax, legal, accounting, immigration or cybersecurity advice.
 - Sitemap: https://lsb20306965-web.github.io/tax-tools/sitemap.xml
 - Publisher: LSB Creations — https://lsbcreations.gumroad.com
-- Last reviewed: 2026-12-24
+- Last reviewed: 2026-12-25

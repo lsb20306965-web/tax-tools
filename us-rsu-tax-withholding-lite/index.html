@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free RSU Tax Withholding Calculator 2026 — 22% Flat Withholding vs Your Real Federal Rate, Bonus &amp; Vest Gap</title>
+<meta name="description" content="Free 2026 US RSU vesting and bonus withholding calculator: the flat 22% federal withholding (37% above $1,000,000 of supplemental wages), the real 2026 federal tax on the vest at your bracket, the gap to set aside, FICA and Additional Medicare. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free RSU Tax Withholding Calculator 2026 — 22% Flat Withholding vs Your Real Federal Rate">
+<meta property="og:description" content="RSU vest value, other wages and filing status → the 2026 federal tax the vest really adds, what payroll withheld at the flat 22% / 37%, and the gap to cover at filing.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free RSU Tax Withholding Calculator 2026 — 22% Flat Withholding vs Your Real Federal Rate">
+<meta name="twitter:description" content="RSU vest value, other wages and filing status → the real 2026 federal tax on the vest, what payroll withheld at 22% / 37%, and the gap to set aside.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5VPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-met{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-close{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.sm-tag.is-under{background:#fff;color:var(--muted)}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-2>*{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RSU Vest & Bonus Tax Withholding Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/", "description": "Free 2026 US RSU vesting and bonus withholding checker: flat 22% federal withholding (37% above $1,000,000 of supplemental wages), the real 2026 federal tax on the vest at your bracket, the gap to set aside, FICA and Additional Medicare.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · RSU &amp; bonus withholding · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · RSU VESTING &amp; BONUS · 22% FLAT WITHHOLDING VS YOUR REAL 2026 RATE</div>
+      <h1 id="pageTitle">Your RSU vest is taxed at your bracket — payroll withheld <em>22%</em>.</h1>
+      <p class="lede">When RSU shares vest, the full fair market value on the vest date is ordinary W-2 wages. Employers usually withhold a flat 22% on supplemental wages (37% on the part that pushes a year's supplemental wages past $1,000,000). Enter the vest value, your other wages and your filing status: this free checker applies the 2026 federal brackets to the vest, compares the result with the flat withholding, and shows the gap to set aside by 15 January 2027.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR VEST → THE REAL FEDERAL TAX, THE 22% WITHHELD, THE GAP</div>
+      <h2 id="calcTitle">Type the vest and your wages. See what the 22% flat rate leaves behind.</h2>
+      <div class="grid-calc">
+        <form class="card" id="sForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · RSU VEST OR BONUS · SUPPLEMENTAL WAGE WITHHOLDING</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="sChips">
+            <button type="button" class="chip is-active" data-preset="rsuSingle32">RSU · single · 32%</button>
+            <button type="button" class="chip" data-preset="rsuMFJ24">RSU · married · 24%</button>
+            <button type="button" class="chip" data-preset="rsu22match">RSU in the 22% band</button>
+            <button type="button" class="chip" data-preset="bonusMFJ35">Bonus · married · 35%</button>
+            <button type="button" class="chip" data-preset="megaVest">Mega vest · $1M cap</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="status"><span class="field-label">Filing status <span class="unit">2026 brackets and standard deduction</span></span><span class="input-wrap select-wrap"><select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+              <option value="mfs">Married filing separately</option>
+            </select></span></label>
+            <label class="field" for="vest"><span class="field-label">RSU vest value (or bonus) <span class="unit">shares × fair market value on the vest date</span></span><span class="input-wrap"><span class="prefix">$</span><input id="vest" type="number" inputmode="decimal" min="0" step="1000" value="120000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="salary"><span class="field-label">Other taxable wages this year <span class="unit">salary, before the vest</span></span><span class="input-wrap"><span class="prefix">$</span><input id="salary" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
+            <label class="field" for="priorSupp"><span class="field-label">Supplemental wages already paid this year <span class="unit">bonus or earlier vests from this employer — for the $1M cap</span></span><span class="input-wrap"><span class="prefix">$</span><input id="priorSupp" type="number" inputmode="decimal" min="0" step="1000" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="itemized"><span class="field-label">Itemized deductions <span class="unit">leave 0 to use the standard deduction</span></span><span class="input-wrap"><span class="prefix">$</span><input id="itemized" type="number" inputmode="decimal" min="0" step="500" value="0"></span></label>
+            <label class="field" for="stateRate"><span class="field-label">State supplemental withholding rate <span class="unit">optional, your own flat rate; 0 = ignore state</span></span><span class="input-wrap"><input id="stateRate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"><span class="suffix">%</span></span></label>
+          </div>
+          <p class="hint">An RSU vest is a supplemental wage: the employer reports the fair market value at vest as W-2 wages and withholds federal income tax at a flat 22%, or 37% on the part of the year's supplemental wages above $1,000,000 (or uses the aggregate method). Social Security (6.2% up to the $184,500 wage base) and Medicare (1.45%, plus 0.9% over $200,000) are withheld separately. Some employers sell shares to cover the tax — the withholding is the same either way.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">2026 FEDERAL INCOME TAX ON THE VEST · ACTUAL VS FLAT WITHHOLDING</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">FEDERAL TAX SHORTFALL ON THIS VEST · CASH TO SET ASIDE</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Vest value · W-2 wages</span>
+              <span class="mini-value" id="vVest">—</span>
+              <span class="mini-sub" id="vVestSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Actual federal tax on the vest</span>
+              <span class="mini-value" id="vTax">—</span>
+              <span class="mini-sub" id="vTaxSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Federal tax withheld</span>
+              <span class="mini-value" id="vWithheld">—</span>
+              <span class="mini-sub" id="vWithheldSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Shortfall at filing</span>
+              <span class="mini-value" id="vGap">—</span>
+              <span class="mini-sub" id="vGapSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Effective rate on the vest</span>
+              <span class="mini-value" id="vEff">—</span>
+              <span class="mini-sub" id="vEffSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">FICA withheld on the vest</span>
+              <span class="mini-value" id="vFica">—</span>
+              <span class="mini-sub" id="vFicaSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · COVER THE GAP</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bands" aria-labelledby="bandsTitle">
+      <div class="section-kicker">02 · WHERE YOUR VEST LANDS IN THE 2026 FEDERAL BRACKETS</div>
+      <h2 id="bandsTitle">The vest stacks on top of your other income.</h2>
+      <p class="section-note">RSU shares vesting are ordinary compensation, so the vest sits on top of your salary in the 2026 rate tables (IRS Rev. Proc. 2025-32). Each row shows how many dollars of your vest land in that bracket and the federal tax on that slice. The total is the real federal income tax the vest adds — the number to compare with the flat 22% payroll withheld.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">YOUR VEST BY 2026 BRACKET · FILING STATUS AND DEDUCTION APPLIED</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Vest income by 2026 federal bracket">
+            <thead><tr><th>Bracket</th><th>Vest income in band</th><th>Rate</th><th>Federal tax</th></tr></thead>
+            <tbody id="bandBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="bandNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">03 · HOW PAYROLL WITHHOLDS ON A VEST OR BONUS — 2026</div>
+      <h2 id="rulesTitle">Why the withheld amount is not your tax.</h2>
+      <p class="section-note">Supplemental wages — RSU vesting, bonuses, commissions — follow their own withholding rules. The flat rate is a deposit against your tax, not a statement of it. These are the 2026 rules this checker applies.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">SUPPLEMENTAL WAGE WITHHOLDING AND RSU TAXATION · 2026 RULES</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 supplemental wage withholding rules">
+            <thead><tr><th>Rule</th><th>2026 position</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Flat withholding on a separately identified vest or bonus<span>regular wages were withheld from</span></td><td class="left"><strong>22%</strong> of federal income tax, or the aggregate method using the regular wage tables</td><td class="left">IRC §3402(g)(1)(A) · Treas. Reg. §31.3402(g)-1(a)(1) · IRS Publication 15 (2026), "Supplemental wages"</td></tr>
+              <tr><td>Supplemental wages above $1,000,000<span>per employee, per employer, per calendar year</span></td><td class="left">The excess over <strong>$1,000,000</strong> is withheld at <strong>37%</strong> regardless of the Form W-4</td><td class="left">IRC §3402(g)(1)(B) · Pub. 15 (2026) · TD 9276</td></tr>
+              <tr><td>Aggregate method<span>the other method employers may use</span></td><td class="left">Add the vest to the regular wages for the pay period, compute tax as one payment, withhold the difference</td><td class="left">Treas. Reg. §31.3402(g)-1(a)(1)(ii) · Pub. 15 (2026)</td></tr>
+              <tr><td>RSU income at vest</td><td class="left">The fair market value of the shares when substantially vested is ordinary W-2 wages; your basis is that value and the holding period starts the day after vest</td><td class="left">IRC §83(a) · Treas. Reg. §1.83-3 · Pub. 525 (2025), "Restricted Property"</td></tr>
+              <tr><td>Social Security (employee)</td><td class="left"><strong>6.2%</strong> on wages up to the 2026 wage base of <strong>$184,500</strong></td><td class="left">IRC §3101(a) · SSA 2026 COLA fact sheet · 90 FR 49047</td></tr>
+              <tr><td>Medicare (employee)</td><td class="left"><strong>1.45%</strong> on all wages, no limit</td><td class="left">IRC §3101(b)(1) · Pub. 15 (2026)</td></tr>
+              <tr><td>Additional Medicare Tax</td><td class="left"><strong>0.9%</strong> on wages over <strong>$200,000</strong> (single, HOH), <strong>$250,000</strong> (MFJ) or <strong>$125,000</strong> (MFS). Employers withhold it on wages over <strong>$200,000</strong> regardless of filing status</td><td class="left">IRC §3101(b)(2) · Pub. 15 (2026), section 9 · SSA 2026 COLA fact sheet</td></tr>
+              <tr><td>State income tax<span>optional in this checker</span></td><td class="left">Many states use a flat supplemental rate; enter your state's flat rate to see the cash withheld for state</td><td class="left">Your state withholding instructions</td></tr>
+              <tr><td>Paying the gap</td><td class="left">Extra W-4 withholding on remaining paychecks, or a quarterly estimated payment due <strong>15 January 2027</strong> (Form 1040-ES) for 2026</td><td class="left">Form W-4 step 4(c) · Form 1040-ES · IRC §6654 safe harbor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section id="sheet" aria-labelledby="sheetTitle">
+      <div class="section-kicker">04 · THE WORKSHEET · FROM OTHER WAGES TO THE CASH THAT REACHES YOU</div>
+      <h2 id="sheetTitle">Every line of the 2026 calculation on one screen.</h2>
+      <p class="section-note">The deduction is the larger of your 2026 standard deduction and the itemized deductions you entered. Taxable income without the vest and with the vest go through the same 2026 rate table; the difference is the federal tax the vest adds. FICA is shown separately because payroll withholds it at the same rates you owe — it is not part of the income-tax gap, except Additional Medicare when spouses file jointly or separately.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">RSU VEST WORKSHEET · 2026 FEDERAL</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="RSU vest tax worksheet">
+            <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Other taxable wages<span>salary and other wages before the vest</span></td><td id="wsSalary">—</td></tr>
+              <tr><td>Less · deduction<span>larger of the standard deduction and itemized deductions</span></td><td id="wsDeduction">—</td></tr>
+              <tr><td>Taxable income without the vest<span>before the vest</span></td><td id="wsTaxable0">—</td></tr>
+              <tr><td>Taxable income with the vest<span>after the vest</span></td><td id="wsTaxable1">—</td></tr>
+              <tr><td>Federal tax without the vest<span>2026 rate table</span></td><td id="wsTax0">—</td></tr>
+              <tr><td>Federal tax with the vest<span>2026 rate table</span></td><td id="wsTax1">—</td></tr>
+              <tr class="total"><td>= Federal income tax added by the vest<span>the real cost of the vest</span></td><td class="is-hi" id="wsFedOnVest">—</td></tr>
+              <tr><td>Withheld at 22% · supplemental wages up to $1,000,000<span>vest portion below the remaining cap</span></td><td id="wsAt22">—</td></tr>
+              <tr><td>Withheld at 37% · supplemental wages above $1,000,000<span>vest portion above the remaining cap</span></td><td id="wsAt37">—</td></tr>
+              <tr class="total"><td>= Federal income tax withheld on the vest<span>22% and 37% flat rates</span></td><td id="wsWithheld">—</td></tr>
+              <tr class="total"><td>= Gap · federal income tax still due<span>negative means over-withheld</span></td><td class="is-hi" id="wsGap">—</td></tr>
+              <tr><td>Social Security 6.2% on the vest<span>only up to the $184,500 wage base</span></td><td id="wsSS">—</td></tr>
+              <tr><td>Medicare 1.45% on the vest<span>all wages</span></td><td id="wsMedicare">—</td></tr>
+              <tr><td>Additional Medicare 0.9% withheld on the vest<span>employer threshold $200,000</span></td><td id="wsAddlWithheld">—</td></tr>
+              <tr><td>Additional Medicare 0.9% actually owed on the vest<span>by filing status: $200,000 / $250,000 MFJ / $125,000 MFS</span></td><td id="wsAddlOwed">—</td></tr>
+              <tr class="total"><td>= FICA withheld on the vest<span>Social Security + Medicare + Additional Medicare</span></td><td id="wsFica">—</td></tr>
+              <tr><td>State supplemental withholding<span>your optional flat state rate</span></td><td id="wsState">—</td></tr>
+              <tr class="total"><td>= Cash at vest after withholding<span>vest − federal − FICA − state</span></td><td id="wsCashVest">—</td></tr>
+              <tr><td>Cash after the real federal tax, FICA and state<span>what the vest leaves once the return is filed</span></td><td id="wsCashAll">—</td></tr>
+              <tr><td>Total still due at filing<span>federal gap + Additional Medicare gap (if any)</span></td><td id="wsTotalDue">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="wsNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free vest check. The full edition runs RSU, ESPP, capital gains, harvesting and AMT together.</h2>
+      <p class="section-note">The free checker covers one vest or bonus, federal income tax and FICA at one filing status. The full edition is the 2026–2027 US RSU, ESPP, Capital Gains &amp; AMT Tax Simulator — one offline HTML file that runs the whole year: vest by vest, the ESPP qualifying-date comparison, the 0% / 15% / 20% gain ladder, harvesting, ISO exercises and the AMT.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>RSU vesting with share price growth and how long you hold — the vest's real federal cost measured against a salary-only baseline, including NIIT and AMT knock-on effects, beside the 22% / 37% flat withholding and the gap to cover</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>All 50 states + DC for state tax and estimated state supplemental withholding (California's 13.30% top rate and the 1% mental-health surtax above $1M included)</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>ESPP qualifying vs disqualifying side by side — grant, purchase and sale dates, the 15% discount and lookback, the $25,000 annual limit and the ordinary income vs long-term gain split; wait-to-qualify savings shown in dollars</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Capital gains: short-term vs long-term, the 0% / 15% / 20% bands with the dollars in each band, the 3.8% NIIT, loss harvesting with the $3,000 offset and the 30-day wash-sale rule</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>AMT and ISO exercises (Form 6251): the 2026 exemption and the 50% phase-out that begins at $500,000 / $1,000,000, 26% / 28% rates, the minimum tax credit and the ISO same-year sale rule</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Three scenario tabs side by side, a stacked chart, a year-end checklist rebuilt from your numbers, editable 2026 and 2027 federal fields, CSV export, print / PDF and a PDF quickstart guide</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>ESPP qualifying vs disqualifying</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Capital gains bands, NIIT &amp; harvesting</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>AMT &amp; ISO exercise (Form 6251)</span><span class="t-bar" style="--w:54%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 rate tables, the 22% / 37% supplemental withholding, the FICA and Additional Medicare rules and the gap on this page match the full engine. The vest-by-vest ledger, ESPP, capital gains, harvesting, AMT, the 50 states, CSV export and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · 2026–2027 US RSU, ESPP, CAPITAL GAINS &amp; AMT TAX SIMULATOR</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is live on Gumroad: the 2026–2027 US RSU, ESPP, Capital Gains &amp; AMT Tax Simulator.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>Vest-by-vest RSU and hold, ESPP qualifying vs disqualifying, the 0% / 15% / 20% gain ladder and NIIT, harvesting with the 30-day wash-sale rule, ISO exercises and AMT, 50 states + DC, three scenarios, CSV export and print</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-rsu-tax-withholding-lite" rel="noopener">Get the full RSU, ESPP &amp; AMT simulator — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026–2027 US RSU, ESPP, Capital Gains &amp; AMT Tax Simulator on Gumroad ($29, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>2026 federal ordinary income brackets and standard deduction: IRS Rev. Proc. 2025-32 §4.01 (Tables 1–4) and §4.14. Standard deduction $16,100 single and married filing separately, $24,150 head of household, $32,200 married filing jointly. The 2026 bracket edges used here: single $12,400 / $50,400 / $105,700 / $201,775 / $256,225 / $640,600; MFJ $24,800 / $100,800 / $211,400 / $403,550 / $512,450 / $768,700; HOH $17,700 / $67,450 / $105,700 / $201,750 / $256,200 / $640,600; MFS $12,400 / $50,400 / $105,700 / $201,775 / $256,225 / $384,350.</li>
+          <li>The actual tax on the vest is the difference between the 2026 federal tax on your taxable income with the vest and without it. It is not a flat marginal rate: the vest fills the bottom brackets first, so the effective rate on the vest can be lower than your top bracket.</li>
+          <li>Federal withholding: 22% of the vest up to the remaining $1,000,000 cap on supplemental wages paid to you by this employer in the calendar year, 37% on the excess (IRC §3402(g); Treas. Reg. §31.3402(g)-1; IRS Publication 15 (2026)). Your employer may instead use the aggregate method, which can withhold more or less; this checker assumes the flat-rate method on a separately identified vest.</li>
+          <li>FICA: Social Security 6.2% on the vest only up to the 2026 wage base of $184,500 after your other wages; Medicare 1.45% on all wages; Additional Medicare 0.9% on wages over $200,000 single or head of household, $250,000 married filing jointly or $125,000 married filing separately. Employers withhold the 0.9% on wages over $200,000 regardless of filing status, so a married couple under $250,000 can see it come back at filing. (IRC §3101; Pub. 15 (2026); SSA 2026 COLA fact sheet.)</li>
+          <li>State tax is an optional flat rate you enter. It is treated as withheld at the same rate as owed, so it is subtracted from the cash at vest but adds no gap. State brackets, credits and local taxes are not modelled.</li>
+          <li>Not modelled: the 3.8% net investment income tax, the additional Medicare tax effect on investment income, the child tax credit and other credit phase-outs, the QBI deduction, AMT, ESPP, ISO exercises, 401(k) or other pre-tax payroll deductions, share price moves after vest, state brackets and tax treaties. The full edition covers ESPP, capital gains, harvesting and AMT.</li>
+          <li>Simplified branch: one vest, one calendar year, the standard deduction or the itemized amount you enter, no other adjustments, and the flat-rate withholding method. A real W-2 reconciles the whole year's supplemental wages at the $1,000,000 line.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The federal tax on the vest, the flat 22% / 37% withholding and the FICA figures use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · RSU Vest &amp; Bonus Tax Withholding · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-rsu-tax-withholding-lite" rel="noopener">Full edition · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 federal brackets and standard deduction — IRS Rev. Proc. 2025-32
+     Supplemental wage withholding — IRC 3402(g), IRS Publication 15 (2026)
+     ------------------------------------------------------------------ */
+  var STATUSES = ['single', 'mfj', 'hoh', 'mfs'];
+  var STATUS_LABEL = { single: 'Single', mfj: 'Married filing jointly', hoh: 'Head of household', mfs: 'Married filing separately' };
+  var BRACKETS = {
+    single: [[0, 12400, 10], [12400, 50400, 12], [50400, 105700, 22], [105700, 201775, 24], [201775, 256225, 32], [256225, 640600, 35], [640600, null, 37]],
+    mfj: [[0, 24800, 10], [24800, 100800, 12], [100800, 211400, 22], [211400, 403550, 24], [403550, 512450, 32], [512450, 768700, 35], [768700, null, 37]],
+    hoh: [[0, 17700, 10], [17700, 67450, 12], [67450, 105700, 22], [105700, 201750, 24], [201750, 256200, 32], [256200, 640600, 35], [640600, null, 37]],
+    mfs: [[0, 12400, 10], [12400, 50400, 12], [50400, 105700, 22], [105700, 201775, 24], [201775, 256225, 32], [256225, 384350, 35], [384350, null, 37]]
+  };
+  var STD_DEDUCTION = { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 };
+  var ADDL_MEDICARE_THRESHOLD = { single: 200000, mfj: 250000, hoh: 200000, mfs: 125000 };
+  var ADDL_MEDICARE_EMPLOYER_WITHHOLD = 200000;
+  var SS_WAGE_BASE = 184500, SS_RATE = 0.062, MEDICARE_RATE = 0.0145, ADDL_MEDICARE_RATE = 0.009;
+  var SUPP_22 = 0.22, SUPP_37 = 0.37, SUPP_CAP = 1000000;
+
+  var PRESETS = {
+    rsuSingle32: { status: 'single', salary: 150000, vest: 120000, priorSupp: 0, itemized: 0, stateRate: 0 },
+    rsuMFJ24: { status: 'mfj', salary: 240000, vest: 60000, priorSupp: 0, itemized: 30000, stateRate: 0 },
+    rsu22match: { status: 'single', salary: 80000, vest: 40000, priorSupp: 0, itemized: 0, stateRate: 0 },
+    bonusMFJ35: { status: 'mfj', salary: 560000, vest: 80000, priorSupp: 0, itemized: 0, stateRate: 0 },
+    megaVest: { status: 'single', salary: 350000, vest: 900000, priorSupp: 400000, itemized: 0, stateRate: 5 }
+  };
+  var DEFAULT_PRESET = 'rsuSingle32';
+  var FIELD_IDS = ['status', 'salary', 'vest', 'priorSupp', 'itemized', 'stateRate'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function pct1(v) { var s = (Number(v)).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function taxFor(taxable, status) {
+    taxable = Math.max(0, taxable);
+    var total = 0;
+    var rows = BRACKETS[status];
+    for (var i = 0; i < rows.length; i++) {
+      var lo = rows[i][0], hi = rows[i][1], rate = rows[i][2];
+      if (taxable <= lo) break;
+      var top = hi === null ? taxable : Math.min(taxable, hi);
+      total += (top - lo) * rate / 100;
+    }
+    return total;
+  }
+  function marginalRate(taxable, status) {
+    if (taxable <= 0) return 10;
+    var rate = 10;
+    var rows = BRACKETS[status];
+    for (var i = 0; i < rows.length; i++) {
+      var hi = rows[i][1], r = rows[i][2];
+      if (hi === null || taxable <= hi) { rate = r; break; }
+      if (taxable > hi) rate = r;
+    }
+    return rate;
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var status = String(inputs.status || 'single').toLowerCase();
+    if (STATUSES.indexOf(status) === -1) status = 'single';
+    var salary = round2(Math.max(0, num(inputs.salary)));
+    var vest = round2(Math.max(0, num(inputs.vest)));
+    var prior = round2(Math.max(0, num(inputs.priorSupp)));
+    var itemized = round2(Math.max(0, num(inputs.itemized)));
+    var stateRate = num(inputs.stateRate);
+    if (stateRate < 0) stateRate = 0;
+    if (stateRate > 20) stateRate = 20;
+    stateRate = round2(stateRate);
+
+    var std = STD_DEDUCTION[status];
+    var deduction = Math.max(std, itemized);
+    var taxable0 = round2(Math.max(0, salary - deduction));
+    var taxable1 = round2(Math.max(0, salary + vest - deduction));
+
+    var taxWithout = round2(taxFor(taxable0, status));
+    var taxWith = round2(taxFor(taxable1, status));
+    var fedOnVest = round2(taxWith - taxWithout);
+    var effectivePct = vest > 0 ? round2(fedOnVest / vest * 100) : 0;
+    var marginalPct = marginalRate(taxable1, status);
+
+    var remainingCap = Math.max(0, SUPP_CAP - prior);
+    var at22 = Math.min(vest, remainingCap);
+    var at37 = Math.max(0, vest - remainingCap);
+    var fedWithheld = round2(at22 * SUPP_22 + at37 * SUPP_37);
+    var gap = round2(fedOnVest - fedWithheld);
+    var gapPct = vest > 0 ? round2(gap / vest * 100) : 0;
+
+    var ssRemaining = Math.max(0, SS_WAGE_BASE - salary);
+    var ssTax = round2(Math.min(vest, ssRemaining) * SS_RATE);
+    var medicare = round2(vest * MEDICARE_RATE);
+
+    var addlWithheldBase = Math.max(0, (salary + vest) - ADDL_MEDICARE_EMPLOYER_WITHHOLD) - Math.max(0, salary - ADDL_MEDICARE_EMPLOYER_WITHHOLD);
+    var addlWithheld = round2(addlWithheldBase * ADDL_MEDICARE_RATE);
+    var finalThreshold = ADDL_MEDICARE_THRESHOLD[status];
+    var addlOwedBase = Math.max(0, (salary + vest) - finalThreshold) - Math.max(0, salary - finalThreshold);
+    var addlOwed = round2(addlOwedBase * ADDL_MEDICARE_RATE);
+    var addlGap = round2(addlOwed - addlWithheld);
+
+    var ficaWithheld = round2(ssTax + medicare + addlWithheld);
+    var ficaOwed = round2(ssTax + medicare + addlOwed);
+    var stateWithheld = round2(vest * stateRate / 100);
+
+    var cashAtVest = round2(vest - fedWithheld - ficaWithheld - stateWithheld);
+    var cashAfterAll = round2(vest - fedOnVest - ficaOwed - stateWithheld);
+    var totalDue = round2(Math.max(0, gap) + Math.max(0, addlGap));
+
+    var bands = [];
+    var rows = BRACKETS[status];
+    for (var i = 0; i < rows.length; i++) {
+      var lo = rows[i][0], hi = rows[i][1], rate = rows[i][2];
+      var top = hi === null ? taxable1 : Math.min(taxable1, hi);
+      var bottom = Math.max(taxable0, lo);
+      var amt = round2(Math.max(0, top - bottom));
+      if (amt > 0) bands.push({ ratePct: rate, fromDollar: lo, toDollar: hi, amount: amt, tax: round2(amt * rate / 100) });
+    }
+
+    var verdict;
+    if (vest <= 0 && salary <= 0) verdict = 'empty';
+    else if (gap > 0.5) verdict = 'short';
+    else if (gap < -0.5) verdict = 'over';
+    else verdict = 'matched';
+
+    return {
+      status: status, statusLabel: STATUS_LABEL[status],
+      salary: salary, vest: vest, priorSupp: prior, itemized: itemized, stateRatePct: stateRate,
+      deduction: round2(deduction), stdDeduction: std,
+      taxableWithout: taxable0, taxableWith: taxable1,
+      taxWithout: taxWithout, taxWith: taxWith, fedOnVest: fedOnVest,
+      effectiveRatePct: effectivePct, marginalPct: marginalPct,
+      suppCapRemaining: round2(remainingCap), at22: round2(at22), at37: round2(at37),
+      fedWithheld: fedWithheld, gap: gap, gapPct: gapPct,
+      ssTax: ssTax, medicare: medicare, addlMedicareWithheld: addlWithheld,
+      addlMedicareOwed: addlOwed, addlMedicareGap: addlGap,
+      ficaWithheld: ficaWithheld, ficaOwed: ficaOwed,
+      stateWithheld: stateWithheld, cashAtVest: cashAtVest, cashAfterAll: cashAfterAll,
+      totalDue: totalDue, verdict: verdict, bands: bands
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      map[id] = e ? e.value : '';
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (e) e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#sChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function badgeText(r) {
+    if (r.verdict === 'empty') return 'ENTER OTHER WAGES OR A VEST VALUE';
+    if (r.verdict === 'short') return r.marginalPct + '% BRACKET · FLAT WITHHOLDING · SHORT ' + money0(r.gap);
+    if (r.verdict === 'over') return r.marginalPct + '% BRACKET · OVER-WITHHELD BY ' + money0(-r.gap);
+    return r.marginalPct + '% BRACKET · WITHHOLDING MATCHES';
+  }
+
+  function renderBands(r) {
+    var html = '';
+    for (var i = 0; i < r.bands.length; i++) {
+      var b = r.bands[i];
+      var range = '$' + comma(b.fromDollar) + (b.toDollar === null ? '+' : ' – $' + comma(b.toDollar));
+      var isTop = i === r.bands.length - 1;
+      html += '<tr' + (isTop ? ' class="is-current"' : '') + '>' +
+        '<td>' + b.ratePct + '% bracket<span>' + range + '</span></td>' +
+        '<td>' + money2(b.amount) + '</td>' +
+        '<td>' + b.ratePct + '%</td>' +
+        '<td' + (isTop ? ' class="is-hi"' : '') + '>' + money2(b.tax) + '</td>' +
+        '</tr>';
+    }
+    var bandTotal = 0;
+    for (i = 0; i < r.bands.length; i++) bandTotal = round2(bandTotal + r.bands[i].tax);
+    html += '<tr class="total"><td>= Federal income tax added by the vest<span>sum of the bracket slices</span></td>' +
+      '<td>' + money2(r.vest) + '</td><td></td><td class="is-hi">' + money2(bandTotal) + '</td></tr>';
+    el('bandBody').innerHTML = html;
+    var top = r.bands.length ? r.bands[r.bands.length - 1].ratePct : r.marginalPct;
+    setText('bandNote', r.statusLabel + ' · ' + money0(r.deduction) + ' deduction (' +
+      (r.itemized > r.stdDeduction ? 'itemized, higher than the ' + money0(r.stdDeduction) + ' standard deduction' : '2026 standard deduction') +
+      ') · taxable income ' + money0(r.taxableWithout) + ' before the vest → ' + money0(r.taxableWith) + ' after it. The top slice of the vest is taxed at ' + top +
+      '%, but the whole vest averages ' + pct1(r.effectiveRatePct) + ' because the lower slices fill the lower brackets first.');
+  }
+
+  function renderWorksheet(r) {
+    setText('wsSalary', money2(r.salary));
+    setText('wsDeduction', money2(r.deduction) + (r.itemized > r.stdDeduction ? ' · itemized' : ' · standard'));
+    setText('wsTaxable0', money2(r.taxableWithout));
+    setText('wsTaxable1', money2(r.taxableWith));
+    setText('wsTax0', money2(r.taxWithout));
+    setText('wsTax1', money2(r.taxWith));
+    setText('wsFedOnVest', money2(r.fedOnVest));
+    setText('wsAt22', r.at22 > 0 ? money2(r.at22) + ' × 22% = ' + money2(round2(r.at22 * SUPP_22)) : '$0.00');
+    setText('wsAt37', r.at37 > 0 ? money2(r.at37) + ' × 37% = ' + money2(round2(r.at37 * SUPP_37)) : '$0.00');
+    setText('wsWithheld', money2(r.fedWithheld));
+    setText('wsGap', money2(r.gap) + (r.gap > 0 ? ' still due' : (r.gap < 0 ? ' over-withheld' : ' · matched')));
+    setText('wsSS', money2(r.ssTax));
+    setText('wsMedicare', money2(r.medicare));
+    setText('wsAddlWithheld', money2(r.addlMedicareWithheld));
+    setText('wsAddlOwed', money2(r.addlMedicareOwed) + (r.addlMedicareGap !== 0 ? ' · gap ' + money2(r.addlMedicareGap) : ''));
+    setText('wsFica', money2(r.ficaWithheld));
+    setText('wsState', money2(r.stateWithheld) + (r.stateRatePct > 0 ? ' at ' + r.stateRatePct.toFixed(1) + '%' : ' · not entered'));
+    setText('wsCashVest', money2(r.cashAtVest));
+    setText('wsCashAll', money2(r.cashAfterAll));
+    setText('wsTotalDue', money2(r.totalDue));
+    var notes = 'The gap compares the federal income tax the vest really adds (' + money2(r.fedOnVest) + ') with the flat withholding on the vest (' + money2(r.fedWithheld) +
+      '). FICA of ' + money2(r.ficaWithheld) + ' is withheld at the same rates you owe, so it is not part of the gap';
+    if (r.addlMedicareGap !== 0) notes += ' — except Additional Medicare, where the employer withheld on wages over $200,000 but your filing status threshold gives a ' + money2(r.addlMedicareGap) + ' difference';
+    notes += '. Pay the shortfall through extra W-4 withholding on your remaining paychecks or a Form 1040-ES payment by 15 January 2027 for the 2026 tax year.';
+    setText('wsNote', notes);
+  }
+
+  function explain(r) {
+    if (r.verdict === 'empty') return 'Enter other taxable wages and the value of the RSU shares vesting (or the bonus) to see the federal tax the payment really adds and the gap left by the flat withholding.';
+    var s = 'A ' + money0(r.vest) + ' vest is ordinary W-2 wages. On ' + money0(r.salary) + ' of other wages and a ' + money0(r.deduction) + ' deduction, it lifts taxable income from ' +
+      money0(r.taxableWithout) + ' to ' + money0(r.taxableWith) + ' and adds ' + money0(r.fedOnVest) + ' of federal income tax — ' + pct1(r.effectiveRatePct) +
+      ' of the vest, with the top slice in the ' + r.marginalPct + '% bracket. ';
+    if (r.at37 > 0) s += 'Payroll withheld ' + money0(r.fedWithheld) + ': ' + money0(r.at22) + ' at the 22% flat rate and ' + money0(r.at37) + ' at 37% above the $1,000,000 supplemental wage cap. ';
+    else s += 'Payroll withheld ' + money0(r.fedWithheld) + ' at the flat 22% rate on supplemental wages. ';
+    if (r.verdict === 'short') s += 'That leaves ' + money0(r.gap) + ' short at filing (' + pct1(r.gapPct) + ' of the vest). ';
+    else if (r.verdict === 'over') s += 'That over-withholds by ' + money0(-r.gap) + ', which comes back as a refund or lower withholding. ';
+    else s += 'In the 22% bracket the flat rate matches the real tax almost exactly, so the gap is zero. ';
+    s += 'FICA on the vest is ' + money0(r.ficaWithheld) + ' (Social Security ' + money0(r.ssTax) + ', Medicare ' + money0(r.medicare) + (r.addlMedicareWithheld > 0 ? ', Additional Medicare ' + money0(r.addlMedicareWithheld) : '') +
+      '), which payroll withholds at the rate you owe. The cash left at vest after federal, FICA' + (r.stateRatePct > 0 ? ' and state' : '') + ' withholding is ' + money0(r.cashAtVest) + '.';
+    return s;
+  }
+
+  function render() {
+    var r = calculate(readInputs());
+    setText('badge', badgeText(r));
+    setText('bigValue', r.verdict === 'empty' ? '$0' : money0(r.gap));
+    setText('subValue', r.verdict === 'empty' ? 'No vest or wages entered yet.' :
+      'Real federal tax ' + money0(r.fedOnVest) + ' · withheld ' + money0(r.fedWithheld) + ' · effective rate ' + pct1(r.effectiveRatePct) + ' of the ' + money0(r.vest) + ' vest');
+
+    setText('vVest', money0(r.vest));
+    setText('vVestSub', 'W-2 wages at the vest-date fair market value · basis ' + money0(r.vest));
+    setText('vTax', money0(r.fedOnVest));
+    setText('vTaxSub', 'taxable income ' + money0(r.taxableWithout) + ' → ' + money0(r.taxableWith) + ' · top bracket ' + r.marginalPct + '%');
+    setText('vWithheld', money0(r.fedWithheld));
+    setText('vWithheldSub', r.at37 > 0 ? money0(r.at22) + ' at 22% + ' + money0(r.at37) + ' at 37% above the $1M cap' : money0(r.vest) + ' × 22% flat supplemental rate');
+    setText('vGap', r.verdict === 'over' ? '−' + money0(-r.gap) : money0(r.gap));
+    setText('vGapSub', r.verdict === 'short' ? 'still due at filing · ' + pct1(r.gapPct) + ' of the vest' : (r.verdict === 'over' ? 'over-withheld — refund or lower W-4' : 'withholding matches the real tax'));
+    setText('vEff', pct1(r.effectiveRatePct));
+    setText('vEffSub', 'real federal tax ÷ vest value · top bracket ' + r.marginalPct + '%');
+    setText('vFica', money0(r.ficaWithheld));
+    setText('vFicaSub', 'Social Security ' + money0(r.ssTax) + ' + Medicare ' + money0(r.medicare) + (r.addlMedicareWithheld > 0 ? ' + Additional ' + money0(r.addlMedicareWithheld) : ''));
+
+    if (r.verdict === 'short') {
+      setText('beLabel', 'WHAT TO DO NEXT · COVER THE GAP');
+      setText('beValue', 'SET ASIDE ' + money0(r.gap));
+      setText('beSub', 'Add ' + money0(r.gap) + ' to Form W-4 step 4(c) for the rest of 2026, or pay it by 15 January 2027 with Form 1040-ES. Paying by the due date avoids the underpayment penalty.');
+    } else if (r.verdict === 'over') {
+      setText('beLabel', 'WHAT TO DO NEXT · YOU OVER-WITHHELD');
+      setText('beValue', 'REFUND ABOUT ' + money0(-r.gap));
+      setText('beSub', 'The flat 22% withheld more than the real federal tax on this vest. You can claim it back at filing or lower withholding on remaining paychecks with a new Form W-4.');
+    } else if (r.verdict === 'matched') {
+      setText('beLabel', 'WHAT TO DO NEXT · ON TRACK');
+      setText('beValue', 'WITHHOLDING MATCHES');
+      setText('beSub', 'In the 22% bracket the flat 22% supplemental rate lands almost exactly on the real federal tax on the vest. Check again if the vest pushes you into the next bracket.');
+    } else {
+      setText('beLabel', 'WHAT TO DO NEXT · COVER THE GAP');
+      setText('beValue', '—');
+      setText('beSub', 'Enter the vest value to see the amount to set aside.');
+    }
+    setText('resExplain', explain(r));
+
+    renderBands(r);
+    renderWorksheet(r);
+  }
+
+  var fe = el('sForm');
+  if (fe) {
+    fe.addEventListener('input', onEdit);
+    fe.addEventListener('change', onEdit);
+  }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#sChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (e) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>

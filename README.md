@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Twenty-three browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Twenty-five browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`23 free calculators` · `19 country tax calculators` · `4 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
+`25 free calculators` · `21 country tax calculators` · `4 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,9 +16,9 @@
 
 ---
 
-## All 26 free tools
+## All 28 free tools
 
-### Country tax calculators (19)
+### Country tax calculators (21)
 
 #### United States — 2026 federal
 
@@ -34,6 +34,8 @@
 | [Solo 401(k) vs SEP-IRA vs defined benefit](https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/) | Profit, age and S-Corp W-2 salary → the $24,500 deferral, $72,000 total limit, 20% vs 25% employer rule, catch-up and the cash balance estimate | **$29** · [US Solo 401(k) vs SEP-IRA vs Defined Benefit Optimizer](https://lsbcreations.gumroad.com/l/solo-401k-sep-ira-defined-benefit-optimizer?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=solo-401k-lite-full) · Live |
 | [Economic nexus scanner — 15 states](https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/) | Sales and transactions by state → triggered, approaching or safe against the 2026 thresholds, with progress bars, the registration warning and state-rate tax | **$27** · [US E-Commerce Multi-State Economic Nexus & Sales Tax Tracker](https://lsbcreations.gumroad.com/l/ecommerce-economic-nexus-sales-tax-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=ecommerce-nexus-lite-full) · Live |
 | [1099-K threshold & payout adjustment](https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/) | Box 1a gross and sales count → the $20,000 / 200-sale federal test, nine jurisdictions with a lower floor, and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers | **$29** · [Store — full edition not listed yet](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-1099k-payment-fee-lite-full) |
+| [Rental depreciation — 27.5 vs 39 years](https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/) | Purchase price, land share, closing costs, repairs and improvements → the Publication 946 Table A-6 or A-7a first-year rate for your placed-in-service month, the 27.5-year or 39-year schedule and the year-1 Schedule E deduction | **$29** · [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rental-depreciation-lite-full) · Live |
+| [RSU vest & bonus tax withholding — 22% vs your rate](https://lsb20306965-web.github.io/tax-tools/us-rsu-tax-withholding-lite/) | RSU vest value, other wages and filing status → the real 2026 federal tax the vest adds, what payroll withheld at the flat 22% (37% above $1,000,000), the gap to set aside and the FICA withheld at the $184,500 wage base | **$29** · [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rsu-tax-withholding-lite-full) · Live |
 
 #### United Kingdom — 2026/27
 
@@ -109,6 +111,8 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [Meeting Cost & Timezone Overlay Pro](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=meeting-cost-pro) | All six regions in one view with the golden overlap window, a role-based hourly rate matrix, an unlimited meeting log on your device and CSV export | $19 one-time or $5/month | Store link — product page pending |
 | [SaaS Churn, LTV & Pricing Tier Optimizer](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) | A three-tier pricing A/B test with a 12-month cohort model, cohort and tier charts, CSV export and JSON backup | $29 | Store link — product page pending |
 | [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=pdf-safeguard) | 12 detector types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes; re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG | $29 | Live on Gumroad |
+| [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rental-full) | Schedule E line by line, the $25,000 passive-loss allowance and Form 8582, the real estate professional switch, sixteen lender metrics with a full amortization schedule, the recapture / capital-gain / NIIT exit model, three scenarios, CSV export and print | $29 | Live on Gumroad |
+| [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-rsu-full) | Vest-by-vest RSU and hold, ESPP qualifying vs disqualifying, the 0% / 15% / 20% gain ladder and NIIT, harvesting with the 30-day wash-sale rule, ISO exercises and AMT, 50 states + DC, three scenarios, CSV export and print | $29 | Live on Gumroad |
 
 **[Browse the LSB Creations store on Gumroad →](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)**
 

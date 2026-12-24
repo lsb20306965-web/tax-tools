@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years, First-Year MACRS Rate by Month</title>
+<meta name="description" content="Free 2026 US rental property depreciation calculator: 27.5-year residential vs 39-year nonresidential MACRS, the mid-month first-year rate for the month you placed the property in service, land exclusion, closing costs, repairs vs improvements and the year-1 Schedule E deduction. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years">
+<meta property="og:description" content="Purchase price, land share, closing costs, repairs and improvements → the first-year MACRS rate for your placed-in-service month, 27.5-year vs 39-year depreciation and the year-1 Schedule E deduction.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years">
+<meta name="twitter:description" content="Purchase price, land share, closing costs, repairs and improvements → the first-year MACRS rate for your placed-in-service month and the year-1 Schedule E deduction.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5SPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-met{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-close{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.sm-tag.is-under{background:#fff;color:var(--muted)}
+.sm-tag.is-flag{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96;margin-left:4px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-2>*{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{white-space:normal;text-align:right}
+.row-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 10px;line-height:1.4}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Depreciation Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/", "description": "Free 2026 US rental property MACRS depreciation checker: 27.5-year residential vs 39-year nonresidential, the mid-month first-year rate by month placed in service, land exclusion, closing costs, repairs vs improvements and the year-1 Schedule E deduction.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · Rental depreciation · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · RENTAL PROPERTY MACRS DEPRECIATION · 27.5 VS 39 YEARS · MID-MONTH CONVENTION</div>
+      <h1 id="pageTitle">The month you place a rental in service decides your <em>first-year depreciation</em>.</h1>
+      <p class="lede">Enter the purchase price, the land share, closing costs, repairs and improvements. This free checker splits the basis between land and building, applies the IRS Publication 946 Table A-6 (27.5-year residential) or Table A-7a (39-year nonresidential) first-year rate for your placed-in-service month, and shows the year-1 Schedule E depreciation, the full recovery schedule and how much a repair-versus-improvement call changes the deduction.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR BASIS → THE FIRST-YEAR RATE AND THE YEAR-1 DEDUCTION</div>
+      <h2 id="calcTitle">Type the purchase and the costs. See what 2026 allows.</h2>
+      <div class="grid-calc">
+        <form class="card" id="rForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · RENTAL PROPERTY · MACRS 27.5 / 39 YEARS</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="rChips">
+            <button type="button" class="chip is-active" data-preset="sfhMarch">Single-family · March</button>
+            <button type="button" class="chip" data-preset="condoJan">Condo · January</button>
+            <button type="button" class="chip" data-preset="storefrontJul">Storefront · 39-yr</button>
+            <button type="button" class="chip" data-preset="strDec">Short-term rental · December</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="propertyType"><span class="field-label">Property type <span class="unit">picks the recovery period</span></span><span class="input-wrap select-wrap"><select id="propertyType">
+              <option value="res" selected>Residential rental — 27.5 years</option>
+              <option value="nonres">Nonresidential real property — 39 years</option>
+            </select></span></label>
+            <label class="field" for="month"><span class="field-label">Month placed in service <span class="unit">mid-month convention</span></span><span class="input-wrap select-wrap"><select id="month">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3" selected>March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="price"><span class="field-label">Purchase price <span class="unit">what you paid for the property</span></span><span class="input-wrap"><span class="prefix">$</span><input id="price" type="number" inputmode="decimal" min="0" step="5000" value="380000"></span></label>
+            <label class="field" for="landPct"><span class="field-label">Land share of the basis <span class="unit">land is never depreciated</span></span><span class="input-wrap"><input id="landPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="20"><span class="suffix">%</span></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="closing"><span class="field-label">Capitalized closing costs <span class="unit">title, legal, recording, survey</span></span><span class="input-wrap"><span class="prefix">$</span><input id="closing" type="number" inputmode="decimal" min="0" step="500" value="9500"></span></label>
+            <label class="field" for="improvements"><span class="field-label">Improvements placed in service <span class="unit">capitalized, same recovery period</span></span><span class="input-wrap"><span class="prefix">$</span><input id="improvements" type="number" inputmode="decimal" min="0" step="500" value="18000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="repairs"><span class="field-label">Routine repairs this year <span class="unit">deducted in full</span></span><span class="input-wrap"><span class="prefix">$</span><input id="repairs" type="number" inputmode="decimal" min="0" step="100" value="4200"></span></label>
+            <label class="field" for="marginalRate"><span class="field-label">Federal marginal rate <span class="unit">to value the deduction</span></span><span class="input-wrap select-wrap"><select id="marginalRate">
+              <option value="12">12% · low bracket</option>
+              <option value="22">22%</option>
+              <option value="24" selected>24% · common for rental owners</option>
+              <option value="32">32%</option>
+              <option value="35">35%</option>
+              <option value="37">37%</option>
+            </select></span></label>
+          </div>
+          <p class="hint">Closing costs that are capitalized (title, legal, recording, survey) are added to the basis and split pro rata between land and building. Routine repairs — fixing a leak, repainting, replacing a broken window — are generally deducted in full. Improvements — a new roof, an addition, a remodel that adds value, restores it or adapts it to a new use — are capitalized and depreciated over the same recovery period as the building, starting the month they are placed in service.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">YEAR 1 MACRS DEPRECIATION · IRS PUBLICATION 946 TABLE A-6 / A-7a</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">YEAR 1 DEPRECIATION · FIRST-YEAR RATE ON YOUR BASIS</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Depreciable basis</span>
+              <span class="mini-value" id="vBasis">—</span>
+              <span class="mini-sub" id="vBasisSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">First-year rate</span>
+              <span class="mini-value" id="vRate">—</span>
+              <span class="mini-sub" id="vRateSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Year 2 full-year deduction</span>
+              <span class="mini-value" id="vSteady">—</span>
+              <span class="mini-sub" id="vSteadySub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Repairs deducted now</span>
+              <span class="mini-value" id="vRepairs">—</span>
+              <span class="mini-sub" id="vRepairsSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Year 1 Schedule E deduction</span>
+              <span class="mini-value" id="vTotal">—</span>
+              <span class="mini-sub" id="vTotalSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Tax shield at your rate</span>
+              <span class="mini-value" id="vShield">—</span>
+              <span class="mini-sub" id="vShieldSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">IF THIS WERE A 39-YEAR NONRESIDENTIAL BUILDING</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="months" aria-labelledby="monthsTitle">
+      <div class="section-kicker">02 · FIRST-YEAR RATE BY MONTH PLACED IN SERVICE · MID-MONTH CONVENTION</div>
+      <h2 id="monthsTitle">A January closing is worth 23 times a December closing in year 1.</h2>
+      <p class="section-note">Under the mid-month convention, property placed in service in January gets 11.5 months of depreciation in year 1, and property placed in service in December gets half a month. The IRS publishes the resulting first-year percentages in Publication 946 (2025): Table A-6 for 27.5-year residential rental property and Table A-7a for 39-year nonresidential real property. Your basis is applied below at each month's rate.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FIRST-YEAR MACRS RATE BY MONTH · YOUR BASIS ON THE RIGHT</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="First-year MACRS depreciation rate by month placed in service">
+            <thead><tr><th>Month placed in service</th><th>27.5-year rate</th><th>Your year-1 depreciation · 27.5</th><th>39-year rate</th><th>Your year-1 depreciation · 39</th></tr></thead>
+            <tbody id="monthBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="monthNote">—</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">03 · THE 2026 RULES IN ONE PLACE</div>
+      <h2 id="rulesTitle">What the code lets you deduct — and what it makes you spread out.</h2>
+      <p class="section-note">The recovery period, the convention, the land exclusion, repairs versus improvements and the sale-day recapture all come from the same few Code sections. The table lists the rule, the 2026 position and the source.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">RENTAL PROPERTY DEPRECIATION · 2026 BASIC RULES</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 rental property depreciation rules">
+            <thead><tr><th>Rule</th><th>2026 position</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Residential rental property<span>dwelling units, 80% or more of gross rental income</span></td><td class="left"><strong>27.5-year</strong> recovery, straight line, mid-month convention</td><td class="left">IRC §168(c), §168(d)(2) · Pub. 946 (2025) Table A-6</td></tr>
+              <tr><td>Nonresidential real property<span>commercial, office, retail, warehouse</span></td><td class="left"><strong>39-year</strong> recovery, straight line, mid-month convention</td><td class="left">IRC §168(c), §168(d)(2) · Pub. 946 (2025) Table A-7a</td></tr>
+              <tr><td>Land</td><td class="left">Cannot be depreciated. The basis is split between land and building; land stays out of the schedule</td><td class="left">Pub. 946 (2025) Ch. 1, "Land"</td></tr>
+              <tr><td>Repairs</td><td class="left">Routine maintenance is generally deducted in the year paid</td><td class="left">Pub. 946 (2025) Ch. 1 · Treas. Reg. §1.162-4</td></tr>
+              <tr><td>Improvements</td><td class="left">Treated as separate depreciable property; same class and recovery period as the building; the recovery period begins when the improvement is placed in service</td><td class="left">Pub. 946 (2025) Ch. 4 · Treas. Reg. §1.263(a)-3</td></tr>
+              <tr><td>Bonus depreciation</td><td class="left"><strong>100%</strong> for qualified property acquired after 19 January 2025 — but the 27.5-year or 39-year building itself is not qualified property (qualified property has a recovery period of 20 years or less)</td><td class="left">IRC §168(k) as amended by OBBBA §70301 · IRS Notice 2026-11 · Pub. 946 Ch. 3</td></tr>
+              <tr><td>Section 179</td><td class="left">2026 limit <strong>$2,560,000</strong>, reduced above <strong>$4,090,000</strong> of property placed in service; applies to qualifying property such as certain qualified real property improvements</td><td class="left">Rev. Proc. 2025-32 §4.24 · IRC §179</td></tr>
+              <tr><td>Sale</td><td class="left">Unrecaptured section 1250 gain (depreciation taken) is taxed at a <strong>maximum 25%</strong>; the rest of the gain is long-term capital gain at 0% / 15% / 20%</td><td class="left">IRC §1(h)(6), §1(h)(1)(E) · Pub. 544 · Form 4797 Part III · Schedule D line 19</td></tr>
+              <tr><td>Passive losses</td><td class="left">Rental activity is passive unless you qualify as a real estate professional. Active participation allows up to <strong>$25,000</strong> of rental real estate loss, reduced by 50 cents per dollar of MAGI over <strong>$100,000</strong> and gone at <strong>$150,000</strong></td><td class="left">IRC §469(i) · Pub. 925 (2025) · Instructions for Form 8582 (2026)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">—</p>
+      </div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedTitle">
+      <div class="section-kicker">04 · THE FULL RECOVERY SCHEDULE AND THE REPAIRS-VERSUS-IMPROVEMENTS WORKSHEET</div>
+      <h2 id="schedTitle">Year by year, every dollar of basis comes back.</h2>
+      <p class="section-note">The schedule uses the published monthly percentage tables. Years 2 onward run at the steady straight-line rate; the final year picks up the remaining months under the mid-month convention. The worksheet below shows how the building and the improvements each contribute to year 1, and how much tax the improvement cost defers compared with expensing it as a repair.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">YOUR RECOVERY SCHEDULE · YEAR, RATE, DEDUCTION, CUMULATIVE, REMAINING BASIS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Year-by-year MACRS depreciation schedule">
+            <thead><tr><th>Year</th><th>Rate</th><th>Depreciation</th><th>Cumulative</th><th>Remaining basis</th></tr></thead>
+            <tbody id="schedBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="schedNote">—</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">YOUR YEAR-1 WORKSHEET · BASIS, RATE, BUILDING VS IMPROVEMENTS, REPAIRS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Year-1 depreciation worksheet">
+            <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Purchase price + capitalized closing costs<span>the full acquisition basis</span></td><td id="wsAcq">—</td></tr>
+              <tr><td>Less · land share of the basis<span>not depreciable</span></td><td id="wsLand">—</td></tr>
+              <tr><td>= Building basis<span>depreciable, same recovery period as the building</span></td><td id="wsBuilding">—</td></tr>
+              <tr><td>Plus · improvements capitalized this year<span>separate depreciable property, same recovery period</span></td><td id="wsImprovements">—</td></tr>
+              <tr class="total"><td>= Total depreciable basis<span>what the percentage table is applied to</span></td><td class="is-hi" id="wsBasis">—</td></tr>
+              <tr><td>First-year rate for the placed-in-service month<span>Table A-6 for 27.5-year, Table A-7a for 39-year</span></td><td id="wsRate">—</td></tr>
+              <tr><td>Year-1 depreciation on the building<span>building basis × first-year rate</span></td><td id="wsBuildingDep">—</td></tr>
+              <tr><td>Year-1 depreciation on the improvements<span>improvement basis × first-year rate</span></td><td id="wsImprovementDep">—</td></tr>
+              <tr class="total"><td>= Year-1 depreciation<span>Schedule E line 18</span></td><td class="is-hi" id="wsDep">—</td></tr>
+              <tr><td>Plus · routine repairs deducted in full<span>Schedule E line 14 — not capitalized</span></td><td id="wsRepairs">—</td></tr>
+              <tr class="total"><td>= Year-1 Schedule E deduction<span>depreciation + repairs</span></td><td class="is-hi" id="wsTotal">—</td></tr>
+              <tr><td>Tax shield at your marginal rate<span>year-1 deduction × marginal rate</span></td><td id="wsShield">—</td></tr>
+              <tr><td>Improvement cost not deducted in year 1<span>spread over the remaining recovery period</span></td><td id="wsDeferral">—</td></tr>
+              <tr><td>Tax deferred on the improvement spread<span>spread × your marginal rate</span></td><td id="wsDeferralTax">—</td></tr>
+              <tr><td>Recapture reserve after 10 years<span>unrecaptured §1250 gain cap at 25% on the first 10 years of depreciation</span></td><td id="wsRecapture">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="wsNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free year-one check. The full edition runs Schedule E, the passive-loss limit and the exit.</h2>
+      <p class="section-note">The free checker covers one property, one placed-in-service month and the first year of MACRS. The full edition is the 2026–2027 US Rental Property Depreciation, Cap Rate &amp; Schedule E Tax Simulator — one offline HTML file that carries the whole ledger from purchase to sale, with the lender metrics, the passive-loss allowance, recapture and NIIT.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Schedule E line by line — rent after vacancy loss (line 3), insurance (9), management (11), mortgage interest (12), repairs (14), taxes (16), utilities (17), other (19), depreciation (18), total expenses (20), the line 21 result, the Form 8582 allowed loss (22) and the amount that reaches your return (26)</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The $25,000 passive-loss special allowance with the $100,000–$150,000 MAGI phase-out, suspended losses carried forward and released on a full sale, and the real estate professional switch (750+ hours and more than half of personal services)</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Sixteen lender and buyer metrics — NOI, cap rate on the price and on the all-in basis, cash invested, pre-tax cash flow, cash-on-cash return, DSCR, gross rent multiplier, the 1% rule, operating-expense ratio, debt yield, LTV, break-even occupancy, monthly payment, a 6% cap-rate valuation and the land share — with a full year-by-year amortization schedule</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>The exit model: unrecaptured section 1250 gain at up to 25%, long-term capital gain stacked at 0% / 15% / 20%, the 3.8% net investment income tax, released suspended losses, loan payoff, after-tax proceeds and an after-tax IRR waterfall</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>A year-by-year hold projection with two charts, three ready scenarios (a $380k single-family, an $820k four-plex with the allowance cut to $11,000, a $1.25M commercial building on the 39-year table), a 16-point landlord checklist and editable 2026 and 2027 parameters</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV export of every worksheet line, print / PDF report and a six-page PDF quickstart guide</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Schedule E &amp; Form 8582 ledger</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Recapture, capital gain &amp; NIIT on sale</span><span class="t-bar" style="--w:64%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>Lender metrics &amp; amortization</span><span class="t-bar" style="--w:58%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 27.5-year and 39-year first-year rates, the land split, the repairs-versus-improvements split and the year-1 Schedule E deduction on this page match the full engine. Schedule E, the passive-loss limit, the lender metrics, the exit model, CSV export and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · 2026–2027 US RENTAL PROPERTY DEPRECIATION, CAP RATE &amp; SCHEDULE E TAX SIMULATOR</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is live on Gumroad: the 2026–2027 US Rental Property Depreciation, Cap Rate &amp; Schedule E Tax Simulator.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>Schedule E line by line, the $25,000 passive-loss allowance and Form 8582, the real estate professional switch, sixteen lender metrics, the recapture and capital-gains exit model, three scenarios, CSV export and print</li>
+          </ul>
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-rental-depreciation-lite" rel="noopener">Get the full Rental Property Schedule E simulator — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Opens the 2026–2027 US Rental Property Depreciation, Cap Rate &amp; Schedule E Tax Simulator on Gumroad ($29, one-time).</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Recovery period: 27.5 years for residential rental property and 39 years for nonresidential real property, both straight line under the mid-month convention (IRC §168(c), §168(d)(2)). The first-year percentage for the placed-in-service month is the printed Publication 946 (2025) rate: Table A-6 (27.5-year) runs from 3.485% in January down to 0.152% in December; Table A-7a (39-year) runs from 2.461% in January down to 0.107% in December. Under the mid-month convention, property placed in service in January gets 11.5 months in year 1 and a December closing gets 0.5 month.</li>
+          <li>Basis: purchase price plus capitalized closing costs (title, legal, recording, survey) is split pro rata by the land share you enter. Land is never depreciated (Pub. 946 (2025) Ch. 1, "Land"). Improvements are capitalized and treated as separate depreciable property in the same class and recovery period as the building, beginning the month they are placed in service (Pub. 946 (2025) Ch. 4; Treas. Reg. §1.263(a)-3). Routine repairs are deducted in full in the year paid (Treas. Reg. §1.162-4).</li>
+          <li>The year-1 depreciation on the building and on the improvements is computed separately at the first-year rate and then added, so the worksheet lines reconcile to the cent. Later years use the published table rates for the same month (steady 3.636% for 27.5-year years 2–9; 2.564% for 39-year years 2–39; the final year takes the remaining months).</li>
+          <li>Tax shield = year-1 deduction × the federal marginal rate you pick. State income tax, the 3.8% net investment income tax, the $25,000 passive-loss allowance and its $100,000–$150,000 MAGI phase-out (IRC §469(i)), the real estate professional rules, the standard or itemized deduction and any at-risk limits are not modelled here. Rental activity is generally passive, so in many years the deduction is limited on Form 8582 until there is passive income or the property is sold.</li>
+          <li>2026 notes: 100% additional first-year (bonus) depreciation applies to qualified property acquired after 19 January 2025 (IRC §168(k) as amended by OBBBA §70301; IRS Notice 2026-11). The 27.5-year and 39-year building itself is not qualified property; qualified improvement property (15-year) and certain 5- and 15-year components may be. Section 179 for 2026 is capped at $2,560,000 with a phase-out beginning at $4,090,000 (Rev. Proc. 2025-32 §4.24). Neither is applied automatically in this simplified checker.</li>
+          <li>On sale, the lesser of the gain or the depreciation you took is unrecaptured section 1250 gain, taxed at a maximum rate of 25% (IRC §1(h)(6), §1(h)(1)(E); Pub. 544; Form 4797 Part III; Schedule D line 19). The recapture reserve line is 25% of the first ten years of depreciation — a planning reserve, not a tax return figure.</li>
+          <li>Simplified branch: one property, one placed-in-service month, one calendar tax year, no prior-year depreciation, no mid-year disposition, no cost segregation, no ADS election, no short tax year and no bonus or section 179 election. The recovery schedule uses the published three-decimal table rates, so a deduction can differ from software that computes the exact monthly fraction by a few dollars.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The first-year rate, the basis split and the year-1 Schedule E deduction use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · Rental Property Depreciation · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-rental-depreciation-lite" rel="noopener">Full edition · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 rental property MACRS depreciation — IRS Pub. 946 (2025)
+     Table A-6 (27.5-year residential) and Table A-7a (39-year nonres).
+     ------------------------------------------------------------------ */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'];
+  var RES_YEAR1 = [3.485, 3.182, 2.879, 2.576, 2.273, 1.970, 1.667, 1.364, 1.061, 0.758, 0.455, 0.152];
+  var NONRES_YEAR1 = [2.461, 2.247, 2.033, 1.819, 1.605, 1.391, 1.177, 0.963, 0.749, 0.535, 0.321, 0.107];
+  var NONRES_YEAR40 = [0.107, 0.321, 0.535, 0.749, 0.963, 1.177, 1.391, 1.605, 1.819, 2.033, 2.247, 2.461];
+  var RES_STEADY = 3.636, NONRES_STEADY = 2.564;
+  var RES_YEARS = 27.5, NONRES_YEARS = 39, RES_MONTHS = 330, NONRES_MONTHS = 468;
+  var RECAPTURE_CAP_PCT = 25;
+
+  var PRESETS = {
+    sfhMarch: { propertyType: 'res', month: 3, price: 380000, landPct: 20, closing: 9500, repairs: 4200, improvements: 18000, marginalRate: 24 },
+    condoJan: { propertyType: 'res', month: 1, price: 265000, landPct: 15, closing: 6000, repairs: 800, improvements: 0, marginalRate: 22 },
+    storefrontJul: { propertyType: 'nonres', month: 7, price: 820000, landPct: 25, closing: 22000, repairs: 3500, improvements: 40000, marginalRate: 32 },
+    strDec: { propertyType: 'res', month: 12, price: 510000, landPct: 22, closing: 12000, repairs: 6800, improvements: 9500, marginalRate: 24 }
+  };
+  var DEFAULT_PRESET = 'sfhMarch';
+  var FIELD_IDS = ['propertyType', 'month', 'price', 'landPct', 'closing', 'repairs', 'improvements', 'marginalRate'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function round3(v) { return Math.floor(v * 1000 + 0.5 + 1e-9) / 1000; }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function pct3(v) { return (Number(v)).toFixed(3) + '%'; }
+  function pct1(v) { var s = (Number(v)).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function resRates(m) {
+    var rates = [RES_YEAR1[m - 1]];
+    var i, y;
+    for (i = 0; i < 8; i++) rates.push(RES_STEADY);
+    for (y = 10; y <= 27; y++) {
+      if (y % 2 === 0) rates.push(m <= 6 ? 3.637 : 3.636);
+      else rates.push(m <= 6 ? 3.636 : 3.637);
+    }
+    var m28 = Math.min(12, m + 5.5);
+    rates.push(round3((m28 / RES_MONTHS) * 100));
+    var m29 = Math.max(0, m - 6.5);
+    if (m29 > 0) rates.push(round3((m29 / RES_MONTHS) * 100));
+    return rates;
+  }
+  function nonresRates(m) {
+    var rates = [NONRES_YEAR1[m - 1]];
+    for (var i = 0; i < 38; i++) rates.push(NONRES_STEADY);
+    rates.push(NONRES_YEAR40[m - 1]);
+    return rates;
+  }
+  function ratesFor(type, m) { return type === 'res' ? resRates(m) : nonresRates(m); }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var propType = inputs.propertyType === 'nonres' ? 'nonres' : 'res';
+    var month = Math.floor(num(inputs.month));
+    if (month < 1 || month > 12) month = 1;
+    var price = round2(Math.max(0, num(inputs.price)));
+    var landPct = num(inputs.landPct);
+    if (landPct < 0) landPct = 0;
+    if (landPct > 100) landPct = 100;
+    landPct = round2(landPct);
+    var closing = round2(Math.max(0, num(inputs.closing)));
+    var repairs = round2(Math.max(0, num(inputs.repairs)));
+    var improvements = round2(Math.max(0, num(inputs.improvements)));
+    var marginal = num(inputs.marginalRate);
+    if (marginal <= 0) marginal = 24;
+    if (marginal <= 1) marginal = marginal * 100;
+    marginal = round2(marginal);
+
+    var acquisition = round2(price + closing);
+    var landBasis = round2(acquisition * landPct / 100);
+    var buildingBasis = round2(acquisition - landBasis);
+    var improvementBasis = improvements;
+    var depreciableBasis = round2(buildingBasis + improvementBasis);
+
+    var recoveryYears = propType === 'res' ? RES_YEARS : NONRES_YEARS;
+    var totalMonths = propType === 'res' ? RES_MONTHS : NONRES_MONTHS;
+    var steadyRate = propType === 'res' ? RES_STEADY : NONRES_STEADY;
+    var tableName = propType === 'res' ? 'Table A-6' : 'Table A-7a';
+
+    var rates = ratesFor(propType, month);
+    var schedule = [];
+    var cumulative = 0;
+    for (var i = 0; i < rates.length; i++) {
+      var rate = rates[i];
+      var dep = round2(round2(buildingBasis * rate / 100) + round2(improvementBasis * rate / 100));
+      cumulative = round2(cumulative + dep);
+      var remaining = round2(Math.max(0, depreciableBasis - cumulative));
+      schedule.push({ year: i + 1, ratePct: rate, deduction: dep, cumulative: cumulative, remaining: remaining });
+    }
+
+    var firstYearRate = rates[0];
+    var firstYearDep = schedule[0].deduction;
+    var buildingYear1 = round2(buildingBasis * firstYearRate / 100);
+    var improvementYear1 = round2(improvementBasis * firstYearRate / 100);
+    var steadyDep = round2(round2(buildingBasis * steadyRate / 100) + round2(improvementBasis * steadyRate / 100));
+    var cumulative10 = 0;
+    for (i = 0; i < Math.min(10, schedule.length); i++) cumulative10 = round2(cumulative10 + schedule[i].deduction);
+
+    var repairsApplied = repairs;
+    var totalYear1Deduction = round2(firstYearDep + repairsApplied);
+    var taxShieldYear1 = round2(totalYear1Deduction * marginal / 100);
+    var improvementSpread = round2(improvementBasis - improvementYear1);
+    var deferralTax = round2(improvementSpread * marginal / 100);
+    var recaptureCap10 = round2(cumulative10 * RECAPTURE_CAP_PCT / 100);
+
+    var altType = propType === 'res' ? 'nonres' : 'res';
+    var altRate1 = ratesFor(altType, month)[0];
+    var altYear1 = round2(round2(buildingBasis * altRate1 / 100) + round2(improvementBasis * altRate1 / 100));
+    var altSteadyRate = altType === 'nonres' ? NONRES_STEADY : RES_STEADY;
+    var altSteady = round2(round2(buildingBasis * altSteadyRate / 100) + round2(improvementBasis * altSteadyRate / 100));
+    var altDiffYear1 = round2(firstYearDep - altYear1);
+    var altDiffSteady = round2(steadyDep - altSteady);
+
+    var monthRows = [];
+    for (var m = 1; m <= 12; m++) {
+      var rr = RES_YEAR1[m - 1], nr = NONRES_YEAR1[m - 1];
+      monthRows.push({
+        month: m, name: MONTHS[m - 1], resRatePct: rr, nonresRatePct: nr,
+        resDep: round2(round2(buildingBasis * rr / 100) + round2(improvementBasis * rr / 100)),
+        nonresDep: round2(round2(buildingBasis * nr / 100) + round2(improvementBasis * nr / 100))
+      });
+    }
+
+    var empty = (price === 0 && closing === 0 && improvements === 0);
+
+    return {
+      propertyType: propType, month: month, monthName: MONTHS[month - 1],
+      price: price, landPct: landPct, closing: closing, repairs: repairs,
+      improvements: improvements, marginalPct: marginal,
+      acquisition: acquisition, landBasis: landBasis, buildingBasis: buildingBasis,
+      improvementBasis: improvementBasis, depreciableBasis: depreciableBasis,
+      recoveryYears: recoveryYears, totalMonths: totalMonths,
+      steadyRatePct: steadyRate, tableName: tableName,
+      firstYearRatePct: firstYearRate, firstYearDepreciation: firstYearDep,
+      buildingYear1: buildingYear1, improvementYear1: improvementYear1,
+      steadyDeduction: steadyDep, cumulative10: cumulative10,
+      repairsApplied: repairsApplied, totalYear1Deduction: totalYear1Deduction,
+      taxShieldYear1: taxShieldYear1, improvementSpread: improvementSpread,
+      deferralTax: deferralTax, recaptureCap10: recaptureCap10,
+      altType: altType, altRate1Pct: altRate1, altYear1: altYear1,
+      altSteady: altSteady, altDiffYear1: altDiffYear1, altDiffSteady: altDiffSteady,
+      empty: empty, schedule: schedule, monthRows: monthRows
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS };
+
+  /* ------------------------------------------------------------------ */
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      map[id] = e ? e.value : '';
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (e) e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#rChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#rChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function badgeText(r) {
+    if (r.empty) return 'ENTER A PURCHASE PRICE';
+    var kind = r.propertyType === 'res' ? 'RESIDENTIAL · 27.5-YEAR' : 'NONRESIDENTIAL · 39-YEAR';
+    return kind + ' · ' + r.monthName.toUpperCase() + ' PLACED IN SERVICE';
+  }
+
+  function renderMonths(r) {
+    var html = '';
+    for (var i = 0; i < r.monthRows.length; i++) {
+      var row = r.monthRows[i];
+      var cur = row.month === r.month ? ' class="is-current"' : '';
+      html += '<tr' + cur + '>' +
+        '<td>' + row.name + '<span>' + (row.month === r.month ? 'your placed-in-service month' : 'month ' + row.month) + '</span></td>' +
+        '<td>' + pct3(row.resRatePct) + '</td>' +
+        '<td' + (r.propertyType === 'res' && row.month === r.month ? ' class="is-hi"' : '') + '>' + money0(row.resDep) + '</td>' +
+        '<td>' + pct3(row.nonresRatePct) + '</td>' +
+        '<td' + (r.propertyType === 'nonres' && row.month === r.month ? ' class="is-hi"' : '') + '>' + money0(row.nonresDep) + '</td>' +
+        '</tr>';
+    }
+    el('monthBody').innerHTML = html;
+    setText('monthNote', 'Each row applies the printed Publication 946 (2025) first-year rate to your depreciable basis of ' + money0(r.depreciableBasis) +
+      (r.improvements > 0 ? ' (building ' + money0(r.buildingBasis) + ' + improvements ' + money0(r.improvementBasis) + ')' : '') +
+      '. A January closing gets 11.5 months in year 1 on a 27.5-year property; a December closing gets 0.5 month. Your month is highlighted: ' +
+      r.monthName + ' at ' + pct3(r.firstYearRatePct) + ' on the ' + (r.propertyType === 'res' ? '27.5-year' : '39-year') + ' table.');
+  }
+
+  function renderSchedule(r) {
+    var html = '';
+    for (var i = 0; i < r.schedule.length; i++) {
+      var row = r.schedule[i];
+      var cls = i === 0 ? ' class="is-current"' : (i === r.schedule.length - 1 ? ' class="total"' : '');
+      html += '<tr' + cls + '>' +
+        '<td>Year ' + row.year + (i === 0 ? '<span>first year — mid-month rate</span>' : (i === r.schedule.length - 1 ? '<span>final partial year</span>' : '')) + '</td>' +
+        '<td>' + pct3(row.ratePct) + '</td>' +
+        '<td' + (i === 0 ? ' class="is-hi"' : '') + '>' + money2(row.deduction) + '</td>' +
+        '<td>' + money2(row.cumulative) + '</td>' +
+        '<td>' + money2(row.remaining) + '</td>' +
+        '</tr>';
+    }
+    el('schedBody').innerHTML = html;
+    var totalRate = 0;
+    for (var j = 0; j < r.schedule.length; j++) totalRate += r.schedule[j].ratePct;
+    var totalDep = 0;
+    for (j = 0; j < r.schedule.length; j++) totalDep = round2(totalDep + r.schedule[j].deduction);
+    setText('schedNote', r.tableName + ' · ' + r.recoveryYears + '-year recovery · placed in service ' + r.monthName + '. The published monthly rates sum to ' +
+      totalRate.toFixed(3) + '% over ' + r.schedule.length + ' tax years and recover ' + money2(totalDep) + ' of the ' + money2(r.depreciableBasis) +
+      ' basis. Each year is the building and the improvements at that year\'s rate, rounded to cents.');
+  }
+
+  function renderWorksheet(r) {
+    setText('wsAcq', money2(r.acquisition));
+    setText('wsLand', '−' + money2(r.landBasis) + ' · ' + r.landPct.toFixed(1) + '%');
+    setText('wsBuilding', money2(r.buildingBasis));
+    setText('wsImprovements', '+' + money2(r.improvementBasis));
+    setText('wsBasis', money2(r.depreciableBasis));
+    setText('wsRate', pct3(r.firstYearRatePct) + ' · ' + r.monthName + ' · ' + r.tableName);
+    setText('wsBuildingDep', money2(r.buildingYear1));
+    setText('wsImprovementDep', money2(r.improvementYear1));
+    setText('wsDep', money2(r.firstYearDepreciation));
+    setText('wsRepairs', '+' + money2(r.repairsApplied));
+    setText('wsTotal', money2(r.totalYear1Deduction));
+    setText('wsShield', money2(r.taxShieldYear1) + ' at ' + r.marginalPct.toFixed(0) + '%');
+    setText('wsDeferral', money2(r.improvementSpread));
+    setText('wsDeferralTax', money2(r.deferralTax));
+    setText('wsRecapture', money2(r.recaptureCap10));
+    if (r.improvementBasis > 0) {
+      setText('wsNote', 'Improvements of ' + money2(r.improvementBasis) + ' add ' + money2(r.improvementYear1) + ' of depreciation in year 1 at ' +
+        pct3(r.firstYearRatePct) + '. If the same work had been (wrongly) expensed as a repair, it would cut this year\'s tax by ' + money2(r.deferralTax) +
+        ' more — the price of misclassifying a capitalized improvement is a 2026 deduction you cannot defend, so keep receipts, invoices and photos that show whether the work was a repair (kept the property in ordinary operating condition) or an improvement (a betterment, restoration or adaptation to a new use).');
+    } else {
+      setText('wsNote', 'No improvements entered this year. Add a capitalized improvement above to see how much of its cost lands in year 1 at the ' +
+        pct3(r.firstYearRatePct) + ' first-year rate instead of being deducted in full.');
+    }
+  }
+
+  function explain(r) {
+    if (r.empty) return 'Enter a purchase price (and any capitalized closing costs or improvements) to see the first-year MACRS depreciation.';
+    var kind = r.propertyType === 'res' ? 'residential rental property (27.5 years)' : 'nonresidential real property (39 years)';
+    var months = r.propertyType === 'res' ? (12.5 - r.month).toFixed(1) : (r.totalMonths ? '' : '');
+    var s = 'Placed in service in ' + r.monthName + ', this ' + kind + ' takes the ' + r.tableName + ' ' + pct3(r.firstYearRatePct) +
+      ' first-year rate under the mid-month convention. ';
+    if (r.propertyType === 'res') s += 'That is ' + months + ' of the 330 recovery months in year 1. ';
+    else s += 'That is the 39-year mid-month rate for ' + r.monthName + ', with 2.564% in each of years 2 to 39. ';
+    s += 'Of the ' + money0(r.acquisition) + ' acquisition basis, ' + money0(r.landBasis) + ' (' + r.landPct.toFixed(1) + '%) is land and is never depreciated; ' +
+      money0(r.buildingBasis) + ' is the building';
+    if (r.improvementBasis > 0) s += ', plus ' + money0(r.improvementBasis) + ' of improvements capitalized and depreciated from the same month';
+    s += '. Year-1 depreciation is ' + money0(r.firstYearDepreciation) + '; with ' + money0(r.repairsApplied) + ' of routine repairs deducted in full, the year-1 Schedule E deduction is ' +
+      money0(r.totalYear1Deduction) + ', worth about ' + money0(r.taxShieldYear1) + ' at a ' + r.marginalPct.toFixed(0) + '% marginal rate. Year 2 settles at ' + money0(r.steadyDeduction) + ' a year.';
+    s += ' On sale, the depreciation you took comes back as unrecaptured section 1250 gain taxed at up to 25% — the first ten years alone would reserve about ' + money0(r.recaptureCap10) + '.';
+    return s;
+  }
+
+  function render() {
+    var r = calculate(readInputs());
+    setText('badge', badgeText(r));
+    setText('bigValue', r.empty ? '$0' : money0(r.firstYearDepreciation));
+    setText('subValue', r.empty ? 'No basis entered yet.' :
+      pct3(r.firstYearRatePct) + ' first-year rate · ' + (r.propertyType === 'res' ? '27.5-year recovery' : '39-year recovery') +
+      ' · placed in service ' + r.monthName + ' · on ' + money0(r.depreciableBasis) + ' depreciable basis');
+
+    setText('vBasis', money0(r.depreciableBasis));
+    setText('vBasisSub', 'building ' + money0(r.buildingBasis) + ' + improvements ' + money0(r.improvementBasis) + '; land ' + money0(r.landBasis) + ' excluded');
+    setText('vRate', pct3(r.firstYearRatePct));
+    setText('vRateSub', r.tableName + ' · ' + r.monthName + ' · mid-month convention');
+    setText('vSteady', money0(r.steadyDeduction));
+    setText('vSteadySub', pct3(r.steadyRatePct) + ' a year from year 2 on the ' + (r.propertyType === 'res' ? '27.5-year' : '39-year') + ' table');
+    setText('vRepairs', money0(r.repairsApplied));
+    setText('vRepairsSub', 'routine repairs deducted in full this year');
+    setText('vTotal', money0(r.totalYear1Deduction));
+    setText('vTotalSub', 'depreciation ' + money0(r.firstYearDepreciation) + ' + repairs ' + money0(r.repairsApplied));
+    setText('vShield', money0(r.taxShieldYear1));
+    setText('vShieldSub', 'year-1 deduction × ' + r.marginalPct.toFixed(0) + '% federal marginal rate');
+
+    if (r.propertyType === 'res') setText('beLabel', 'IF THIS WERE A 39-YEAR NONRESIDENTIAL BUILDING');
+    else setText('beLabel', 'IF THIS WERE A 27.5-YEAR RESIDENTIAL RENTAL');
+    setText('beValue', money0(r.altYear1));
+    setText('beSub', pct3(r.altRate1Pct) + ' first-year rate on the same ' + money0(r.depreciableBasis) + ' basis — ' +
+      money0(Math.abs(r.altDiffYear1)) + (r.altDiffYear1 >= 0 ? ' less' : ' more') + ' than the ' + money0(r.firstYearDepreciation) +
+      ' in year 1 on the ' + (r.propertyType === 'res' ? '27.5-year' : '39-year') + ' table; year 2 would be ' + money0(r.altSteady) + ' vs ' + money0(r.steadyDeduction) + '.');
+    setText('resExplain', explain(r));
+
+    renderMonths(r);
+    renderSchedule(r);
+    renderWorksheet(r);
+  }
+
+  var fe = el('rForm');
+  if (fe) {
+    fe.addEventListener('input', onEdit);
+    fe.addEventListener('change', onEdit);
+  }
+  el('resetBtn').addEventListener('click', resetDefaults);
+  var chips = document.querySelectorAll('#rChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    var links = document.querySelectorAll('a[data-cta]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      try {
+        var u = new URL(a.getAttribute('href'), window.location.href);
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      } catch (e) {}
+    }
+  }
+  applyPreset(DEFAULT_PRESET);
+})();</script>
+</body>
+</html>
