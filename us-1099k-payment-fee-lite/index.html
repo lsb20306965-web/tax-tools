@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State, Fees, Refunds, Personal Transfers</title>
+<meta name="description" content="Free 2026 Form 1099-K checker for freelancers and online sellers: the $20,000 and 200-transaction federal test, nine jurisdictions with a lower floor (Massachusetts $600, Illinois $1,000 + 4 sales, Vermont $2,000 and more), and a Box 1a to Schedule C adjustment worksheet for fees, refunds, sales tax and personal transfers. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State">
+<meta property="og:description" content="Box 1a of your 2026 Form 1099-K → the federal test, your state's lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free 1099-K Threshold &amp; Payout Adjustment Calculator 2026 — Federal vs State">
+<meta name="twitter:description" content="Box 1a of your 2026 Form 1099-K → the federal test, your state's lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5LPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.is-current td{background:var(--gold-soft)}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table.wide{min-width:760px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-met{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.sm-tag.is-close{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.sm-tag.is-under{background:#fff;color:var(--muted)}
+.sm-tag.is-flag{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96;margin-left:4px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+.row-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 10px;line-height:1.4}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099-K Threshold & Payout Adjustment Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/", "description": "Free 2026 Form 1099-K threshold checker: federal $20,000 and 200-transaction test, nine jurisdictions with a lower floor, and a Box 1a to Schedule C adjustment worksheet for fees, refunds, sales tax and personal transfers.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">US · 1099-K thresholds · 2026</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · US · FORM 1099-K · FEDERAL VS STATE THRESHOLDS · BOX 1a ADJUSTMENTS</div>
+      <h1 id="pageTitle">Your 1099-K gross is not <em>your income</em>. See the difference.</h1>
+      <p class="lede">Enter the gross amount in Box 1a of your 2026 Form 1099-K and how many sales it covers. This free checker applies the federal test — more than $20,000 and more than 200 transactions — and the lower floors that nine jurisdictions still set, from Massachusetts at $600 to Illinois at $1,000 plus four sales. Then it strips out the fees, refunds, sales tax and personal transfers that were never income, and shows what belongs on Schedule C line 1.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR BOX 1a GROSS → THE THRESHOLD AND THE REAL INCOME</div>
+      <h2 id="calcTitle">Type your 1099-K numbers. See the form that is due and what you really earned.</h2>
+      <div class="grid-calc">
+        <form class="card" id="kForm" novalidate autocomplete="off">
+          <div class="card-label">2026 TAX YEAR · FORM 1099-K · FEDERAL + STATE THRESHOLDS</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="kChips">
+            <button type="button" class="chip is-active" data-preset="etsyMA">Etsy seller · MA</button>
+            <button type="button" class="chip" data-preset="gigTX">Gig app · federal only</button>
+            <button type="button" class="chip" data-preset="ebayVT">eBay side hustle · VT</button>
+            <button type="button" class="chip" data-preset="closetFED">Closet clear-out · under</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="state"><span class="field-label">Your state <span class="unit">where the payee address is</span></span><span class="input-wrap select-wrap"><select id="state">
+              <option value="FED" selected>Another state — federal test only</option>
+              <option value="MA">Massachusetts — $600 floor</option>
+              <option value="IL">Illinois — $1,000 + 4 sales</option>
+              <option value="VT">Vermont — $2,000 floor</option>
+              <option value="VA">Virginia — $600 floor (sources conflict)</option>
+              <option value="MD">Maryland — $600 floor (sources conflict)</option>
+              <option value="DC">District of Columbia — $600 floor</option>
+              <option value="MT">Montana — $600 floor</option>
+              <option value="NJ">New Jersey — $1,000 floor</option>
+              <option value="AR">Arkansas — $2,500 floor</option>
+            </select></span></label>
+            <label class="field" for="payType"><span class="field-label">How you were paid <span class="unit">who sends the 1099-K</span></span><span class="input-wrap select-wrap"><select id="payType">
+              <option value="tpso" selected>Payment app or marketplace (TPSO)</option>
+              <option value="card">Payment card processor — any amount</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="gross"><span class="field-label">Box 1a gross payment amount <span class="unit">the full 1099-K figure</span></span><span class="input-wrap"><span class="prefix">$</span><input id="gross" type="number" inputmode="decimal" min="0" step="500" value="48500"></span></label>
+            <label class="field" for="txn"><span class="field-label">Transactions on the form <span class="unit">number of sales</span></span><span class="input-wrap"><input id="txn" type="number" inputmode="numeric" min="0" step="1" value="312"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="fees"><span class="field-label">Platform &amp; processing fees <span class="unit">kept by the platform</span></span><span class="input-wrap"><span class="prefix">$</span><input id="fees" type="number" inputmode="decimal" min="0" step="50" value="2425"></span></label>
+            <label class="field" for="refunds"><span class="field-label">Refunds, returns &amp; chargebacks <span class="unit">you paid back</span></span><span class="input-wrap"><span class="prefix">$</span><input id="refunds" type="number" inputmode="decimal" min="0" step="50" value="1150"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="salesTax"><span class="field-label">Sales tax collected &amp; remitted <span class="unit">not your income</span></span><span class="input-wrap"><span class="prefix">$</span><input id="salesTax" type="number" inputmode="decimal" min="0" step="50" value="1940"></span></label>
+            <label class="field" for="personal"><span class="field-label">Personal transfers &amp; reimbursements <span class="unit">friends, family, rent split</span></span><span class="input-wrap"><span class="prefix">$</span><input id="personal" type="number" inputmode="decimal" min="0" step="50" value="600"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="personalLoss"><span class="field-label">Personal items sold at a loss <span class="unit">sale price on the form</span></span><span class="input-wrap"><span class="prefix">$</span><input id="personalLoss" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+            <label class="field" for="shared"><span class="field-label">Shared terminal / other sellers' share <span class="unit">not yours to report</span></span><span class="input-wrap"><span class="prefix">$</span><input id="shared" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="otherExpenses"><span class="field-label">Other business expenses <span class="unit">COGS, ads, postage, software</span></span><span class="input-wrap"><span class="prefix">$</span><input id="otherExpenses" type="number" inputmode="decimal" min="0" step="500" value="18000"></span></label>
+            <label class="field" for="marginalRate"><span class="field-label">Income tax rate to value adjustments <span class="unit">planning assumption</span></span><span class="input-wrap select-wrap"><select id="marginalRate">
+              <option value="12">12% · low bracket</option>
+              <option value="22" selected>22% · most sole proprietors</option>
+              <option value="24">24%</option>
+              <option value="32">32%</option>
+              <option value="35">35%</option>
+              <option value="37">37%</option>
+            </select></span></label>
+          </div>
+          <p class="hint">Box 1a is the total the platform paid out before it took its fees — it is not adjusted for fees, refunds, shipping, discounts or sales tax. Enter what your own reports show, not what you think you earned. Personal transfers only reduce the form when the payment app actually included them.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">SCHEDULE C LINE 1 · GROSS RECEIPTS AFTER REMOVING WHAT WASN'T INCOME</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">SCHEDULE C LINE 1 · GROSS RECEIPTS</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Box 1a · 1099-K gross</span>
+              <span class="mini-value" id="vGross">—</span>
+              <span class="mini-sub" id="vGrossSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Not income · removals</span>
+              <span class="mini-value" id="vAdj">—</span>
+              <span class="mini-sub" id="vAdjSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Net profit after expenses</span>
+              <span class="mini-value" id="vNet">—</span>
+              <span class="mini-sub" id="vNetSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Federal test · $20k + 200 sales</span>
+              <span class="mini-value" id="vFed">—</span>
+              <span class="mini-sub" id="vFedSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">State test · your floor</span>
+              <span class="mini-value" id="vState">—</span>
+              <span class="mini-sub" id="vStateSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Tax at stake if unadjusted</span>
+              <span class="mini-value" id="vTax">—</span>
+              <span class="mini-sub" id="vTaxSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT · BOX 1a → SCHEDULE C</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" aria-labelledby="mapTitle">
+      <div class="section-kicker">02 · THE 2026 THRESHOLD MAP · FEDERAL AND NINE STATES BELOW IT</div>
+      <h2 id="mapTitle">The federal line went back up. Some states never moved.</h2>
+      <p class="section-note">The One, Big, Beautiful Bill put the federal third-party settlement threshold back to more than $20,000 and more than 200 transactions. Payment card payments are reported at any amount. Below the federal line, nine jurisdictions have a lower floor or a general 1099 rule that reaches 1099-K forms — and in Virginia and Maryland the statute and the published guidance disagree for 2026.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">2026 FORM 1099-K FLOORS · FEDERAL + NINE STATES · YOUR NUMBERS ON THE RIGHT</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026 Form 1099-K thresholds by jurisdiction">
+            <thead><tr><th>Jurisdiction</th><th>2026 floor</th><th>Transaction test</th><th>Rule &amp; source</th><th>Your 2026 sales</th></tr></thead>
+            <tbody id="mapBody"></tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="mapNote">—</p>
+      </div>
+    </section>
+
+    <section id="sheet" aria-labelledby="sheetTitle">
+      <div class="section-kicker">03 · BOX 1a → SCHEDULE C · THE ADJUSTMENT WORKSHEET</div>
+      <h2 id="sheetTitle">Remove what was never income. Keep what was.</h2>
+      <p class="section-note">Box 1a is a gross payment total, not a profit figure. The IRS says it leaves out no adjustments for fees, credits, refunds, shipping, cash equivalents or discounts — those items are not income and can be deducted from the gross amount. Personal items sold at a loss and money from friends and family are handled separately.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">YOUR 1099-K → SCHEDULE C WORKSHEET · 2026</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="1099-K to Schedule C worksheet">
+            <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Box 1a · gross payment amount on Form 1099-K<span>the figure the platform reports to the IRS and to you</span></td><td id="wsGross">—</td></tr>
+              <tr><td>Less · platform and payment processing fees<span>kept by the platform before it paid you</span></td><td id="wsFees">—</td></tr>
+              <tr><td>Less · refunds, returns and chargebacks<span>money you paid back to buyers</span></td><td id="wsRefunds">—</td></tr>
+              <tr><td>Less · sales tax collected and remitted<span>state and local tax you passed on</span></td><td id="wsSalesTax">—</td></tr>
+              <tr><td>Less · personal transfers, gifts and reimbursements<span>friends, family, shared rent or meals</span></td><td id="wsPersonal">—</td></tr>
+              <tr><td>Less · personal items sold at a loss<span>sale price of things you owned for personal use</span></td><td id="wsPersonalLoss">—</td></tr>
+              <tr><td>Less · shared terminal or other sellers' share<span>payments that belong to someone else</span></td><td id="wsShared">—</td></tr>
+              <tr class="total"><td>= Schedule C line 1 · gross receipts<span>what actually goes on the return as business income</span></td><td class="is-hi" id="wsSched">—</td></tr>
+              <tr><td>Less · other business expenses you paid<span>COGS, ads, postage, software and similar</span></td><td id="wsOther">—</td></tr>
+              <tr class="total"><td>= Net profit before self-employment tax<span>Schedule C line 31</span></td><td class="is-hi" id="wsNet">—</td></tr>
+              <tr><td>Estimated self-employment tax on the net profit<span>92.35% × 15.3% up to the $184,500 Social Security wage base, 2.9% above</span></td><td id="wsSeTax">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="sheetNote">—</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free one-form check. The full edition reconciles the whole year across platforms and states.</h2>
+      <p class="section-note">The free checker handles one 1099-K, one state and one adjustment pass. A full 1099-K reconciliation and state threshold tracker is built as one offline HTML file: every platform in one worksheet, the state floors tracked month by month, per-form corrections, CSV import and export, and a printable summary.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Up to eight 1099-K forms from different platforms side by side — marketplace, payment app and card processor — with one combined Schedule C line 1 and a per-form adjustment trail</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>All nine below-federal jurisdictions tracked month by month against the 2026 floors, with the Virginia and Maryland source-conflict flags, Illinois' four-sale test and each state's filing deadline</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Personal-item gain and loss split: cost basis, Form 8949 / Schedule D output, Schedule 1 negative entries and the 1099-K correction letter template</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Self-employment tax, QBI and a federal income tax estimate on the adjusted net profit, with the overstatement cost of reporting Box 1a as-is drawn as a chart</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>CSV import of platform payout reports, CSV export of the reconciliation, a print-ready summary and a 12-point January checklist</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Six-page PDF quickstart guide with the 2026 threshold table, worked examples and the exact Schedule C and Schedule 1 lines</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Multi-platform 1099-K reconciliation</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>State floors month by month</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>CSV import &amp; print summary</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The 2026 federal test, the nine state floors, the Box 1a adjustment lines and the self-employment tax estimate on this page match the full engine. The other platforms, the month-by-month state tracker, CSV import and export and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · 1099-K RECONCILIATION &amp; STATE THRESHOLD TRACKER</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is not listed in the store yet. The button opens the LSB Creations store, which carries the rest of the 2026 tax series.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>Eight forms across platforms, the month-by-month state tracker, the personal-item gain and loss split, CSV import and export, and the six-page guide</li>
+          </ul>
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-1099k-payment-fee-lite" rel="noopener">Visit the LSB Creations store<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Federal threshold (2026): a third-party settlement organization (payment app or online marketplace) must file Form 1099-K when gross reportable payments exceed $20,000 <strong>and</strong> the number of transactions exceeds 200. The One, Big, Beautiful Bill (P.L. 119-21) retroactively restored that pre-2022 threshold; IRS Fact Sheet FS-2025-08 and the 2026 Instructions for Form 1099-K confirm it. Payment card payments (credit, debit, gift card) are reported at any amount — there is no de minimis threshold — so the card option marks the federal test as reported regardless of amount.</li>
+          <li>Federal progress is the lower of gross ÷ $20,000 and transactions ÷ 200, because both tests must be met. A platform may still send a 1099-K below the threshold, and backup withholding can trigger a form. The threshold decides whether a form is filed — not whether income is taxable or reported.</li>
+          <li>State floors in this checker: Massachusetts $600 or more with no transaction test (Massachusetts DOR, updated 1 December 2026); Illinois more than $1,000 <strong>and</strong> 4 or more transactions (IDOR Publication 110; 35 ILCS 5/703A); Vermont $2,000 or more (Vermont Department of Taxes); District of Columbia $600 general 1099 rule (OTR specifications, September 2025); Montana $600 (2026 Employer and Information Agent Guide); New Jersey $1,000 general 1099 floor (NJ-WT, September 2025; N.J.A.C. 18:35-8.1); Arkansas $2,500 general 1099 threshold (DFA specifications). Virginia and Maryland borrow the IRC 6041(a) amount, which is $2,000 for 2026 payments, but their published guidance and platform tables still list $600 — this page uses the conservative $600 floor and flags the conflict.</li>
+          <li>Adjustments: fees, refunds, sales tax, personal transfers, personal items sold at a loss and another seller's share are removed from Box 1a, capped at the gross amount entered. The IRS says Box 1a is not adjusted for fees, credits, refunds, shipping, cash equivalents or discounts, and those items are not income. Other business expenses are then subtracted to reach net profit. Personal items sold at a gain are not modelled: only the gain is taxable and it goes on Form 8949 and Schedule D.</li>
+          <li>Self-employment tax: 92.35% of net profit × 15.3% (12.4% Social Security up to the 2026 wage base of $184,500 plus 2.9% Medicare). Additional Medicare tax, the QBI deduction, self-employed health insurance, retirement contributions, credits, federal income tax brackets and state income tax are not modelled. The tax-at-stake figure values the removed adjustments at 92.35% × 15.3% self-employment tax plus the income tax rate you pick — a planning estimate, not a tax return.</li>
+          <li>Simplified branch: one 1099-K form, one state, a single calendar year, no corrected-form reconciliation, no multi-platform duplicate removal, no shipping deduction line (enter postage with other business expenses) and no backup withholding. Confirm the current state rule with the state revenue department or a tax professional before relying on a threshold.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The threshold status, the Box 1a adjustments and the self-employment tax use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · 1099-K Threshold &amp; Payout Adjustment · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-1099k-payment-fee-lite" rel="noopener">Full edition · $29</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     2026 Form 1099-K thresholds — federal TPSO test and nine jurisdictions
+     with a lower floor. Source notes are in the assumptions section.
+     ------------------------------------------------------------------ */
+  var FEDERAL_DOLLAR = 20000, FEDERAL_TXN = 200, SS_WAGE_BASE = 184500;
+  var SE_FACTOR = 0.9235, SE_RATE = 0.153;
+  var STATES = [
+    { code: 'MA', name: 'Massachusetts', floor: 600, txn: null, op: 'ge', txnOp: null,
+      basis: '$600 or more · no transaction test', source: 'Massachusetts DOR · Form 1099 Filing Requirements (updated 1 Dec 2026)', due: '31 January', flag: null,
+      note: 'State filing stays at $600 or more regardless of the number of transactions; the federal test is higher.' },
+    { code: 'IL', name: 'Illinois', floor: 1000, txn: 4, op: 'gt', txnOp: 'ge',
+      basis: 'more than $1,000 AND 4 or more transactions', source: 'Illinois DOR Publication 110 · 35 ILCS 5/703A', due: '31 March (Illinois IRIS)', flag: null,
+      note: 'Four separate transactions and a cumulative total above $1,000; file through the Illinois IRIS program, not MyTax Illinois.' },
+    { code: 'VT', name: 'Vermont', floor: 2000, txn: null, op: 'ge', txnOp: null,
+      basis: '$2,000 or more · no transaction test', source: 'Vermont Department of Taxes · 1099-K Notices', due: '31 January', flag: null,
+      note: 'The Vermont threshold changed from $600 to $2,000; some platform tables still show $600.' },
+    { code: 'VA', name: 'Virginia', floor: 600, txn: null, op: 'ge', txnOp: null,
+      basis: '$600 (Tax Bulletin 20-10; platform tables) · statute points to $2,000', source: 'Va. Code 58.1-356 · Virginia Tax Bulletin 20-10', due: '31 January', flag: 'conflict',
+      note: 'The statute borrows the IRC 6041(a) amount, $2,000 for 2026 payments; the 2020 bulletin and platform tables still say $600. Plan on $600.' },
+    { code: 'MD', name: 'Maryland', floor: 600, txn: null, op: 'ge', txnOp: null,
+      basis: '$600 (platform tables) · statute points to $2,000 for 2026', source: 'Md. Code Tax-General 10-825 · Comptroller 1099 instructions', due: '30 days before the federal deadline', flag: 'conflict',
+      note: 'The statute uses the IRC 6041(a) threshold, $2,000 for 2026; no Comptroller dollar figure is published and platform tables disagree.' },
+    { code: 'DC', name: 'District of Columbia', floor: 600, txn: null, op: 'ge', txnOp: null,
+      basis: '$600 or more · general 1099 rule', source: 'DC OTR · 2025 Form 1099/W-2G electronic filing specifications', due: '31 January', flag: null,
+      note: 'Copies of federal Form 1099 are filed for income of $600 or more paid to a DC resident; Form 1099-K is on the accepted list.' },
+    { code: 'MT', name: 'Montana', floor: 600, txn: null, op: 'ge', txnOp: null,
+      basis: '$600 · 2026 information agent guide lists Form 1099-K', source: 'Montana DOR · 2026 Employer and Information Agent Guide', due: '31 January', flag: null,
+      note: 'The table of forms required from information agents lists Form 1099-K at $600 for payments to a Montana resident or business.' },
+    { code: 'NJ', name: 'New Jersey', floor: 1000, txn: null, op: 'ge', txnOp: null,
+      basis: '$1,000 or more · general 1099 floor (1099-K not named)', source: 'New Jersey NJ-WT (Sep 2025) · N.J.A.C. 18:35-8.1', due: '15 February', flag: 'platform',
+      note: 'The $1,000 floor covers copies of 1099 information returns; Form 1099-K is not named, but platform tables list $1,000.' },
+    { code: 'AR', name: 'Arkansas', floor: 2500, txn: null, op: 'ge', txnOp: null,
+      basis: '$2,500 · general 1099 threshold (1099-K not named)', source: 'Arkansas DFA · W-2/1099 electronic filing specifications', due: '31 January', flag: null,
+      note: 'All 1099 record types filed with the IRS are filed with Arkansas; the threshold with no Arkansas tax withheld is $2,500.' }
+  ];
+  var STATE_CODES = STATES.map(function (s) { return s.code; });
+
+  var PRESETS = {
+    etsyMA: { gross: 48500, txn: 312, state: 'MA', payType: 'tpso', fees: 2425, refunds: 1150, salesTax: 1940, personal: 600, personalLoss: 0, shared: 0, otherExpenses: 18000, marginalRate: 22 },
+    gigTX: { gross: 28400, txn: 412, state: 'FED', payType: 'tpso', fees: 3010, refunds: 0, salesTax: 0, personal: 0, personalLoss: 0, shared: 0, otherExpenses: 4200, marginalRate: 12 },
+    ebayVT: { gross: 9800, txn: 86, state: 'VT', payType: 'tpso', fees: 1290, refunds: 420, salesTax: 0, personal: 0, personalLoss: 3200, shared: 0, otherExpenses: 1100, marginalRate: 12 },
+    closetFED: { gross: 5200, txn: 68, state: 'FED', payType: 'tpso', fees: 190, refunds: 0, salesTax: 0, personal: 4400, personalLoss: 0, shared: 0, otherExpenses: 0, marginalRate: 12 }
+  };
+  var DEFAULT_PRESET = 'etsyMA';
+  var FIELD_IDS = ['gross', 'txn', 'state', 'payType', 'fees', 'refunds', 'salesTax', 'personal', 'personalLoss', 'shared', 'otherExpenses', 'marginalRate'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-US'); }
+  function pct1(v) { var s = (Number(v)).toFixed(1); if (Number(s) === 0) s = '0.0'; return s + '%'; }
+
+  function evalStateFn(st, gross, txn, payType) {
+    if (payType === 'card') {
+      return { code: st.code, name: st.name, floor: st.floor, txnLimit: st.txn, status: 'card', met: false,
+        progressPct: null, gap: 0, txnGap: null, flag: st.flag, basis: st.basis, source: st.source, due: st.due };
+    }
+    var floor = st.floor;
+    var salesMet = st.op === 'ge' ? (gross >= floor) : (gross > floor);
+    var txnMet = null, met, prog, txnGap = null;
+    if (st.txn === null) {
+      met = salesMet;
+      prog = floor > 0 ? gross / floor * 100 : 0;
+    } else {
+      txnMet = txn >= st.txn;
+      met = salesMet && txnMet;
+      var sp = floor > 0 ? gross / floor * 100 : 0;
+      var tp = st.txn > 0 ? txn / st.txn * 100 : 0;
+      prog = Math.min(sp, tp);
+      txnGap = round2(Math.max(0, st.txn - txn));
+    }
+    var status;
+    if (met) status = 'met';
+    else if (prog >= 70 || (st.txn !== null && (salesMet || txnMet))) status = 'close';
+    else status = 'under';
+    return { code: st.code, name: st.name, floor: floor, txnLimit: st.txn, status: status, met: met,
+      progressPct: round2(prog), gap: round2(Math.max(0, floor - gross)), txnGap: txnGap,
+      flag: st.flag, basis: st.basis, source: st.source, due: st.due };
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var gross = round2(Math.max(0, num(inputs.gross)));
+    var txn = Math.max(0, num(inputs.txn));
+    var payType = inputs.payType === 'card' ? 'card' : 'tpso';
+    var stateCode = String(inputs.state || 'FED').toUpperCase();
+    if (STATE_CODES.indexOf(stateCode) === -1) stateCode = 'FED';
+    var fees = Math.max(0, num(inputs.fees));
+    var refunds = Math.max(0, num(inputs.refunds));
+    var salesTax = Math.max(0, num(inputs.salesTax));
+    var personal = Math.max(0, num(inputs.personal));
+    var personalLoss = Math.max(0, num(inputs.personalLoss));
+    var shared = Math.max(0, num(inputs.shared));
+    var otherExp = Math.max(0, num(inputs.otherExpenses));
+    var marginal = num(inputs.marginalRate);
+    if (marginal <= 0) marginal = 22;
+    if (marginal <= 1) marginal = marginal * 100;
+
+    var adjustments = round2(fees + refunds + salesTax + personal + personalLoss + shared);
+    var applied = round2(Math.min(adjustments, gross));
+    var scheduleC = round2(Math.max(0, gross - applied));
+    var otherApplied = round2(Math.min(otherExp, scheduleC));
+    var netProfit = round2(scheduleC - otherApplied);
+
+    var seBase = round2(netProfit * SE_FACTOR);
+    var seTax = round2(Math.min(seBase, SS_WAGE_BASE) * 0.124 + seBase * 0.029);
+    var overSe = round2(applied * SE_FACTOR * SE_RATE);
+    var overInc = round2(applied * marginal / 100);
+    var overTax = round2(overSe + overInc);
+
+    var card = payType === 'card';
+    var metFed, fedStatus, fedProg, fedGapD, fedGapT;
+    if (card) {
+      metFed = true; fedStatus = 'card'; fedProg = null; fedGapD = 0; fedGapT = null;
+    } else {
+      metFed = gross > FEDERAL_DOLLAR && txn > FEDERAL_TXN;
+      var fsp = gross / FEDERAL_DOLLAR * 100;
+      var ftp = txn / FEDERAL_TXN * 100;
+      fedProg = round2(Math.min(fsp, ftp));
+      if (metFed) fedStatus = 'met';
+      else if (gross > FEDERAL_DOLLAR || txn > FEDERAL_TXN || fedProg >= 70) fedStatus = 'close';
+      else fedStatus = 'under';
+      fedGapD = round2(Math.max(0, FEDERAL_DOLLAR - gross));
+      fedGapT = round2(Math.max(0, FEDERAL_TXN - txn));
+    }
+
+    var rows = [];
+    for (var i = 0; i < STATES.length; i++) rows.push(evalStateFn(STATES[i], gross, txn, payType));
+    var sel = null;
+    for (var j = 0; j < rows.length; j++) { if (rows[j].code === stateCode) { sel = rows[j]; break; } }
+    var stateStatus, stateMet, stateProg, stateGapD, stateGapT, stateName, stateThreshold, stateTxnLimit;
+    if (card) {
+      stateStatus = 'card'; stateMet = false; stateProg = null; stateGapD = 0; stateGapT = null;
+      stateName = 'Any state · card payments are reported at any amount'; stateThreshold = null; stateTxnLimit = null;
+    } else if (!sel) {
+      stateStatus = 'none'; stateMet = false; stateProg = null; stateGapD = 0; stateGapT = null;
+      stateName = 'Federal test only'; stateThreshold = null; stateTxnLimit = null;
+    } else {
+      stateStatus = sel.status; stateMet = sel.met; stateProg = sel.progressPct;
+      stateGapD = sel.gap; stateGapT = sel.txnGap; stateName = sel.name;
+      stateThreshold = sel.floor; stateTxnLimit = sel.txnLimit;
+    }
+
+    var verdict;
+    if (card) verdict = 'card';
+    else if (stateMet && metFed) verdict = 'both';
+    else if (metFed) verdict = 'federal';
+    else if (stateMet) verdict = 'state';
+    else verdict = 'none';
+
+    return {
+      gross: gross, txn: round2(txn), payType: payType, state: stateCode, card: card,
+      fees: round2(fees), refunds: round2(refunds), salesTax: round2(salesTax),
+      personal: round2(personal), personalLoss: round2(personalLoss), shared: round2(shared),
+      otherExpenses: round2(otherExp), marginalPct: round2(marginal),
+      adjustments: adjustments, appliedAdjustments: applied, scheduleCGross: scheduleC,
+      otherExpensesApplied: otherApplied, netProfit: netProfit, seTax: seTax,
+      overTaxSe: overSe, overTaxIncome: overInc, overTax: overTax,
+      fedStatus: fedStatus, fedProgressPct: fedProg, fedGapDollar: fedGapD, fedGapTxn: fedGapT,
+      metFederal: metFed, federalDollar: FEDERAL_DOLLAR, federalTxn: FEDERAL_TXN,
+      stateName: stateName, stateThreshold: stateThreshold, stateTxnLimit: stateTxnLimit,
+      stateStatus: stateStatus, stateProgressPct: stateProg, stateMet: stateMet,
+      stateGapDollar: stateGapD, stateGapTxn: stateGapT,
+      verdict: verdict, rows: rows
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS, STATES: STATES };
+
+  /* ------------------------------------------------------------------ */
+  function floorText(floor, txnLimit) {
+    if (floor === null) return '';
+    if (txnLimit) return '$' + comma(floor) + ' + ' + txnLimit + ' sales';
+    return '$' + comma(floor);
+  }
+  function stateRuleText(st) {
+    return st.code + ' · ' + floorText(st.floor, st.txn);
+  }
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      map[id] = e ? e.value : '';
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (e) e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#kChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#kChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function fedWords(r) {
+    if (r.fedStatus === 'card') return 'ANY AMOUNT';
+    if (r.fedStatus === 'met') return 'MET';
+    if (r.fedStatus === 'close') return 'CLOSE';
+    return 'NOT MET';
+  }
+  function stateWords(r) {
+    if (r.stateStatus === 'card') return 'N/A · CARD';
+    if (r.stateStatus === 'none') return 'FEDERAL ONLY';
+    if (r.stateStatus === 'met') return r.state + ' · MET';
+    if (r.stateStatus === 'close') return r.state + ' · CLOSE';
+    return r.state + ' · UNDER';
+  }
+
+  function renderMap(res) {
+    var html = '';
+    /* federal row */
+    var fedRight;
+    if (res.fedStatus === 'card') fedRight = 'CARD · ANY AMOUNT';
+    else if (res.fedStatus === 'met') fedRight = 'MET · ' + pct1(res.fedProgressPct);
+    else fedRight = (res.fedStatus === 'close' ? 'CLOSE · ' : 'UNDER · ') + money0(res.fedGapDollar) + ' + ' + comma(res.fedGapTxn) + ' sales to go';
+    html += '<tr' + (res.state === 'FED' ? ' class="is-current"' : '') + '>' +
+      '<td>Federal · payment app or marketplace <span class="sm-tag">TPSO</span></td>' +
+      '<td>over $20,000</td><td>more than 200</td>' +
+      '<td class="left">IRC 6050W(e) · IRS FS-2025-08 (OBBB reinstated $20,000 / 200) · payment cards: any amount</td>' +
+      '<td>' + fedRight + '</td></tr>';
+    for (var i = 0; i < res.rows.length; i++) {
+      var st = res.rows[i];
+      var right;
+      if (st.status === 'card') right = 'CARD · not tested';
+      else if (st.status === 'met') right = 'MET · ' + pct1(st.progressPct);
+      else if (st.status === 'close') right = 'CLOSE · ' + (st.txnLimit ? ('$' + comma(st.gap) + ' and ' + comma(st.txnGap) + ' sales to go') : (money0(st.gap) + ' to go'));
+      else right = 'UNDER · ' + (st.txnLimit ? ('$' + comma(st.gap) + ' and ' + comma(st.txnGap) + ' sales to go') : (money0(st.gap) + ' to go'));
+      var flagTag = st.flag === 'conflict' ? '<span class="sm-tag is-flag">SOURCES CONFLICT</span>' :
+        (st.flag === 'platform' ? '<span class="sm-tag is-flag">PLATFORM PRACTICE</span>' : '');
+      html += '<tr' + (st.code === res.state ? ' class="is-current"' : '') + '>' +
+        '<td>' + st.name + ' <span class="sm-tag">' + st.code + '</span>' + flagTag + '</td>' +
+        '<td>$' + comma(st.floor) + (st.txnLimit ? ' <span class="sm-tag">+ ' + st.txnLimit + ' sales</span>' : '') + '</td>' +
+        '<td>' + (st.txnLimit ? st.txnLimit + ' or more' : 'none') + '</td>' +
+        '<td class="left">' + st.basis + ' · <em>' + st.source + '</em> · due ' + st.due + '</td>' +
+        '<td>' + right + '</td></tr>';
+    }
+    el('mapBody').innerHTML = html;
+  }
+
+  function render() {
+    var res = calculate(readInputs());
+
+    /* badge */
+    var badge = el('badge');
+    var badgeText, badgeClass;
+    if (res.gross <= 0) { badgeText = 'ENTER YOUR BOX 1a GROSS'; badgeClass = 'badge badge-out'; }
+    else if (res.verdict === 'card') { badgeText = 'PAYMENT CARD · REPORTED AT ANY AMOUNT'; badgeClass = 'badge badge-oss'; }
+    else if (res.verdict === 'both') { badgeText = 'FEDERAL + ' + res.state + ' FORM LIKELY'; badgeClass = 'badge badge-dom'; }
+    else if (res.verdict === 'federal') { badgeText = 'FEDERAL FORM LIKELY'; badgeClass = 'badge badge-dom'; }
+    else if (res.verdict === 'state') { badgeText = 'STATE FORM ONLY · ' + res.state + ' AT ' + floorText(res.stateThreshold, res.stateTxnLimit); badgeClass = 'badge badge-oss'; }
+    else { badgeText = 'NO FORM EXPECTED · UNDER BOTH LINES'; badgeClass = 'badge badge-rc'; }
+    badge.textContent = badgeText;
+    badge.className = badgeClass;
+
+    /* headline */
+    el('bigValue').textContent = money0(res.scheduleCGross);
+    el('bigValue').className = 'result-big' + (res.scheduleCGross > 0 ? ' tone-outside' : '');
+    var sub;
+    if (res.gross <= 0) {
+      sub = 'Enter the Box 1a gross payment amount from your Form 1099-K. The checker works out the threshold and the income as you type.';
+    } else {
+      sub = 'Box 1a of ' + money0(res.gross) + ' minus ' + money0(res.appliedAdjustments) + ' that was not income = ' + money0(res.scheduleCGross) + ' on Schedule C line 1' +
+        (res.otherExpensesApplied > 0 ? ', and ' + money0(res.netProfit) + ' of net profit after ' + money0(res.otherExpensesApplied) + ' of expenses.' : '.');
+      if (res.verdict === 'both') sub += ' Both the federal test and ' + res.stateName + ' expect a form.';
+      else if (res.verdict === 'federal') sub += ' The federal test is met; ' + (res.state === 'FED' ? 'no lower state floor is applied.' : res.stateName + ' is under its floor.');
+      else if (res.verdict === 'state') sub += ' Only ' + res.stateName + ' expects a form — the federal test is not met.';
+      else if (res.verdict === 'none') sub += ' No form is expected under the tests shown.';
+    }
+    setText('subValue', sub);
+
+    /* tiles */
+    setText('vGross', money0(res.gross));
+    setText('vGrossSub', res.gross <= 0 ? 'enter the Box 1a figure' : 'gross payment amount on Form 1099-K · before adjustments');
+    setText('vAdj', (res.appliedAdjustments > 0 ? '−' : '') + money0(res.appliedAdjustments));
+    setText('vAdjSub', res.appliedAdjustments > 0 ? 'fees, refunds, sales tax, personal transfers and more' : 'nothing removed yet');
+    setText('vNet', money0(res.netProfit));
+    setText('vNetSub', 'gross receipts ' + money0(res.scheduleCGross) + ' − ' + money0(res.otherExpensesApplied) + ' expenses · SE tax ' + money0(res.seTax));
+    setText('vFed', fedWords(res));
+    if (res.fedStatus === 'card') setText('vFedSub', 'payment card 1099-K · no de minimis threshold');
+    else if (res.fedStatus === 'met') setText('vFedSub', money0(res.gross) + ' > $20,000 and ' + comma(res.txn) + ' > 200 sales · both met');
+    else setText('vFedSub', 'need +' + money0(res.fedGapDollar) + ' and +' + comma(res.fedGapTxn) + ' sales to pass both tests');
+    setText('vState', stateWords(res));
+    if (res.stateStatus === 'card') setText('vStateSub', 'card payments are reported at any amount');
+    else if (res.stateStatus === 'none') setText('vStateSub', 'no lower state floor applied · the federal test decides');
+    else if (res.stateStatus === 'met') setText('vStateSub', res.stateName + ' floor ' + floorText(res.stateThreshold, res.stateTxnLimit) + ' · met');
+    else if (res.stateStatus === 'close') setText('vStateSub', res.stateName + ' floor ' + floorText(res.stateThreshold, res.stateTxnLimit) + ' · ' + (res.stateTxnLimit ? '+$' + comma(res.stateGapDollar) + ' and +' + comma(res.stateGapTxn) + ' sales' : '+' + money0(res.stateGapDollar)));
+    else setText('vStateSub', res.stateName + ' floor ' + floorText(res.stateThreshold, res.stateTxnLimit) + ' · ' + (res.stateTxnLimit ? '+$' + comma(res.stateGapDollar) + ' and +' + comma(res.stateGapTxn) + ' sales to go' : money0(res.stateGapDollar) + ' to go'));
+    setText('vTax', money0(res.overTax));
+    setText('vTaxSub', res.appliedAdjustments > 0 ? 'if Box 1a were reported as-is · ' + money0(res.overTaxSe) + ' SE + ' + money0(res.overTaxIncome) + ' income at ' + res.marginalPct + '%' : 'nothing to overstate from the amounts entered');
+
+    /* what to do next */
+    var beLabel, beValue, beSub;
+    if (res.gross <= 0) {
+      beLabel = 'WHAT TO DO NEXT · BOX 1a TO SCHEDULE C';
+      beValue = 'START WITH BOX 1a';
+      beSub = 'Copy the gross payment amount from your Form 1099-K, then enter each amount that was not income. Fees, refunds, sales tax collected and personal transfers reduce the gross on Schedule C.';
+    } else if (res.verdict === 'card') {
+      beLabel = 'WHAT TO DO NEXT · PAYMENT CARD 1099-K';
+      beValue = 'SCHEDULE C LINE 1: ' + money0(res.scheduleCGross);
+      beSub = 'A payment card 1099-K is issued at any amount — there is no $20,000 test. Remove ' + money0(res.appliedAdjustments) + ' that was not income; the rest goes on Schedule C line 1. If the form is wrong, ask the issuer for a corrected 1099-K.';
+    } else if (res.verdict === 'both') {
+      beLabel = 'WHAT TO DO NEXT · FEDERAL AND ' + res.state + ' FORMS EXPECTED';
+      beValue = 'SCHEDULE C LINE 1: ' + money0(res.scheduleCGross);
+      beSub = 'The platform must report to the IRS (over $20,000 and over 200 sales) and to ' + res.stateName + ' (' + floorText(res.stateThreshold, res.stateTxnLimit) + '). Remove ' + money0(res.appliedAdjustments) + ' of non-income items from Box 1a; report personal items sold at a loss on Schedule 1 or Form 8949.';
+    } else if (res.verdict === 'federal') {
+      beLabel = 'WHAT TO DO NEXT · FEDERAL FORM EXPECTED';
+      beValue = 'SCHEDULE C LINE 1: ' + money0(res.scheduleCGross);
+      beSub = 'Over both federal tests (over $20,000 and over 200 sales). ' + (res.state !== 'FED' ? res.stateName + ' is under its floor. ' : '') + 'Remove ' + money0(res.appliedAdjustments) + ' of non-income items from Box 1a; the remainder is your Schedule C gross receipts.';
+    } else if (res.verdict === 'state') {
+      beLabel = 'WHAT TO DO NEXT · STATE FORM EXPECTED, NO FEDERAL FORM';
+      beValue = res.state + ' FORM · ' + money0(res.scheduleCGross) + ' ON SCHEDULE C';
+      beSub = res.stateName + ' floor is ' + floorText(res.stateThreshold, res.stateTxnLimit) + ', but you are under the federal test (over $20,000 and over 200 sales). Remove ' + money0(res.appliedAdjustments) + ' of non-income items from Box 1a.';
+    } else {
+      beLabel = 'WHAT TO DO NEXT · NO FORM EXPECTED';
+      beValue = 'SCHEDULE C LINE 1: ' + money0(res.scheduleCGross);
+      beSub = 'You are under the federal test and ' + (res.state !== 'FED' ? res.stateName + ' floor (' + floorText(res.stateThreshold, res.stateTxnLimit) + ')' : 'no lower state floor is applied') + '. You still report the income — a form is not what makes it taxable. Keep the records in case a platform sends one anyway.';
+    }
+    setText('beLabel', beLabel);
+    setText('beValue', beValue);
+    setText('beSub', beSub);
+
+    /* explanation */
+    var ex;
+    if (res.gross <= 0) {
+      ex = 'Enter the gross payment amount from Box 1a of your 2026 Form 1099-K. A payment app or online marketplace reports when gross payments exceed $20,000 and transactions exceed 200; a payment card processor reports at any amount, and nine jurisdictions set a lower floor. Then enter the fees, refunds, sales tax and personal transfers that are not income.';
+    } else if (res.verdict === 'card') {
+      ex = 'A payment card 1099-K carries no threshold, so the full ' + money0(res.gross) + ' is on the form. After removing ' + money0(res.appliedAdjustments) + ' that was not income, ' + money0(res.scheduleCGross) + ' goes on Schedule C line 1, and net profit after expenses is ' + money0(res.netProfit) + '. The self-employment tax on that net profit is about ' + money0(res.seTax) + '.';
+    } else {
+      ex = 'Box 1a of ' + money0(res.gross) + ' covers ' + comma(res.txn) + ' transactions. ';
+      if (res.verdict === 'both') ex += 'That passes the federal test (over $20,000 and over 200 sales) and ' + res.stateName + ' (' + floorText(res.stateThreshold, res.stateTxnLimit) + '), so a form is due to both. ';
+      else if (res.verdict === 'federal') ex += 'That passes the federal test (over $20,000 and over 200 sales). ' + (res.state !== 'FED' ? res.stateName + ' is below its floor. ' : '');
+      else if (res.verdict === 'state') ex += 'It is under the federal test, but ' + res.stateName + ' (' + floorText(res.stateThreshold, res.stateTxnLimit) + ') expects a state form. ';
+      else ex += 'It is under the federal test and ' + (res.state !== 'FED' ? 'under the ' + res.stateName + ' floor. ' : 'no lower state floor is applied. ');
+      ex += 'After removing ' + money0(res.appliedAdjustments) + ' that was not income — fees, refunds, sales tax, personal transfers and similar — ' + money0(res.scheduleCGross) + ' belongs on Schedule C line 1, with ' + money0(res.netProfit) + ' of net profit after business expenses and about ' + money0(res.seTax) + ' of self-employment tax. Reporting the whole Box 1a as gross receipts would overstate your income by ' + money0(res.appliedAdjustments) + ', about ' + money0(res.overTax) + ' of extra tax at the rate you chose.';
+    }
+    setText('resExplain', ex);
+
+    /* worksheet */
+    setText('wsGross', money2(res.gross));
+    setText('wsFees', '−' + money2(res.fees));
+    setText('wsRefunds', '−' + money2(res.refunds));
+    setText('wsSalesTax', '−' + money2(res.salesTax));
+    setText('wsPersonal', '−' + money2(res.personal));
+    setText('wsPersonalLoss', '−' + money2(res.personalLoss));
+    setText('wsShared', '−' + money2(res.shared));
+    setText('wsSched', money2(res.scheduleCGross));
+    setText('wsOther', '−' + money2(res.otherExpensesApplied));
+    setText('wsNet', money2(res.netProfit));
+    setText('wsSeTax', money2(res.seTax));
+    var wsNote;
+    if (appliedNoteMsg(res)) wsNote = appliedNoteMsg(res);
+    else wsNote = 'Personal items sold at a loss: you can zero out the reported amount on Schedule 1 (top entry space) or report the loss on Form 8949 and Schedule D. Personal items sold at a gain: only the gain is taxable, on Form 8949 and Schedule D. Shared card terminal: you may owe the other seller their own 1099-K or 1099-MISC. If the form is wrong, ask the issuer for a corrected 1099-K and file on time — do not wait for the correction.';
+    setText('sheetNote', wsNote);
+
+    renderMap(res);
+
+    /* map note */
+    var selected = null;
+    for (var k = 0; k < res.rows.length; k++) if (res.rows[k].code === res.state) selected = res.rows[k];
+    var note;
+    if (res.card) note = 'Payment card payments are reported at any amount, so the federal and state floors do not decide whether a form arrives. The state rows show what a payment app or marketplace would test at your sales level.';
+    else {
+      note = 'Highlighted: ' + (selected ? selected.name + ' — floor ' + floorText(selected.floor, selected.txn) + ', due ' + selected.due + '. ' + selectedFlagNote(selected) : 'the federal test only — no lower state floor applied.') +
+        ' Federal: ' + fedWords(res) + '. ';
+      if (selected && selected.status === 'met') note += 'At your ' + money0(res.gross) + ' and ' + comma(res.txn) + ' sales, ' + selected.code + ' is met. ';
+      else if (selected) note += 'At your ' + money0(res.gross) + ' and ' + comma(res.txn) + ' sales, ' + selected.code + ' is ' + selected.status + '. ';
+      note += 'Thresholds were checked on 24 December 2026. A platform may send a form below a threshold, and state rules change — confirm with the state revenue department.';
+    }
+    setText('mapNote', note);
+  }
+
+  function appliedNoteMsg(res) {
+    var over = res.adjustments - res.appliedAdjustments;
+    if (over > 0.004) return 'Your adjustments of ' + money2(res.adjustments) + ' were capped at the ' + money2(res.gross) + ' Box 1a gross, so ' + money2(res.appliedAdjustments) + ' was removed. Personal items sold at a gain go on Form 8949 and Schedule D; losses can zero out the reported amount on Schedule 1 or go on Form 8949. Ask the issuer for a corrected 1099-K if the form is wrong, and file on time regardless.';
+    return '';
+  }
+  function selectedFlagNote(st) {
+    if (st.flag === 'conflict') return 'The statute borrows the IRC 6041(a) amount ($2,000 for 2026), but the published guidance and platform tables still list $600, so this page uses $600. ';
+    if (st.flag === 'platform') return 'The $1,000 floor is a general 1099 rule; Form 1099-K is not named, but platform tables list $1,000. ';
+    return '';
+  }
+
+  var chips = document.querySelectorAll('#kChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) fe.addEventListener('input', onEdit), fe.addEventListener('change', onEdit);
+  }
+  el('resetBtn').addEventListener('click', resetDefaults);
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset(DEFAULT_PRESET);
+})();
+</script>
+</body>
+</html>

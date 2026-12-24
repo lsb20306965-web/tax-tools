@@ -1,3 +1,9 @@
+# robots.txt — LSB Creations free calculator hub (GitHub Pages project site)
+# Hub:      https://lsb20306965-web.github.io/tax-tools/
+# Sitemap:  https://lsb20306965-web.github.io/tax-tools/sitemap.xml
+# Index:    https://lsb20306965-web.github.io/tax-tools/llms.txt
+
+# Every public page — the hub, all free calculators and the reference tools — is open to crawlers.
 User-agent: *
 Allow: /
 

@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Twenty-one browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Twenty-three browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`21 free calculators` · `17 country tax calculators` · `4 business & remote-team tools` · `2 free reference tools` · `no account` · `no uploads` · `works offline`
+`23 free calculators` · `19 country tax calculators` · `4 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,9 +16,9 @@
 
 ---
 
-## All 23 free tools
+## All 26 free tools
 
-### Country tax calculators (17)
+### Country tax calculators (19)
 
 #### United States — 2026 federal
 
@@ -33,6 +33,7 @@
 | [Roth conversion, backdoor pro-rata & IRMAA cliff](https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/) | AGI, pre-tax IRA balance and a Roth conversion → the Form 8606 taxable share, the 2026 federal tax, and the 2028 Medicare IRMAA cliff set by your 2026 MAGI | **$29** · [US Roth Conversion, Backdoor Roth & Pro-Rata Rule Simulator](https://lsbcreations.gumroad.com/l/roth-conversion-backdoor-pro-rata-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=roth-irmaa-lite-full) · Live |
 | [Solo 401(k) vs SEP-IRA vs defined benefit](https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/) | Profit, age and S-Corp W-2 salary → the $24,500 deferral, $72,000 total limit, 20% vs 25% employer rule, catch-up and the cash balance estimate | **$29** · [US Solo 401(k) vs SEP-IRA vs Defined Benefit Optimizer](https://lsbcreations.gumroad.com/l/solo-401k-sep-ira-defined-benefit-optimizer?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=solo-401k-lite-full) · Live |
 | [Economic nexus scanner — 15 states](https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/) | Sales and transactions by state → triggered, approaching or safe against the 2026 thresholds, with progress bars, the registration warning and state-rate tax | **$27** · [US E-Commerce Multi-State Economic Nexus & Sales Tax Tracker](https://lsbcreations.gumroad.com/l/ecommerce-economic-nexus-sales-tax-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=ecommerce-nexus-lite-full) · Live |
+| [1099-K threshold & payout adjustment](https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/) | Box 1a gross and sales count → the $20,000 / 200-sale federal test, nine jurisdictions with a lower floor, and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers | **$29** · [Store — full edition not listed yet](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=us-1099k-payment-fee-lite-full) |
 
 #### United Kingdom — 2026/27
 
@@ -40,6 +41,7 @@
 | --- | --- | --- |
 | [Inside vs Outside IR35](https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/) | Day rate and billable days → the yearly take-home difference between an umbrella contract and a limited company | **£22** · [UK IR35 & Dividend Take-Home Simulator](https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=uk-ir35-full) · Live |
 | [CGT, crypto & ISA allowance](https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/) | Salary, one share or crypto sale and a SIPP → CGT at 18% / 24% after the £3,000 allowance, the £100k Personal Allowance trap and ISA room | **£22** · [Store — launching soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=uk-cgt-isa-full) |
+| [VAT threshold & Flat Rate Scheme checker](https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/) | Rolling 12-month and next-30-day turnover → the £90,000 registration test and deadline, the £88,000 deregistration line, and whether the £150,000 Flat Rate Scheme beats standard VAT | **£22** · [Store — full edition not listed yet](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=uk-vat-threshold-lite-full) |
 
 #### Europe — 2026
 
@@ -71,12 +73,13 @@
 | [Invoice total, tax & late interest](https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/) | Line items, discount and tax → subtotal and total due, plus days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese and Korean | **$19** · [Store — InvoiceFlow Local, coming soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=invoiceflow-local) |
 | [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/) | One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic | **$29** · [Store — full optimizer, product page pending](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) |
 
-### Reference tools — non-tax (2)
+### Reference tools — non-tax (3)
 
 | Free tool | What you get | Full version |
 | --- | --- | --- |
 | [EAA Readiness Lite — 25-point WCAG 2.2 AA check & accessibility statement generator](https://lsb20306965-web.github.io/tax-tools/eaa-readiness-lite/) | 25 checks across WCAG 2.2 AA, EN 301 549 and the EAA disclosure duties → a live weighted readiness score, the priority gaps and an accessibility statement draft in HTML, Markdown or plain text. Not legal advice. | **$39** Core Kit · [Store — coming soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=eaa-core-kit) |
 | [SponsorIndex Lite — H-1B sponsor directory](https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/) | Search, filter by industry, state and approval volume, sort and export CSV — the 50 employers with the most H-1B petition approvals in the official USCIS FY2023 Employer Data Hub export. Not immigration or legal advice. | Free directory — no paid version |
+| [Sensitive-data redaction preview](https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/) | Paste text or drop a local .txt, .csv or .json file → SSN, EIN, Luhn-checked card, email, phone, IBAN, ABA routing and labelled account numbers are found and masked in a preview you can copy or save | **$29** · [PDF Safeguard — Local PDF Redactor Tool](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=pdf-redact-lite-full) · Live |
 
 ---
 
@@ -105,6 +108,7 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [Seller Margin QuickCalc Pro](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=seller-margin-pro) | Side-by-side 3-scenario compare, unlimited saved SKU presets, CSV export of every saved SKU (inputs, fees, net profit, margin, ROI, ROAS, ACOS, break-even and target price) | $19 one-time or $7/month | Store link — product page pending |
 | [Meeting Cost & Timezone Overlay Pro](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=meeting-cost-pro) | All six regions in one view with the golden overlap window, a role-based hourly rate matrix, an unlimited meeting log on your device and CSV export | $19 one-time or $5/month | Store link — product page pending |
 | [SaaS Churn, LTV & Pricing Tier Optimizer](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) | A three-tier pricing A/B test with a 12-month cohort model, cohort and tier charts, CSV export and JSON backup | $29 | Store link — product page pending |
+| [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=pdf-safeguard) | 12 detector types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes; re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG | $29 | Live on Gumroad |
 
 **[Browse the LSB Creations store on Gumroad →](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)**
 

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview</title>
+<meta name="description" content="Paste text or drop a local .txt, .csv or .json file to find SSNs, EINs, Luhn-checked card numbers, emails, phones, IBANs and routing numbers, then mask them in a preview you can copy or save. 100% in your browser, zero uploads, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview">
+<meta property="og:description" content="Find SSNs, EINs, Luhn-checked cards, emails, phones, IBANs and routing numbers in your text, mask them locally, and see what a PDF still hides underneath a black box.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview">
+<meta name="twitter:description" content="Find SSNs, EINs, Luhn-checked cards, emails, phones, IBANs and routing numbers in your text, mask them locally, and see what a PDF still hides underneath a black box.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5QPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+/* ---- page: pdf-redact-lite ---- */
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dropzone{position:relative;border:1.5px dashed var(--rule);border-radius:11px;background:#fff;transition:border-color .15s,background .15s}
+.dropzone.is-drag{border-color:var(--outside);background:var(--outside-soft)}
+.dropzone:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.dropzone textarea{display:block;width:100%;min-height:230px;max-height:460px;border:0;outline:0;resize:vertical;background:transparent;padding:12px 13px;font:500 12.5px/1.55 var(--mono);color:var(--ink);border-radius:11px}
+.drop-hint{display:block;text-align:right;pointer-events:none;font-size:10.5px;letter-spacing:.03em;color:var(--muted);padding:0 12px 8px;margin-top:-10px}
+.file-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.file-name{font-size:11.5px;color:var(--muted);line-height:1.4;min-width:0;overflow-wrap:anywhere;flex:1 1 180px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toggle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-top:4px}
+.toggle{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);border:1px solid var(--rule);border-radius:9px;padding:8px 10px;background:#fff;cursor:pointer;line-height:1.35;min-width:0}
+.toggle:hover{border-color:var(--ink-2)}
+.toggle input{accent-color:var(--outside);width:15px;height:15px;margin:1px 0 0;flex:none}
+.toggle b{display:block;font-weight:600;color:var(--ink);font-size:12.5px}
+.toggle small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.opt-label{font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:#fff;flex-wrap:wrap;max-width:100%}
+.seg button{border:0;background:transparent;font:600 12px/1 var(--sans);color:var(--ink-2);padding:8px 11px;cursor:pointer;border-right:1px solid var(--rule-2)}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#F8F4EC}
+.seg .mono{font-family:var(--mono);font-size:11px}
+.mini-grid-2{grid-template-columns:1fr 1fr}
+.tbl-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.tbl-scroll{max-width:100%;min-width:0}
+@media (max-width:860px){.grid-calc{grid-template-columns:minmax(0,1fr)}}
+.count-table{width:100%;min-width:420px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:2px}
+.count-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 7px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.count-table th:first-child{text-align:left;white-space:normal}
+.count-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:8px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.count-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.35}
+.count-table td:first-child span{display:block;font-weight:500;font-size:10.5px;color:var(--muted);margin-top:1px}
+.count-table tr:last-child td{border-bottom:0}
+.count-table td.zero{color:var(--muted);font-weight:600}
+.st-on{color:var(--outside);font-weight:700}
+.st-off{color:var(--inside);font-weight:700}
+.st-none{color:var(--muted)}
+.warn-line{margin-top:10px;font-size:12px;line-height:1.5;color:var(--inside);background:var(--inside-soft);border:1px solid #E6C3B6;border-radius:9px;padding:8px 10px}
+.warn-line[hidden]{display:none}
+.note-line{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.badge-crit{background:#F2D7D3;color:#7E1A10;border-color:#E0B0A8}
+.masked-out{margin:0;background:#fff;border:1px solid var(--rule);border-radius:11px;padding:14px 15px;font:500 12.5px/1.6 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;min-height:130px;max-height:440px;overflow:auto}
+.masked-out:empty::before{content:"Your masked text will appear here.";color:var(--muted)}
+.preview-note{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.action-status{margin-top:8px;font-size:12px;color:var(--outside);min-height:18px;line-height:1.4}
+.action-status.is-err{color:var(--inside)}
+.btn-row .cta{width:auto;flex:1 1 180px}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 180px;text-align:center;text-decoration:none;background:var(--paper-2);color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:13px 16px;font:700 14px/1.2 var(--sans);cursor:pointer}
+.btn-secondary:hover{background:var(--paper-3)}
+.link-more{color:var(--outside);font-weight:600;text-underline-offset:3px}
+@media (max-width:560px){
+  .row-2,.toggle-grid,.mini-grid-2{grid-template-columns:1fr}
+  .btn-row .cta,.btn-secondary{flex:1 1 100%}
+  .count-table{min-width:0}
+  .count-table th,.count-table td{padding-left:3px;padding-right:3px}
+  .count-table td:first-child{font-size:12px}
+  .count-table th{font-size:9px;letter-spacing:.03em}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sensitive-Data Redaction Preview & PII Checker", "url": "https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/", "description": "Free browser-only checker that finds SSN, EIN, Luhn-checked credit card, email, phone, IBAN, ABA routing and labelled bank account patterns in text and shows a masked preview.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#scan">Skip to the checker</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE PRIVACY CHECKER</a>
+    <div class="masthead-meta">
+      <span class="pill">SSN · EIN · Card · Email · Phone · IBAN / Routing</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE REDACTION CHECKER · 100% IN YOUR BROWSER · ZERO UPLOADS</div>
+      <h1 id="pageTitle">Paste the document. See every <em>sensitive field</em> before you share it.</h1>
+      <p class="lede">Paste text or drop a local .txt, .csv or .json file. This page scans it for Social Security numbers, EINs, Luhn-checked card numbers, email addresses, phone numbers, IBANs, ABA routing numbers and labelled bank accounts — then shows a masked preview you can copy or save as .txt. Everything runs in this tab: no account, no upload, no network request.</p>
+    </section>
+
+    <section id="scan" aria-labelledby="scanTitle">
+      <div class="section-kicker">01 · SCAN &amp; MASK — TYPE, DROP OR LOAD A SAMPLE</div>
+      <h2 id="scanTitle">Choose what to find, what to hide, and how to hide it.</h2>
+      <div class="grid-calc">
+        <form class="card" id="scanForm" novalidate autocomplete="off" onsubmit="return false">
+          <div class="card-label">YOUR TEXT OR LOCAL FILE · NEVER UPLOADED</div>
+          <div class="chips" role="group" aria-label="Sample documents (fictitious data only)">
+            <button type="button" class="chip" data-preset="w9">W-9 vendor</button>
+            <button type="button" class="chip" data-preset="invoice">Invoice · card</button>
+            <button type="button" class="chip" data-preset="hr">HR onboarding</button>
+          </div>
+          <div class="dropzone" id="dropzone">
+            <label class="visually-hidden" for="sourceText">Text to scan for sensitive data</label>
+            <textarea id="sourceText" spellcheck="false" placeholder="Paste any text here — an email draft, a spreadsheet row, a contract paragraph…"></textarea>
+            <span class="drop-hint" aria-hidden="true">drop .txt / .csv / .json here</span>
+          </div>
+          <div class="file-row">
+            <button type="button" class="ghost" id="fileBtn">Choose a local file…</button>
+            <input class="visually-hidden" type="file" id="fileInput" accept=".txt,.csv,.json,text/plain,text/csv,application/json">
+            <span class="file-name" id="fileName">No file loaded — files are read with FileReader on this device, never uploaded.</span>
+          </div>
+          <p class="hint">Samples use fictitious data only (reserved 555 phone numbers, published card test numbers, example IBANs). Drop a file on the box or pick one — the upload count is zero.</p>
+
+          <div class="opt-label">Detect &amp; mask</div>
+          <div class="toggle-grid">
+            <label class="toggle"><input type="checkbox" id="tSsn" data-type="ssn" checked><span><b>SSN</b><small>123-45-6789 · SSA rule check</small></span></label>
+            <label class="toggle"><input type="checkbox" id="tEin" data-type="ein" checked><span><b>EIN</b><small>12-3456789 · IRS prefix check</small></span></label>
+            <label class="toggle"><input type="checkbox" id="tCard" data-type="card" checked><span><b>Credit card</b><small>13–19 digits · Luhn + IIN check</small></span></label>
+            <label class="toggle"><input type="checkbox" id="tEmail" data-type="email" checked><span><b>Email</b><small>name@example.com</small></span></label>
+            <label class="toggle"><input type="checkbox" id="tPhone" data-type="phone" checked><span><b>Phone</b><small>US, +international, 0xx-xxxx-xxxx</small></span></label>
+            <label class="toggle"><input type="checkbox" id="tBank" data-type="bank" checked><span><b>IBAN / routing</b><small>IBAN mod-97 · ABA 9-digit · labelled account</small></span></label>
+          </div>
+
+          <div class="opt-label">Masking style</div>
+          <div class="seg" role="group" aria-label="Masking style">
+            <button type="button" class="mask-btn" data-mask="block" aria-pressed="true"><span class="mono">█</span> Black box</button>
+            <button type="button" class="mask-btn" data-mask="tag" aria-pressed="false"><span class="mono">[REDACTED]</span></button>
+            <button type="button" class="mask-btn" data-mask="partial" aria-pressed="false"><span class="mono">***-**-1234</span> Partial</button>
+          </div>
+          <p class="hint">Black box replaces each match with █ blocks of the same length. [REDACTED] uses one fixed label. Partial keeps the last four characters (for an email, the first letter and the domain).</p>
+
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="clearBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">SCAN RESULT · WEIGHTED RISK</div>
+          <div class="badge badge-rc" id="riskBadge" data-level="low">Low risk</div>
+          <div class="result-line">SENSITIVE ITEMS FOUND</div>
+          <div class="result-big" id="totalHits">0</div>
+          <div class="result-sub" id="riskSub">No matches yet.</div>
+          <div class="mini-grid mini-grid-2">
+            <div class="mini mini-neutral">
+              <span class="mini-label">Weighted risk score</span>
+              <span class="mini-value" id="riskScore">0</span>
+              <span class="mini-sub" id="riskOf">out of 100 · Low below 12</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Rejected by validation</span>
+              <span class="mini-value" id="rejectedCount">0</span>
+              <span class="mini-sub" id="rejectedBreak">Luhn · SSA · ABA · mod-97</span>
+            </div>
+          </div>
+          <div class="tbl-title">DETECTION COUNT BY TYPE</div>
+          <div class="tbl-scroll">
+            <table class="count-table" id="countTable">
+              <thead><tr><th>Data type</th><th>Found</th><th>In masked output</th></tr></thead>
+              <tbody>
+                <tr id="row-ssn" data-type="ssn" data-state="none"><td>SSN <span>US Social Security Number</span></td><td class="num zero" id="cnt-ssn">0</td><td class="st-none" id="st-ssn">—</td></tr>
+                <tr id="row-ein" data-type="ein" data-state="none"><td>EIN <span>Employer Identification Number</span></td><td class="num zero" id="cnt-ein">0</td><td class="st-none" id="st-ein">—</td></tr>
+                <tr id="row-card" data-type="card" data-state="none"><td>Credit card <span>Luhn + card prefix</span></td><td class="num zero" id="cnt-card">0</td><td class="st-none" id="st-card">—</td></tr>
+                <tr id="row-email" data-type="email" data-state="none"><td>Email <span>name@domain.tld</span></td><td class="num zero" id="cnt-email">0</td><td class="st-none" id="st-email">—</td></tr>
+                <tr id="row-phone" data-type="phone" data-state="none"><td>Phone <span>US · +international · Korean</span></td><td class="num zero" id="cnt-phone">0</td><td class="st-none" id="st-phone">—</td></tr>
+                <tr id="row-bank" data-type="bank" data-state="none"><td>IBAN / routing / account <span id="bankBreak">IBAN · ABA routing · labelled account</span></td><td class="num zero" id="cnt-bank">0</td><td class="st-none" id="st-bank">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="warn-line" id="offWarn" hidden></p>
+          <p class="note-line" id="rejectNote">Validation: no card-like, SSN-like, routing-like or IBAN-like candidate has been rejected yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" aria-labelledby="previewTitle">
+      <div class="section-kicker">02 · MASKED PREVIEW — COPY OR SAVE AS .TXT</div>
+      <h2 id="previewTitle">What stays, and what disappears.</h2>
+      <div class="card" style="margin-top:18px">
+        <div class="card-label">MASKED TEXT · PREVIEW</div>
+        <pre class="masked-out" id="maskedOut" tabindex="0" aria-label="Masked preview"></pre>
+        <div class="btn-row">
+          <button type="button" class="cta cta-sm" id="copyBtn">Copy masked text</button>
+          <button type="button" class="btn-secondary" id="downloadBtn">Download .txt</button>
+        </div>
+        <p class="action-status" id="actionStatus" aria-live="polite"></p>
+        <p class="preview-note">This preview rewrites only the text in the box above. A PDF is not plain text: the same details can sit in the text layer, the document metadata, annotations, form fields, attachments, thumbnails and earlier saved revisions. Drawing a black box over them leaves the original characters in the file. <a class="link-more" href="#upgrade">See how PDF Safeguard removes them for good →</a></p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO FROM TEXT TO THE ACTUAL PDF</div>
+      <h2 id="upgradeTitle">A black box on a PDF is not redaction. PDF Safeguard removes the data underneath.</h2>
+      <p class="section-note">PDF Safeguard is a one-time $29 offline HTML app that re-renders each PDF page as an image at 150 / 200 / 300 DPI, fills the masked areas pixel by pixel and saves a new image-only PDF with no text layer left to leak. This free page previews the text-layer scan; the permanent removal runs in PDF Safeguard.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT PDF SAFEGUARD ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">PDF</span><span>Pixel-level removal — every page is re-rendered as an image and each masked area is filled pixel by pixel, so the new PDF has zero font objects and extracts as 0 characters</span></li>
+            <li><span class="lock-tag">PDF</span><span>12 automatic types — SSN and ITIN, EIN, IBAN (mod-97), ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license and dates of birth</span></li>
+            <li><span class="lock-tag">PDF</span><span>Your own rules — keywords for names and companies, JavaScript regular expressions such as EMP-\d{5}, and manual boxes for signatures or stamps, with one-click removal of false positives</span></li>
+            <li><span class="lock-tag">PDF</span><span>Three exports — a redacted PDF, the current page as PNG, or every page as PNG in a ZIP with masking_report.json and masking_report.csv</span></li>
+            <li><span class="lock-tag">PDF</span><span>One-click audit report — masked items by type and method, page count, processing time and the zero-upload, zero-external-request record, as JSON, CSV or print</span></li>
+            <li><span class="lock-tag">PDF</span><span>Private by design — one 1.86 MB offline HTML file for Chrome or Edge, no install, no account, no network code and no upload</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Pixel-level removal</span><span class="t-bar" style="--w:72%"></span><span class="lock-tag">PDF</span></li>
+            <li><span>12 automatic types + your own rules</span><span class="t-bar" style="--w:60%"></span><span class="lock-tag">PDF</span></li>
+            <li><span>Audit report &amp; PNG export</span><span class="t-bar" style="--w:48%"></span><span class="lock-tag">PDF</span></li>
+          </ul>
+          <p class="lock-foot">The text-layer detection rules on this page — SSA rules, IRS EIN prefixes, Luhn + card prefix, ABA checksum, IBAN mod-97 and labelled account numbers — are also built into PDF Safeguard, which adds ITIN, passport, driver's license, date-of-birth, keyword, regex and manual-box matching. The page re-render, pixel masking, exports and audit report live only in PDF Safeguard.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">PDF SAFEGUARD — LOCAL PDF REDACTOR TOOL (OFFLINE HTML APP)</div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <span class="price-meta">USD · one-time · offline HTML app · no account</span>
+          </div>
+          <ul class="buy-list">
+            <li>Everything in this free preview, applied to the PDF file itself:</li>
+            <li>12 automatic types (adds ITIN, passport, driver's license and dates of birth) plus keywords, regex and manual boxes</li>
+            <li>Pages re-rendered at 150 / 200 / 300 DPI with masks burned into pixels — image-only PDF, PNG export and a JSON / CSV audit report</li>
+            <li>Runs in Chrome or Edge from one offline HTML file — no install, no account, no upload, no subscription</li>
+          </ul>
+          <!-- CTA-LIVE: single upgrade CTA on this page → live PDF Safeguard Gumroad product URL (https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool), verified HTTP 200 2026-12-24. The data-cta attribute stays for UTM pass-through. -->
+          <a class="cta" id="ctaPdfSafeguard" data-cta="upgrade-card" data-cta-swap="pdf-safeguard" href="https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool" rel="noopener">Get PDF Safeguard — $29<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the PDF Safeguard page on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THIS CHECKER WORKS — AND WHAT IT DOES NOT CATCH</div>
+        <ul class="assume-list">
+          <li><b>SSN.</b> Shape 123-45-6789, 123 45 6789 or 123.45.6789 with the same separator each time. Rejected under the SSA rule when the area is 000, 666 or 900–999, the group is 00, or the serial is 0000.</li>
+          <li><b>EIN.</b> Shape 12-3456789, accepted only with an IRS prefix from the IRS Valid EINs page: 01–06, 10–16, 20–27, 30–39, 40–48, 50–68, 71–77, 80–88, 90–95 or 98–99.</li>
+          <li><b>Credit card.</b> 13–19 digits with spaces or hyphens; must pass the Luhn check and start with a known card prefix (Visa 4, Mastercard 51–55 / 2221–2720, Amex 34 / 37, Discover 6011 / 644–649 / 65, JCB 35, Diners, UnionPay 62). A card-like number that fails either check is counted as rejected, not masked.</li>
+          <li><b>IBAN.</b> Two letters, two check digits and 11–30 letters or digits, spaced or compact; the country length is checked where known and the ISO 7064 mod-97 remainder must be 1.</li>
+          <li><b>Routing (ABA).</b> Exactly 9 digits that pass the 3-7-1 weighted checksum and use a valid routing prefix (00–12, 21–32, 61–72, 80).</li>
+          <li><b>Bank account.</b> A 6–17 digit number is treated as an account only when a label such as “Account number”, “Acct #”, “A/C” or “계좌번호” sits right before it.</li>
+          <li><b>Phone.</b> US and Canadian 10-digit numbers with separators or parentheses (optional +1), international numbers written with a leading + (8–15 digits), and Korean 0xx-xxxx-xxxx numbers.</li>
+          <li><b>Email.</b> name@domain.tld, including sub-domains and dots, hyphens, plus tags and underscores in the local part.</li>
+          <li><b>Not caught by design:</b> names, street addresses, dates of birth, passport or licence numbers, medical and biometric data, handwritten or scanned images (no OCR), passwords and anything written without one of the patterns above. A match is a pointer to look closer — read the masked preview before you send anything.</li>
+        </ul>
+        <p class="disclaimer">100% client-side processing — zero uploads. Not legal, compliance, or cybersecurity advice.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free privacy checker by LSB Creations · Sensitive-data redaction preview · 2026</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Sensitive-data detectors. Everything below runs in this tab.
+     Sub-types: iban, aba, acct (bank) · card · ssn · ein · phone · email
+     ------------------------------------------------------------------ */
+  var RANK = { iban: 1, card: 2, ssn: 3, ein: 4, aba: 5, acct: 6, phone: 7, email: 8 };
+  var GROUP_OF = { iban: 'bank', aba: 'bank', acct: 'bank', card: 'card', ssn: 'ssn', ein: 'ein', phone: 'phone', email: 'email' };
+  var WEIGHT = { ssn: 30, card: 35, iban: 25, aba: 25, acct: 25, ein: 15, email: 8, phone: 6 };
+  var SUB_LABEL = { ssn: 'SSN', card: 'Credit card', iban: 'IBAN', aba: 'ABA routing', acct: 'Bank account', ein: 'EIN', email: 'Email', phone: 'Phone' };
+  var GROUP_LABEL = { ssn: 'SSN', ein: 'EIN', card: 'Credit card', email: 'Email', phone: 'Phone', bank: 'IBAN / routing' };
+
+  function luhn(digits) {
+    var sum = 0, dbl = false, i, n;
+    for (i = digits.length - 1; i >= 0; i--) {
+      n = digits.charCodeAt(i) - 48;
+      if (dbl) { n *= 2; if (n > 9) n -= 9; }
+      sum += n;
+      dbl = !dbl;
+    }
+    return sum % 10 === 0;
+  }
+  function iinOk(d) {
+    return /^4/.test(d) || /^5[1-5]/.test(d) || /^2(2[2-9]|[3-6]|7[01]|720)/.test(d) ||
+      /^3[47]/.test(d) || /^3(0[0-5]|[68])/.test(d) || /^35/.test(d) ||
+      /^6011/.test(d) || /^64[4-9]/.test(d) || /^65/.test(d) || /^62/.test(d);
+  }
+  function ssnValid(area, group, serial) {
+    var a = parseInt(area, 10);
+    if (a === 0 || a === 666 || a >= 900) return false;
+    if (group === '00' || serial === '0000') return false;
+    return true;
+  }
+  function einPrefixOk(p) {
+    var n = parseInt(p, 10);
+    return (n >= 1 && n <= 6) || (n >= 10 && n <= 16) || (n >= 20 && n <= 27) || (n >= 30 && n <= 39) ||
+      (n >= 40 && n <= 48) || (n >= 50 && n <= 68) || (n >= 71 && n <= 77) || (n >= 80 && n <= 88) ||
+      (n >= 90 && n <= 95) || n === 98 || n === 99;
+  }
+  function abaPrefixOk(d) {
+    var p = parseInt(d.slice(0, 2), 10);
+    return (p <= 12) || (p >= 21 && p <= 32) || (p >= 61 && p <= 72) || p === 80;
+  }
+  function abaValid(d) {
+    if (!/^\d{9}$/.test(d) || !abaPrefixOk(d)) return false;
+    var w = [3, 7, 1, 3, 7, 1, 3, 7, 1], s = 0, i;
+    for (i = 0; i < 9; i++) s += w[i] * (d.charCodeAt(i) - 48);
+    return s % 10 === 0;
+  }
+  var IBAN_LEN = { AD: 24, AE: 23, AT: 20, BE: 16, BG: 22, CH: 21, CY: 28, CZ: 24, DE: 22, DK: 18, EE: 20, ES: 24, FI: 18, FR: 27, GB: 22, GR: 27, HR: 21, HU: 28, IE: 22, IL: 23, IS: 26, IT: 27, LI: 21, LT: 20, LU: 20, LV: 21, MC: 27, MT: 31, NL: 18, NO: 15, PL: 28, PT: 25, RO: 24, SA: 24, SE: 24, SI: 19, SK: 24, SM: 27, TR: 26 };
+  function ibanValid(raw) {
+    var s = raw.replace(/[ -]/g, '').toUpperCase();
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false;
+    var len = IBAN_LEN[s.slice(0, 2)];
+    if (len) { if (s.length !== len) return false; }
+    else if (s.length < 15 || s.length > 34) return false;
+    var r = s.slice(4) + s.slice(0, 4), rem = 0, i, c, v, j;
+    for (i = 0; i < r.length; i++) {
+      c = r.charCodeAt(i);
+      if (c >= 48 && c <= 57) { rem = (rem * 10 + (c - 48)) % 97; }
+      else {
+        v = c - 55;
+        rem = (rem * 10 + Math.floor(v / 10)) % 97;
+        rem = (rem * 10 + (v % 10)) % 97;
+      }
+    }
+    return rem === 1;
+  }
+
+  function scan(text) {
+    var cands = [];
+    var rej = { card: 0, ssn: 0, ein: 0, aba: 0, iban: 0 };
+    var m, raw, d, i, re;
+
+    /* IBAN — spaced or compact, upper case only */
+    re = /\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){2,7}(?:[ -]?[A-Z0-9]{1,4})?\b/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      if (ibanValid(raw)) cands.push({ s: m.index, e: m.index + raw.length, sub: 'iban', raw: raw });
+      else if (IBAN_LEN[raw.replace(/[ -]/g, '').slice(0, 2)]) rej.iban++;
+    }
+
+    /* Credit card — 13-19 digits with optional spaces/hyphens */
+    re = /(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      d = raw.replace(/[ -]/g, '');
+      if (d.length < 13 || d.length > 19) continue;
+      if (luhn(d) && iinOk(d)) cands.push({ s: m.index, e: m.index + raw.length, sub: 'card', raw: raw });
+      else if (luhn(d) || iinOk(d)) rej.card++;
+    }
+
+    /* SSN — 3-2-4 with the same separator */
+    re = /(?<![\d-])(\d{3})([- .])(\d{2})\2(\d{4})(?![\d-])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      if (ssnValid(m[1], m[3], m[4])) cands.push({ s: m.index, e: m.index + raw.length, sub: 'ssn', raw: raw });
+      else rej.ssn++;
+    }
+
+    /* EIN — 2-7 with an IRS prefix */
+    re = /(?<![\d-])(\d{2})-(\d{7})(?![\d-])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      if (einPrefixOk(m[1])) cands.push({ s: m.index, e: m.index + raw.length, sub: 'ein', raw: raw });
+      else rej.ein++;
+    }
+
+    /* ABA routing — 9 digits, weighted checksum, valid prefix */
+    re = /(?<![\d-])(\d{9})(?![\d-])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      if (abaValid(raw)) cands.push({ s: m.index, e: m.index + raw.length, sub: 'aba', raw: raw });
+      else if (abaPrefixOk(raw)) rej.aba++;
+    }
+
+    /* Bank account — only when a label sits right before a 6-17 digit number */
+    re = /(?:account|acct\.?|a\/c|계좌\s*번호|계좌)\s*(?:number|no\.?|#|번호)?\s*[:：#]?\s*(\d[\d -]{2,26}\d)/gi;
+    while ((m = re.exec(text))) {
+      var cap = m[1];
+      var cdig = cap.replace(/[ -]/g, '');
+      if (cdig.length < 6 || cdig.length > 17) continue;
+      var cstart = m.index + m[0].lastIndexOf(cap);
+      cands.push({ s: cstart, e: cstart + cap.length, sub: 'acct', raw: cap });
+    }
+
+    /* Phone (a): US / Canada 3-3-4 with separators or parentheses */
+    re = /(?<![\d])(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?![\d])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      if (m.index > 0 && text.charAt(m.index - 1) === '+') continue;
+      d = raw.replace(/\D/g, '');
+      if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) cands.push({ s: m.index, e: m.index + raw.length, sub: 'phone', raw: raw });
+    }
+    /* Phone (b): Korean local 0xx-xxxx-xxxx */
+    re = /(?<![\d])0\d{1,2}-\d{3,4}-\d{4}(?![\d])/g;
+    while ((m = re.exec(text))) {
+      cands.push({ s: m.index, e: m.index + m[0].length, sub: 'phone', raw: m[0] });
+    }
+    /* Phone (c): international with a leading + */
+    re = /(?<![\d])\+\d{1,3}[\s.-]?(?:\(\d{1,4}\)[\s.-]?|\d{1,4}[\s.-]?){1,4}\d{2,4}(?![\d])/g;
+    while ((m = re.exec(text))) {
+      raw = m[0];
+      d = raw.replace(/\D/g, '');
+      if (d.length >= 8 && d.length <= 15) cands.push({ s: m.index, e: m.index + raw.length, sub: 'phone', raw: raw });
+    }
+
+    /* Email */
+    re = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/g;
+    while ((m = re.exec(text))) {
+      cands.push({ s: m.index, e: m.index + m[0].length, sub: 'email', raw: m[0] });
+    }
+
+    /* Overlap resolution: higher-priority sub-type wins, then earliest */
+    var sorted = cands.slice().sort(function (a, b) { return (RANK[a.sub] - RANK[b.sub]) || (a.s - b.s); });
+    var taken = [], j, clash;
+    for (i = 0; i < sorted.length; i++) {
+      clash = false;
+      for (j = 0; j < taken.length; j++) {
+        if (sorted[i].s < taken[j].e && sorted[i].e > taken[j].s) { clash = true; break; }
+      }
+      if (!clash) taken.push(sorted[i]);
+    }
+    taken.sort(function (a, b) { return a.s - b.s; });
+    return { matches: taken, rejected: rej };
+  }
+
+  /* ------------------------------------------------------------------
+     Masking styles: block · tag · partial
+     ------------------------------------------------------------------ */
+  function partialMask(c) {
+    var raw = c.raw;
+    if (c.sub === 'email') {
+      var at = raw.indexOf('@');
+      return raw.charAt(0) + '***' + raw.slice(at);
+    }
+    var chars = raw.split(''), keep = 4, i;
+    for (i = chars.length - 1; i >= 0; i--) {
+      if (/[A-Za-z0-9]/.test(chars[i])) {
+        if (keep > 0) keep--; else chars[i] = '*';
+      }
+    }
+    return chars.join('');
+  }
+  function maskOne(c, style) {
+    if (style === 'tag') return '[REDACTED]';
+    if (style === 'partial') return partialMask(c);
+    return new Array(c.raw.length + 1).join('█');
+  }
+
+  /* ------------------------------------------------------------------
+     Sample documents — fictitious data only
+     ------------------------------------------------------------------ */
+  var PRESETS = {
+    w9: [
+      'W-9 SUBSTITUTE · VENDOR FILE (SAMPLE — FICTITIOUS DATA)',
+      '',
+      'Vendor legal name: Northwind Drafting Services LLC',
+      'Business name: Northwind Drafting',
+      'Entity type: Limited liability company · Tax classification: S corporation',
+      'Street: 400 Larkspur Avenue, Suite 12, Springfield, IL 62704',
+      '',
+      'Part I — Taxpayer Identification Number',
+      'Employer Identification Number (EIN): 47-1234567',
+      '',
+      'Part II — Contact',
+      'Accounts payable email: ap@northwind-drafting.example',
+      'Remittance phone: (217) 555-0142',
+      'Purchase order reference: PO 4111 1111 1111 1112',
+      '',
+      'Certification: The vendor is a US person, and the TIN above is fictitious for this demo.'
+    ].join('\n'),
+    invoice: [
+      'INVOICE · SAMPLE (FICTITIOUS DATA)',
+      '',
+      'From: Harborline Studio',
+      'Invoice No.: INV-2026-0148',
+      'Date: December 18, 2026',
+      'Bill to: Maple & Co. Retail',
+      '',
+      'Client contact: billing@mapleco.example',
+      'Client phone: (415) 555-0199',
+      '',
+      'Line items',
+      '1. Brand identity workshop ................ $1,800.00',
+      '2. Packaging illustrations (6 SKUs) ....... $2,400.00',
+      'Subtotal .................................. $4,200.00',
+      'Tax (8.25%) ................................ $346.50',
+      'Total due ................................. $4,546.50',
+      '',
+      'Card on file: 4242 4242 4242 4242',
+      'Expiry: 12/28 · Cardholder: D. Okafor',
+      'Reference: REF-7741-A'
+    ].join('\n'),
+    hr: [
+      'NEW HIRE ONBOARDING FORM · SAMPLE (FICTITIOUS DATA)',
+      '',
+      'Employee: Jordan A. Reyes',
+      'Start date: January 5, 2027',
+      'Department: Customer Operations',
+      'Work email: jordan.reyes@brightpath.example',
+      'Mobile: 010-2345-6789',
+      '',
+      'Payroll setup',
+      'Social Security Number: 123-45-6789',
+      'Secondary SSN on file: 457-55-5462',
+      'Employer Identification Number: 12-3456789',
+      '',
+      'Direct deposit',
+      'Bank name: First Meridian Trust',
+      'Routing number (ABA): 021000021',
+      'Account number: 000123456789',
+      'Account type: Checking',
+      '',
+      'Emergency contact phone: +1 415 555 0143',
+      'Second contact: (312) 555-0178',
+      '',
+      'Note: All names, numbers and accounts on this form are fictitious demo data.'
+    ].join('\n')
+  };
+
+  /* ------------------------------------------------------------------
+     UI
+     ------------------------------------------------------------------ */
+  function el(id) { return document.getElementById(id); }
+  var TYPES = ['ssn', 'ein', 'card', 'email', 'phone', 'bank'];
+  var TOGGLE_ID = { ssn: 'tSsn', ein: 'tEin', card: 'tCard', email: 'tEmail', phone: 'tPhone', bank: 'tBank' };
+  var maskStyle = 'block';
+  var activePreset = null;
+
+  function toggles() {
+    var t = {};
+    for (var i = 0; i < TYPES.length; i++) t[TYPES[i]] = el(TOGGLE_ID[TYPES[i]]).checked;
+    return t;
+  }
+
+  function setStatus(msg, ok) {
+    var s = el('actionStatus');
+    s.textContent = msg;
+    s.className = ok ? 'action-status' : 'action-status is-err';
+  }
+
+  function render() {
+    var text = el('sourceText').value;
+    var res = scan(text);
+    var m = res.matches;
+    var tg = toggles();
+    var counts = { ssn: 0, ein: 0, card: 0, email: 0, phone: 0, bank: 0 };
+    var bankSub = { iban: 0, aba: 0, acct: 0 };
+    var score = 0, topSub = null, i, t;
+
+    for (i = 0; i < m.length; i++) {
+      t = GROUP_OF[m[i].sub];
+      counts[t]++;
+      if (t === 'bank') bankSub[m[i].sub]++;
+      score += WEIGHT[m[i].sub];
+      if (topSub === null || WEIGHT[m[i].sub] > WEIGHT[topSub]) topSub = m[i].sub;
+    }
+    score = Math.min(100, score);
+
+    /* masked output */
+    var out = '', cursor = 0, maskedItems = 0;
+    for (i = 0; i < m.length; i++) {
+      out += text.slice(cursor, m[i].s);
+      if (tg[GROUP_OF[m[i].sub]]) { out += maskOne(m[i], maskStyle); maskedItems++; }
+      else { out += m[i].raw; }
+      cursor = m[i].e;
+    }
+    out += text.slice(cursor);
+    el('maskedOut').textContent = out;
+
+    /* risk badge */
+    var level = score >= 60 ? 'critical' : score >= 30 ? 'high' : score >= 12 ? 'medium' : 'low';
+    var badge = el('riskBadge');
+    badge.textContent = level.charAt(0).toUpperCase() + level.slice(1) + ' risk';
+    badge.className = 'badge ' + (level === 'low' ? 'badge-rc' : level === 'medium' ? 'badge-oss' : level === 'high' ? 'badge-dom' : 'badge-crit');
+    badge.setAttribute('data-level', level);
+    el('totalHits').textContent = String(m.length);
+    el('riskScore').textContent = String(score);
+    el('riskOf').textContent = 'out of 100 · Low below 12';
+
+    if (m.length === 0) {
+      el('riskSub').textContent = text.length === 0
+        ? 'No text yet — type, paste a document, or load one of the samples.'
+        : 'No sensitive pattern matched. Check the type list below — names, addresses and scans are not detected.';
+    } else {
+      var parts = [];
+      if (counts.bank) parts.push('IBAN / routing ×' + counts.bank);
+      if (counts.ssn) parts.push('SSN ×' + counts.ssn);
+      if (counts.card) parts.push('Credit card ×' + counts.card);
+      if (counts.ein) parts.push('EIN ×' + counts.ein);
+      if (counts.email) parts.push('Email ×' + counts.email);
+      if (counts.phone) parts.push('Phone ×' + counts.phone);
+      el('riskSub').textContent = 'Weighted risk score ' + score + ' / 100 · heaviest item: ' + SUB_LABEL[topSub] + ' (+' + WEIGHT[topSub] + '). ' + parts.join(' · ') + '.';
+    }
+
+    /* rejected by validation */
+    var rejTotal = res.rejected.card + res.rejected.ssn + res.rejected.ein + res.rejected.aba + res.rejected.iban;
+    el('rejectedCount').textContent = String(rejTotal);
+    var rb = [];
+    if (res.rejected.card) rb.push(res.rejected.card + ' card · Luhn/IIN');
+    if (res.rejected.ssn) rb.push(res.rejected.ssn + ' SSN · SSA rule');
+    if (res.rejected.ein) rb.push(res.rejected.ein + ' EIN · prefix');
+    if (res.rejected.aba) rb.push(res.rejected.aba + ' routing · checksum');
+    if (res.rejected.iban) rb.push(res.rejected.iban + ' IBAN · mod-97');
+    el('rejectedBreak').textContent = rb.length ? rb.join(' · ') : 'Luhn · SSA · ABA · mod-97';
+    el('rejectNote').textContent = rejTotal === 0
+      ? 'Validation: no card-like, SSN-like, routing-like or IBAN-like candidate has been rejected yet.'
+      : 'Validation rejected ' + rb.join(', ') + ' — these candidates failed a check and are NOT counted or masked.';
+
+    /* count table */
+    for (i = 0; i < TYPES.length; i++) {
+      t = TYPES[i];
+      var cnt = el('cnt-' + t), st = el('st-' + t), row = el('row-' + t);
+      cnt.textContent = String(counts[t]);
+      cnt.className = 'num' + (counts[t] === 0 ? ' zero' : '');
+      if (counts[t] === 0) { st.textContent = '—'; st.className = 'st-none'; row.setAttribute('data-state', 'none'); }
+      else if (tg[t]) { st.textContent = 'Masked'; st.className = 'st-on'; row.setAttribute('data-state', 'masked'); }
+      else { st.textContent = 'Off — visible'; st.className = 'st-off'; row.setAttribute('data-state', 'visible'); }
+    }
+    el('bankBreak').textContent = counts.bank
+      ? 'IBAN ' + bankSub.iban + ' · routing ' + bankSub.aba + ' · account ' + bankSub.acct
+      : 'IBAN · ABA routing · labelled account';
+
+    /* warning when a found type is unchecked */
+    var hidden = [];
+    for (i = 0; i < TYPES.length; i++) {
+      t = TYPES[i];
+      if (counts[t] > 0 && !tg[t]) hidden.push(GROUP_LABEL[t] + ' ×' + counts[t]);
+    }
+    var warn = el('offWarn');
+    if (hidden.length) {
+      warn.textContent = 'Unchecked: ' + hidden.join(', ') + ' would stay visible in the masked preview. Tick the box to hide them.';
+      warn.hidden = false;
+    } else {
+      warn.hidden = true;
+      warn.textContent = '';
+    }
+    el('scanForm').setAttribute('data-masked-items', String(maskedItems));
+  }
+
+  function setMaskStyle(style) {
+    maskStyle = style;
+    var btns = document.querySelectorAll('.mask-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mask') === style ? 'true' : 'false');
+    render();
+  }
+
+  function setActiveChip(key) {
+    activePreset = key;
+    var chips = document.querySelectorAll('#scanForm .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === key);
+  }
+
+  function applyPreset(key) {
+    el('sourceText').value = PRESETS[key];
+    setActiveChip(key);
+    el('fileName').textContent = 'Sample loaded — fictitious data only. Nothing was uploaded.';
+    render();
+  }
+
+  function clearChips() { setActiveChip(null); }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyOut() {
+    var text = el('maskedOut').textContent;
+    function done(ok) {
+      if (ok) setStatus('Copied ' + text.length + ' characters to the clipboard.', true);
+      else setStatus('Clipboard blocked by the browser — the preview is focused; select the text and press Ctrl/Cmd+C.', false);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else { done(legacyCopy(text)); }
+  }
+  function downloadOut() {
+    var text = el('maskedOut').textContent;
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'redacted-preview.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+    setStatus('Saved ' + text.length + ' characters as redacted-preview.txt on this device.', true);
+  }
+
+  var ALLOWED_EXT = /^(txt|csv|json)$/;
+  function loadFile(file) {
+    if (!file) return;
+    var name = file.name || 'file';
+    var ext = name.indexOf('.') === -1 ? '' : name.split('.').pop().toLowerCase();
+    if (!ALLOWED_EXT.test(ext)) { el('fileName').textContent = 'Unsupported file type — use .txt, .csv or .json.'; return; }
+    if (file.size > 2 * 1024 * 1024) { el('fileName').textContent = 'File is larger than 2 MB — trim it before loading.'; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      el('sourceText').value = String(reader.result || '');
+      clearChips();
+      el('fileName').textContent = 'Loaded locally: ' + name + ' · ' + el('sourceText').value.length + ' characters · read with FileReader on this device, never uploaded.';
+      render();
+      setStatus('File read on this device — nothing was uploaded.', true);
+    };
+    reader.onerror = function () { el('fileName').textContent = 'Could not read this file on this device.'; };
+    reader.readAsText(file);
+  }
+
+  /* events */
+  el('sourceText').addEventListener('input', function () { clearChips(); render(); });
+  var chips = document.querySelectorAll('#scanForm .chip');
+  for (var ci = 0; ci < chips.length; ci++) {
+    chips[ci].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var ti = 0; ti < TYPES.length; ti++) {
+    el(TOGGLE_ID[TYPES[ti]]).addEventListener('change', render);
+  }
+  var mbtns = document.querySelectorAll('.mask-btn');
+  for (var mi = 0; mi < mbtns.length; mi++) {
+    mbtns[mi].addEventListener('click', function () { setMaskStyle(this.getAttribute('data-mask')); });
+  }
+  el('clearBtn').addEventListener('click', function () {
+    el('sourceText').value = '';
+    clearChips();
+    el('fileName').textContent = 'No file loaded — files are read with FileReader on this device, never uploaded.';
+    setStatus('', true);
+    render();
+  });
+  el('copyBtn').addEventListener('click', copyOut);
+  el('downloadBtn').addEventListener('click', downloadOut);
+  el('fileBtn').addEventListener('click', function () { el('fileInput').click(); });
+  el('fileInput').addEventListener('change', function () { loadFile(this.files && this.files[0]); this.value = ''; });
+
+  var dz = el('dropzone');
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.add('is-drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.remove('is-drag'); });
+  });
+  dz.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTA */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  /* test hook + initial state */
+  window.__pdfRedact = {
+    scan: scan, luhn: luhn, iinOk: iinOk, ssnValid: ssnValid, einPrefixOk: einPrefixOk, abaPrefixOk: abaPrefixOk,
+    abaValid: abaValid, ibanValid: ibanValid, maskOne: maskOne, PRESETS: PRESETS, WEIGHT: WEIGHT, GROUP_OF: GROUP_OF
+  };
+  applyPreset('w9');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# LSB Creations — Free Calculators
+
+> Free, browser-only tax, seller and business calculators for freelancers and online sellers — plus three free reference tools. One question, one answer, no sign-up, no uploads; every page runs on your own device and works offline.
+
+The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ . Each tool is one self-contained HTML page with inline CSS and JavaScript: no external scripts, no web fonts, no analytics and no network requests. Full offline versions are one-time purchases on Gumroad at https://lsbcreations.gumroad.com .
+
+## United States — 2026 federal
+
+- [S-Corp break-even](https://lsb20306965-web.github.io/tax-tools/free-s-corp-breakeven/): Net profit → S-Corp vs sole proprietor take-home at a reasonable salary, and the profit where an S election starts to pay.
+- [Crypto gains — FIFO / LIFO / HIFO](https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/): Three lots and one sale → short-term vs long-term crypto tax, FIFO / LIFO / HIFO compared side by side, and the 3.8% NIIT.
+- [SaaS runway & QSBS exit](https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/): MRR, growth and burn → runway in months, plus a QSBS section 1202 exit at 3 / 4 / 5 years (50% / 75% / 100% excluded) and the after-tax proceeds.
+- [Reasonable comp, audit band & Solo 401(k)](https://lsb20306965-web.github.io/tax-tools/scorp-reasonable-comp-lite/): Net profit and W-2 salary → the salary ratio, the audit-risk band, SE tax vs payroll FICA and the Solo 401(k) employer contribution gap.
+- [FEIE vs Foreign Tax Credit](https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/): Foreign pay, days abroad and foreign tax paid → credit only, exclusion only and hybrid routes side by side, with the $132,900 cap and the stacking rule.
+- [Q4 estimated tax & safe harbor](https://lsb20306965-web.github.io/tax-tools/us-q4-estimated-tax-lite/): 2025 AGI and tax, 2026 wages, profit, withholding and Q1–Q3 payments → the smallest payment due January 15, 2027 under the 90% / 100% / 110% safe harbor.
+- [Roth conversion, backdoor pro-rata & IRMAA cliff](https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/): 2026 AGI, pre-tax IRA balance and a conversion → the Form 8606 pro-rata taxable share, the 2026 federal tax and the 2028 Medicare IRMAA cliff set by this year's MAGI.
+- [Solo 401(k) vs SEP-IRA vs defined benefit](https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/): Profit, age and S-Corp W-2 salary → Solo 401(k) ($24,500 deferral, $72,000 total), SEP-IRA and cash balance estimates with the 415(c) stack.
+- [1099-K threshold & payout adjustment](https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/): Box 1a gross and sales count → the $20,000 / 200-sale federal test, nine jurisdictions with a lower floor and the Schedule C gross receipts after fees, refunds, sales tax and personal transfers.
+
+## United Kingdom — 2026/27
+
+- [Inside vs Outside IR35](https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/): Day rate and billable days → the yearly take-home difference between an umbrella contract and a limited company.
+- [CGT, crypto & ISA allowance](https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/): One share or crypto sale and a SIPP → CGT at 18% / 24% after the £3,000 allowance, the £100,000 Personal Allowance trap and the £20,000 ISA limit.
+- [VAT threshold & Flat Rate Scheme checker](https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/): Rolling 12-month and next-30-day turnover → the £90,000 VAT registration test and deadline, the £88,000 deregistration line, and whether the £150,000 Flat Rate Scheme beats standard VAT.
+
+## Europe — 2026
+
+- [EU VAT reverse charge & OSS](https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/): One invoice → the right VAT treatment, the VAT to charge and the invoice total for 27 countries.
+- [German Freiberufler take-home](https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/): Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli and yearly take-home.
+
+## Canada — 2026 / 2027
+
+- [T2125, CPP/CPP2 & GST/HST](https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/): Province, revenue and expenses → T2125 net income, CPP/CPP2, income tax and GST/HST take-home.
+- [RRSP vs TFSA — room, refund & after-tax gap](https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/): 2026 RRSP room ($33,810), TFSA room ($7,000; $7,500 from January 1, 2027), the provincial marginal rate, the immediate refund and the after-tax value of each account.
+
+## Australia — FY 2026–27
+
+- [Sole trader tax — Stage 3, Medicare & super](https://lsb20306965-web.github.io/tax-tools/australia-sole-trader-lite/): Turnover, expenses and super → take-home after the 15% Stage 3 bracket, the 2% Medicare levy and GST, plus the 12% super benchmark.
+
+## Japan — 令和8年 (2026)
+
+- [Kakutei Shinkoku — blue vs white](https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/): Revenue and expenses → income tax, the 2.1% surtax and inhabitant tax, and the take-home gap between a ¥650,000 blue return and a white return (日本語 / EN).
+
+## Business & remote teams
+
+- [Seller margin — fees & ROAS ↔ ACOS](https://lsb20306965-web.github.io/tax-tools/seller-margin-lite/): Sale price, COGS and ad spend → net profit, net margin, ROI, break-even price and target-margin price after Etsy, Shopify or Amazon fees.
+- [Meeting cost & timezone overlap](https://lsb20306965-web.github.io/tax-tools/meeting-cost-lite/): People × hourly cost → the live price of a meeting, plus a US / EU / UK / DE / JP / KR working-hours overlay and the golden overlap window.
+- [Invoice total, tax & late interest](https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/): Line items, discount and tax → subtotal and total due, days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese or Korean.
+- [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/): One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic.
+- [Economic nexus scanner — 15 states](https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/): Sales and transactions by state → triggered, approaching or safe against 2026 US economic nexus thresholds, with progress bars, the registration warning and the state-rate tax.
+
+## Free reference tools
+
+- [EAA Readiness — 25-point check & accessibility statement](https://lsb20306965-web.github.io/tax-tools/eaa-readiness-lite/): 25 checks across WCAG 2.2 AA, EN 301 549 and the European Accessibility Act disclosure duties → a live weighted readiness score, the priority gaps and an accessibility statement draft in HTML, Markdown or plain text.
+- [SponsorIndex — H-1B sponsor directory](https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/): Search, filter by industry, state and approval volume, sort and export CSV — the 50 employers with the most H-1B petition approvals in the official USCIS FY2023 H-1B Employer Data Hub export. Not immigration or legal advice.
+- [Sensitive-data redaction preview](https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/): Browser-only checker that finds SSN, EIN, Luhn-checked credit card, email, phone, IBAN, ABA routing and labelled bank account numbers in pasted text or a local .txt / .csv / .json file, then shows a masked preview to copy or save. Companion to the paid PDF Safeguard app.
+
+## Full versions (Gumroad, one-time purchase)
+
+- [2026 US S-Corp vs. Sole Proprietor Tax & Take-Home Simulator](https://lsbcreations.gumroad.com/l/s-corp-vs-sole-proprietor-tax-simulator) — $29
+- [2026 US Crypto Capital Gains, DeFi & Form 8949 Tax Simulator](https://lsbcreations.gumroad.com/l/crypto-capital-gains-form-8949-simulator) — $29
+- [2026 US Roth Conversion, Backdoor Roth & Pro-Rata Rule Tax Simulator](https://lsbcreations.gumroad.com/l/roth-conversion-backdoor-pro-rata-simulator) — $29
+- [2026 US Solo 401(k) vs SEP-IRA vs Defined Benefit Optimizer](https://lsbcreations.gumroad.com/l/solo-401k-sep-ira-defined-benefit-optimizer) — $29
+- [2026 US E-Commerce Multi-State Economic Nexus & Sales Tax Tracker](https://lsbcreations.gumroad.com/l/ecommerce-economic-nexus-sales-tax-tracker) — $27
+- [2026–2027 US Quarterly Estimated Tax & Safe Harbor Calculator](https://lsbcreations.gumroad.com/l/quarterly-tax-safe-harbor-calculator) — $24
+- [2026 UK Contractor Inside vs Outside IR35 & Dividend Take-Home Simulator](https://lsbcreations.gumroad.com/l/uk-ir35-inside-vs-outside-simulator) — £22
+- [2026 EU Cross-Border Freelancer VAT Reverse-Charge & Net Income Calculator](https://lsbcreations.gumroad.com/l/eu-vat-reverse-charge-calculator) — €22
+- [2026 German Freelancer (Freiberufler) EÜR, Einkommensteuer & Soli Take-Home Simulator](https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator) — €24
+- [2026 Canada Self-Employed T2125, CPP/CPP2 & GST/HST Simulator](https://lsbcreations.gumroad.com/l/canada-self-employed-t2125-cpp-gst-hst-simulator) — CA$32
+- [2026 Australia Sole Trader PAYG, Stage 3 Tax, Medicare Levy & Super Simulator](https://lsbcreations.gumroad.com/l/australia-sole-trader-tax-simulator) — A$36
+- [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool) — $29; offline single-file HTML app that finds 12 types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes, then re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG.
+
+## Notes
+
+- Every calculator is one HTML file with inline styles and scripts; pages make zero external requests and keep working offline once loaded.
+- All calculations run in the browser. Nothing typed, pasted or opened in a page is uploaded.
+- Results are general estimates for planning only — not tax, legal, accounting, immigration or cybersecurity advice.
+- Sitemap: https://lsb20306965-web.github.io/tax-tools/sitemap.xml
+- Publisher: LSB Creations — https://lsbcreations.gumroad.com
+- Last reviewed: 2026-12-24

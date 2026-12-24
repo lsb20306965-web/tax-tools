@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test, £88,000 Deregistration, £150,000 Flat Rate</title>
+<meta name="description" content="Free 2026/27 UK VAT checker for freelancers and small businesses: enter your rolling 12-month taxable turnover and the next 30 days to see whether you must register for VAT (£90,000), the date to tell HMRC, whether you can deregister (£88,000), and whether the Flat Rate Scheme (£150,000 join limit, 16.5% limited cost rate) beats standard VAT. No sign-up, works offline.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test">
+<meta property="og:description" content="Your last 12 months and next 30 days of taxable turnover → the £90,000 VAT registration test, the deadline and effective date, the £88,000 deregistration line, and whether the flat rate beats standard VAT.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free UK VAT Threshold &amp; Flat Rate Scheme Checker 2026/27 — £90,000 Rolling Test">
+<meta name="twitter:description" content="Your last 12 months and next 30 days of taxable turnover → the £90,000 VAT registration test, the deadline and effective date, the £88,000 deregistration line, and whether the flat rate beats standard VAT.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5WPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:660px}
+
+section{padding-top:26px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule)}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.be-box{margin-top:14px;background:var(--paper-3);border:1px solid var(--rule);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.be-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.be-value{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.be-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.upsell{padding-top:38px}
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:620px;margin-top:8px}
+.grid-upsell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.lock-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lock-tag{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:3px 5px;margin-top:1px;background:var(--paper)}
+.teaser{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;gap:9px}
+.teaser li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.t-bar{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--paper-3) 0,var(--rule-2) 100%);max-width:var(--w,60%)}
+.lock-foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.buy{border-top:3px solid var(--outside)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:clamp(40px,4.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.price-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.buy-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.buy-list li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.buy-list li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--outside);box-shadow:0 0 0 3px var(--outside-soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#F8F4EC;border:1px solid var(--ink);border-radius:999px;padding:14px 18px;font:700 15px/1.2 var(--sans);letter-spacing:.01em;transition:transform .12s,box-shadow .12s,background .12s}
+.cta:hover{background:#1F3240;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,33,43,.5)}
+.cta .arrow{font-size:17px;line-height:1}
+.cta-pending{background:var(--paper-3);color:var(--ink);border-color:var(--rule)}
+.cta-pending:hover{background:var(--rule-2)}
+.cta-note{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.cta-quiet{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.cta-quiet:hover{color:var(--ink)}
+.pending-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.pending-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--gold-soft);color:#7A5A10;border:1px solid #E3CF96;border-radius:5px;padding:3px 6px}
+.assume-card{margin-top:18px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.disclaimer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.55}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.hub-groups{margin-top:22px;display:grid;gap:30px}
+.hub-group{margin:0}
+.hub-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hub-group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);font-weight:700;margin:0}
+.hub-group-note{font-size:12px;color:var(--muted)}
+.hub-group .hub-grid{margin-top:0}
+.hub-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.hub-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inside)}
+.hub-card h2,.hub-card h3{font-size:24px}
+.hub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.hub-open{margin-top:auto;padding-top:8px;font-weight:700;font-size:13px;color:var(--outside)}
+
+@media (max-width:860px){
+  .grid-calc,.grid-upsell,.hub-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .mini-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (max-width:860px){
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .mini-grid{grid-template-columns:1fr}
+}
+
+.range{width:100%;accent-color:var(--outside);margin:6px 0 4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cta-sm{width:auto;flex:1;padding:11px 14px;font-size:13.5px;min-width:96px}
+.tz-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tz-slider-field{margin-top:12px}
+.tz-nowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tz-region{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;cursor:pointer}
+.tz-region.is-selected{border-color:var(--outside);box-shadow:0 0 0 2px var(--outside-soft)}
+.tz-region input{accent-color:var(--outside);margin:0}
+.tz-main{min-width:0}
+.tz-name{display:block;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+.tz-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+.tz-city{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tz-right{text-align:right;white-space:nowrap}
+.tz-time{display:block;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.tz-status{display:inline-block;margin-top:3px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2)}
+.tz-status.is-open{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.tz-status.is-weekend{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.golden-box{margin-top:16px;padding-top:14px;border-top:3px solid var(--outside)}
+.golden-big{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.golden-sub{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.golden-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.golden-list li{font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+.tz-scroll{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.tz-timeline{display:grid;grid-template-columns:112px repeat(24,minmax(18px,1fr));gap:2px;min-width:640px;align-items:center}
+.tz-h{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1}
+.tz-rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tz-cell{height:16px;border-radius:3px;background:var(--paper-3);border:1px solid var(--rule-2)}
+.tz-cell.is-open{background:var(--outside-soft);border-color:#B9D8D3}
+.tz-cell.is-golden{background:var(--outside);border-color:var(--outside)}
+.tz-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.tz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:860px){.tz-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.tz-controls{grid-template-columns:1fr}}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:540px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table tr.total td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0;padding-top:11px;color:var(--ink)}
+.lim-table tr.total td.is-hi{color:var(--outside)}
+.lim-table.wide{min-width:720px}
+.sm-tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 5px;border:1px solid var(--rule);background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.sm-tag.is-hi{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.assume-card{margin-top:18px}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK VAT Threshold & Flat Rate Scheme Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/", "description": "Free 2026/27 UK VAT checker: £90,000 rolling 12-month and 30-day registration tests, £88,000 deregistration threshold, and a Flat Rate Scheme comparison with the 16.5% limited cost rate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
+    <div class="masthead-meta">
+      <span class="pill">UK · VAT threshold &amp; Flat Rate · 2026/27</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CALCULATOR · UK · VAT REGISTRATION THRESHOLD · 30-DAY TEST · FLAT RATE SCHEME · 2026/27</div>
+      <h1 id="pageTitle">Cross £90,000? See the VAT deadline <em>before</em> it arrives.</h1>
+      <p class="lede">Enter your taxable turnover for the last 12 months and what you expect in the next 30 days. This free checker applies the 2026/27 UK VAT threshold — £90,000 on a rolling 12-month test, and a separate 30-day forward test — tells you the date you must tell HMRC and the date VAT actually starts, checks the £88,000 deregistration line, and compares the Flat Rate Scheme's £150,000 join limit and 16.5% limited cost rate with standard VAT.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR TAXABLE TURNOVER → THE £90,000 TEST, THE DEADLINE AND THE FLAT RATE</div>
+      <h2 id="calcTitle">Type your 12 months and your next 30 days. See where you stand.</h2>
+      <div class="grid-calc">
+        <form class="card" id="vForm" novalidate autocomplete="off">
+          <div class="card-label">2026/27 TAX YEAR · £90,000 REGISTRATION · £88,000 DEREGISTRATION · £150,000 FLAT RATE</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="vChips">
+            <button type="button" class="chip is-active" data-preset="consultantNear">Consultant near the line</button>
+            <button type="button" class="chip" data-preset="designerUnder">Designer under the line</button>
+            <button type="button" class="chip" data-preset="retailerOver">Retailer, VAT registered</button>
+            <button type="button" class="chip" data-preset="contractorWindDown">Contractor winding down</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="registered"><span class="field-label">VAT registered already?</span><span class="input-wrap select-wrap"><select id="registered">
+              <option value="no" selected>No — checking whether I must register</option>
+              <option value="yes">Yes — VAT registered</option>
+            </select></span></label>
+            <label class="field" for="ukEstablished"><span class="field-label">Where is the business? <span class="unit">UK-established or not</span></span><span class="input-wrap select-wrap"><select id="ukEstablished">
+              <option value="yes" selected>UK-established business</option>
+              <option value="no">Non-UK business (NETP — no threshold)</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="checkMonth"><span class="field-label">Month end you are testing <span class="unit">rolling 12-month check</span></span><span class="input-wrap"><input id="checkMonth" type="month" value="2026-12"></span></label>
+            <label class="field" for="sector"><span class="field-label">Business sector <span class="unit">Flat Rate Scheme table</span></span><span class="input-wrap select-wrap"><select id="sector">
+              <option value="it" selected>Computer / IT consultancy · 14.5%</option>
+              <option value="mgmt">Management consultancy · 14%</option>
+              <option value="accounting">Accountancy or book-keeping · 14.5%</option>
+              <option value="legal">Lawyer or legal services · 14.5%</option>
+              <option value="architect">Architect, engineer or surveyor · 14.5%</option>
+              <option value="advertising">Advertising · 11%</option>
+              <option value="photography">Photography · 11%</option>
+              <option value="publishing">Publishing · 11%</option>
+              <option value="other">Any other activity not listed · 12%</option>
+              <option value="business">Business services not listed · 12%</option>
+              <option value="secretarial">Secretarial services · 13%</option>
+              <option value="entertainment">Entertainment or journalism · 12.5%</option>
+              <option value="construction">General building or construction · 9.5%</option>
+              <option value="labour">Labour-only construction · 14.5%</option>
+              <option value="hairdressing">Hairdressing or beauty treatment · 13%</option>
+              <option value="retail">Retailing not listed elsewhere · 7.5%</option>
+              <option value="wholesale">Wholesaling not listed elsewhere · 8.5%</option>
+              <option value="catering">Catering including restaurants · 12.5%</option>
+              <option value="hotel">Hotel or accommodation · 10.5%</option>
+              <option value="transport">Transport or storage · 10%</option>
+              <option value="manufacturing">Manufacturing not listed · 9.5%</option>
+              <option value="finance">Financial services · 13.5%</option>
+              <option value="estate">Estate agency or property management · 12%</option>
+              <option value="socialwork">Social work · 11%</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="last12"><span class="field-label">Taxable turnover · last 12 months <span class="unit">rolling</span></span><span class="input-wrap"><span class="prefix">£</span><input id="last12" type="number" inputmode="decimal" min="0" step="500" value="96400"></span></label>
+            <label class="field" for="next30"><span class="field-label">Expected taxable turnover · next 30 days <span class="unit">forward test</span></span><span class="input-wrap"><span class="prefix">£</span><input id="next30" type="number" inputmode="decimal" min="0" step="500" value="8000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="next12"><span class="field-label">Expected taxable turnover · next 12 months <span class="unit">deregistration &amp; flat rate</span></span><span class="input-wrap"><span class="prefix">£</span><input id="next12" type="number" inputmode="decimal" min="0" step="500" value="112000"></span></label>
+            <label class="field" for="goods"><span class="field-label">Relevant goods you buy a year <span class="unit">incl. VAT · limited cost test</span></span><span class="input-wrap"><span class="prefix">£</span><input id="goods" type="number" inputmode="decimal" min="0" step="100" value="1200"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="inputVAT"><span class="field-label">Input VAT on purchases a year <span class="unit">standard scheme comparison</span></span><span class="input-wrap"><span class="prefix">£</span><input id="inputVAT" type="number" inputmode="decimal" min="0" step="100" value="2400"></span></label>
+            <label class="field" for="firstYear"><span class="field-label">First year of VAT registration? <span class="unit">1% flat rate reduction</span></span><span class="input-wrap select-wrap"><select id="firstYear">
+              <option value="no">No</option>
+              <option value="yes" selected>Yes — first 12 months</option>
+            </select></span></label>
+          </div>
+          <p class="hint">Taxable turnover includes zero-rated and reduced-rated sales, goods hired or loaned, business goods used personally, barter and services from overseas you had to reverse charge. Leave out exempt supplies and capital assets you sold. The 12-month test is checked at the end of every month — it is not the tax year.</p>
+          <div class="form-foot">
+            <span>Updates as you type · nothing leaves your device</span>
+            <button type="button" class="ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <div class="card-label">YOUR 12-MONTH TAXABLE TURNOVER · THE £90,000 LINE · 2026/27</div>
+          <div class="badge badge-dom" id="badge">—</div>
+          <div class="result-line" id="bigLine">12-MONTH TAXABLE TURNOVER · ROLLING</div>
+          <div class="result-big" id="bigValue">—</div>
+          <div class="result-sub" id="subValue"></div>
+          <div class="mini-grid">
+            <div class="mini mini-inside">
+              <span class="mini-label">Rolling 12-month test · £90,000</span>
+              <span class="mini-value" id="vRoll">—</span>
+              <span class="mini-sub" id="vRollSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Next 30 days · £90,000</span>
+              <span class="mini-value" id="vFwd">—</span>
+              <span class="mini-sub" id="vFwdSub">—</span>
+            </div>
+            <div class="mini mini-neutral">
+              <span class="mini-label">Tell HMRC by · effective date</span>
+              <span class="mini-value" id="vDate">—</span>
+              <span class="mini-sub" id="vDateSub">—</span>
+            </div>
+            <div class="mini mini-gold">
+              <span class="mini-label">Flat Rate Scheme</span>
+              <span class="mini-value" id="vFrs">—</span>
+              <span class="mini-sub" id="vFrsSub">—</span>
+            </div>
+            <div class="mini mini-outside">
+              <span class="mini-label">Flat rate VAT vs standard VAT</span>
+              <span class="mini-value" id="vVat">—</span>
+              <span class="mini-sub" id="vVatSub">—</span>
+            </div>
+            <div class="mini mini-inside">
+              <span class="mini-label">Deregistration · £88,000</span>
+              <span class="mini-value" id="vDereg">—</span>
+              <span class="mini-sub" id="vDeregSub">—</span>
+            </div>
+          </div>
+          <div class="be-box">
+            <span class="be-label" id="beLabel">WHAT TO DO NEXT</span>
+            <span class="be-value" id="beValue">—</span>
+            <span class="be-sub" id="beSub">—</span>
+          </div>
+          <p class="explain" id="resExplain"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rulesTitle">
+      <div class="section-kicker">02 · THE 2026/27 VAT LINES THAT DECIDE WHAT HAPPENS NEXT</div>
+      <h2 id="rulesTitle">One threshold, two tests, and a flat rate that can cost you more.</h2>
+      <p class="section-note">The VAT registration test is rolling: at the end of every month you add up the 12 months behind you. A single strong month can take you over even when your April-to-April tax year looks fine. The 30-day test looks forward separately, and the Flat Rate Scheme has its own join and leave limits.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">UK VAT THRESHOLDS AND LIMITS · 1 APRIL 2026 TO 31 MARCH 2027</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="2026/27 UK VAT thresholds and limits">
+            <thead><tr><th>Rule</th><th>2026/27 limit</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td>VAT registration threshold <span>rolling 12-month test</span></td><td>£90,000</td><td class="left">At the end of any month, if taxable turnover for the previous 12 months goes over £90,000, tell HMRC within 30 days of the month end. Registration is effective from the first day of the second month after that month.</td></tr>
+              <tr><td>30-day forward test <span>what you expect next</span></td><td>£90,000</td><td class="left">If you expect taxable turnover to go over £90,000 in the next 30 days alone, register by the end of that 30-day period. Registration is effective from the date you realised, not the date the turnover arrives.</td></tr>
+              <tr><td>Deregistration limit <span>cancel your registration</span></td><td>£88,000</td><td class="left">If you are VAT registered and expect taxable turnover for the next 12 months to stay below £88,000, you can apply to cancel your registration.</td></tr>
+              <tr><td>Exception from registration <span>temporary rise</span></td><td>£88,000</td><td class="left">If you went over £90,000 at a month end but can show HMRC your taxable supplies will not go over £88,000 in the next 12 months, you can apply for an exception.</td></tr>
+              <tr><td>Flat Rate Scheme · join <span>expected next 12 months, excl. VAT</span></td><td>£150,000</td><td class="left">You can apply to join if your expected VAT-taxable turnover for the next 12 months is £150,000 or less (excluding VAT), with some exclusions such as a recent previous membership or an associated business.</td></tr>
+              <tr><td>Flat Rate Scheme · leave <span>anniversary test, incl. VAT</span></td><td>£230,000</td><td class="left">You must leave if total income including VAT for the year ending on your scheme anniversary is more than £230,000 — or you expect more than £230,000 in the next 30 days. HMRC may allow you to stay if next 12 months will be £191,500 or less.</td></tr>
+              <tr><td>Limited cost business <span>the 16.5% rate</span></td><td>16.5%</td><td class="left">You are a limited cost business if your relevant goods cost less than 2% of your VAT-inclusive turnover, or more than 2% but less than £1,000 a year. Your flat rate is then 16.5% whatever your sector.</td></tr>
+              <tr><td>First-year reduction <span>first 12 months of VAT registration</span></td><td>−1 point</td><td class="left">Deduct 1 percentage point from your flat rate until the day before your first VAT registration anniversary. It applies to the 16.5% limited cost rate too, making it 15.5%.</td></tr>
+              <tr><td>Standard VAT rate <span>for the standard comparison</span></td><td>20%</td><td class="left">Under the standard scheme you charge 20% on standard-rated sales and reclaim input VAT on business purchases. Under the Flat Rate Scheme you charge 20% but pay the flat rate on VAT-inclusive turnover and do not normally reclaim input VAT.</td></tr>
+              <tr><td>Non-established taxable person <span>NETP</span></td><td>No threshold</td><td class="left">A business with no UK establishment must register for UK VAT if it supplies, or expects to supply, goods or services to the UK, whatever the amount. Tell HMRC within 30 days of the first supply.</td></tr>
+              <tr><td>Late registration <span>what it costs</span></td><td>From the effective date</td><td class="left">If you register late you must pay VAT on sales made since the date you should have registered, and HMRC may charge a failure-to-notify penalty depending on how late and how much is owed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="rulesNote">Thresholds confirmed in VAT Notice 700/1 and its supplement updated 5 August 2026 for 1 April 2026 to 31 March 2027. Flat Rate Scheme rates and the 1% reduction are from VAT Notice 733 (updated 18 December 2025) and the GOV.UK Flat Rate Scheme guidance.</p>
+      </div>
+    </section>
+
+    <section id="frs" aria-labelledby="frsTitle">
+      <div class="section-kicker">03 · FLAT RATE SCHEME WORKSHEET · SECTOR RATE, LIMITED COST TEST AND SAVING</div>
+      <h2 id="frsTitle">The flat rate is simple. That does not mean it is cheaper.</h2>
+      <p class="section-note">Under the Flat Rate Scheme you charge customers 20% VAT but pay HMRC a flat percentage of your VAT-inclusive turnover, and you normally cannot reclaim the input VAT on your purchases. For a service business that buys little, the limited cost rate of 16.5% can cost more than standard VAT — this worksheet prices both on your expected next 12 months.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">YOUR FLAT RATE SCHEME WORKSHEET · EXPECTED NEXT 12 MONTHS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table" aria-label="Flat Rate Scheme worksheet">
+            <thead><tr><th>Line</th><th>Amount / result</th></tr></thead>
+            <tbody>
+              <tr><td>Expected taxable turnover · next 12 months<span>excl. VAT · the £150,000 join test uses this figure</span></td><td id="frsTurnover">—</td></tr>
+              <tr><td>VAT-inclusive turnover at 20%<span>turnover × 1.20 · the flat rate is charged on this</span></td><td id="frsIncl">—</td></tr>
+              <tr><td>Your sector rate <span>GOV.UK flat rate for your business type</span></td><td id="frsSector">—</td></tr>
+              <tr><td>Relevant goods test threshold<span>higher of 2% of VAT-inclusive turnover or £1,000 a year</span></td><td id="frsGoodsLimit">—</td></tr>
+              <tr><td>Relevant goods you spend a year<span>incl. VAT · goods used only for the business</span></td><td id="frsGoods">—</td></tr>
+              <tr><td>Limited cost business?<span>goods below the threshold → 16.5% rate</span></td><td id="frsLimited">—</td></tr>
+              <tr><td>First-year reduction<span>−1 point in your first 12 months of VAT registration</span></td><td id="frsDiscount">—</td></tr>
+              <tr class="total"><td>= Flat rate you use<span>sector rate or 16.5%, less the first-year point</span></td><td class="is-hi" id="frsRate">—</td></tr>
+              <tr><td>Output VAT at 20% on standard VAT sales<span>what you charge customers either way</span></td><td id="frsOutput">—</td></tr>
+              <tr><td>Input VAT on business purchases<span>reclaimed under standard VAT; normally not under the flat rate</span></td><td id="frsInput">—</td></tr>
+              <tr><td>Net VAT under the standard scheme<span>output VAT − input VAT</span></td><td id="frsStandard">—</td></tr>
+              <tr><td>VAT paid under the Flat Rate Scheme<span>VAT-inclusive turnover × flat rate</span></td><td id="frsVatOut">—</td></tr>
+              <tr class="total"><td>= Flat rate vs standard<span>on your expected next 12 months</span></td><td class="is-hi" id="frsDiff">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note" id="frsNote">—</p>
+      </div>
+    </section>
+
+    <section id="cross" aria-labelledby="crossTitle">
+      <div class="section-kicker">04 · CROSS-BORDER SERVICES &amp; REVERSE CHARGE · QUICK REFERENCE</div>
+      <h2 id="crossTitle">Where the VAT goes when your customer or supplier is abroad.</h2>
+      <p class="section-note">The place of supply decides which country can charge VAT. For general B2B services the default is where the customer belongs; for general B2C services it is where you belong. The reverse charge moves the VAT from the supplier to the customer — it is not a VAT exemption.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="card-label">UK VAT TREATMENT · FIVE COMMON CROSS-BORDER SITUATIONS</div>
+        <div class="tbl-scroll">
+          <table class="lim-table wide" aria-label="Cross-border services and reverse charge quick reference">
+            <thead><tr><th>Situation</th><th>Where VAT is due</th><th>What goes on the invoice</th><th>UK VAT return</th></tr></thead>
+            <tbody>
+              <tr><td>You supply general services to a business outside the UK <span>B2B · consulting, design, development</span></td><td>Where the customer belongs — outside the scope of UK VAT</td><td class="left">No UK VAT. Keep evidence the customer is in business (VAT number or equivalent). The customer may account for local VAT under its own reverse charge.</td><td class="left">Outside scope — no output tax in box 1; include the value in box 6 (VAT Notice 700/12 §3.7).</td></tr>
+              <tr><td>You supply general services to a private customer outside the UK <span>B2C default rule</span></td><td>Where you belong — the UK, so UK VAT applies if the service is taxable</td><td class="left">UK VAT at 20% on standard-rated services. Special rules apply to digital services, land, events and similar.</td><td class="left">Box 1 and box 6 for the UK VAT charged.</td></tr>
+              <tr><td>You buy B2B services from a supplier outside the UK <span>place of supply is the UK</span></td><td>UK VAT under the reverse charge — you account for it</td><td class="left">The supplier's invoice shows no UK VAT. Add the reverse-charge value to box 1, box 4, box 6 and box 7; if you can reclaim it in full the net cost is nil.</td><td class="left">Box 1 output VAT, box 4 input VAT, box 6 value and box 7 value. Include the value in your taxable turnover for the £90,000 test.</td></tr>
+              <tr><td>You supply building or construction services to a VAT-registered UK business in the CIS <span>domestic reverse charge since 1 March 2021</span></td><td>UK VAT, but the customer accounts for it</td><td class="left">Do not charge VAT. Show all normal invoice details and state that the domestic reverse charge applies; the customer accounts for the VAT.</td><td class="left">Box 6 for the VAT-exclusive value; no output tax in box 1 for you.</td></tr>
+              <tr><td>You sell digital services (SaaS, downloads, online courses) to consumers in the EU <span>B2C · e-services</span></td><td>Where the consumer is — EU VAT</td><td class="left">Register for EU VAT, normally through the non-Union One Stop Shop (OSS) if you are a non-EU business. The €10,000 EU threshold does not apply to non-EU suppliers.</td><td class="left">Outside scope of UK VAT — no UK output tax in box 1; include the value in box 6; report the EU VAT through the EU OSS return.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">General B2B services follow the place-of-supply general rule in VAT Notice 741A; the reverse charge for services received from non-UK suppliers is in section 5 of that notice. Domestic reverse charge for construction is in VAT Notice 735. This is a quick reference for one common case each — check the notice and your customer's country rules before you invoice.</p>
+      </div>
+    </section>
+
+    <section class="upsell" id="upgrade" aria-labelledby="upgradeTitle">
+      <div class="section-kicker">GO DEEPER</div>
+      <h2 id="upgradeTitle">This is the free threshold and flat-rate check. The full planner runs the year, quarter by quarter.</h2>
+      <p class="section-note">The full edition is a single offline HTML file: month-by-month rolling turnover with the exact crossing month, the 30-day forward test with dated deadlines, the Flat Rate Scheme compared year by year, a cross-border invoice treatment picker and a VAT return box builder, with CSV export and a printable summary.</p>
+      <div class="grid-upsell">
+        <div class="card">
+          <div class="card-label">WHAT THE FULL EDITION ADDS</div>
+          <ul class="lock-list">
+            <li><span class="lock-tag">LOCKED</span><span>Month-by-month rolling 12-month ledger that names the first month you crossed £90,000, the deadline and the effective registration date — and the date the rolling window drops back below the line</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>All 54 GOV.UK Flat Rate Scheme sectors, the limited cost test quarter by quarter, first-year reduction dates, the £230,000 leave test and the £191,500 HMRC agreement case</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Standard vs flat rate side by side across the year, with capital-asset VAT recovery over £2,000, the annual accounting scheme and cash accounting thresholds</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Cross-border treatment picker for B2B, B2C, overseas suppliers and construction: outside scope, UK reverse charge or domestic reverse charge, with the box 1–7 entries</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>VAT return box builder, a late-registration exposure estimate, CSV export and a print-ready one-page summary</span></li>
+            <li><span class="lock-tag">LOCKED</span><span>Six-page PDF quickstart guide with the threshold table, worked examples and the notice references</span></li>
+          </ul>
+          <ul class="teaser" aria-hidden="true">
+            <li><span>Rolling month-by-month ledger</span><span class="t-bar" style="--w:70%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>All 54 flat rate sectors</span><span class="t-bar" style="--w:62%"></span><span class="lock-tag">LOCKED</span></li>
+            <li><span>VAT return box builder &amp; CSV</span><span class="t-bar" style="--w:56%"></span><span class="lock-tag">LOCKED</span></li>
+          </ul>
+          <p class="lock-foot">The £90,000 rolling test, the 30-day forward test, the £88,000 deregistration line, the £150,000 join limit, the limited cost rate and the 1% reduction on this page match the full engine. The month ledger, the full sector list, the box builder and the guide live only in the full edition.</p>
+        </div>
+
+        <div class="card buy">
+          <div class="card-label">FULL EDITION · UK VAT THRESHOLD, FLAT RATE &amp; CROSS-BORDER PLANNER</div>
+          <div class="price-row">
+            <span class="price">£22</span>
+            <span class="price-meta">GBP · one-time · single offline HTML file + PDF quickstart guide</span>
+          </div>
+          <ul class="buy-list">
+            <li>The free checker stays free — no sign-up, works offline.</li>
+            <li>The full edition is not listed in the store yet. The button opens the LSB Creations store, which carries the rest of the 2026 tax series.</li>
+            <li>Everything in this free check, plus:</li>
+            <li>Month-by-month rolling ledger, all 54 flat rate sectors, standard vs flat comparison for the year, cross-border box entries, CSV export and the six-page guide</li>
+          </ul>
+          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-vat-threshold-lite" rel="noopener">Visit the LSB Creations store<span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">The button opens the LSB Creations store on Gumroad.</p>
+          <a class="cta-quiet" href="../">See all free calculators</a>
+        </div>
+      </div>
+
+      <div class="card assume-card">
+        <div class="card-label">HOW THESE NUMBERS ARE CALCULATED</div>
+        <ul class="assume-list">
+          <li>Registration threshold £90,000 and deregistration limit £88,000 for 1 April 2026 to 31 March 2027 (VAT Notice 700/1 and its supplement updated 5 August 2026; GOV.UK "Register for VAT"). The rolling test looks at the 12 months ending on the month end you pick; the 30-day test looks at what you expect in the next 30 days alone. Either test triggers registration.</li>
+          <li>Deadlines: if the rolling 12 months at a month end go over £90,000, HMRC must be told within 30 days of that month end and registration is effective from the first day of the second month after that month. If the 30-day forward test is met, HMRC must be told within 30 days of the date you realised and registration is effective from that date. Exception from registration may be available if next 12 months will not exceed £88,000.</li>
+          <li>Flat Rate Scheme: join only if expected VAT-taxable turnover for the next 12 months is £150,000 or less excluding VAT. The flat rate is applied to VAT-inclusive turnover (assumed here as expected turnover × 1.20 on standard-rated sales). A limited cost business pays 16.5% — relevant goods cost less than 2% of VAT-inclusive turnover, or more than 2% but less than £1,000 a year. The first-year reduction of 1 percentage point applies until the first VAT registration anniversary (and applies to the 16.5% rate too). Under the standard scheme the net VAT is 20% output VAT less input VAT on purchases. Input VAT is not normally recoverable under the Flat Rate Scheme except for capital assets of £2,000 or more including VAT.</li>
+          <li>Leaving the Flat Rate Scheme: income including VAT over £230,000 for the year ending on the anniversary (or expected over the next 30 days) means you must leave, though HMRC may agree to let you stay if the next 12 months will be £191,500 or less.</li>
+          <li>Simplified branch: one UK-established business, all sales standard-rated at 20%, no reduced or zero-rated sales, no partial exemption, no capital asset VAT, no annual or cash accounting scheme, no associated business test for the Flat Rate Scheme, no VAT group, no late-registration penalty calculation and no EU/UK place-of-supply modelling. Company structure (sole trader vs limited company) does not change these VAT thresholds. A non-UK business (NETP) gets no £90,000 threshold: it must register if it supplies, or expects to supply, the UK, within 30 days of the first supply.</li>
+          <li>Cross-border notes are a summary of VAT Notice 741A section 5–6, VAT Notice 735 and GOV.UK guidance. General information only — confirm the treatment for a specific invoice with a VAT adviser.</li>
+          <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The threshold test, the dates and the flat-rate comparison use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <span>Free mini calculator by LSB Creations · UK VAT Threshold &amp; Flat Rate Scheme · 2026/27</span>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-vat-threshold-lite" rel="noopener">Full edition · £22</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     UK VAT 2026/27 — VAT Notice 700/1, 733 and GOV.UK guidance.
+     ------------------------------------------------------------------ */
+  var REG_THRESHOLD = 90000, DEREG_THRESHOLD = 88000, FRS_JOIN = 150000, FRS_LEAVE = 230000, FRS_STAY = 191500;
+  var VAT_RATE = 0.20, LIMITED_COST_RATE = 16.5, GOODS_PCT = 0.02, GOODS_MIN = 1000;
+  var SECTORS = [
+    { key: 'it', label: 'Computer and IT consultancy or data processing', rate: 14.5 },
+    { key: 'mgmt', label: 'Management consultancy', rate: 14.0 },
+    { key: 'accounting', label: 'Accountancy or book-keeping', rate: 14.5 },
+    { key: 'legal', label: 'Lawyer or legal services', rate: 14.5 },
+    { key: 'architect', label: 'Architect, civil or structural engineer or surveyor', rate: 14.5 },
+    { key: 'advertising', label: 'Advertising', rate: 11.0 },
+    { key: 'photography', label: 'Photography', rate: 11.0 },
+    { key: 'publishing', label: 'Publishing', rate: 11.0 },
+    { key: 'other', label: 'Any other activity not listed elsewhere', rate: 12.0 },
+    { key: 'business', label: 'Business services not listed elsewhere', rate: 12.0 },
+    { key: 'secretarial', label: 'Secretarial services', rate: 13.0 },
+    { key: 'entertainment', label: 'Entertainment or journalism', rate: 12.5 },
+    { key: 'construction', label: 'General building or construction services', rate: 9.5 },
+    { key: 'labour', label: 'Labour-only building or construction services', rate: 14.5 },
+    { key: 'hairdressing', label: 'Hairdressing or other beauty treatment services', rate: 13.0 },
+    { key: 'retail', label: 'Retailing not listed elsewhere', rate: 7.5 },
+    { key: 'wholesale', label: 'Wholesaling not listed elsewhere', rate: 8.5 },
+    { key: 'catering', label: 'Catering services including restaurants and takeaways', rate: 12.5 },
+    { key: 'hotel', label: 'Hotel or accommodation', rate: 10.5 },
+    { key: 'transport', label: 'Transport or storage, including couriers, freight, removals and taxis', rate: 10.0 },
+    { key: 'manufacturing', label: 'Manufacturing not listed elsewhere', rate: 9.5 },
+    { key: 'finance', label: 'Financial services', rate: 13.5 },
+    { key: 'estate', label: 'Estate agency or property management services', rate: 12.0 },
+    { key: 'socialwork', label: 'Social work', rate: 11.0 }
+  ];
+  var SECTOR_MAP = {};
+  for (var si = 0; si < SECTORS.length; si++) SECTOR_MAP[SECTORS[si].key] = SECTORS[si];
+
+  var PRESETS = {
+    consultantNear: { registered: 'no', ukEstablished: 'yes', checkMonth: '2026-12', last12: 96400, next30: 8000, next12: 112000, sector: 'it', goods: 1200, inputVAT: 2400, firstYear: 'yes' },
+    designerUnder: { registered: 'no', ukEstablished: 'yes', checkMonth: '2026-12', last12: 71500, next30: 6000, next12: 78000, sector: 'photography', goods: 9000, inputVAT: 3100, firstYear: 'no' },
+    retailerOver: { registered: 'yes', ukEstablished: 'yes', checkMonth: '2026-12', last12: 134000, next30: 12000, next12: 120000, sector: 'retail', goods: 40000, inputVAT: 7500, firstYear: 'no' },
+    contractorWindDown: { registered: 'yes', ukEstablished: 'yes', checkMonth: '2026-12', last12: 84000, next30: 5000, next12: 70000, sector: 'mgmt', goods: 500, inputVAT: 2000, firstYear: 'no' }
+  };
+  var DEFAULT_PRESET = 'consultantNear';
+  var FIELD_IDS = ['registered', 'ukEstablished', 'checkMonth', 'sector', 'last12', 'next30', 'next12', 'goods', 'inputVAT', 'firstYear'];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function round2(v) {
+    if (v >= 0) return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+    return -Math.floor(-v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function money0(v) {
+    var n = Math.round(num(v)); if (n === 0) n = 0;
+    var neg = n < 0;
+    return (neg ? '−£' : '£') + Math.abs(n).toLocaleString('en-GB');
+  }
+  function money2(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−£' : '£') + s;
+  }
+  function comma(v) { return Math.round(num(v)).toLocaleString('en-GB'); }
+
+  function parseMonth(s) {
+    var m = /^(\d{4})-(\d{2})$/.exec(String(s || '').trim());
+    if (m) {
+      var y = Number(m[1]), mo = Number(m[2]);
+      if (y >= 2000 && y <= 2100 && mo >= 1 && mo <= 12) return { y: y, mo: mo };
+    }
+    return { y: 2026, mo: 12 };
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function daysInMonth(y, mo) { return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
+  function isoFromUTC(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function monthDates(ym) {
+    var p = parseMonth(ym);
+    var ld = daysInMonth(p.y, p.mo);
+    var end = Date.UTC(p.y, p.mo - 1, ld);
+    var dl = end + 30 * 86400000;
+    var ey = p.y + Math.floor((p.mo + 1) / 12);
+    var em = ((p.mo + 1) % 12) + 1;
+    var eff = Date.UTC(ey, em - 1, 1);
+    return { checkMonth: p.y + '-' + pad2(p.mo), monthEnd: isoFromUTC(end), deadlineISO: isoFromUTC(dl), effectiveISO: isoFromUTC(eff), daysInMonth: ld };
+  }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fmtDate(iso) {
+    var p = String(iso).split('-');
+    return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0];
+  }
+  function fmtMonthEnd(iso) {
+    var p = String(iso).split('-');
+    return Number(p[2]) + ' ' + MONTHS_LONG[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  function calculate(inputs) {
+    inputs = inputs || {};
+    var registered = inputs.registered === 'yes';
+    var ukEstablished = inputs.ukEstablished !== 'no';
+    var firstYear = inputs.firstYear === 'yes';
+    var last12 = round2(Math.max(0, num(inputs.last12)));
+    var next30 = round2(Math.max(0, num(inputs.next30)));
+    var next12 = round2(Math.max(0, num(inputs.next12)));
+    var goods = round2(Math.max(0, num(inputs.goods)));
+    var inputVAT = round2(Math.max(0, num(inputs.inputVAT)));
+    var sectorKey = String(inputs.sector || 'other');
+    if (!SECTOR_MAP[sectorKey]) sectorKey = 'other';
+    var sector = SECTOR_MAP[sectorKey];
+
+    var d = monthDates(inputs.checkMonth);
+    var netp = !ukEstablished;
+    var rollingMet = last12 > REG_THRESHOLD;
+    var forwardMet = next30 > REG_THRESHOLD;
+    var room12 = round2(Math.max(0, REG_THRESHOLD - last12));
+    var overBy12 = round2(Math.max(0, last12 - REG_THRESHOLD));
+    var room30 = round2(Math.max(0, REG_THRESHOLD - next30));
+    var overBy30 = round2(Math.max(0, next30 - REG_THRESHOLD));
+    var rollingPct = round2(last12 / REG_THRESHOLD * 100);
+    var forwardPct = round2(next30 / REG_THRESHOLD * 100);
+    var deregMet = next12 < DEREG_THRESHOLD;
+    var deregRoom = round2(Math.max(0, DEREG_THRESHOLD - next12));
+    var deregOver = round2(Math.max(0, next12 - DEREG_THRESHOLD));
+
+    var status;
+    if (netp) status = 'netp';
+    else if (registered) status = deregMet ? 'deregister' : 'registered';
+    else if (rollingMet) status = 'register_now';
+    else if (forwardMet) status = 'register_forward';
+    else status = 'under';
+
+    var frsJoinEligible = next12 <= FRS_JOIN;
+    var vatInclusive = round2(next12 * (1 + VAT_RATE));
+    var goodsLimit = round2(Math.max(GOODS_PCT * vatInclusive, GOODS_MIN));
+    var limitedCost = goods < goodsLimit;
+    var baseRate = limitedCost ? LIMITED_COST_RATE : sector.rate;
+    var discount = firstYear ? 1.0 : 0;
+    var flatRate = round2(baseRate - discount);
+    var frsVat = round2(vatInclusive * flatRate / 100);
+    var outputVat = round2(next12 * VAT_RATE);
+    var standardVat = round2(outputVat - inputVAT);
+    var frsSaving = round2(standardVat - frsVat);
+    var frsEff = next12 > 0 ? round2(frsVat / next12 * 100) : 0;
+    var stdEff = next12 > 0 ? round2(standardVat / next12 * 100) : 0;
+    var frsMustLeave = (last12 * (1 + VAT_RATE) > FRS_LEAVE) || (next12 * (1 + VAT_RATE) > FRS_LEAVE);
+    var frsFlag;
+    if (!frsJoinEligible) frsFlag = 'not_eligible';
+    else if (frsMustLeave) frsFlag = 'leave';
+    else if (limitedCost) frsFlag = 'limited';
+    else frsFlag = 'sector';
+
+    return {
+      registered: registered, ukEstablished: ukEstablished, firstYear: firstYear, netp: netp,
+      checkMonth: d.checkMonth, monthEnd: d.monthEnd, deadlineISO: d.deadlineISO, effectiveISO: d.effectiveISO,
+      last12: last12, next30: next30, next12: next12, goods: goods, inputVAT: inputVAT,
+      sector: sectorKey, sectorLabel: sector.label, sectorRate: sector.rate,
+      rollingMet: rollingMet, forwardMet: forwardMet, room12: room12, overBy12: overBy12,
+      room30: room30, overBy30: overBy30, rollingProgressPct: rollingPct, forwardProgressPct: forwardPct,
+      deregMet: deregMet, deregRoom: deregRoom, deregOver: deregOver, status: status,
+      frsJoinEligible: frsJoinEligible, vatInclusiveTurnover: vatInclusive, goodsTestLimit: goodsLimit,
+      limitedCost: limitedCost, baseRate: baseRate, firstYearDiscount: discount, flatRatePct: flatRate,
+      frsVat: frsVat, outputVat: outputVat, standardVat: standardVat, frsSaving: frsSaving,
+      frsEffectivePct: frsEff, standardEffectivePct: stdEff, frsMustLeave: frsMustLeave, frsFlag: frsFlag,
+      regThreshold: REG_THRESHOLD, deregThreshold: DEREG_THRESHOLD, frsJoin: FRS_JOIN,
+      frsLeave: FRS_LEAVE, frsStay: FRS_STAY, vatRatePct: 20
+    };
+  }
+
+  window.__LITE = { calculate: calculate, PRESETS: PRESETS, SECTORS: SECTORS };
+
+  function readInputs() {
+    var map = {};
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      map[id] = e ? e.value : '';
+    }
+    return map;
+  }
+  function writeInputs(v) {
+    for (var i = 0; i < FIELD_IDS.length; i++) {
+      var id = FIELD_IDS[i], e = el(id);
+      if (e) e.value = v[id];
+    }
+  }
+  function markCustom() {
+    var chips = document.querySelectorAll('#vChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('is-active');
+  }
+  function onEdit() { markCustom(); render(); }
+  function applyPreset(name) {
+    var p = PRESETS[name]; if (!p) return;
+    writeInputs(p);
+    var chips = document.querySelectorAll('#vChips .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('is-active', chips[i].getAttribute('data-preset') === name);
+    render();
+  }
+  function resetDefaults() { applyPreset(DEFAULT_PRESET); }
+
+  function frsSentence(r) {
+    if (!r.frsJoinEligible) return 'Flat Rate Scheme: expected next 12 months of ' + money0(r.next12) + ' is over the £150,000 join limit, so you cannot join on these figures.';
+    if (r.frsMustLeave) return 'Flat Rate Scheme: VAT-inclusive income over £230,000 hits the anniversary leaving line, so the scheme would not be available for long.';
+    var dir = r.frsSaving >= 0 ? 'FRS saves ' + money0(r.frsSaving) : 'standard VAT saves ' + money0(-r.frsSaving);
+    return 'Flat Rate Scheme: ' + (r.limitedCost ? 'limited cost business at ' : 'sector rate ') + r.flatRatePct.toFixed(1) + '% pays ' + money0(r.frsVat) + ' a year on ' + money0(r.vatInclusiveTurnover) + ' of VAT-inclusive turnover, against ' + money0(r.standardVat) + ' under standard VAT — ' + dir + '.';
+  }
+
+  function render() {
+    var res = calculate(readInputs());
+
+    /* badge */
+    var badge = el('badge');
+    var bt, bc;
+    if (res.status === 'netp') { bt = 'NON-UK BUSINESS · NO THRESHOLD · REGISTER FOR UK VAT'; bc = 'badge badge-dom'; }
+    else if (res.status === 'register_now') { bt = 'REGISTER NOW · ' + money0(res.overBy12) + ' OVER THE £90,000 LINE'; bc = 'badge badge-dom'; }
+    else if (res.status === 'register_forward') { bt = '30-DAY FORWARD TEST MET · REGISTER WITHIN 30 DAYS'; bc = 'badge badge-dom'; }
+    else if (res.status === 'under') { bt = 'UNDER THE THRESHOLD · ' + money0(res.room12) + ' ROOM LEFT'; bc = 'badge badge-rc'; }
+    else if (res.status === 'deregister') { bt = 'VAT REGISTERED · CAN APPLY TO DEREGISTER'; bc = 'badge badge-rc'; }
+    else { bt = 'VAT REGISTERED · KEEP FILING'; bc = 'badge badge-oss'; }
+    badge.textContent = bt;
+    badge.className = bc;
+
+    /* headline */
+    el('bigValue').textContent = money0(res.last12);
+    el('bigValue').className = 'result-big' + (res.rollingMet && !res.registered ? ' tone-inside' : '');
+    var sub;
+    if (res.status === 'netp') {
+      sub = 'As a non-UK business (a non-established taxable person) you must register for UK VAT if you supply, or expect to supply, goods or services to the UK — the £90,000 threshold does not apply. Tell HMRC within 30 days of the first supply. Your last 12 months of UK taxable turnover were ' + money0(res.last12) + '.';
+    } else if (res.status === 'register_now') {
+      sub = money0(res.last12) + ' is ' + money0(res.overBy12) + ' over the £90,000 registration threshold. Tell HMRC by ' + fmtDate(res.deadlineISO) + ' (30 days after the ' + fmtMonthEnd(res.monthEnd) + ' month end); your effective date of registration is ' + fmtDate(res.effectiveISO) + '.';
+    } else if (res.status === 'register_forward') {
+      sub = 'Your last 12 months were ' + money0(res.last12) + ' — under £90,000 — but you expect ' + money0(res.next30) + ' in the next 30 days, ' + money0(res.overBy30) + ' over the threshold. Register within 30 days of the date you realised; your effective date is the date you realised, not the date the money arrives.';
+    } else if (res.status === 'under') {
+      sub = money0(res.last12) + ' is ' + money0(res.room12) + ' below the £90,000 registration threshold. The next 30 days are ' + money0(res.next30) + ' — ' + money0(res.room30) + ' under that test. Check again at the end of every month.';
+    } else if (res.status === 'deregister') {
+      sub = 'You are VAT registered. Expected next 12 months of ' + money0(res.next12) + ' are ' + money0(res.deregRoom) + ' below the £88,000 deregistration threshold, so you can apply to HMRC to cancel your registration.';
+    } else {
+      sub = 'You are VAT registered. Expected next 12 months of ' + money0(res.next12) + ' are ' + money0(res.deregOver) + ' above the £88,000 deregistration threshold, so deregistration is not available on these figures.';
+    }
+    setText('subValue', sub);
+
+    /* tiles */
+    setText('vRoll', res.rollingMet ? money0(res.overBy12) + ' over' : money0(res.room12) + ' room');
+    setText('vRollSub', money0(res.last12) + ' in the 12 months to ' + fmtDate(res.monthEnd) + ' · £90,000 threshold');
+    setText('vFwd', res.forwardMet ? money0(res.overBy30) + ' over' : money0(res.room30) + ' room');
+    setText('vFwdSub', 'expected in the next 30 days · over £90,000 in 30 days triggers registration');
+    var dv, ds;
+    if (res.netp) { dv = 'NO THRESHOLD'; ds = 'register if you supply, or expect to supply, the UK · within 30 days of the first supply'; }
+    else if (res.registered) { dv = '—'; ds = 'already registered · no new registration deadline'; }
+    else if (res.rollingMet) { dv = fmtDate(res.deadlineISO); ds = 'effective ' + fmtDate(res.effectiveISO) + ' · tell HMRC within 30 days of the month end'; }
+    else if (res.forwardMet) { dv = '30 DAYS'; ds = 'from the date you realised · register by the end of the 30-day period'; }
+    else { dv = 'NOT YET'; ds = 'tell HMRC within 30 days of the month end you cross £90,000'; }
+    setText('vDate', dv);
+    setText('vDateSub', ds);
+    setText('vFrs', res.frsJoinEligible ? (res.limitedCost ? 'LIMITED COST' : 'SECTOR ' + res.sectorRate.toFixed(1) + '%') : 'NOT ELIGIBLE');
+    if (!res.frsJoinEligible) setText('vFrsSub', 'next 12 months ' + money0(res.next12) + ' is over the £150,000 join limit');
+    else setText('vFrsSub', (res.limitedCost ? 'goods below ' + money0(res.goodsTestLimit) + ' → 16.5%' : res.sectorLabel + ' → ' + res.sectorRate.toFixed(1) + '%') + (res.firstYear ? ' − 1% = ' + res.flatRatePct.toFixed(1) + '%' : ''));
+    setText('vVat', res.frsJoinEligible ? money0(res.frsVat) : '—');
+    setText('vVatSub', res.frsJoinEligible ? 'standard ' + money0(res.standardVat) + ' · ' + (res.frsSaving >= 0 ? 'FRS saves ' + money0(res.frsSaving) : 'standard saves ' + money0(-res.frsSaving)) + ' · rate ' + res.flatRatePct.toFixed(1) + '%' : 'flat rate not available on these figures');
+    setText('vDereg', res.deregMet ? 'CAN DEREGISTER' : 'STAY REGISTERED');
+    setText('vDeregSub', 'next 12 months ' + money0(res.next12) + ' vs £88,000 · ' + (res.deregMet ? money0(res.deregRoom) + ' below' : money0(res.deregOver) + ' above'));
+
+    /* what to do next */
+    var bl, bv, bs;
+    if (res.status === 'netp') {
+      bl = 'WHAT TO DO NEXT · NON-UK BUSINESS (NETP)'; bv = 'REGISTER FOR UK VAT NOW';
+      bs = 'There is no threshold for a non-established taxable person. Register for UK VAT online if you supply, or expect to supply, the UK, charge UK VAT on taxable UK supplies and account for it on a UK VAT return. ' + frsSentence(res);
+    } else if (res.status === 'register_now') {
+      bl = 'WHAT TO DO NEXT · TELL HMRC WITHIN 30 DAYS OF THE MONTH END';
+      bv = 'BY ' + fmtDate(res.deadlineISO) + ' · EFFECTIVE ' + fmtDate(res.effectiveISO);
+      bs = 'At the end of ' + fmtMonthEnd(res.monthEnd) + ' your rolling 12 months were ' + money0(res.last12) + ', over £90,000. Register by ' + fmtDate(res.deadlineISO) + '; you account for VAT from ' + fmtDate(res.effectiveISO) + '. If the rise is temporary and you can show the next 12 months will stay below £88,000, you can apply for an exception from registration. ' + frsSentence(res);
+    } else if (res.status === 'register_forward') {
+      bl = 'WHAT TO DO NEXT · 30-DAY FORWARD TEST MET';
+      bv = 'REGISTER WITHIN 30 DAYS';
+      bs = 'You expect ' + money0(res.next30) + ' in the next 30 days, ' + money0(res.overBy30) + ' over £90,000. Tell HMRC by the end of that 30-day period; your effective date is the date you realised the threshold would be crossed. ' + frsSentence(res);
+    } else if (res.status === 'under') {
+      bl = 'WHAT TO DO NEXT · KEEP WATCHING THE ROLLING 12 MONTHS';
+      bv = money0(res.room12) + ' ROOM BEFORE £90,000';
+      bs = 'You have ' + money0(res.room12) + ' of room on the rolling 12-month test and ' + money0(res.room30) + ' on the next-30-day test. Check at the end of every month — the window moves one month at a time. Voluntary registration is possible below £90,000 if reclaiming input VAT would help. ' + frsSentence(res);
+    } else if (res.status === 'deregister') {
+      bl = 'WHAT TO DO NEXT · YOU CAN APPLY TO CANCEL YOUR VAT REGISTRATION';
+      bv = 'DEREGISTER · ' + money0(res.deregRoom) + ' BELOW £88,000';
+      bs = 'Expected next 12 months of ' + money0(res.next12) + ' are below £88,000. Apply to HMRC to cancel; you stop charging VAT from the date HMRC confirms. ' + frsSentence(res);
+    } else {
+      bl = 'WHAT TO DO NEXT · KEEP FILING VAT RETURNS';
+      bv = 'STAY REGISTERED';
+      bs = 'Expected next 12 months of ' + money0(res.next12) + ' are above the £88,000 deregistration line. ' + frsSentence(res);
+    }
+    setText('beLabel', bl);
+    setText('beValue', bv);
+    setText('beSub', bs);
+
+    /* explanation */
+    var ex;
+    if (res.status === 'register_now') {
+      ex = 'At the end of ' + fmtMonthEnd(res.monthEnd) + ' your taxable turnover for the rolling 12 months was ' + money0(res.last12) + ', ' + money0(res.overBy12) + ' over the £90,000 threshold. You must tell HMRC by ' + fmtDate(res.deadlineISO) + ' and registration takes effect from ' + fmtDate(res.effectiveISO) + '. From that date you charge VAT on your taxable sales and file VAT returns, normally through Making Tax Digital. ' + frsSentence(res);
+    } else if (res.status === 'register_forward') {
+      ex = 'Your rolling 12 months are ' + money0(res.last12) + ', still under £90,000, but the separate 30-day forward test is met: you expect ' + money0(res.next30) + ' in the next 30 days. Register within 30 days of the date you realised, and your effective date is that date of realisation. ' + frsSentence(res);
+    } else if (res.status === 'under') {
+      ex = 'Your last 12 months of ' + money0(res.last12) + ' leave ' + money0(res.room12) + ' before the £90,000 registration threshold, and the next 30 days are ' + money0(res.room30) + ' under the forward test. Keep checking at every month end: a strong month can push the rolling total over even when the tax year still looks fine. ' + frsSentence(res);
+    } else if (res.status === 'deregister') {
+      ex = 'You are VAT registered and expect ' + money0(res.next12) + ' over the next 12 months — ' + money0(res.deregRoom) + ' below the £88,000 deregistration threshold — so you can apply to cancel your registration. Until HMRC confirms the cancellation you keep charging and accounting for VAT. ' + frsSentence(res);
+    } else if (res.status === 'registered') {
+      ex = 'You are VAT registered and expect ' + money0(res.next12) + ' over the next 12 months, ' + money0(res.deregOver) + ' above the £88,000 deregistration threshold, so you stay registered. ' + frsSentence(res);
+    } else {
+      ex = 'A non-UK business (a non-established taxable person) has no £90,000 threshold: register for UK VAT if you supply, or expect to supply, goods or services to the UK. ' + frsSentence(res);
+    }
+    setText('resExplain', ex);
+
+    /* flat rate worksheet */
+    setText('frsTurnover', money2(res.next12));
+    setText('frsIncl', money2(res.vatInclusiveTurnover));
+    setText('frsSector', res.sectorRate.toFixed(1) + '% · ' + res.sectorLabel);
+    setText('frsGoodsLimit', money2(res.goodsTestLimit) + ' · max(2% × ' + money2(res.vatInclusiveTurnover) + ', £1,000)');
+    setText('frsGoods', money2(res.goods));
+    setText('frsLimited', res.limitedCost ? 'Yes · 16.5% rate applies' : 'No · sector rate applies');
+    setText('frsDiscount', res.firstYear ? '−1.0 point' : 'none');
+    setText('frsRate', res.flatRatePct.toFixed(1) + '%');
+    setText('frsOutput', money2(res.outputVat));
+    setText('frsInput', '−' + money2(res.inputVAT));
+    setText('frsStandard', money2(res.standardVat));
+    setText('frsVatOut', money2(res.frsVat));
+    if (!res.frsJoinEligible) setText('frsDiff', 'Not eligible · over £150,000');
+    else setText('frsDiff', res.frsSaving >= 0 ? 'FRS saves ' + money2(res.frsSaving) : 'Standard saves ' + money2(-res.frsSaving));
+
+    var fnote;
+    if (!res.frsJoinEligible) {
+      fnote = 'Expected next 12 months of ' + money0(res.next12) + ' is over the £150,000 Flat Rate Scheme join limit, so the scheme is not open to you on these figures. Under standard VAT the net VAT would be ' + money0(res.standardVat) + ' a year.';
+    } else {
+      fnote = 'Expected next 12 months of ' + money0(res.next12) + ' is within the £150,000 join limit. ' +
+        (res.limitedCost ? 'Your relevant goods of ' + money0(res.goods) + ' are below ' + money0(res.goodsTestLimit) + ', so the 16.5% limited cost rate applies' + (res.firstYear ? ' — reduced to 15.5% by the first-year 1% reduction' : '') + '. ' : 'Your relevant goods of ' + money0(res.goods) + ' are at or above ' + money0(res.goodsTestLimit) + ', so the ' + res.sectorRate.toFixed(1) + '% sector rate applies' + (res.firstYear ? ' — reduced by the first-year 1% reduction to ' + res.flatRatePct.toFixed(1) + '%' : '') + '. ') +
+        'Under the flat rate you pay ' + money0(res.frsVat) + ' on ' + money0(res.vatInclusiveTurnover) + ' of VAT-inclusive turnover and normally cannot reclaim the ' + money0(res.inputVAT) + ' of input VAT; under standard VAT you pay ' + money0(res.outputVat) + ' output VAT less ' + money0(res.inputVAT) + ' input VAT = ' + money0(res.standardVat) + '. ' +
+        (res.frsSaving >= 0 ? 'The flat rate saves you ' + money0(res.frsSaving) + ' a year on these numbers.' : 'The flat rate costs you ' + money0(-res.frsSaving) + ' more a year than standard VAT on these numbers.') +
+        (res.frsMustLeave ? ' VAT-inclusive income is over the £230,000 leaving line for the scheme anniversary.' : ' Check the £230,000 leaving line on your scheme anniversary; HMRC may let you stay if the next 12 months will be £191,500 or less.');
+    }
+    setText('frsNote', fnote);
+  }
+
+  var chips = document.querySelectorAll('#vChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) { fe.addEventListener('input', onEdit); fe.addEventListener('change', onEdit); }
+  }
+  el('resetBtn').addEventListener('click', resetDefaults);
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', q.get('utm_source'));
+        if (q.get('utm_medium')) u.searchParams.set('utm_medium', q.get('utm_medium'));
+        if (q.get('utm_campaign')) u.searchParams.set('utm_content', q.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset(DEFAULT_PRESET);
+})();
+</script>
+</body>
+</html>
