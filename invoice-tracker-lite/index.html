@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages</title>
-<meta name="description" content="Free offline invoice calculator: line items to subtotal, discount, tax and total due, plus days overdue, simple late interest and a ready-to-send payment reminder in English, German, French, Japanese or Korean.">
+<title>Free Invoice Total, Tax &amp; Late Interest Calculator 2026</title>
+<meta name="description" content="Free 2026 invoice calculator: line items, discount, 19% VAT → total due, days overdue, 8% late interest, payment reminder in 5 languages. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages">
-<meta property="og:description" content="Subtotal, discount, tax, total due, days overdue, late interest and a payment reminder in English, German, French, Japanese or Korean — free, no sign-up, works offline.">
+<meta property="og:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator 2026">
+<meta property="og:description" content="Free 2026 invoice calculator: line items, discount, 19% VAT → total due, days overdue, 8% late interest, payment reminder in 5 languages. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator — 5 Languages">
-<meta name="twitter:description" content="Subtotal, discount, tax, total due, days overdue, late interest and a payment reminder in five languages — free, no sign-up, works offline.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_invoice-tracker-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Invoice Total, Tax & Late Interest Calculator 2026 — €2,856.00 total due, 18 days overdue, €11.27 late interest (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Invoice Total, Tax &amp; Late Interest Calculator 2026">
+<meta name="twitter:description" content="Free 2026 invoice calculator: line items, discount, 19% VAT → total due, days overdue, 8% late interest, payment reminder in 5 languages. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_invoice-tracker-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Invoice Total, Tax & Late Interest Calculator 2026 — €2,856.00 total due, 18 days overdue, €11.27 late interest (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5NPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -233,8 +239,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .rem-body{white-space:pre-wrap;font:13px/1.6 var(--sans);background:#fff;border:1px solid var(--rule);border-radius:9px;padding:12px;margin:0 0 12px;overflow-wrap:anywhere;color:var(--ink-2)}
 .rem-copy-status{min-height:18px;font-size:12px;color:var(--outside);margin-top:8px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}.item-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 04 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Invoice Total & Late Interest Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/", "description": "Free offline invoice calculator: line items to subtotal, discount, tax and total due, plus days overdue, simple late interest and a payment reminder template in five languages.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de", "fr", "ja", "ko"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the invoice total calculated from my line items, discount and tax?","acceptedAnswer":{"@type":"Answer","text":"Each line amount is quantity (3 decimals) × unit price, rounded half-up to the cent, and the subtotal is the sum of those lines. A percent or fixed discount comes off the subtotal and is never allowed below zero. Standard tax then applies to the taxable amount (subtotal − discount) at 0–27%: in the default example a €2,400.00 subtotal at 19% gives €456.00 of tax and a €2,856.00 total due. Tax exempt and reverse charge both set the tax to zero, and every figure recalculates as you type."}},{"@type":"Question","name":"How are days overdue and late interest worked out?","acceptedAnswer":{"@type":"Answer","text":"Days overdue is the as-of date minus the due date, counted in whole days: the default invoice due December 7, 2026 is 18 days overdue on December 25, 2026. Late interest is simple interest on the total due — total × annual rate × days ÷ 365, rounded half-up to the cent, with no compounding and a 365-day year. At 8% a year on €2,856.00 for 18 days the interest is €11.27, so the amount with interest is €2,867.27."}},{"@type":"Question","name":"How does the payment reminder pick a stage, and which languages does it support?","acceptedAnswer":{"@type":"Answer","text":"The free preview always shows the Standard template, the 7–29 days overdue stage: the full bundle's three-stage set is Soft up to 6 days overdue, Standard 7–29 days and Firm 30 days and over. The reminder is filled with the invoice number, client, amount, due date, days overdue and your name, and is ready in English, German, French, Japanese or Korean. This free page covers one invoice; InvoiceFlow Local ($19) adds A4 print and PDF, saved invoices with status and KPIs, and all three stages. Estimates for invoicing and planning only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -431,6 +448,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li data-i18n="assume4">Reminder stage: Soft up to 6 days overdue, Standard 7–29 days, Firm 30 days and over. The preview above always shows the Standard template.</li>
         </ul>
         <p class="disclaimer" data-i18n="disclaimer">Estimates for invoicing and planning only — not tax, legal or accounting advice. Tax rates, tax labels and reverse-charge or exemption wording must be checked against the rules that apply to your business and your client. This is an independent tool and is not affiliated with any accounting software provider. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · INVOICE TOTAL · 19% VAT · LATE INTEREST · 2026</div>
+      <h2 id="faqTitle">Questions about the invoice total, late interest and the reminder stage</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is the invoice total calculated from my line items, discount and tax?</summary>
+          <p class="faq-answer">Each line amount is quantity (3 decimals) × unit price, rounded half-up to the cent, and the subtotal is the sum of those lines. A percent or fixed discount comes off the subtotal and is never allowed below zero. Standard tax then applies to the taxable amount (subtotal − discount) at 0–27%: in the default example a €2,400.00 subtotal at 19% gives €456.00 of tax and a €2,856.00 total due. Tax exempt and reverse charge both set the tax to zero, and every figure recalculates as you type.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are days overdue and late interest worked out?</summary>
+          <p class="faq-answer">Days overdue is the as-of date minus the due date, counted in whole days: the default invoice due December 7, 2026 is 18 days overdue on December 25, 2026. Late interest is simple interest on the total due — total × annual rate × days ÷ 365, rounded half-up to the cent, with no compounding and a 365-day year. At 8% a year on €2,856.00 for 18 days the interest is €11.27, so the amount with interest is €2,867.27.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the payment reminder pick a stage, and which languages does it support?</summary>
+          <p class="faq-answer">The free preview always shows the Standard template, the 7–29 days overdue stage: the full bundle's three-stage set is Soft up to 6 days overdue, Standard 7–29 days and Firm 30 days and over. The reminder is filled with the invoice number, client, amount, due date, days overdue and your name, and is ready in English, German, French, Japanese or Korean. This free page covers one invoice; InvoiceFlow Local ($19) adds A4 print and PDF, saved invoices with status and KPIs, and all three stages. Estimates for invoicing and planning only — not tax, legal or accounting advice.</p>
+        </details>
       </div>
     </section>
   </div>

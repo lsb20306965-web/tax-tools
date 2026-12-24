@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Crypto Tax Calculator 2026 — Short-Term vs Long-Term, FIFO / LIFO / HIFO</title>
-<meta name="description" content="Free 2026 US crypto capital gains calculator: enter three lots and one sale to compare short-term and long-term tax, FIFO vs LIFO vs HIFO, and the 3.8% NIIT. No sign-up, works offline.">
+<title>Free Crypto Tax Calculator 2026 — FIFO vs LIFO vs HIFO</title>
+<meta name="description" content="Free 2026 US crypto tax calculator: three lots and one sale → short-term vs long-term gains, FIFO vs LIFO vs HIFO and the 3.8% NIIT. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Crypto Tax Calculator 2026 — Short-Term vs Long-Term, FIFO / LIFO / HIFO">
-<meta property="og:description" content="Three lots, one sale: see short-term vs long-term tax, FIFO vs LIFO vs HIFO and the 3.8% NIIT — free, no sign-up, works offline.">
+<meta property="og:title" content="Free Crypto Tax Calculator 2026 — FIFO vs LIFO vs HIFO">
+<meta property="og:description" content="Free 2026 US crypto tax calculator: three lots and one sale → short-term vs long-term gains, FIFO vs LIFO vs HIFO and the 3.8% NIIT. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Crypto Tax Calculator 2026 — Short-Term vs Long-Term, FIFO / LIFO / HIFO">
-<meta name="twitter:description" content="Three lots, one sale: see short-term vs long-term tax, FIFO vs LIFO vs HIFO and the 3.8% NIIT — free, no sign-up, works offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/crypto-8949-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/crypto-8949-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_crypto-8949-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free Crypto Tax Calculator 2026 — FIFO $3,760, LIFO $3,033, HIFO $451 on a $20,000 long-term gain (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Crypto Tax Calculator 2026 — FIFO vs LIFO vs HIFO">
+<meta name="twitter:description" content="Free 2026 US crypto tax calculator: three lots and one sale → short-term vs long-term gains, FIFO vs LIFO vs HIFO and the 3.8% NIIT. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_crypto-8949-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Crypto Tax Calculator 2026 — FIFO $3,760, LIFO $3,033, HIFO $451 on a $20,000 long-term gain (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_crypto-8949-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz4kPC90ZXh0Pjwvc3ZnPg==">
 <style>
@@ -197,8 +199,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .cmp-s{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
 .cmp-tag{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--outside);border:1px solid var(--outside);border-radius:5px;padding:2px 4px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 04 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Crypto Tax Calculator 2026 — Short-Term vs Long-Term, FIFO / LIFO / HIFO", "url": "https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/", "description": "Free 2026 US crypto capital gains calculator: three lots and one sale, short-term vs long-term rates, FIFO / LIFO / HIFO comparison and the 3.8% NIIT.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator compare FIFO, LIFO and HIFO on the same sale?","acceptedAnswer":{"@type":"Answer","text":"FIFO sells the oldest units first, LIFO the newest, and HIFO the highest cost per coin first (specific identification needs records). On the default example — lots at $42,000, $86,000 and $60,000 per coin, selling 0.4 at $92,000 on Nov 10, 2026 — FIFO adds $3,760 to your 2026 federal tax, LIFO $3,033 and HIFO $451, so HIFO saves $3,309 against FIFO. The free page fixes the lot dates and maps the same sale through all three methods side by side."}},{"@type":"Question","name":"How are short-term and long-term gains taxed in 2026, and when does the 3.8% NIIT apply?","acceptedAnswer":{"@type":"Answer","text":"Holding one year or less is short-term and adds to your other income at the 2026 ordinary brackets of 10%–37%; more than one year is long-term and stacked on top at 0% / 15% / 20% — for a single filer 0% runs to $49,450 and 15% to $545,500. On the default example the $20,000 long-term gain carries $3,000 of tax, and the 3.8% NIIT adds $760 on $20,000 of net investment income because modified AGI exceeds the $200,000 threshold by $40,000. Total 2026 federal tax is $45,464, including $41,704 on $220,000 of other income; the short-term gain here is $0."}},{"@type":"Question","name":"What does the free crypto tax calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"It is 2026 US federal only: single filers get the $16,100 standard deduction, a 0% long-term band to $49,450 and a $200,000 NIIT threshold, while married filing jointly uses $32,200, $98,900, $613,700 and $250,000. It models three lots of one coin and one sale, with no state tax, no prior-year losses, no fees and no wash-sale adjustment (not current law for crypto). The full $29 simulator adds the Form 8949 line-by-line preview, DeFi income at fair market value, any number of lots, CSV import and a wash-sale what-if. Estimates only, not formal tax advice — speak to a qualified tax professional before making decisions."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -369,6 +382,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>No wash-sale adjustment (not current law for crypto), no DeFi income, no state tax, no prior-year losses, fees ignored.</li>
         </ul>
         <p class="disclaimer">Estimates only, not formal tax advice. Rates and thresholds follow IRS Rev. Proc. 2025-32 for 2026. Your own return depends on facts this preview does not model. Speak to a qualified tax professional before making decisions.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · US CRYPTO 2026 · FIFO / LIFO / HIFO · 3.8% NIIT</div>
+      <h2 id="faqTitle">Questions about FIFO, LIFO and HIFO, the 2026 rates and the NIIT</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does the calculator compare FIFO, LIFO and HIFO on the same sale?</summary>
+          <p class="faq-answer">FIFO sells the oldest units first, LIFO the newest, and HIFO the highest cost per coin first (specific identification needs records). On the default example — lots at $42,000, $86,000 and $60,000 per coin, selling 0.4 at $92,000 on Nov 10, 2026 — FIFO adds $3,760 to your 2026 federal tax, LIFO $3,033 and HIFO $451, so HIFO saves $3,309 against FIFO. The free page fixes the lot dates and maps the same sale through all three methods side by side.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are short-term and long-term gains taxed in 2026, and when does the 3.8% NIIT apply?</summary>
+          <p class="faq-answer">Holding one year or less is short-term and adds to your other income at the 2026 ordinary brackets of 10%–37%; more than one year is long-term and stacked on top at 0% / 15% / 20% — for a single filer 0% runs to $49,450 and 15% to $545,500. On the default example the $20,000 long-term gain carries $3,000 of tax, and the 3.8% NIIT adds $760 on $20,000 of net investment income because modified AGI exceeds the $200,000 threshold by $40,000. Total 2026 federal tax is $45,464, including $41,704 on $220,000 of other income; the short-term gain here is $0.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the free crypto tax calculator leave out?</summary>
+          <p class="faq-answer">It is 2026 US federal only: single filers get the $16,100 standard deduction, a 0% long-term band to $49,450 and a $200,000 NIIT threshold, while married filing jointly uses $32,200, $98,900, $613,700 and $250,000. It models three lots of one coin and one sale, with no state tax, no prior-year losses, no fees and no wash-sale adjustment (not current law for crypto). The full $29 simulator adds the Form 8949 line-by-line preview, DeFi income at fair market value, any number of lots, CSV import and a wash-sale what-if. Estimates only, not formal tax advice — speak to a qualified tax professional before making decisions.</p>
+        </details>
       </div>
     </section>
   </div>

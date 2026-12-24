@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free EU VAT Reverse Charge Calculator 2026 — 27 Countries</title>
-<meta name="description" content="Free 2026 EU VAT calculator: pick your country, client and service to get the right VAT treatment, the VAT to charge and the invoice total in one line. No sign-up, works offline.">
+<meta name="description" content="Free 2026 EU VAT calculator: one invoice → place of supply, 0% reverse charge, Art. 44/196 and invoice total across 27 EU countries. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
 <meta property="og:title" content="Free EU VAT Reverse Charge Calculator 2026 — 27 Countries">
-<meta property="og:description" content="Cross-border invoice? Get the 2026 EU VAT treatment, the VAT to charge and the invoice total in one line — free, 27 countries, works offline.">
+<meta property="og:description" content="Free 2026 EU VAT calculator: one invoice → place of supply, 0% reverse charge, Art. 44/196 and invoice total across 27 EU countries. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free EU VAT Reverse Charge Calculator 2026 — 27 Countries">
-<meta name="twitter:description" content="Cross-border invoice? Get the 2026 EU VAT treatment, the VAT to charge and the invoice total in one line — free, 27 countries, works offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/eu-vat-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/eu-vat-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_eu-vat-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free EU VAT Reverse Charge Calculator 2026 — 0% VAT on a €48,000 DE to FR B2B invoice, Art. 44 + 196 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free EU VAT Reverse Charge Calculator 2026 — 27 Countries">
+<meta name="twitter:description" content="Free 2026 EU VAT calculator: one invoice → place of supply, 0% reverse charge, Art. 44/196 and invoice total across 27 EU countries. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_eu-vat-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free EU VAT Reverse Charge Calculator 2026 — 0% VAT on a €48,000 DE to FR B2B invoice, Art. 44 + 196 (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_eu-vat-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7igqw8L3RleHQ+PC9zdmc+">
 <style>
@@ -182,8 +184,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 @media (max-width:480px){
   .mini-grid{grid-template-columns:1fr}
 }
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 04 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 EU VAT Reverse Charge & OSS Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/", "description": "Free 2026 EU VAT calculator: pick your country, client and service to get the right VAT treatment, the VAT to charge and the invoice total in one line. No sign-up, works offline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does a cross-border B2B service use the reverse charge?","acceptedAnswer":{"@type":"Answer","text":"When your client is a business in another EU country, the place of supply is where the client's business is (Article 44 of the EU VAT Directive 2006/112/EC), and the client accounts for the VAT under the reverse charge (Article 196). You invoice 0% VAT and add \"Reverse charge\" plus both VAT IDs. In the default example a freelancer in Germany invoices a French business €48,000, so the VAT to charge is €0 and the invoice total is €48,000."}},{"@type":"Question","name":"What changes for a private client or a client outside the EU?","acceptedAnswer":{"@type":"Answer","text":"A private client in another EU country: general services stay at your home country's standard VAT rate with the place of supply where you are established (Art. 45), and OSS does not apply to general B2C services. Digital or electronically supplied services — SaaS, courses, downloads — are compared with the €10,000 OSS threshold, assumed here to be your only EU cross-border digital B2C supply this year: below it the home rate applies (Art. 59c), above it you charge the client's country rate in a quarterly OSS return (Art. 58–59c). For a private client outside the EU, digital services sit where the client is (Art. 58) and general services on the Article 59 export list sit outside the EU — both outside the scope of EU VAT."}},{"@type":"Question","name":"What does the free EU VAT calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"It uses 2026 standard VAT rates only: reduced, zero and parking rates and special regions are not modelled, the small-business (SME) exemption is off, and every B2B client is treated as a taxable business with a valid VAT ID on VIES. Input VAT credit, the annual VAT account and net income after expenses are also left out. The full €22 calculator adds copy-ready invoice wording in 27 languages, up to five extra client streams, the OSS €10,000 and SME €100,000 thresholds and the 27-country 2026 rate table. Estimates only, not formal tax advice — check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -379,6 +392,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>2026 standard VAT rates only — reduced, zero and parking rates and special regions are not modelled.</li>
         </ul>
         <p class="disclaimer">Estimates only, not formal tax advice. VAT rules and rates can change. Check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · EU VAT REVERSE CHARGE · ART. 44 + 196 · 2026</div>
+      <h2 id="faqTitle">Questions about reverse charge, private clients and the OSS threshold</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>When does a cross-border B2B service use the reverse charge?</summary>
+          <p class="faq-answer">When your client is a business in another EU country, the place of supply is where the client's business is (Article 44 of the EU VAT Directive 2006/112/EC), and the client accounts for the VAT under the reverse charge (Article 196). You invoice 0% VAT and add "Reverse charge" plus both VAT IDs. In the default example a freelancer in Germany invoices a French business €48,000, so the VAT to charge is €0 and the invoice total is €48,000.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What changes for a private client or a client outside the EU?</summary>
+          <p class="faq-answer">A private client in another EU country: general services stay at your home country's standard VAT rate with the place of supply where you are established (Art. 45), and OSS does not apply to general B2C services. Digital or electronically supplied services — SaaS, courses, downloads — are compared with the €10,000 OSS threshold, assumed here to be your only EU cross-border digital B2C supply this year: below it the home rate applies (Art. 59c), above it you charge the client's country rate in a quarterly OSS return (Art. 58–59c). For a private client outside the EU, digital services sit where the client is (Art. 58) and general services on the Article 59 export list sit outside the EU — both outside the scope of EU VAT.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the free EU VAT calculator leave out?</summary>
+          <p class="faq-answer">It uses 2026 standard VAT rates only: reduced, zero and parking rates and special regions are not modelled, the small-business (SME) exemption is off, and every B2B client is treated as a taxable business with a valid VAT ID on VIES. Input VAT credit, the annual VAT account and net income after expenses are also left out. The full €22 calculator adds copy-ready invoice wording in 27 languages, up to five extra client streams, the OSS €10,000 and SME €100,000 thresholds and the 27-country 2026 rate table. Estimates only, not formal tax advice — check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing.</p>
+        </details>
       </div>
     </section>
   </div>

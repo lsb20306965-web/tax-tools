@@ -1,10 +1,10 @@
 # Free 2026 Tax & Seller Calculators for Freelancers
 
-**Thirty-one browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
+**Thirty-three browser-based calculators that give you the one number you came for — take-home pay, VAT on a cross-border invoice, profit on your next Etsy order — with no sign-up, no uploads and nothing to install.**
 
 ### [Open the free calculator hub →](https://lsb20306965-web.github.io/tax-tools/)
 
-`31 free calculators` · `25 country tax calculators` · `6 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
+`33 free calculators` · `26 country tax calculators` · `7 business & remote-team tools` · `3 free reference tools` · `no account` · `no uploads` · `works offline`
 
 ---
 
@@ -16,9 +16,9 @@
 
 ---
 
-## All 34 free tools
+## All 36 free tools
 
-### Country tax calculators (25)
+### Country tax calculators (26)
 
 #### United States — 2026 federal
 
@@ -55,6 +55,7 @@
 | --- | --- | --- |
 | [EU VAT reverse charge & OSS](https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/) | One invoice → the right VAT treatment, the VAT to charge and the invoice total for your client's status and country (27 countries) | **€22** · [EU VAT Reverse-Charge & Net Income Calculator](https://lsbcreations.gumroad.com/l/eu-vat-reverse-charge-calculator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=eu-vat-full) · Live |
 | [German Freiberufler take-home](https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/) | Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli, and your yearly take-home | **€24** · [German Freelancer EÜR, Einkommensteuer & Soli Simulator](https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=german-freiberufler-full) · Live |
+| [EU & UK freelancer VAT return & profit — what you owe this quarter](https://lsb20306965-web.github.io/tax-tools/eu-vat-return-lite/) | Standard, reduced, zero-rated and outside-scope sales, VAT-bearing purchases and business-use % → output VAT, reverse-charge VAT, recoverable input VAT, net VAT due, profit and the 7-country threshold | **€17** · [2026 EU & UK Freelancer VAT & Expense Tracker — Excel & Google Sheets (€)](https://lsbcreations.gumroad.com/l/eu-freelancer-vat-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=eu-vat-return-full) · Live |
 
 #### Canada — 2026
 
@@ -70,7 +71,7 @@
 | [Australia sole trader — Stage 3, Medicare & super](https://lsb20306965-web.github.io/tax-tools/australia-sole-trader-lite/) | Turnover, expenses and super → take-home after the 15% Stage 3 bracket, 2% Medicare levy and GST, plus the 12% super benchmark (FY 2026–27) | **A$36** · [2026 Australia Sole Trader PAYG, Stage 3 Tax, Medicare Levy & Super Simulator](https://lsbcreations.gumroad.com/l/australia-sole-trader-tax-simulator?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=australia-sole-trader-full) · Live |
 | [Japan Kakutei Shinkoku — blue vs white](https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/) | Revenue and expenses → income tax, 2.1% surtax and inhabitant tax, and the take-home gap between a ¥650,000 blue return and a white return (日本語 / EN) | **¥3,400** · [Store — launching soon](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=jp-kakutei-full) |
 
-### Business & remote-team tools (6)
+### Business & remote-team tools (7)
 
 | Free calculator | What you get | Full version |
 | --- | --- | --- |
@@ -80,6 +81,7 @@
 | [SaaS churn, NRR, GRR & LTV](https://lsb20306965-web.github.io/tax-tools/saas-churn-lite/) | One month of MRR movement → monthly and annualised churn, NRR, GRR, LTV, CAC payback, LTV:CAC and quick ratio, with a 7-check unit-economics diagnostic | **$29** · [SaaS Churn, LTV & Pricing Tier Optimizer](https://lsbcreations.gumroad.com/l/saas-churn-ltv-pricing-optimizer?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-churn-optimizer) · Live |
 | [B2B SaaS fundraise KPI scorecard — Rule of 40 & runway](https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/) | One month of MRR movement, S&M spend, net burn and cash → annualised ARR growth, NDR, gross margin, Rule of 40, Magic Number, Burn Multiple and the 36-month runway, with a 7-check investor-readiness grade | **$49** · [2026 B2B SaaS IR Pitch Deck & KPI Kit — 14-Slide Editable Deck, 36-Month Model, CSV & Playbook](https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-fundraise-kpi-lite-full) · Live |
 | [Subscription audit & 50/30/20 budget — what your plans really cost a year](https://lsb20306965-web.github.io/tax-tools/subscription-budget-lite/) | Up to six subscriptions by weekly, monthly, quarterly or yearly cycle → true annual cost, the never-used cut list, the 50/30/20 budget check and a 12-month net worth ladder | **$15** · [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=subscription-budget-lite-full) · Live |
+| [Savings goal & debt payoff — the month you are debt-free](https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/) | A savings goal and up to three debts → the monthly deposit the deadline needs, the avalanche and snowball orders, months to debt-free, interest saved against minimums and a 12-month payoff ladder | **$14** · [2026–2027 Minimalist Budget & Goal Planner PDF (US Letter, 43 Pages)](https://lsbcreations.gumroad.com/l/minimalist-budget-goal-planner?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=savings-debt-payoff-full) · Live |
 
 ### Reference tools — non-tax (3)
 
@@ -125,6 +127,8 @@ One-time purchases. Every full simulator is a single HTML file that runs on your
 | [2026 B2B SaaS IR Pitch Deck & KPI Kit — 14-Slide Editable Deck, 36-Month Model, CSV & Playbook](https://lsbcreations.gumroad.com/l/b2b-saas-ir-kpi-kit?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=saas-fundraise-kpi-lite-full) | A 14-slide 16:9 pitch deck you edit in the browser, the live 36-month KPI and financial model with ARPA, CAC, LTV and CAC payback, three presets, charts, the formula CSV template, a 7-page Investor Deck Playbook, CSV exports and print / PDF | $49 | Live on Gumroad |
 | [2026 US Freelancer & Side-Hustle Tax, Expense & Profit Tracker](https://lsbcreations.gumroad.com/l/freelancer-tax-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=freelancer-tax-setaside-full) | A 300-row income log, a 400-row expense log with 24 Schedule C categories, business-use % and the 50% meals limit, a 150-row invoice tracker, a SUMIFS monthly summary, the five-step tax estimate, the 2026 tax tables and a 2-page Quick-Start PDF | $19 | Live on Gumroad |
 | [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=subscription-budget-full) | A 100-row subscription log with 27 pre-loaded U.S. subscriptions, a 19-category 50/30/20 budget, fixed bills, a 400-row transaction log, a 12-month net worth tracker with a line chart, the annual summary and a Quick-Start PDF | $15 | Live on Gumroad |
+| [2026 EU & UK Freelancer VAT & Expense Tracker — Excel & Google Sheets (€)](https://lsbcreations.gumroad.com/l/eu-freelancer-vat-tracker?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=eu-vat-return-full) | A 300-row income log with VAT treatment, a 400-row expense log with 19 categories and business-use %, a 150-row invoice tracker, a dashboard, the five-step VAT return with a country selector, the 2026 reference tab and a 2-page Quick-Start PDF | €17 | Live on Gumroad |
+| [2026–2027 Minimalist Budget & Goal Planner PDF (US Letter, 43 Pages, 141 Hyperlinks)](https://lsbcreations.gumroad.com/l/minimalist-budget-goal-planner?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=savings-debt-payoff-full) | Four savings-goal blocks, a 5-debt payoff tracker with a 12-month grid, monthly and yearly budgets, 24 dated monthly pages for 2026–2027, a subscription tracker and a no-spend habit grid — a hyperlinked PDF to print or write on | $14 | Live on Gumroad |
 
 **[Browse the LSB Creations store on Gumroad →](https://lsbcreations.gumroad.com/?utm_source=github&utm_medium=readme&utm_campaign=tax_tools_readme&utm_content=store)**
 

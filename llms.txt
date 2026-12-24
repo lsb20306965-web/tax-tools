@@ -32,6 +32,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 
 - [EU VAT reverse charge & OSS](https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/): One invoice → the right VAT treatment, the VAT to charge and the invoice total for 27 countries.
 - [German Freiberufler take-home](https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/): Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli and yearly take-home.
+- [EU & UK freelancer VAT return & profit — what you owe this quarter](https://lsb20306965-web.github.io/tax-tools/eu-vat-return-lite/): Standard, reduced, zero-rated and outside-scope sales, VAT-bearing purchases and business-use % → output VAT, reverse-charge VAT, recoverable input VAT, net VAT due, profit and the country threshold.
 
 ## Canada — 2026 / 2027
 
@@ -55,6 +56,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [B2B SaaS fundraise KPI scorecard — Rule of 40, NDR, Magic Number & burn multiple](https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/): Starting MRR, new-logo growth, expansion, churn, gross margin, S&M spend, net burn and cash → annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, FCF margin, the 36-month runway and break-even month, with a 7-check investor-readiness grade.
 - [Economic nexus scanner — 15 states](https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/): Sales and transactions by state → triggered, approaching or safe against 2026 US economic nexus thresholds, with progress bars, the registration warning and the state-rate tax.
 - [Subscription audit & 50/30/20 budget — what your plans really cost a year](https://lsb20306965-web.github.io/tax-tools/subscription-budget-lite/): Up to six subscriptions by weekly, monthly, quarterly or yearly cycle → true annual cost, the never-used cut list, the 50/30/20 budget check and a 12-month net worth ladder.
+- [Savings goal & debt payoff — the month you are debt-free](https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/): A savings goal and up to three debts → the monthly deposit the deadline needs, the avalanche and snowball orders, months to debt-free, interest saved against minimums and a 12-month payoff ladder.
 
 ## Free reference tools
 
@@ -87,6 +89,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [PDF Safeguard — Local PDF Redactor Tool (Offline HTML App)](https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool) — $29; offline single-file HTML app that finds 12 types (SSN, ITIN, EIN, IBAN, ABA routing, Luhn-checked cards, labelled account numbers, phone, email, passport, driver's license, dates of birth) plus keywords, regex and manual boxes, then re-renders each page as an image with the masks burned into pixels and saves an image-only redacted PDF or PNG.
 - [2026 US Freelancer & Side-Hustle Tax, Expense & Profit Tracker](https://lsbcreations.gumroad.com/l/freelancer-tax-tracker) — $19
 - [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget) — $15
+- [2026 EU & UK Freelancer VAT & Expense Tracker — Excel & Google Sheets (€)](https://lsbcreations.gumroad.com/l/eu-freelancer-vat-tracker) — €17
+- [2026–2027 Minimalist Budget & Goal Planner PDF (US Letter, 43 Pages)](https://lsbcreations.gumroad.com/l/minimalist-budget-goal-planner) — $14
 
 ## Notes
 
