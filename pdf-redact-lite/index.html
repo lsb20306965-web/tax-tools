@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview</title>
-<meta name="description" content="Paste text or drop a local .txt, .csv or .json file to find SSNs, EINs, Luhn-checked card numbers, emails, phones, IBANs and routing numbers, then mask them in a preview you can copy or save. 100% in your browser, zero uploads, works offline.">
+<title>Free PII &amp; PDF Redaction Checker 2026 — No Upload, Offline</title>
+<meta name="description" content="Free 2026 PII checker: SSN, EIN, Luhn cards, email, phone, IBAN, ABA routing. Mask text locally, no upload, no signup, offline. No OCR; text preview only.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview">
-<meta property="og:description" content="Find SSNs, EINs, Luhn-checked cards, emails, phones, IBANs and routing numbers in your text, mask them locally, and see what a PDF still hides underneath a black box.">
+<meta property="og:title" content="Free PII &amp; PDF Redaction Checker 2026 — No Upload, Offline">
+<meta property="og:description" content="Free 2026 PII checker: SSN, EIN, Luhn cards, email, phone, IBAN, ABA routing. Mask text locally, no upload, no signup, offline. No OCR; text preview only.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free PII &amp; PDF Redaction Checker — SSN, EIN, Card, Email, Phone Preview">
-<meta name="twitter:description" content="Find SSNs, EINs, Luhn-checked cards, emails, phones, IBANs and routing numbers in your text, mask them locally, and see what a PDF still hides underneath a black box.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_pdf-redact-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free PII &amp; PDF Redaction Checker 2026 — no upload, offline (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free PII &amp; PDF Redaction Checker 2026 — No Upload, Offline">
+<meta name="twitter:description" content="Free 2026 PII checker: SSN, EIN, Luhn cards, email, phone, IBAN, ABA routing. Mask text locally, no upload, no signup, offline. No OCR; text preview only.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_pdf-redact-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free PII &amp; PDF Redaction Checker 2026 — no upload, offline (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5QPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -277,8 +283,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   .count-table td:first-child{font-size:12px}
   .count-table th{font-size:9px;letter-spacing:.03em}
 }
+/* FAQ visible section — combined SEO patch 2026-12-25 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sensitive-Data Redaction Preview & PII Checker", "url": "https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/", "description": "Free browser-only checker that finds SSN, EIN, Luhn-checked credit card, email, phone, IBAN, ABA routing and labelled bank account patterns in text and shows a masked preview.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this free PII checker scan for?","acceptedAnswer":{"@type":"Answer","text":"It scans text you paste or load from a local .txt, .csv or .json file for US Social Security numbers (SSA rule), EINs (IRS prefix), credit cards (Luhn check and card prefix), email addresses, phone numbers (US, international and Korean), IBANs (mod-97), ABA routing numbers and labelled bank account numbers. Each match is counted, validated and shown in a masked preview you can copy or save as .txt."}},{"@type":"Question","name":"Does it upload my data, and does it work offline?","acceptedAnswer":{"@type":"Answer","text":"No upload. Everything runs in your browser tab: a local file is read with FileReader on your device, and the page needs no account and makes no upload or network request. It works offline once the page has loaded, and the masked preview and risk score are calculated locally."}},{"@type":"Question","name":"Does it redact my PDF, and does it use OCR?","acceptedAnswer":{"@type":"Answer","text":"No. This free page does not edit PDF files and has no OCR, so scanned or handwritten details and values without one of the supported patterns are not caught. A black box drawn on a PDF leaves the original characters in the text layer, metadata, annotations and form fields; the paid PDF Safeguard app re-renders pages as images and masks pixels to remove them. The scan is a pointer to look closer, not legal, compliance or cybersecurity advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#scan">Skip to the checker</a>
@@ -455,6 +472,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li><b>Not caught by design:</b> names, street addresses, dates of birth, passport or licence numbers, medical and biometric data, handwritten or scanned images (no OCR), passwords and anything written without one of the patterns above. A match is a pointer to look closer — read the masked preview before you send anything.</li>
         </ul>
         <p class="disclaimer">100% client-side processing — zero uploads. Not legal, compliance, or cybersecurity advice.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · FREE PII &amp; PDF REDACTION CHECKER</div>
+      <h2 id="faqTitle">Questions about the PII scan, offline use and PDF redaction</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this free PII checker scan for?</summary>
+          <p class="faq-answer">It scans text you paste or load from a local .txt, .csv or .json file for US Social Security numbers (SSA rule), EINs (IRS prefix), credit cards (Luhn check and card prefix), email addresses, phone numbers (US, international and Korean), IBANs (mod-97), ABA routing numbers and labelled bank account numbers. Each match is counted, validated and shown in a masked preview you can copy or save as .txt.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it upload my data, and does it work offline?</summary>
+          <p class="faq-answer">No upload. Everything runs in your browser tab: a local file is read with FileReader on your device, and the page needs no account and makes no upload or network request. It works offline once the page has loaded, and the masked preview and risk score are calculated locally.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it redact my PDF, and does it use OCR?</summary>
+          <p class="faq-answer">No. This free page does not edit PDF files and has no OCR, so scanned or handwritten details and values without one of the supported patterns are not caught. A black box drawn on a PDF leaves the original characters in the text layer, metadata, annotations and form fields; the paid PDF Safeguard app re-renders pages as images and masks pixels to remove them. The scan is a pointer to look closer, not legal, compliance or cybersecurity advice.</p>
+        </details>
       </div>
     </section>
   </div>

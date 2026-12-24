@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Wash Sale &amp; Tax-Loss Harvest Calculator 2026 — 61-Day Window, $3,000 Limit &amp; Basis Carryover</title>
-<meta name="description" content="Free 2026 US tax-loss harvesting and wash sale calculator: 61-day window, FIFO share matching, disallowed loss and replacement basis, IRA repurchase warning, Schedule D netting, the $3,000 limit and 2026 federal rates with NIIT. No sign-up, works offline.">
+<title>Free Wash Sale Calculator 2026 — 61-Day Window, $3,000 Limit</title>
+<meta name="description" content="Free 2026 wash sale calculator: 61-day window, FIFO share matching, disallowed loss, replacement basis, IRA trap, $3,000 limit, NIIT. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Wash Sale Calculator 2026 — 61-Day Window, Disallowed Loss &amp; Replacement Basis">
-<meta property="og:description" content="Sale price, basis, acquisition date and any repurchase inside 30 days before or after → the loss disallowed by IRC §1091, the new basis of the replacement shares, the safe re-buy date and the 2026 federal tax effect.">
+<meta property="og:title" content="Free Wash Sale Calculator 2026 — 61-Day Window, $3,000 Limit">
+<meta property="og:description" content="Free 2026 wash sale calculator: 61-day window, FIFO share matching, disallowed loss, replacement basis, IRA trap, $3,000 limit, NIIT. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Wash Sale Calculator 2026 — 61-Day Window &amp; Tax-Loss Harvest">
-<meta name="twitter:description" content="A loss sale and a repurchase → 61-day wash sale check, disallowed loss, replacement basis, safe re-buy date and the 2026 federal tax saved.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-wash-sale-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Wash Sale &amp; Tax-Loss Harvest Calculator 2026 — 61-day window (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Wash Sale Calculator 2026 — 61-Day Window, $3,000 Limit">
+<meta name="twitter:description" content="Free 2026 wash sale calculator: 61-day window, FIFO share matching, disallowed loss, replacement basis, IRA trap, $3,000 limit, NIIT. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-wash-sale-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Wash Sale &amp; Tax-Loss Harvest Calculator 2026 — 61-day window (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5XPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -254,8 +260,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .ws-legend{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .date-cell{font-family:var(--mono);font-size:12px}
 @media (max-width:560px){.row-2,.row-3{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wash Sale & Tax-Loss Harvest Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/", "description": "Free 2026 US tax-loss harvesting and wash sale checker: 61-day window, FIFO matching, disallowed loss and replacement basis, IRA repurchase warning, $3,000 capital loss limit, 2026 federal rates and the 3.8% NIIT.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the 61-day wash sale window work?","acceptedAnswer":{"@type":"Answer","text":"Under IRC §1091, a capital loss is disallowed if you acquire substantially identical stock or securities from 30 days before through 30 days after the sale — a 61-day window that includes the sale date and the edge days. The checker places your sale and any repurchase on that timeline and shows the first safe re-buy date: the day after the window closes, moved to Monday when it falls on a weekend (market holidays are not checked)."}},{"@type":"Question","name":"What happens to the disallowed loss and the replacement basis?","acceptedAnswer":{"@type":"Answer","text":"Replacement shares are matched first in, first out to the shares sold, including partial matches. The disallowed loss is added to the cost basis of the replacement shares and the sold lot's holding period tacks on — a deferral, not a lost loss. If the repurchase is inside an IRA or Roth IRA, the loss is disallowed with no basis increase (Rev. Rul. 2008-5), so it is lost for good."}},{"@type":"Question","name":"Does the calculator apply the $3,000 limit and the 2026 capital gain rates?","acceptedAnswer":{"@type":"Answer","text":"Yes. It nets the capital result, allows up to $3,000 of a leftover capital loss against ordinary income a year ($1,500 married filing separately), carries the excess forward without expiry, and applies the 2026 long-term capital gain rates of 0% / 15% / 20% (Rev. Proc. 2025-32) and the 3.8% net investment income tax. It models one sale lot and one repurchase lot for tax year 2026 only and is an estimate for planning only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -537,6 +554,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The wash sale, basis and federal tax figures use the simplified inputs this page asks for and the published 2026 federal tables. Confirm your numbers with a CPA or tax preparer before you sell, re-buy or file. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · 2026 WASH SALE &amp; TAX-LOSS HARVEST CHECKER</div>
+      <h2 id="faqTitle">Questions about the 61-day window, replacement basis and the $3,000 limit</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does the 61-day wash sale window work?</summary>
+          <p class="faq-answer">Under IRC §1091, a capital loss is disallowed if you acquire substantially identical stock or securities from 30 days before through 30 days after the sale — a 61-day window that includes the sale date and the edge days. The checker places your sale and any repurchase on that timeline and shows the first safe re-buy date: the day after the window closes, moved to Monday when it falls on a weekend (market holidays are not checked).</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to the disallowed loss and the replacement basis?</summary>
+          <p class="faq-answer">Replacement shares are matched first in, first out to the shares sold, including partial matches. The disallowed loss is added to the cost basis of the replacement shares and the sold lot's holding period tacks on — a deferral, not a lost loss. If the repurchase is inside an IRA or Roth IRA, the loss is disallowed with no basis increase (Rev. Rul. 2008-5), so it is lost for good.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator apply the $3,000 limit and the 2026 capital gain rates?</summary>
+          <p class="faq-answer">Yes. It nets the capital result, allows up to $3,000 of a leftover capital loss against ordinary income a year ($1,500 married filing separately), carries the excess forward without expiry, and applies the 2026 long-term capital gain rates of 0% / 15% / 20% (Rev. Proc. 2025-32) and the 3.8% net investment income tax. It models one sale lot and one repurchase lot for tax year 2026 only and is an estimate for planning only — not tax, legal or accounting advice.</p>
+        </details>
       </div>
     </section>
   </div>

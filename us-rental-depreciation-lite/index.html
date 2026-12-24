@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years, First-Year MACRS Rate by Month</title>
-<meta name="description" content="Free 2026 US rental property depreciation calculator: 27.5-year residential vs 39-year nonresidential MACRS, the mid-month first-year rate for the month you placed the property in service, land exclusion, closing costs, repairs vs improvements and the year-1 Schedule E deduction. No sign-up, works offline.">
+<title>Free Rental Depreciation Calculator 2026 — 27.5 vs 39 Years</title>
+<meta name="description" content="Free 2026 rental depreciation calculator: price, land, closing costs, repairs → year-1 MACRS rate by month, 27.5 vs 39 years, Schedule E. No signup, offline.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years">
-<meta property="og:description" content="Purchase price, land share, closing costs, repairs and improvements → the first-year MACRS rate for your placed-in-service month, 27.5-year vs 39-year depreciation and the year-1 Schedule E deduction.">
+<meta property="og:title" content="Free Rental Depreciation Calculator 2026 — 27.5 vs 39 Years">
+<meta property="og:description" content="Free 2026 rental depreciation calculator: price, land, closing costs, repairs → year-1 MACRS rate by month, 27.5 vs 39 years, Schedule E. No signup, offline.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 Years">
-<meta name="twitter:description" content="Purchase price, land share, closing costs, repairs and improvements → the first-year MACRS rate for your placed-in-service month and the year-1 Schedule E deduction.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-rental-depreciation-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 years (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Rental Depreciation Calculator 2026 — 27.5 vs 39 Years">
+<meta name="twitter:description" content="Free 2026 rental depreciation calculator: price, land, closing costs, repairs → year-1 MACRS rate by month, 27.5 vs 39 years, Schedule E. No signup, offline.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-rental-depreciation-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Rental Property Depreciation Calculator 2026 — 27.5 vs 39 years (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5SPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -246,8 +252,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .field-label .unit{white-space:normal;text-align:right}
 .row-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 10px;line-height:1.4}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Depreciation Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/", "description": "Free 2026 US rental property MACRS depreciation checker: 27.5-year residential vs 39-year nonresidential, the mid-month first-year rate by month placed in service, land exclusion, closing costs, repairs vs improvements and the year-1 Schedule E deduction.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which recovery period applies — 27.5 years or 39 years?","acceptedAnswer":{"@type":"Answer","text":"Residential rental property is depreciated over 27.5 years and nonresidential real property over 39 years, both straight line under the mid-month convention (IRC §168(c), §168(d)(2)). Under the mid-month convention, property placed in service in January gets 11.5 months of depreciation in year 1, while a December placement gets half a month — a January closing is worth about 23 times a December closing in year 1."}},{"@type":"Question","name":"How is the first-year MACRS depreciation calculated?","acceptedAnswer":{"@type":"Answer","text":"Purchase price plus capitalized closing costs (title, legal, recording, survey) is split pro rata by the land share you enter; land is never depreciated. The building share is multiplied by the IRS Publication 946 (2025) first-year rate for the month the property was placed in service: Table A-6 for 27.5-year property (3.485% in January down to 0.152% in December) or Table A-7a for 39-year property (2.461% down to 0.107%). Improvements are depreciated separately in the same class starting the month they are placed in service."}},{"@type":"Question","name":"Are repairs and improvements treated differently, and is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Routine repairs such as fixing a leak, repainting or replacing a broken window are generally deducted in full in the year paid, while improvements such as a new roof, an addition or a remodel are capitalized and depreciated over the property's recovery period. The result is an estimate for planning only — not tax, legal or accounting advice — and does not model the $25,000 passive-loss allowance, state income tax, bonus depreciation or section 179, or the recapture on sale."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -513,6 +530,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The first-year rate, the basis split and the year-1 Schedule E deduction use the simplified inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · 2026 RENTAL PROPERTY DEPRECIATION CHECKER</div>
+      <h2 id="faqTitle">Questions about 27.5 vs 39 years and the first-year MACRS deduction</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Which recovery period applies — 27.5 years or 39 years?</summary>
+          <p class="faq-answer">Residential rental property is depreciated over 27.5 years and nonresidential real property over 39 years, both straight line under the mid-month convention (IRC §168(c), §168(d)(2)). Under the mid-month convention, property placed in service in January gets 11.5 months of depreciation in year 1, while a December placement gets half a month — a January closing is worth about 23 times a December closing in year 1.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the first-year MACRS depreciation calculated?</summary>
+          <p class="faq-answer">Purchase price plus capitalized closing costs (title, legal, recording, survey) is split pro rata by the land share you enter; land is never depreciated. The building share is multiplied by the IRS Publication 946 (2025) first-year rate for the month the property was placed in service: Table A-6 for 27.5-year property (3.485% in January down to 0.152% in December) or Table A-7a for 39-year property (2.461% down to 0.107%). Improvements are depreciated separately in the same class starting the month they are placed in service.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are repairs and improvements treated differently, and is this tax advice?</summary>
+          <p class="faq-answer">Yes. Routine repairs such as fixing a leak, repainting or replacing a broken window are generally deducted in full in the year paid, while improvements such as a new roof, an addition or a remodel are capitalized and depreciated over the property's recovery period. The result is an estimate for planning only — not tax, legal or accounting advice — and does not model the $25,000 passive-loss allowance, state income tax, bonus depreciation or section 179, or the recapture on sale.</p>
+        </details>
       </div>
     </section>
   </div>

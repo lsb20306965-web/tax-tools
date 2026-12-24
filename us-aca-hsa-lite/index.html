@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff, Form 8962 &amp; HSA Limits</title>
-<meta name="description" content="Free 2026 US ACA premium tax credit calculator: household income, family size and benchmark silver premium → the 400% FPL cliff, the 2026 applicable figure (2.10%–9.96%), Form 8962 line 8a and line 11, advance credit repayment with no cap, and the 2026 HSA limit and tax saving. No sign-up, works offline.">
+<title>Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL</title>
+<meta name="description" content="Free 2026 ACA premium tax credit &amp; HSA calculator: income, family size, silver premium → 400% FPL cliff, 2.10%–9.96% rate, HSA limits. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff &amp; Form 8962">
-<meta property="og:description" content="Household income, family size and benchmark silver premium → the 2026 premium tax credit, the 400% FPL cliff, excess advance payment repayment and the HSA limit that lowers MAGI.">
+<meta property="og:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL">
+<meta property="og:description" content="Free 2026 ACA premium tax credit &amp; HSA calculator: income, family size, silver premium → 400% FPL cliff, 2.10%–9.96% rate, HSA limits. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL Cliff &amp; Form 8962">
-<meta name="twitter:description" content="Your 2026 MAGI, family size and silver premium → the premium tax credit, the cliff, the advance-payment repayment and the HSA move that brings the credit back.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-aca-hsa-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL cliff (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL">
+<meta name="twitter:description" content="Free 2026 ACA premium tax credit &amp; HSA calculator: income, family size, silver premium → 400% FPL cliff, 2.10%–9.96% rate, HSA limits. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-aca-hsa-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free ACA Premium Tax Credit &amp; HSA Calculator 2026 — 400% FPL cliff (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5BPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -255,8 +261,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .checkline-2{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;background:#fff}
 .checkline-2 input{margin-top:2px;accent-color:var(--inside)}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ACA Premium Tax Credit & HSA Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-aca-hsa-lite/", "description": "Free 2026 US ACA premium tax credit and HSA checker: household income, family size and benchmark silver premium to the 400% FPL cliff, the 2026 applicable figure, Form 8962 line 8a and line 11, excess advance payment repayment with no cap, and the 2026 HSA limit and tax saving.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this 2026 ACA premium tax credit calculator do?","acceptedAnswer":{"@type":"Answer","text":"It takes your 2026 household income (MAGI), family size, state group (48 states + DC, Alaska or Hawaii), benchmark silver premium, enrolled plan premium and advance credit, then runs the annual Form 8962 method: income as a percentage of the federal poverty line, the 2026 applicable figure from 2.10% to 9.96% (Rev. Proc. 2025-25), the required contribution on line 8a and the premium tax credit on line 11, and it shows whether you are inside the credit zone or over the 400% FPL cliff."}},{"@type":"Question","name":"What changed for 2026 — the 400% FPL cliff and the repayment cap?","acceptedAnswer":{"@type":"Answer","text":"The enhanced premium tax credit expired on 31 December 2025. For tax year 2026 the credit runs only from 100% to 400% of the federal poverty line, so one dollar over 400% gives a $0 credit, and the income-based cap on repaying excess advance payments is gone (P.L. 119-21): the full excess advance credit is repaid on the 2026 return. The 2026 applicable percentage table runs from 2.10% below 133% FPL to 9.96% for 300%–400% FPL."}},{"@type":"Question","name":"Are the 2026 HSA limits included, and is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"Yes. The checker shows the 2026 HSA limits of $4,400 self-only and $8,750 family plus the $1,000 catch-up at age 55 or older (Rev. Proc. 2025-19), the HDHP minimum deductible and out-of-pocket tests, the federal tax saved at your marginal rate, and how an HSA contribution lowers MAGI and can raise the premium tax credit. The result is an estimate for planning only, not tax, legal, insurance or benefits advice; confirm your numbers with a licensed tax professional or the Marketplace before you enroll, contribute or file."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -580,6 +597,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or insurance advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal, insurance or benefits advice. The premium tax credit and HSA figures use the simplified inputs this page asks for and the published 2026 federal tables. Confirm your numbers with a licensed tax professional or the Marketplace before you enroll, contribute or file. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · 2026 ACA PREMIUM TAX CREDIT &amp; HSA CHECKER</div>
+      <h2 id="faqTitle">Questions about the 2026 credit, the 400% FPL cliff and HSA limits</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does this 2026 ACA premium tax credit calculator do?</summary>
+          <p class="faq-answer">It takes your 2026 household income (MAGI), family size, state group (48 states + DC, Alaska or Hawaii), benchmark silver premium, enrolled plan premium and advance credit, then runs the annual Form 8962 method: income as a percentage of the federal poverty line, the 2026 applicable figure from 2.10% to 9.96% (Rev. Proc. 2025-25), the required contribution on line 8a and the premium tax credit on line 11, and it shows whether you are inside the credit zone or over the 400% FPL cliff.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What changed for 2026 — the 400% FPL cliff and the repayment cap?</summary>
+          <p class="faq-answer">The enhanced premium tax credit expired on 31 December 2025. For tax year 2026 the credit runs only from 100% to 400% of the federal poverty line, so one dollar over 400% gives a $0 credit, and the income-based cap on repaying excess advance payments is gone (P.L. 119-21): the full excess advance credit is repaid on the 2026 return. The 2026 applicable percentage table runs from 2.10% below 133% FPL to 9.96% for 300%–400% FPL.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are the 2026 HSA limits included, and is this tax advice?</summary>
+          <p class="faq-answer">Yes. The checker shows the 2026 HSA limits of $4,400 self-only and $8,750 family plus the $1,000 catch-up at age 55 or older (Rev. Proc. 2025-19), the HDHP minimum deductible and out-of-pocket tests, the federal tax saved at your marginal rate, and how an HSA contribution lowers MAGI and can raise the premium tax credit. The result is an estimate for planning only, not tax, legal, insurance or benefits advice; confirm your numbers with a licensed tax professional or the Marketplace before you enroll, contribute or file.</p>
+        </details>
       </div>
     </section>
   </div>
