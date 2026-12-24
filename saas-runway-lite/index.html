@@ -214,6 +214,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 US SaaS Runway & QSBS Exit Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-runway-lite/", "description": "Free 2026 US SaaS runway and QSBS section 1202 exit calculator: 36-month MRR, growth, churn and burn projection, plus 3 / 4 / 5-year QSBS exclusion after the 2025 OBBBA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this SaaS runway and QSBS exit calculator do?","acceptedAnswer":{"@type":"Answer","text":"It projects 36 monthly steps from starting cash, monthly MRR, growth, churn, gross margin and fixed costs to the month the cash runs out, and it prices a section 1202 QSBS exit at a 3-, 4- or 5-year holding period: the excluded gain, the 28% tax on the non-excluded gain, the 3.8% net investment income tax above $200,000 MAGI and the tax saved against a normal long-term capital gain."}},{"@type":"Question","name":"How is the runway calculated, and what does the free version leave out?","acceptedAnswer":{"@type":"Answer","text":"Each month gross profit is MRR × gross margin, new MRR is MRR × growth, churned MRR is (MRR + new MRR) × churn, and net cash is gross profit minus fixed costs; runway is the number of months until cash goes below zero, interpolated within the month. The free version fixes hires, cost inflation, state tax, M&A fees and preferred shares at zero, and assumes the founder owns the whole equity at exit. It is an estimate for planning only, not tax or legal advice; speak to a CPA or tax lawyer before making decisions."}},{"@type":"Question","name":"What are the 2026 section 1202 QSBS exclusion rules here?","acceptedAnswer":{"@type":"Answer","text":"The calculator follows the 2025 OBBBA (P.L. 119-21) rules: a US C-Corp, stock issued after 4 July 2025, original issuance, 80% qualified active business and gross assets under $75 million at issuance. Holding 3 years excludes 50% of the gain, 4 years 75% and 5 years 100%, with an exclusion cap of the greater of $15,000,000 or 10× stock basis. The non-excluded gain is taxed at a 28% maximum rate plus the 3.8% NIIT above $200,000 MAGI and no AMT or state tax is modeled."}}]}</script>
@@ -399,6 +411,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What are the 2026 section 1202 QSBS exclusion rules here?</summary>
           <p class="faq-answer">The calculator follows the 2025 OBBBA (P.L. 119-21) rules: a US C-Corp, stock issued after 4 July 2025, original issuance, 80% qualified active business and gross assets under $75 million at issuance. Holding 3 years excludes 50% of the gain, 4 years 75% and 5 years 100%, with an exclusion cap of the greater of $15,000,000 or 10× stock basis. The non-excluded gain is taxed at a 28% maximum rate plus the 3.8% NIIT above $200,000 MAGI and no AMT or state tax is modeled.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../saas-churn-lite/">
+          <span class="rel-tag">SaaS · unit economics · 2026</span>
+          <h3 class="rel-title">SaaS churn, NRR, GRR &amp; LTV</h3>
+          <p class="rel-desc">One month of MRR movement → churn, NRR, GRR, LTV, CAC payback and LTV:CAC.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../saas-fundraise-kpi-lite/">
+          <span class="rel-tag">SaaS · fundraise KPI · 2026</span>
+          <h3 class="rel-title">B2B SaaS fundraise KPI scorecard</h3>
+          <p class="rel-desc">MRR, S&amp;M spend and burn → Rule of 40, NDR, Magic Number, burn multiple and 36-month runway.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../scorp-reasonable-comp-lite/">
+          <span class="rel-tag">US · S-Corp · 2026</span>
+          <h3 class="rel-title">S-Corp reasonable comp &amp; Solo 401(k)</h3>
+          <p class="rel-desc">Net profit and W-2 salary → the salary ratio, the audit band and the Solo 401(k) room it opens.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

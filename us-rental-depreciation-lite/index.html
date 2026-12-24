@@ -262,6 +262,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Depreciation Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-rental-depreciation-lite/", "description": "Free 2026 US rental property MACRS depreciation checker: 27.5-year residential vs 39-year nonresidential, the mid-month first-year rate by month placed in service, land exclusion, closing costs, repairs vs improvements and the year-1 Schedule E deduction.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which recovery period applies — 27.5 years or 39 years?","acceptedAnswer":{"@type":"Answer","text":"Residential rental property is depreciated over 27.5 years and nonresidential real property over 39 years, both straight line under the mid-month convention (IRC §168(c), §168(d)(2)). Under the mid-month convention, property placed in service in January gets 11.5 months of depreciation in year 1, while a December placement gets half a month — a January closing is worth about 23 times a December closing in year 1."}},{"@type":"Question","name":"How is the first-year MACRS depreciation calculated?","acceptedAnswer":{"@type":"Answer","text":"Purchase price plus capitalized closing costs (title, legal, recording, survey) is split pro rata by the land share you enter; land is never depreciated. The building share is multiplied by the IRS Publication 946 (2025) first-year rate for the month the property was placed in service: Table A-6 for 27.5-year property (3.485% in January down to 0.152% in December) or Table A-7a for 39-year property (2.461% down to 0.107%). Improvements are depreciated separately in the same class starting the month they are placed in service."}},{"@type":"Question","name":"Are repairs and improvements treated differently, and is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Routine repairs such as fixing a leak, repainting or replacing a broken window are generally deducted in full in the year paid, while improvements such as a new roof, an addition or a remodel are capitalized and depreciated over the property's recovery period. The result is an estimate for planning only — not tax, legal or accounting advice — and does not model the $25,000 passive-loss allowance, state income tax, bonus depreciation or section 179, or the recapture on sale."}}]}</script>
@@ -549,6 +561,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Are repairs and improvements treated differently, and is this tax advice?</summary>
           <p class="faq-answer">Yes. Routine repairs such as fixing a leak, repainting or replacing a broken window are generally deducted in full in the year paid, while improvements such as a new roof, an addition or a remodel are capitalized and depreciated over the property's recovery period. The result is an estimate for planning only — not tax, legal or accounting advice — and does not model the $25,000 passive-loss allowance, state income tax, bonus depreciation or section 179, or the recapture on sale.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · Q4 estimated tax · due Jan 15, 2027</span>
+          <h3 class="rel-title">Q4 estimated tax &amp; safe harbor</h3>
+          <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due January 15, 2027 under the 90% / 110% test.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-wash-sale-lite/">
+          <span class="rel-tag">US · wash sale · 61-day window</span>
+          <h3 class="rel-title">Wash sale &amp; tax-loss harvest</h3>
+          <p class="rel-desc">Sale, basis and any buy-back inside 61 days → the disallowed loss and replacement basis.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-aca-hsa-lite/">
+          <span class="rel-tag">US · ACA credit &amp; HSA · 400% FPL</span>
+          <h3 class="rel-title">ACA premium tax credit &amp; HSA</h3>
+          <p class="rel-desc">Income, family size and silver premium → the 400% FPL cliff and the 2026 premium tax credit.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

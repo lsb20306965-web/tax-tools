@@ -267,6 +267,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "B2B SaaS Fundraise KPI Scorecard — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/saas-fundraise-kpi-lite/", "description": "Free 2026 B2B SaaS investor KPI scorecard: MRR growth, expansion, churn, gross margin, sales and marketing spend, net burn and cash to annualised ARR growth, NDR, Rule of 40, Magic Number, Burn Multiple, runway and a 36-month projection.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which seven investor KPIs does the scorecard check, and how is the grade set?","acceptedAnswer":{"@type":"Answer","text":"The seven checks are annualised ARR growth, net dollar retention (NDR), the Rule of 40, the Magic Number, the Burn Multiple, runway and break-even, with FCF margin feeding the Rule of 40. Each check is graded Strong (3 points), Healthy (2), Watch (1) or Needs work (0); a profitable month makes the Burn Multiple not applicable and leaves it out of the denominator. Grade A is 85% or more of the available points (investor-ready), B is 65% or more (fundable), C is 45% or more (watch list) and D is below that. The healthy bars are the private-SaaS benchmarks: ARR growth Strong at 100% or more, NDR at 110% or more, Rule of 40 at 40% or more, Magic Number at 1.0 or more, Burn Multiple at 1.5× or less, and runway Strong at 36+ months (or 24+)."}},{"@type":"Question","name":"How are annualised ARR growth, NDR, the Rule of 40 and the Magic Number calculated?","acceptedAnswer":{"@type":"Answer","text":"Net monthly growth is new-logo growth plus expansion minus churn; annualised ARR growth is (1 + net monthly growth)^12 − 1, and NDR is (1 + expansion − churn)^12. Net new MRR is MRR × net monthly growth. The Magic Number annualises net new MRR (× 12) and divides by monthly sales and marketing spend; FCF margin is −monthly net burn ÷ MRR; the Rule of 40 adds annualised ARR growth and FCF margin; the Burn Multiple divides monthly net burn by annualised net new ARR. A profitable month turns the Burn Multiple into not applicable."}},{"@type":"Question","name":"What does the 36-month projection assume, and what is not modelled?","acceptedAnswer":{"@type":"Answer","text":"The projection holds monthly operating cost at today's gross profit plus today's monthly net burn (opex = MRR × gross margin + net burn). Each month, new MRR = starting MRR × new-logo growth, expansion and churn apply to the base, ending MRR = max(0, starting + new + expansion − churned), gross profit = ending MRR × gross margin, free cash flow = gross profit − operating cost, and cash rolls forward. Runway is the month cash first goes below zero, interpolated inside the month, and 36+ means default alive. Not modelled: seasonality, headcount, cost inflation, ARPA, CAC, customers, ACV, LTV, LTV:CAC, CAC payback, quick ratio, GRR, net MRR churn, tax, interest on cash and financing events. The bands are planning benchmarks, not a promise of a valuation or a fundraise; not legal, tax or financial advice."}}]}</script>
@@ -551,6 +563,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the 36-month projection assume, and what is not modelled?</summary>
           <p class="faq-answer">The projection holds monthly operating cost at today's gross profit plus today's monthly net burn (opex = MRR × gross margin + net burn). Each month, new MRR = starting MRR × new-logo growth, expansion and churn apply to the base, ending MRR = max(0, starting + new + expansion − churned), gross profit = ending MRR × gross margin, free cash flow = gross profit − operating cost, and cash rolls forward. Runway is the month cash first goes below zero, interpolated inside the month, and 36+ means default alive. Not modelled: seasonality, headcount, cost inflation, ARPA, CAC, customers, ACV, LTV, LTV:CAC, CAC payback, quick ratio, GRR, net MRR churn, tax, interest on cash and financing events. The bands are planning benchmarks, not a promise of a valuation or a fundraise; not legal, tax or financial advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../saas-runway-lite/">
+          <span class="rel-tag">US · SaaS · 2026</span>
+          <h3 class="rel-title">SaaS runway &amp; QSBS exit</h3>
+          <p class="rel-desc">MRR, growth and burn → months of runway, plus a QSBS section 1202 exit at 3 / 4 / 5 years.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../saas-churn-lite/">
+          <span class="rel-tag">SaaS · unit economics · 2026</span>
+          <h3 class="rel-title">SaaS churn, NRR, GRR &amp; LTV</h3>
+          <p class="rel-desc">One month of MRR movement → churn, NRR, GRR, LTV, CAC payback and LTV:CAC.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../meeting-cost-lite/">
+          <span class="rel-tag">Global teams · 6 regions</span>
+          <h3 class="rel-title">Meeting cost &amp; timezone overlap</h3>
+          <p class="rel-desc">People × hourly cost → the live price of a meeting and a 6-region overlap window.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

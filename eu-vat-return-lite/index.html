@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free 2026 EU &amp; UK Freelancer VAT Return &amp; Profit Calculator</title>
-<meta name="description" content="Free 2026 EU and UK freelancer VAT return calculator: output VAT, reverse-charge input VAT, business-use %, net VAT due, profit and the country threshold.">
+<meta name="description" content="Free 2026 EU &amp; UK freelancer VAT calculator: £18,000 sales → £3,690 output VAT, £634 input VAT, £3,056 net VAT due, £16,530 profit, £12k under £90k. Offline.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/eu-vat-return-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
 <meta property="og:title" content="Free 2026 EU &amp; UK Freelancer VAT Return &amp; Profit Calculator">
-<meta property="og:description" content="Sales VAT, reverse-charge input VAT, business-use %, net VAT due, profit and the country threshold for a UK, German, Dutch, French, Spanish or Irish freelancer.">
+<meta property="og:description" content="Free 2026 EU &amp; UK freelancer VAT calculator: £18,000 sales → £3,690 output VAT, £634 input VAT, £3,056 net VAT due, £16,530 profit, £12k under £90k. Offline.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/eu-vat-return-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_eu-vat-return-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 2026 EU & UK Freelancer VAT Return Calculator — £3,056 net VAT due, £3,690 output VAT, £634 input VAT, £16,530 profit (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free 2026 EU &amp; UK Freelancer VAT Return &amp; Profit Calculator">
-<meta name="twitter:description" content="One quarter of sales and purchases → output VAT, recoverable input VAT, the net VAT due and what you actually keep.">
+<meta name="twitter:description" content="Free 2026 EU &amp; UK freelancer VAT calculator: £18,000 sales → £3,690 output VAT, £634 input VAT, £3,056 net VAT due, £16,530 profit, £12k under £90k. Offline.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_eu-vat-return-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 EU & UK Freelancer VAT Return Calculator — £3,056 net VAT due, £3,690 output VAT, £634 input VAT, £16,530 profit (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5WPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -248,8 +254,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .blk-label:first-of-type{margin-top:4px}
 .country-meta{display:block;margin:-2px 0 8px;padding:8px 10px;border:1px solid var(--rule);border-radius:9px;background:var(--paper-3);font-size:12px;line-height:1.45;color:var(--ink-2)}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 06 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EU & UK Freelancer VAT Return & Profit Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-return-lite/", "description": "Free 2026 EU and UK freelancer VAT return calculator: output VAT on standard and reduced-rated sales, self-assessed reverse-charge VAT, recoverable input VAT after business-use %, net VAT due, deductible expenses, profit and the registration threshold.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the £3,056 net VAT due worked out for the quarter?","acceptedAnswer":{"@type":"Answer","text":"On £18,000 of standard-rated sales at the UK 20% rate, output VAT is £3,600.00, plus £90.00 of self-assessed reverse-charge VAT on £450.00 of EU B2B services, so total output VAT is £3,690.00. Input VAT is £730.00 — £640.00 domestic plus £90.00 reverse charge — and after the 85% business-use share you recover £544.00 of the domestic VAT and £90.00 of the reverse-charge VAT, £634.00 in all. Net VAT due is £3,690.00 − £634.00 = £3,056.00, which is 14.21% of the £21,500.00 net sales."}},{"@type":"Question","name":"What happens to profit and the £90,000 registration threshold?","acceptedAnswer":{"@type":"Answer","text":"Deductible expenses are £4,970.00: £2,720.00 of domestic purchases after 85% business use, £450.00 of reverse-charge purchases and £1,800.00 of expenses with no VAT. Profit is £16,530.00 on £21,500.00 of net sales — a 76.88% margin — and £96.00 of private VAT on domestic purchases is not deductible. Taxable turnover of £19,500.00 for the 3 months annualises to £78,000.00, £12,000.00 below the UK £90,000 threshold; outside-scope and reverse-charge sales are not in that test."}},{"@type":"Question","name":"Why does the country setting matter, and what does the €17 tracker add?","acceptedAnswer":{"@type":"Answer","text":"The country loads the standard rate, reduced rate and threshold: Germany 19% / 7% and a €25,000 Kleinunternehmer line, the Netherlands 21% / 9% and €20,000 KOR, France 20% / 10% with €37,500 for services, Ireland 23% / 13.5% and €42,500, Spain 21% / 10% with no general threshold. This free check runs one period for a freelancer charging domestic VAT — no OSS/IOSS, partial exemption, Flat Rate Scheme, margin schemes or capital goods scheme. The full €17 tracker is an Excel and Google Sheets workbook with a 300-row income log, a 400-row expense log, a 150-row invoice tracker, a five-step VAT return page and the 2026 reference tab. Estimates for planning only — not tax advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -544,6 +561,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. Rates and thresholds follow each country's tax authority (GOV.UK, Finanzamt/BMF, Belastingdienst, service-public.fr/impots.gouv.fr, Agencia Tributaria, Revenue.ie) and the EU VAT Directive 2006/112/EC. VAT rules and rates change; confirm your return with your local tax adviser or tax authority. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · EU & UK VAT RETURN · OUTPUT VAT · INPUT VAT · £90,000 THRESHOLD</div>
+      <h2 id="faqTitle">Questions about net VAT due, profit and the £90,000 threshold</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is the £3,056 net VAT due worked out for the quarter?</summary>
+          <p class="faq-answer">On £18,000 of standard-rated sales at the UK 20% rate, output VAT is £3,600.00, plus £90.00 of self-assessed reverse-charge VAT on £450.00 of EU B2B services, so total output VAT is £3,690.00. Input VAT is £730.00 — £640.00 domestic plus £90.00 reverse charge — and after the 85% business-use share you recover £544.00 of the domestic VAT and £90.00 of the reverse-charge VAT, £634.00 in all. Net VAT due is £3,690.00 − £634.00 = £3,056.00, which is 14.21% of the £21,500.00 net sales.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to profit and the £90,000 registration threshold?</summary>
+          <p class="faq-answer">Deductible expenses are £4,970.00: £2,720.00 of domestic purchases after 85% business use, £450.00 of reverse-charge purchases and £1,800.00 of expenses with no VAT. Profit is £16,530.00 on £21,500.00 of net sales — a 76.88% margin — and £96.00 of private VAT on domestic purchases is not deductible. Taxable turnover of £19,500.00 for the 3 months annualises to £78,000.00, £12,000.00 below the UK £90,000 threshold; outside-scope and reverse-charge sales are not in that test.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does the country setting matter, and what does the €17 tracker add?</summary>
+          <p class="faq-answer">The country loads the standard rate, reduced rate and threshold: Germany 19% / 7% and a €25,000 Kleinunternehmer line, the Netherlands 21% / 9% and €20,000 KOR, France 20% / 10% with €37,500 for services, Ireland 23% / 13.5% and €42,500, Spain 21% / 10% with no general threshold. This free check runs one period for a freelancer charging domestic VAT — no OSS/IOSS, partial exemption, Flat Rate Scheme, margin schemes or capital goods scheme. The full €17 tracker is an Excel and Google Sheets workbook with a 300-row income log, a 400-row expense log, a 150-row invoice tracker, a five-step VAT return page and the 2026 reference tab. Estimates for planning only — not tax advice.</p>
+        </details>
       </div>
     </section>
   </div>

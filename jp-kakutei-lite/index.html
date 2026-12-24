@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告</title>
-<meta name="description" content="無料の令和8年分（2026年）確定申告シミュレーター。売上と経費を入れるだけで、青色申告65万円と白色申告の所得税・復興特別所得税・住民税・実質手取りを並べて比較。登録不要、オフラインで動作。">
+<meta name="description" content="無料の令和8年分（2026年）確定申告・青色申告シミュレーター。売上 ¥6,000,000・経費 ¥1,200,000 なら青色申告65万円で実質手取り ¥3,570,948、白色申告より ¥186,191 お得。所得税・復興特別所得税・住民税・社会保険料（国保・国民年金）まで自動計算。登録不要、オフラインで動作。">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
 <meta property="og:title" content="無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告">
-<meta property="og:description" content="売上と経費を入れるだけ。令和8年分のルールで青色申告65万円と白色申告の手取りを比較 — 無料、登録不要、オフライン。">
+<meta property="og:description" content="無料の令和8年分（2026年）確定申告・青色申告シミュレーター。売上 ¥6,000,000・経費 ¥1,200,000 なら青色申告65万円で実質手取り ¥3,570,948、白色申告より ¥186,191 お得。所得税・復興特別所得税・住民税・社会保険料（国保・国民年金）まで自動計算。登録不要、オフラインで動作。">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告">
-<meta name="twitter:description" content="売上と経費を入れるだけ。令和8年分のルールで青色申告65万円と白色申告の手取りを比較 — 無料、登録不要、オフライン。">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/jp-kakutei-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/jp-kakutei-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_jp-kakutei-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="無料 確定申告・青色申告 計算機 2026 — 青色申告65万円で実質手取り ¥3,570,948、白色申告より +¥186,191（1200 × 630 プレビューカード）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告">
+<meta name="twitter:description" content="無料の令和8年分（2026年）確定申告・青色申告シミュレーター。売上 ¥6,000,000・経費 ¥1,200,000 なら青色申告65万円で実質手取り ¥3,570,948、白色申告より ¥186,191 お得。所得税・復興特別所得税・住民税・社会保険料（国保・国民年金）まで自動計算。登録不要、オフラインで動作。">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_jp-kakutei-lite_1200x630.png">
+<meta name="twitter:image:alt" content="無料 確定申告・青色申告 計算機 2026 — 青色申告65万円で実質手取り ¥3,570,948、白色申告より +¥186,191（1200 × 630 プレビューカード）">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_jp-kakutei-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7CpTwvdGV4dD48L3N2Zz4=">
 <style>
@@ -186,8 +188,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .lang-toggle{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:#fff}
 .lang-btn{border:0;background:transparent;padding:6px 11px;font:700 11px/1 var(--sans);letter-spacing:.04em;color:var(--ink-2);cursor:pointer}
 .lang-btn.is-active{background:var(--ink);color:#F8F4EC}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 06 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告", "url": "https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/", "description": "無料の令和8年分（2026年）確定申告シミュレーター。青色申告65万円と白色申告の所得税・復興特別所得税・住民税・実質手取りを比較。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"青色申告65万円と白色申告で、実質手取りはいくら変わりますか？","acceptedAnswer":{"@type":"Answer","text":"売上 ¥6,000,000 − 経費 ¥1,200,000 = 事業所得（控除前）¥4,800,000 の例では、青色申告特別控除 ¥650,000 を引いた課税所得 ¥2,434,000 に所得税 ¥145,900＋復興特別所得税 ¥3,063＋住民税 ¥309,400 がかかり、実質手取りは ¥3,570,948 です。白色申告では特別控除が0円になり手取りは ¥3,384,757 で、差は ¥186,191（所得税・復興・住民税 ¥117,421 と国保 ¥68,770 の合計）になります。"}},{"@type":"Question","name":"所得税・復興特別所得税・住民税はどう計算されていますか？","acceptedAnswer":{"@type":"Answer","text":"令和8年分（2026年）の所得税は、事業所得 ¥4,800,000 − 青色申告特別控除 ¥650,000 − 基礎控除 ¥1,040,000 − 社会保険料控除 ¥675,689（国保 ¥460,649＋国民年金 ¥215,040）＝ 課税所得 ¥2,434,000 に税率を適用して ¥145,900、復興特別所得税はその2.1%の ¥3,063 です。住民税は所得割10%＋均等割5,000円で ¥309,400。課税所得は1,000円未満切捨て、復興特別所得税は1円未満切捨てで計算しています。"}},{"@type":"Question","name":"この無料版の前提と、フル版シミュレーターで変えられる項目は？","acceptedAnswer":{"@type":"Answer","text":"無料版は令和8年分（2026年）のルールで、東京23区（令和8年度・介護分なし）の国民健康保険料＋国民年金 月額17,920円（年215,040円）、個人事業税 第1種 5%（事業主控除290万円）、消費税は免税事業者として0円に固定しています。フル版（¥3,400）では青色申告55万円・10万円・白色との4区分比較、国保の自治体料率、国民年金の前納、個人事業税の業種区分、消費税（本則・簡易・2割特例）、グラフ、CSV出力が使えます。概算であり、正式な税務アドバイスではありません。"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="skip">計算結果へスキップ</a>
@@ -323,6 +336,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li data-i18n="assume5">課税所得は1,000円未満切捨て、復興特別所得税は基準所得税額の2.1%（1円未満切捨て）。</li>
         </ul>
         <p class="disclaimer" data-i18n="disclaimer">概算であり、正式な税務アドバイスではありません。令和8年分の税制に基づく目安です。実際の申告では、税理士や所轄の税務署・自治体の案内をご確認ください。</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · 確定申告・青色申告 · 令和8年分（2026）· 青色申告65万円控除</div>
+      <h2 id="faqTitle">青色申告65万円・税金・計算前提についてのよくある質問</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>青色申告65万円と白色申告で、実質手取りはいくら変わりますか？</summary>
+          <p class="faq-answer">売上 ¥6,000,000 − 経費 ¥1,200,000 = 事業所得（控除前）¥4,800,000 の例では、青色申告特別控除 ¥650,000 を引いた課税所得 ¥2,434,000 に所得税 ¥145,900＋復興特別所得税 ¥3,063＋住民税 ¥309,400 がかかり、実質手取りは ¥3,570,948 です。白色申告では特別控除が0円になり手取りは ¥3,384,757 で、差は ¥186,191（所得税・復興・住民税 ¥117,421 と国保 ¥68,770 の合計）になります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>所得税・復興特別所得税・住民税はどう計算されていますか？</summary>
+          <p class="faq-answer">令和8年分（2026年）の所得税は、事業所得 ¥4,800,000 − 青色申告特別控除 ¥650,000 − 基礎控除 ¥1,040,000 − 社会保険料控除 ¥675,689（国保 ¥460,649＋国民年金 ¥215,040）＝ 課税所得 ¥2,434,000 に税率を適用して ¥145,900、復興特別所得税はその2.1%の ¥3,063 です。住民税は所得割10%＋均等割5,000円で ¥309,400。課税所得は1,000円未満切捨て、復興特別所得税は1円未満切捨てで計算しています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>この無料版の前提と、フル版シミュレーターで変えられる項目は？</summary>
+          <p class="faq-answer">無料版は令和8年分（2026年）のルールで、東京23区（令和8年度・介護分なし）の国民健康保険料＋国民年金 月額17,920円（年215,040円）、個人事業税 第1種 5%（事業主控除290万円）、消費税は免税事業者として0円に固定しています。フル版（¥3,400）では青色申告55万円・10万円・白色との4区分比較、国保の自治体料率、国民年金の前納、個人事業税の業種区分、消費税（本則・簡易・2割特例）、グラフ、CSV出力が使えます。概算であり、正式な税務アドバイスではありません。</p>
+        </details>
       </div>
     </section>
   </div>

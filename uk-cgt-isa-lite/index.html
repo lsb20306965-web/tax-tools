@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free 2026/27 UK CGT, Crypto &amp; ISA Allowance Calculator</title>
-<meta name="description" content="Free 2026/27 UK capital gains calculator: one share or crypto sale to CGT at 18% / 24% after the £3,000 allowance, the £100,000 Personal Allowance trap with a SIPP, and the £20,000 ISA limit. No sign-up, works offline.">
+<title>Free 2026/27 UK CGT, Crypto &amp; ISA Calculator — 18% / 24%</title>
+<meta name="description" content="Free 2026/27 UK CGT: £30,000 sale − £12,000 cost = £18,000 gain, £3,000 exempt, £3,103.80 tax at 18% / 24%. £100k PA trap, £20k ISA. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free 2026/27 UK CGT, Crypto &amp; ISA Allowance Calculator">
-<meta property="og:description" content="A share or crypto sale, a SIPP and your ISA: CGT at 18% / 24% after the £3,000 allowance, the £100k Personal Allowance trap and ISA room — free, works offline.">
+<meta property="og:title" content="Free 2026/27 UK CGT, Crypto &amp; ISA Calculator — 18% / 24%">
+<meta property="og:description" content="Free 2026/27 UK CGT: £30,000 sale − £12,000 cost = £18,000 gain, £3,000 exempt, £3,103.80 tax at 18% / 24%. £100k PA trap, £20k ISA. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free 2026/27 UK CGT, Crypto &amp; ISA Allowance Calculator">
-<meta name="twitter:description" content="A share or crypto sale, a SIPP and your ISA: CGT at 18% / 24% after the £3,000 allowance, the £100k Personal Allowance trap and ISA room — free, works offline.">
-<!-- After deploying: save a 1200x630 screenshot as assets/og/uk-cgt-isa-lite.png in the repo, then uncomment:
-<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/uk-cgt-isa-lite.png">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_uk-cgt-isa-lite_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image:alt" content="Free 2026/27 UK CGT, Crypto & ISA Calculator — £3,103.80 CGT on an £18,000 gain: £1,488.60 at 18% + £1,615.20 at 24% (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 2026/27 UK CGT, Crypto &amp; ISA Calculator — 18% / 24%">
+<meta name="twitter:description" content="Free 2026/27 UK CGT: £30,000 sale − £12,000 cost = £18,000 gain, £3,000 exempt, £3,103.80 tax at 18% / 24%. £100k PA trap, £20k ISA. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_uk-cgt-isa-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026/27 UK CGT, Crypto & ISA Calculator — £3,103.80 CGT on an £18,000 gain: £1,488.60 at 18% + £1,615.20 at 24% (1200 × 630 preview card)">
+<!-- og:image set by the combined SEO patch 2026-12-25: assets/og/og_uk-cgt-isa-lite_1200x630.png -->
 <!-- Search Console: paste the google-site-verification meta tag here after adding the property. -->
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7CozwvdGV4dD48L3N2Zz4=">
 <style>
@@ -193,8 +195,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .sg-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:4px 0 8px}
 .sg-line strong{color:var(--ink-2);font-weight:600}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 06 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026/27 UK CGT, Crypto & ISA Allowance Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/", "description": "Free 2026/27 UK capital gains calculator: £3,000 annual exempt amount, CGT at 18% and 24%, Personal Allowance £100k taper, SIPP band extension and ISA £20,000 limit.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the £3,103.80 CGT bill worked out on a £30,000 sale?","acceptedAnswer":{"@type":"Answer","text":"Proceeds £30,000 minus the £12,000 cost give an £18,000 gain. The £3,000 annual exempt amount leaves £15,000 taxable. With £42,000 of salary, £8,270 of the gain falls in the basic rate band at 18% (£1,488.60) and £6,730 sits above it at 24% (£1,615.20), so Capital Gains Tax is £3,103.80 for 2026/27. The calculator treats the disposal as one holding bought 10 June 2024 and sold 14 September 2026, with no same-day or 30-day bed and breakfast match."}},{"@type":"Question","name":"What happens to the £12,570 Personal Allowance above £100,000?","acceptedAnswer":{"@type":"Answer","text":"The Personal Allowance is £12,570 for 2026/27 and is tapered by £1 for every £2 of adjusted net income over £100,000, so it is gone by £125,140. On the default £42,000 salary, adjusted net income stays below £100,000 and the full £12,570 is available, leaving taxable income of £29,430 and income tax of £5,886.00. A gross personal pension contribution such as a SIPP reduces adjusted net income and extends the basic rate band, which can pull more of a gain into the 18% rate; the free calculator shows no SIPP contribution in the default case, leaving the full £60,000 annual allowance unused."}},{"@type":"Question","name":"How much ISA room is left, and what does the free calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"ISA subscriptions of £8,000 against the £20,000 annual limit leave £12,000 of room for 2026/27; the £4,000 Lifetime ISA sub-limit is not tested separately. The free calculator fixes a single UK resident in England, Wales or Northern Ireland with one disposal and no fees, losses or BADR — it does not model Scottish income tax bands, dividends, residential property gains, company shares and options, or crypto income such as staking and airdrops. The full £22 simulator adds the share and crypto ledger with HMRC same-day, 30-day and Section 104 matching, losses brought forward, BADR, Bed & ISA and Bed & SIPP what-ifs, the pension annual allowance taper, charts and CSV export. Estimates only — not tax advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -345,6 +358,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>Not modelled: Scottish income tax bands, dividends or NI, company shares and options, crypto income (staking, mining, airdrops), pension carry forward and the annual allowance taper.</li>
         </ul>
         <p class="disclaimer"><strong>Not tax advice.</strong> Estimates only, for general information. Rates and allowances follow GOV.UK and HMRC published 2026/27 figures. Your own return depends on facts this preview does not model. Speak to a qualified tax adviser before making decisions.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · UK CGT & ISA · 2026/27 · £3,000 EXEMPT · £100k PERSONAL ALLOWANCE TAPER</div>
+      <h2 id="faqTitle">Questions about the CGT split, the £100,000 taper and ISA room</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is the £3,103.80 CGT bill worked out on a £30,000 sale?</summary>
+          <p class="faq-answer">Proceeds £30,000 minus the £12,000 cost give an £18,000 gain. The £3,000 annual exempt amount leaves £15,000 taxable. With £42,000 of salary, £8,270 of the gain falls in the basic rate band at 18% (£1,488.60) and £6,730 sits above it at 24% (£1,615.20), so Capital Gains Tax is £3,103.80 for 2026/27. The calculator treats the disposal as one holding bought 10 June 2024 and sold 14 September 2026, with no same-day or 30-day bed and breakfast match.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to the £12,570 Personal Allowance above £100,000?</summary>
+          <p class="faq-answer">The Personal Allowance is £12,570 for 2026/27 and is tapered by £1 for every £2 of adjusted net income over £100,000, so it is gone by £125,140. On the default £42,000 salary, adjusted net income stays below £100,000 and the full £12,570 is available, leaving taxable income of £29,430 and income tax of £5,886.00. A gross personal pension contribution such as a SIPP reduces adjusted net income and extends the basic rate band, which can pull more of a gain into the 18% rate; the free calculator shows no SIPP contribution in the default case, leaving the full £60,000 annual allowance unused.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much ISA room is left, and what does the free calculator leave out?</summary>
+          <p class="faq-answer">ISA subscriptions of £8,000 against the £20,000 annual limit leave £12,000 of room for 2026/27; the £4,000 Lifetime ISA sub-limit is not tested separately. The free calculator fixes a single UK resident in England, Wales or Northern Ireland with one disposal and no fees, losses or BADR — it does not model Scottish income tax bands, dividends, residential property gains, company shares and options, or crypto income such as staking and airdrops. The full £22 simulator adds the share and crypto ledger with HMRC same-day, 30-day and Section 104 matching, losses brought forward, BADR, Bed &amp; ISA and Bed &amp; SIPP what-ifs, the pension annual allowance taper, charts and CSV export. Estimates only — not tax advice.</p>
+        </details>
       </div>
     </section>
   </div>

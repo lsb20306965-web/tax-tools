@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free FEIE vs Foreign Tax Credit Calculator 2026 — Form 2555 vs 1116</title>
-<meta name="description" content="Free 2026 US expat tax checker: enter foreign pay, days abroad and foreign tax paid to compare the FEIE exclusion ($132,900 cap), the foreign tax credit and a hybrid — with the stacking rule and the Form 1116 limit. No sign-up, works offline.">
+<title>Free 2026 FEIE vs Foreign Tax Credit Calculator (2555/1116)</title>
+<meta name="description" content="Free 2026 US expat tax checker: $135,000 foreign pay, 365 days, $36,000 tax → $0 federal tax on all 3 routes, $14,866 carried forward. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
-<meta property="og:title" content="Free FEIE vs Foreign Tax Credit Calculator 2026 — Form 2555 vs 1116">
-<meta property="og:description" content="Foreign pay, days abroad and foreign tax paid → credit only, exclusion only and hybrid routes side by side on the 2026 $132,900 cap and the stacking rule. Free, offline.">
+<meta property="og:title" content="Free 2026 FEIE vs Foreign Tax Credit Calculator (2555/1116)">
+<meta property="og:description" content="Free 2026 US expat tax checker: $135,000 foreign pay, 365 days, $36,000 tax → $0 federal tax on all 3 routes, $14,866 carried forward. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free FEIE vs Foreign Tax Credit Calculator 2026 — Form 2555 vs 1116">
-<meta name="twitter:description" content="Foreign pay, days abroad and foreign tax paid → credit only, exclusion only and hybrid routes side by side on the 2026 $132,900 cap and the stacking rule. Free, offline.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-expat-feie-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 2026 FEIE vs Foreign Tax Credit Calculator — $0 federal tax on $135,000 foreign pay, $21,134 credit, $14,866 carried forward (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 2026 FEIE vs Foreign Tax Credit Calculator (2555/1116)">
+<meta name="twitter:description" content="Free 2026 US expat tax checker: $135,000 foreign pay, 365 days, $36,000 tax → $0 federal tax on all 3 routes, $14,866 carried forward. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-expat-feie-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 FEIE vs Foreign Tax Credit Calculator — $0 federal tax on $135,000 foreign pay, $21,134 credit, $14,866 carried forward (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5FPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -237,8 +243,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .tie-note strong{color:var(--ink)}
 @media (max-width:860px){.routes{grid-template-columns:1fr}}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 06 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FEIE vs Foreign Tax Credit Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/", "description": "Free 2026 US expat calculator: compare the foreign earned income exclusion (Form 2555, $132,900 cap), the foreign tax credit (Form 1116) and a hybrid route on your foreign pay, days abroad and foreign tax paid.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is total federal tax $0 on $135,000 of foreign pay, and which route wins?","acceptedAnswer":{"@type":"Answer","text":"With $36,000 of foreign tax paid on $135,000 of wages and 365 qualifying days, credit only, exclusion only and hybrid all land at $0 of total federal tax — the foreign tax credit (limit $21,134) wipes out the $21,134 of US income tax. Ties go to the route that carries forward more foreign tax: credit only carries $14,866, hybrid $560 and exclusion only $0, so the calculator picks credit only. The effective rate on the foreign pay is 0.0%."}},{"@type":"Question","name":"How does the $132,900 FEIE cap work with 365 qualifying days?","acceptedAnswer":{"@type":"Answer","text":"The 2026 foreign earned income exclusion maximum is $132,900, prorated by qualifying days ÷ 365 rounded to three decimals — at 365 of 365 days that is 1.000 × $132,900. Your $135,000 of foreign pay is $2,100 over the cap, so exclusion only removes $132,900 and claims no foreign tax credit at all, while the hybrid takes the full $132,900 exclusion and then credits the foreign tax left on the pay above it. The free version counts only wages, with no housing exclusion, self-employment tax, passive basket or prior-year carryforward."}},{"@type":"Question","name":"What is the section 911(f) stacking rule, and what does the $29 simulator add?","acceptedAnswer":{"@type":"Answer","text":"Under section 911(f), excluded pay is not deleted — it fills the bottom brackets first. Tax is figured on taxable income plus the excluded amount, minus the tax on the excluded amount alone. This route excludes nothing, so the stacking add-back is $0 and income tax is $21,134 on taxable income of $118,900 after the $16,100 standard deduction. The free checker is wage-only; the full $29 simulator adds the housing exclusion by city (2026 limits such as London $68,600), self-employment tax, the 10-year carryforward table, the child tax credit, the IRA and Roth checks and a smart-hybrid optimizer. Estimates for planning only — not tax advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -471,6 +488,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not tax, legal or accounting advice. Confirm your elections with a CPA or enrolled agent. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not tax, legal or accounting advice. The exclusion, the credit and the stacking rule are applied to the simplified, wage-only inputs this page asks for. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · US EXPAT FEIE vs FTC · $132,900 CAP · §911(f) STACKING</div>
+      <h2 id="faqTitle">Questions about the $0 tax result, the FEIE cap and the stacking rule</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why is total federal tax $0 on $135,000 of foreign pay, and which route wins?</summary>
+          <p class="faq-answer">With $36,000 of foreign tax paid on $135,000 of wages and 365 qualifying days, credit only, exclusion only and hybrid all land at $0 of total federal tax — the foreign tax credit (limit $21,134) wipes out the $21,134 of US income tax. Ties go to the route that carries forward more foreign tax: credit only carries $14,866, hybrid $560 and exclusion only $0, so the calculator picks credit only. The effective rate on the foreign pay is 0.0%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the $132,900 FEIE cap work with 365 qualifying days?</summary>
+          <p class="faq-answer">The 2026 foreign earned income exclusion maximum is $132,900, prorated by qualifying days ÷ 365 rounded to three decimals — at 365 of 365 days that is 1.000 × $132,900. Your $135,000 of foreign pay is $2,100 over the cap, so exclusion only removes $132,900 and claims no foreign tax credit at all, while the hybrid takes the full $132,900 exclusion and then credits the foreign tax left on the pay above it. The free version counts only wages, with no housing exclusion, self-employment tax, passive basket or prior-year carryforward.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the section 911(f) stacking rule, and what does the $29 simulator add?</summary>
+          <p class="faq-answer">Under section 911(f), excluded pay is not deleted — it fills the bottom brackets first. Tax is figured on taxable income plus the excluded amount, minus the tax on the excluded amount alone. This route excludes nothing, so the stacking add-back is $0 and income tax is $21,134 on taxable income of $118,900 after the $16,100 standard deduction. The free checker is wage-only; the full $29 simulator adds the housing exclusion by city (2026 limits such as London $68,600), self-employment tax, the 10-year carryforward table, the child tax credit, the IRA and Roth checks and a smart-hybrid optimizer. Estimates for planning only — not tax advice.</p>
+        </details>
       </div>
     </section>
   </div>

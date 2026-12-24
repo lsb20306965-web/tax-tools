@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free 2026 Debt Payoff &amp; Savings Goal Calculator — 3 Debts</title>
-<meta name="description" content="Free 2026 savings goal and debt payoff calculator: monthly target, snowball vs avalanche order, months to debt-free, interest saved and a 12-month payoff ladder">
+<meta name="description" content="Free 2026 debt payoff &amp; savings calculator: $20,000 over 3 debts → debt-free in 29 months with avalanche, $4,235 interest saved vs minimums. Offline, no signup.">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Calculators">
 <meta property="og:title" content="Free 2026 Debt Payoff &amp; Savings Goal Calculator — 3 Debts">
-<meta property="og:description" content="A savings goal and up to three debts: monthly deposit needed, snowball vs avalanche order, months to debt-free, interest saved vs minimums and a 12-month payoff ladder.">
+<meta property="og:description" content="Free 2026 debt payoff &amp; savings calculator: $20,000 over 3 debts → debt-free in 29 months with avalanche, $4,235 interest saved vs minimums. Offline, no signup.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free 2026 Debt Payoff &amp; Savings Goal Calculator">
-<meta name="twitter:description" content="Type your savings goal and up to three debts → the month you are debt-free, the interest you skip and the monthly deposit your goal needs.">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_savings-debt-payoff-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 2026 Debt Payoff & Savings Goal Calculator — debt-free in 29 months, $4,235 interest saved vs minimums, $10,000 goal in 20 months (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 2026 Debt Payoff &amp; Savings Goal Calculator — 3 Debts">
+<meta name="twitter:description" content="Free 2026 debt payoff &amp; savings calculator: $20,000 over 3 debts → debt-free in 29 months with avalanche, $4,235 interest saved vs minimums. Offline, no signup.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_savings-debt-payoff-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free 2026 Debt Payoff & Savings Goal Calculator — debt-free in 29 months, $4,235 interest saved vs minimums, $10,000 goal in 20 months (1200 × 630 preview card)">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5EPC90ZXh0Pjwvc3ZnPg==">
 <style>
 :root{
@@ -247,8 +253,19 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .exp-out{letter-spacing:.04em;color:var(--ink-2);font-weight:700}
 .exp-block .field{margin-bottom:10px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 06 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings Goal & Debt Payoff Planner — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/", "description": "Free 2026 savings goal and debt payoff calculator: the monthly deposit a goal needs, snowball vs avalanche payoff order for up to three debts, months to debt-free, interest saved against minimum payments and a 12-month payoff ladder.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 29-month debt-free date and the $4,235 interest saving worked out?","acceptedAnswer":{"@type":"Answer","text":"The monthly pool is $790.00 — $540.00 of minimum payments plus the $250.00 extra — on $20,000 across 3 debts. In the avalanche order (highest APR first, Card A at 22.9%) the balance clears in 29 months with $2,573.34 of interest and $22,573.34 paid in all, against 68 months and $6,808.81 under minimums only: $4,235.47 of interest saved and 39 months earlier. Each month interest is APR ÷ 12 on the balance, every minimum is paid, then the rest goes to the focus debt; when Card A clears in month 20 its payment rolls into the next debt."}},{"@type":"Question","name":"Is the snowball order ever cheaper than avalanche on these debts?","acceptedAnswer":{"@type":"Answer","text":"No — on these three debts the snowball order (smallest balance first) takes 30 months and $3,303.10 of interest, $729.76 more than the avalanche order's 29 months and $2,573.34. Both orders pay the same $790.00 pool and roll a cleared debt's payment to the next one; only the order of the focus debt changes. Avalanche pays the least interest overall, while snowball clears the smallest balance first for an earlier win. The free page shows only the avalanche ladder and the chosen order's totals; the $14 planner tracks 5 debts with a 12-month grid."}},{"@type":"Question","name":"Is the $10,000 savings goal on track, and what monthly outlay does the plan need?","acceptedAnswer":{"@type":"Answer","text":"Still to save is $8,000.00 over 24 months, so the goal needs $333.33 a month — your $400.00 deposit reaches $10,000.00 in 20 months, 4 months early, with $0.00 short at the deadline. The monthly outlay is $1,190.00: $400.00 savings + $540.00 minimums + $250.00 extra, leaving $60.00 of the $1,250.00 budget. The free checker does not model fees, late payments, variable APRs, balance transfers or tax on savings interest. Estimates for planning only — not financial advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -551,6 +568,25 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>An estimate for planning only — not financial, tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="disclaimer">Estimates for planning only — not financial, tax, legal or debt advice. The snowball method, the highest interest rate method and the rollover rule follow the Consumer Financial Protection Bureau's debt reduction guidance (How to reduce your debt; Your Money, Your Goals: reducing debt worksheet). Your own terms depend on your lenders and your budget. Confirm a repayment plan with a qualified financial counsellor before you change your payments. Nothing you type is uploaded; the page makes no network requests.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">FAQ · DEBT PAYOFF · AVALANCHE vs SNOWBALL · 12-MONTH PAYOFF LADDER</div>
+      <h2 id="faqTitle">Questions about the 29-month payoff, interest saved and the savings goal</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is the 29-month debt-free date and the $4,235 interest saving worked out?</summary>
+          <p class="faq-answer">The monthly pool is $790.00 — $540.00 of minimum payments plus the $250.00 extra — on $20,000 across 3 debts. In the avalanche order (highest APR first, Card A at 22.9%) the balance clears in 29 months with $2,573.34 of interest and $22,573.34 paid in all, against 68 months and $6,808.81 under minimums only: $4,235.47 of interest saved and 39 months earlier. Each month interest is APR ÷ 12 on the balance, every minimum is paid, then the rest goes to the focus debt; when Card A clears in month 20 its payment rolls into the next debt.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the snowball order ever cheaper than avalanche on these debts?</summary>
+          <p class="faq-answer">No — on these three debts the snowball order (smallest balance first) takes 30 months and $3,303.10 of interest, $729.76 more than the avalanche order's 29 months and $2,573.34. Both orders pay the same $790.00 pool and roll a cleared debt's payment to the next one; only the order of the focus debt changes. Avalanche pays the least interest overall, while snowball clears the smallest balance first for an earlier win. The free page shows only the avalanche ladder and the chosen order's totals; the $14 planner tracks 5 debts with a 12-month grid.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the $10,000 savings goal on track, and what monthly outlay does the plan need?</summary>
+          <p class="faq-answer">Still to save is $8,000.00 over 24 months, so the goal needs $333.33 a month — your $400.00 deposit reaches $10,000.00 in 20 months, 4 months early, with $0.00 short at the deadline. The monthly outlay is $1,190.00: $400.00 savings + $540.00 minimums + $250.00 extra, leaving $60.00 of the $1,250.00 budget. The free checker does not model fees, late payments, variable APRs, balance transfers or tax on savings interest. Estimates for planning only — not financial advice.</p>
+        </details>
       </div>
     </section>
   </div>

@@ -192,6 +192,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 @media (max-width:480px){
   .mini-grid{grid-template-columns:1fr}
 }
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free IR35 Calculator 2026/27 — Inside vs Outside Take-Home", "url": "https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/", "description": "Free 2026/27 IR35 calculator: enter your day rate and billable days to see inside vs outside IR35 yearly take-home and the difference in one line. No sign-up, works offline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between inside and outside IR35?","acceptedAnswer":{"@type":"Answer","text":"Inside IR35, you work like an employee for tax purposes: the umbrella company runs a salary, pays employer and employee National Insurance, and there is no Corporation Tax or dividend route. Outside IR35, your limited company invoices the client, pays Corporation Tax on its profit and pays you a salary plus dividends. This calculator shows both take-home totals side by side for the same day rate and billable days."}},{"@type":"Question","name":"Is this IR35 calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to use, needs no sign-up and runs entirely in your browser, so the numbers never leave your device. It also works offline once the page has loaded."}},{"@type":"Question","name":"Does the calculator include employer National Insurance and Corporation Tax?","acceptedAnswer":{"@type":"Answer","text":"Yes. The inside route applies employer National Insurance at 15% above £5,000 a year and employee National Insurance at 8% and 2%. The outside route applies Corporation Tax at 19% small profits rate, or the main 25% rate with marginal relief between £50,000 and £250,000, and dividend tax at 10.75%, 35.75% and 39.35% after the £500 dividend allowance."}},{"@type":"Question","name":"What is the £100,000 Personal Allowance trap?","acceptedAnswer":{"@type":"Answer","text":"Your Personal Allowance of £12,570 is reduced by £1 for every £2 of income above £100,000, and it reaches zero at £125,140. That creates an effective marginal rate higher than the headline band, and both routes are affected differently because the outside route splits income between salary and dividends."}},{"@type":"Question","name":"Who is this IR35 calculator for, and is the result tax advice?","acceptedAnswer":{"@type":"Answer","text":"It is for UK contractors and freelancers comparing an umbrella contract with a limited company for the 2026/27 tax year. The result is an estimate based on one fixed set of assumptions, not formal tax advice. IR35 status depends on your contract terms and how you actually do the work, so speak to a qualified accountant before deciding."}}]}</script>
@@ -347,6 +359,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Who is this IR35 calculator for, and is the result tax advice?</summary>
           <p>It is for UK contractors and freelancers comparing an umbrella contract with a limited company for the 2026/27 tax year. The result is an estimate based on one fixed set of assumptions, not formal tax advice. IR35 status depends on your contract terms and how you actually do the work, so speak to a qualified accountant before deciding.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../uk-cgt-isa-lite/">
+          <span class="rel-tag">UK · 2026/27 · CGT &amp; ISA</span>
+          <h3 class="rel-title">CGT, crypto &amp; ISA allowance</h3>
+          <p class="rel-desc">One share or crypto sale and salary → CGT at 18% / 24% after the £3,000 allowance and ISA room.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-vat-threshold-lite/">
+          <span class="rel-tag">UK · VAT threshold · 2026/27</span>
+          <h3 class="rel-title">VAT threshold &amp; Flat Rate Scheme</h3>
+          <p class="rel-desc">Rolling 12-month turnover → the £90,000 registration test, the £88,000 exit and flat-rate check.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../eu-vat-return-lite/">
+          <span class="rel-tag">EU &amp; UK · VAT return · 2026</span>
+          <h3 class="rel-title">EU &amp; UK freelancer VAT return &amp; profit</h3>
+          <p class="rel-desc">One quarter of sales and receipts → output VAT, reverse-charge input VAT and what you keep.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>
