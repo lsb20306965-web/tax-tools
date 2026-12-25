@@ -109,6 +109,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [2026 US Expat FEIE vs Foreign Tax Credit (Form 2555 vs 1116) Simulator](https://lsbcreations.gumroad.com/l/us-expat-feie-ftc-simulator) — $29
 - [2026/27 UK VAT Threshold, Flat Rate & Cross-Border VAT Simulator](https://lsbcreations.gumroad.com/l/uk-vat-threshold-frs-simulator) — £22
 - [2026 US 1099-K Fee & Payout Reconciliation Simulator](https://lsbcreations.gumroad.com/l/us-1099k-payment-fee-reconciliation-simulator) — $29
+- [EAA Accessibility Statement & WCAG 2.2 Readiness Kit — Core (2026/27 Edition)](https://lsbcreations.gumroad.com/l/eaa-accessibility-wcag22-readiness-kit) — $39
 
 ## Notes
 
