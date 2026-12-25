@@ -194,6 +194,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 German Freiberufler Tax Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/", "description": "Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator get from €110,000 revenue to the €60,524 take-home?","acceptedAnswer":{"@type":"Answer","text":"EÜR profit is revenue minus cash-basis expenses — €110,000 − €16,000 = €94,000. After €7,956 of Vorsorge and allowances the zvE is €86,044. The 2026 § 32a tariff gives €25,002 of Einkommensteuer plus €554 Solidaritätszuschlag, €25,556 in all. Deducting the €7,920 of health and long-term care premiums (KV + PV) leaves €60,524 for the year."}},{"@type":"Question","name":"What assumptions does the free German Freiberufler calculator make?","acceptedAnswer":{"@type":"Answer","text":"It is a single filer on the 2026 § 32a EStG tariff, with no church tax and no joint filing (Splitting). Health and long-term care premiums you enter are treated as fully deductible basic cover under § 10 EStG, and the €36 Sonderausgaben-Pauschbetrag applies automatically. Standard VAT at 19% is shown on a net basis and the small-business (Kleinunternehmer) rule is not applied; there is no pension or other Vorsorge, no other special expenses and no other income. EÜR profit is revenue minus expenses on a cash basis, and VAT is a pass-through, not part of profit."}},{"@type":"Question","name":"What does the full €24 simulator add, and is this formal tax advice?","acceptedAnswer":{"@type":"Answer","text":"The full €24 simulator adds the complete deduction chain with the €2,800 and €30,826 Vorsorge caps, joint filing, church tax at 8% or 9%, the Soli Milderungszone, § 19 UStG Kleinunternehmer checks at €25,000 and €100,000, 19% and 7% VAT with input VAT, other income, a what-if profit of +€10,000, charts and CSV export. This free preview is an estimate for general information only — not formal tax advice. German rates and rules can change, so check your own figure with a qualified Steuerberater before filing."}}]}</script>
@@ -332,6 +344,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the full €24 simulator add, and is this formal tax advice?</summary>
           <p class="faq-answer">The full €24 simulator adds the complete deduction chain with the €2,800 and €30,826 Vorsorge caps, joint filing, church tax at 8% or 9%, the Soli Milderungszone, § 19 UStG Kleinunternehmer checks at €25,000 and €100,000, 19% and 7% VAT with input VAT, other income, a what-if profit of +€10,000, charts and CSV export. This free preview is an estimate for general information only — not formal tax advice. German rates and rules can change, so check your own figure with a qualified Steuerberater before filing.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../eu-vat-lite/">
+          <span class="rel-tag">EU · 2026 · 27 countries</span>
+          <h3 class="rel-title">VAT reverse charge &amp; OSS</h3>
+          <p class="rel-desc">One invoice → place of supply, 0% reverse charge, Article 44/196 and the invoice total across 27 countries.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../eu-vat-return-lite/">
+          <span class="rel-tag">EU &amp; UK · VAT return · 2026</span>
+          <h3 class="rel-title">EU &amp; UK freelancer VAT return &amp; profit</h3>
+          <p class="rel-desc">One quarter of sales and receipts → output VAT, reverse-charge input VAT and what you keep.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../invoice-tracker-lite/">
+          <span class="rel-tag">Invoicing · 5 languages · 2026</span>
+          <h3 class="rel-title">Invoice total, tax &amp; late interest</h3>
+          <p class="rel-desc">Line items, tax and due date → the total due, days overdue and the late interest you can charge.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

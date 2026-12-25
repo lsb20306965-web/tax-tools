@@ -194,6 +194,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 Canada T2125, CPP/CPP2 & GST/HST Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/", "description": "Free 2026 calculator for Canadian freelancers: pick your province, enter revenue and expenses to see T2125 net income, CPP/CPP2, income tax and GST/HST take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 2026 T2125 take-home of $57,874 worked out?","acceptedAnswer":{"@type":"Answer","text":"T2125 net income is revenue minus expenses — $96,000 − $16,000 = $80,000. The calculator applies 2026 federal and provincial brackets for the province you pick (Ontario by default), the $16,452 basic personal amount (phased down to $14,829) and CPP/CPP2, giving $13,234 of income tax. Take-home is $57,874 after $13,234 income tax and $8,893 CPP/CPP2 on the default Ontario inputs."}},{"@type":"Question","name":"How are CPP and CPP2 calculated for a self-employed sole proprietor?","acceptedAnswer":{"@type":"Answer","text":"A self-employed person pays both halves: 11.9% on pensionable earnings from $3,500 to $74,600, then 8% CPP2 on the band to $85,000 (Quebec uses 12.6% for QPP). On the default $80,000 net income that comes to $8,893 of CPP/CPP2. The free calculator assumes no other income, no spouse or dependants, and revenue minus expenses as your T2125 net income with no business-use-of-home or capital cost allowance adjustments."}},{"@type":"Question","name":"What does the calculator assume about GST/HST, and what does the full CA$32 simulator add?","acceptedAnswer":{"@type":"Answer","text":"GST/HST is registered at the 2026 rate for your province: Ontario HST at 13% on $96,000 is $12,480 collected, less $2,080 of input tax credits on the $16,000 of expenses, so $10,400 is remitted. The $30,000 small-supplier threshold is built in, British Columbia PST is not modelled and Quebec shows GST + QST. The full CA$32 simulator adds the complete T2125 ledger, the CPP/CPP2 line 22200 deduction and line 31000 credit, all four provinces, a sole proprietor vs CCPC comparison and CSV export. Estimates only, not formal tax advice — check your own figure with a qualified accountant."}}]}</script>
@@ -337,6 +349,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the calculator assume about GST/HST, and what does the full CA$32 simulator add?</summary>
           <p class="faq-answer">GST/HST is registered at the 2026 rate for your province: Ontario HST at 13% on $96,000 is $12,480 collected, less $2,080 of input tax credits on the $16,000 of expenses, so $10,400 is remitted. The $30,000 small-supplier threshold is built in, British Columbia PST is not modelled and Quebec shows GST + QST. The full CA$32 simulator adds the complete T2125 ledger, the CPP/CPP2 line 22200 deduction and line 31000 credit, all four provinces, a sole proprietor vs CCPC comparison and CSV export. Estimates only, not formal tax advice — check your own figure with a qualified accountant.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../ca-rrsp-tfsa-lite/">
+          <span class="rel-tag">Canada · RRSP vs TFSA · 2026</span>
+          <h3 class="rel-title">RRSP vs TFSA — room, refund &amp; gap</h3>
+          <p class="rel-desc">2026 RRSP room ($33,810) and TFSA room ($7,000) → the refund and the after-tax gap.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../australia-sole-trader-lite/">
+          <span class="rel-tag">Australia · FY 2026–27</span>
+          <h3 class="rel-title">Sole trader tax — Stage 3, Medicare &amp; super</h3>
+          <p class="rel-desc">Turnover, expenses and super → take-home after the 15% Stage 3 rate, the 2% Medicare levy and super.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../german-freiberufler-lite/">
+          <span class="rel-tag">Germany · 2026</span>
+          <h3 class="rel-title">Freiberufler take-home</h3>
+          <p class="rel-desc">Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli and yearly take-home.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

@@ -267,6 +267,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelancer Tax & Quarterly Set-Aside Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/", "description": "Free 2026 US freelancer tax calculator: Schedule C profit from gross income, platform fees and six expense categories with business-use % and the 50% meals limit, self-employment tax, QBI deduction, federal income tax and the quarterly set-aside.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is self-employment tax calculated on freelance profit?","acceptedAnswer":{"@type":"Answer","text":"The Schedule SE earnings base is 92.35% of net profit. Self-employment tax is 15.3%: 12.4% Social Security up to the $184,500 wage base (reduced by any W-2 wages entered on the same return) plus 2.9% Medicare on the full base, with 0.9% Additional Medicare on earnings above $200,000 single or head of household and $250,000 married filing jointly. Half of the self-employment tax is deductible above the line, so it reduces AGI before the standard deduction and QBI deduction."}},{"@type":"Question","name":"How do the business-use percentages and the 50% meals limit work?","acceptedAnswer":{"@type":"Answer","text":"For each of the six expense categories, the business amount is the amount spent times the business-use % (0–100). Meals then take a second cut: only 50% of the business portion is deductible under IRC §274(n), and the 2021–2022 restaurant 100% rule has ended. The free checker covers advertising and marketing (line 8), platform and payment fees (line 10), contract labor (line 11), office, software and subscriptions (line 18), supplies and equipment (line 22), travel (line 24a) and meals (line 24b). A mixed-use cost is deductible only for the business part; the personal part is not."}},{"@type":"Question","name":"What are the 2026 quarterly due dates, and what does the free check leave out?","acceptedAnswer":{"@type":"Answer","text":"2026 Form 1040-ES payments are due April 15, June 15 and September 15, 2026, and January 15, 2027. This free check divides the total estimate into four equal payments (total estimate ÷ 4; monthly amount = total ÷ 12); the safe harbor lets you pay 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). Not modelled: state and local income tax, itemized deductions and credits, retirement contributions (solo 401(k), SEP, IRA), the self-employed health insurance deduction and HSA, depreciation and §179, inventory and cost of goods sold, the standard mileage rate and home office at actual expense. The result is an estimate for planning only, not tax, legal or accounting advice."}}]}</script>
@@ -601,6 +613,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What are the 2026 quarterly due dates, and what does the free check leave out?</summary>
           <p class="faq-answer">2026 Form 1040-ES payments are due April 15, June 15 and September 15, 2026, and January 15, 2027. This free check divides the total estimate into four equal payments (total estimate ÷ 4; monthly amount = total ÷ 12); the safe harbor lets you pay 90% of this year's tax or 100% of last year's (110% if last year's AGI was over $150,000). Not modelled: state and local income tax, itemized deductions and credits, retirement contributions (solo 401(k), SEP, IRA), the self-employed health insurance deduction and HSA, depreciation and §179, inventory and cost of goods sold, the standard mileage rate and home office at actual expense. The result is an estimate for planning only, not tax, legal or accounting advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · Q4 estimated tax · due Jan 15, 2027</span>
+          <h3 class="rel-title">Q4 estimated tax &amp; safe harbor</h3>
+          <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due January 15, 2027 under the 90% / 110% test.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../solo-401k-lite/">
+          <span class="rel-tag">US · Solo 401(k) vs SEP-IRA</span>
+          <h3 class="rel-title">Solo 401(k) vs SEP-IRA vs cash balance</h3>
+          <p class="rel-desc">Profit, age and W-2 salary → the $24,500 deferral, the $72,000 limit and the gap between the three plans.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-aca-hsa-lite/">
+          <span class="rel-tag">US · ACA credit &amp; HSA · 400% FPL</span>
+          <h3 class="rel-title">ACA premium tax credit &amp; HSA</h3>
+          <p class="rel-desc">Income, family size and silver premium → the 400% FPL cliff and the 2026 premium tax credit.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

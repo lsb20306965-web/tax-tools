@@ -318,10 +318,9 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
             <li data-i18n="buy5">グラフ、CSV出力、印刷用サマリー、前提と根拠の表示</li>
             <li data-i18n="buy6">令和8年分の公的資料で検証済み · ネット接続なしで動作</li>
           </ul>
-          <div class="pending-row"><span class="pending-tag" data-i18n="pendingTag">近日公開</span><span data-i18n="pendingText">Gumroad での公開準備中</span></div>
-          <!-- GUMROAD_PLACEHOLDER: when the listing is live, replace the href of the button below with the Gumroad product URL, remove the cta-pending class, and delete this comment plus the .pending-row block. -->
-          <a class="cta cta-pending" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=github_pages&amp;utm_medium=lite&amp;utm_campaign=jp_kakutei_lite" rel="noopener"><span data-i18n="ctaText">フル版シミュレーター — ¥3,400 · 近日公開</span><span class="arrow" aria-hidden="true">→</span></a>
-          <p class="cta-note" data-i18n="ctaNote">現在、ボタンは LSB Creations ストアを開きます。公開され次第、このリンクは商品ページに差し替わります。</p>
+          <!-- CTA-LIVE: single upgrade CTA → live 2026 Japan Freelancer (確定申告 · 青色申告) Tax &amp; Take-Home Simulator Gumroad product URL (https://lsbcreations.gumroad.com/l/japan-freelancer-tax-simulator), verified HTTP 200 · is_published=true 2026-12-25. The data-cta attributes stay for UTM pass-through. -->
+          <a class="cta" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/japan-freelancer-tax-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=jp-kakutei-lite" rel="noopener"><span data-i18n="ctaText">フル版シミュレーター — ¥3,400</span><span class="arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note" data-i18n="ctaNote">ボタンは Gumroad の商品ページを開きます。</p>
           <a class="cta-quiet" href="../" data-i18n="ctaQuiet">無料計算ツールをすべて見る →</a>
         </div>
       </div>
@@ -364,7 +363,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     <span data-i18n="footer">無料ミニ計算機 by LSB Creations · 確定申告・青色申告 · 令和8年分</span>
     <span class="foot-links">
       <a href="../" data-i18n="footAll">無料計算ツール一覧</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=github_pages&amp;utm_medium=lite&amp;utm_campaign=jp_kakutei_lite" rel="noopener" data-i18n="footFull">フル版シミュレーター · ¥3,400</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/japan-freelancer-tax-simulator?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=jp-kakutei-lite" rel="noopener" data-i18n="footFull">フル版シミュレーター · ¥3,400</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener" data-i18n="footStore">ストア</a>
     </span>
   </div>
@@ -531,10 +530,8 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     buy4: ['国民年金の前納、国保の介護分、自治体料率の手入力、その他の所得控除', 'Pension prepayment, care insurance, custom NHI rates, other deductions'],
     buy5: ['グラフ、CSV出力、印刷用サマリー、前提と根拠の表示', 'Charts, CSV export, printable summary and in-app assumptions'],
     buy6: ['令和8年分の公的資料で検証済み · ネット接続なしで動作', 'Verified against Reiwa 8 official sources · works with no internet connection'],
-    pendingTag: ['近日公開', 'LAUNCHING SOON'],
-    pendingText: ['Gumroad での公開準備中', 'Gumroad listing in final review'],
-    ctaText: ['フル版シミュレーター — ¥3,400 · 近日公開', 'Full simulator — ¥3,400 · launching soon'],
-    ctaNote: ['現在、ボタンは LSB Creations ストアを開きます。公開され次第、このリンクは商品ページに差し替わります。', "The button opens the LSB Creations store for now. This page's link will be swapped for the product page the day the listing goes live."],
+    ctaText: ['フル版シミュレーター — ¥3,400', 'Full simulator — ¥3,400'],
+    ctaNote: ['ボタンは Gumroad の商品ページを開きます。', 'The button opens the product page on Gumroad.'],
     ctaQuiet: ['無料計算ツールをすべて見る →', 'See all free calculators →'],
     assumeLabel: ['この無料版の計算前提', 'HOW THIS FREE NUMBER IS CALCULATED'],
     assume1: ['令和8年分（2026年）の所得税・住民税のルール。青色申告特別控除65万円（複式簿記＋e-Tax）と白色申告（0円）を比較。', 'Reiwa 8 (2026) income-tax and inhabitant-tax rules; compares the ¥650,000 blue-return deduction (double-entry books + e-Tax) with a white return (¥0).'],

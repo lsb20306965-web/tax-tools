@@ -278,6 +278,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "E-Commerce Economic Nexus Scanner — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/ecommerce-nexus-lite/", "description": "Free 2026 US economic nexus scanner for 15 major states: sales and transaction thresholds with OR / AND logic, progress bars, registration warning and estimated state-rate tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this free economic nexus checker scan, and which 15 states does it cover?","acceptedAnswer":{"@type":"Answer","text":"Enter your sales and order count for 15 major states and the scanner tests each state's 2026 economic nexus line: California, Texas and New York at $500,000; most other states at $100,000; and transaction tests where a state still counts orders — Ohio, Georgia and New Jersey at 200 transactions, New York at more than 100 sales (101+) and Connecticut at 200 retail sales. New York and Connecticut require both tests (AND). Illinois, Kentucky and Utah have removed their transaction tests (Illinois 1 January 2026, Kentucky 1 August 2026, Utah 1 July 2025), so a high order count with small sales no longer triggers them. Measurement periods differ by state: prior or current calendar year, the preceding 12 months, New York's four sales tax quarters or Connecticut's 12 months ending 30 September."}},{"@type":"Question","name":"How does the scanner decide whether a state is triggered, approaching or safe?","acceptedAnswer":{"@type":"Answer","text":"Progress is your sales divided by the dollar threshold for a sales-only state, the higher of the two tests for an OR state, and the lower for an AND state. Above 100% is triggered, 70% to 99.9% is approaching and below 70% is safe; an AND state is also shown as approaching when either test is met. Estimated state tax is tracked sales times the state base rate — a planning reference only. Marketplace sales count toward the threshold only where the state's table says included, and physical presence (an office, employee, representative or inventory) creates nexus regardless of these thresholds."}},{"@type":"Question","name":"Is the state-rate tax figure what I will actually owe, and what does the free scan leave out?","acceptedAnswer":{"@type":"Answer","text":"No — it is an estimate for planning only, not tax, legal or accounting advice. The state tax figure is tracked sales times the state base rate and leaves out local county, city and special district taxes, exemptions, product taxability and marketplace facilitator collection. The free scan covers 15 states and one year of sales with no CSV import, second channel or local rates; the full tracker covers all 51 jurisdictions. Confirm the current rule with the state revenue department or a sales tax professional before registering."}}]}</script>
@@ -453,6 +465,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Is the state-rate tax figure what I will actually owe, and what does the free scan leave out?</summary>
           <p class="faq-answer">No — it is an estimate for planning only, not tax, legal or accounting advice. The state tax figure is tracked sales times the state base rate and leaves out local county, city and special district taxes, exemptions, product taxability and marketplace facilitator collection. The free scan covers 15 states and one year of sales with no CSV import, second channel or local rates; the full tracker covers all 51 jurisdictions. Confirm the current rule with the state revenue department or a sales tax professional before registering.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../seller-margin-lite/">
+          <span class="rel-tag">Etsy · Shopify · Amazon · 2026</span>
+          <h3 class="rel-title">Seller margin — fees &amp; ROAS ↔ ACOS</h3>
+          <p class="rel-desc">Price, COGS and ad spend → net profit, margin, ROI, break-even price and target ROAS / ACOS.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-1099k-payment-fee-lite/">
+          <span class="rel-tag">US · Form 1099-K · 2026</span>
+          <h3 class="rel-title">1099-K threshold &amp; payout adjustment</h3>
+          <p class="rel-desc">Box 1a gross and sales count → the $20,000 / 200-sale federal test and the fees behind your income.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../eu-vat-lite/">
+          <span class="rel-tag">EU · 2026 · 27 countries</span>
+          <h3 class="rel-title">VAT reverse charge &amp; OSS</h3>
+          <p class="rel-desc">One invoice → place of supply, 0% reverse charge, Article 44/196 and the invoice total across 27 countries.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

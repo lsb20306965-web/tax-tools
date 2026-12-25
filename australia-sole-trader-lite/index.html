@@ -205,6 +205,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026–27 Australia Sole Trader Tax Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/australia-sole-trader-lite/", "description": "Free FY 2026–27 Australian sole trader tax calculator: Stage 3 15% bracket, LITO, 2% Medicare levy, MLS, personal deductible super at 15% fund tax, 12% SG benchmark and 10% GST.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator turn $168,000 turnover into the $93,435 take-home?","acceptedAnswer":{"@type":"Answer","text":"Profit is turnover minus deductible expenses — $168,000 − $30,000 = $138,000 — and your $12,000 personal deductible super contribution brings taxable income to $126,000, inside the 30% bracket. On FY 2026–27 resident rates (15% from $18,201 to $45,000, 30% to $135,000, 37% to $190,000, 45% above) gross income tax is $28,320 with no low income tax offset. The 2% Medicare levy adds $2,520, and because Medicare levy surcharge income is $138,000 with no private hospital cover, the Tier 2 surcharge at 1.25% adds $1,725. Total tax is $32,565, an effective rate of 25.8%, leaving $93,435 — about $7,786 a month."}},{"@type":"Question","name":"How much does the personal super contribution save, and what is the 12% SG benchmark?","acceptedAnswer":{"@type":"Answer","text":"The $12,000 personal deductible contribution cuts your income tax by $4,050; after the 15% contributions tax of $1,800 inside the fund, $10,200 lands in your super. The free calculator caps the deduction at the $32,500 concessional cap with no existing employer contributions. The 12% Super Guarantee benchmark is 12% of business profit — $16,560 on $138,000 — shown only for comparison, because sole traders do not pay themselves Super Guarantee."}},{"@type":"Question","name":"How are GST and the quarterly PAYG set-aside worked out, and what does the free calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"GST is a pass-through and not taxable income: 10% on $168,000 of sales is $16,800 collected, less $3,000 of credits on expenses, so $13,800 is payable. The quarterly PAYG set-aside divides total tax by 4 — $8,141 — with instalments due 28 Oct, 28 Feb, 28 Apr and 28 Jul. This free calculator fixes a resident, single filer with no dependants, no other income, GST registration at 10% and super up to the $32,500 cap. The full A$36 simulator adds the FY 2025–26 comparison, PAYG instalment methods, Division 293, charts and CSV export. Estimates only, not tax advice — speak to a registered tax agent before deciding."}}]}</script>
@@ -374,6 +386,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>How are GST and the quarterly PAYG set-aside worked out, and what does the free calculator leave out?</summary>
           <p class="faq-answer">GST is a pass-through and not taxable income: 10% on $168,000 of sales is $16,800 collected, less $3,000 of credits on expenses, so $13,800 is payable. The quarterly PAYG set-aside divides total tax by 4 — $8,141 — with instalments due 28 Oct, 28 Feb, 28 Apr and 28 Jul. This free calculator fixes a resident, single filer with no dependants, no other income, GST registration at 10% and super up to the $32,500 cap. The full A$36 simulator adds the FY 2025–26 comparison, PAYG instalment methods, Division 293, charts and CSV export. Estimates only, not tax advice — speak to a registered tax agent before deciding.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../jp-kakutei-lite/">
+          <span class="rel-tag">Japan · 令和8年 (2026)</span>
+          <h3 class="rel-title">Kakutei Shinkoku — blue vs white</h3>
+          <p class="rel-desc">Revenue and expenses → income tax, 2.1% surtax and inhabitant tax, and the blue-filing take-home gap.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../canada-t2125-lite/">
+          <span class="rel-tag">Canada · 2026</span>
+          <h3 class="rel-title">T2125, CPP/CPP2 &amp; GST/HST</h3>
+          <p class="rel-desc">Province, revenue and expenses → take-home after income tax and CPP, plus the GST/HST you charge.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../freelancer-tax-setaside-lite/">
+          <span class="rel-tag">US · freelancer tax · 2026</span>
+          <h3 class="rel-title">Freelancer tax &amp; quarterly set-aside</h3>
+          <p class="rel-desc">Gross income and Schedule C costs → SE tax, QBI, federal tax and what to set aside each quarter.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

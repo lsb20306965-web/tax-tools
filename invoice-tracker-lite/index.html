@@ -249,6 +249,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Invoice Total & Late Interest Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/invoice-tracker-lite/", "description": "Free offline invoice calculator: line items to subtotal, discount, tax and total due, plus days overdue, simple late interest and a payment reminder template in five languages.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": ["en", "de", "fr", "ja", "ko"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the invoice total calculated from my line items, discount and tax?","acceptedAnswer":{"@type":"Answer","text":"Each line amount is quantity (3 decimals) × unit price, rounded half-up to the cent, and the subtotal is the sum of those lines. A percent or fixed discount comes off the subtotal and is never allowed below zero. Standard tax then applies to the taxable amount (subtotal − discount) at 0–27%: in the default example a €2,400.00 subtotal at 19% gives €456.00 of tax and a €2,856.00 total due. Tax exempt and reverse charge both set the tax to zero, and every figure recalculates as you type."}},{"@type":"Question","name":"How are days overdue and late interest worked out?","acceptedAnswer":{"@type":"Answer","text":"Days overdue is the as-of date minus the due date, counted in whole days: the default invoice due December 7, 2026 is 18 days overdue on December 25, 2026. Late interest is simple interest on the total due — total × annual rate × days ÷ 365, rounded half-up to the cent, with no compounding and a 365-day year. At 8% a year on €2,856.00 for 18 days the interest is €11.27, so the amount with interest is €2,867.27."}},{"@type":"Question","name":"How does the payment reminder pick a stage, and which languages does it support?","acceptedAnswer":{"@type":"Answer","text":"The free preview always shows the Standard template, the 7–29 days overdue stage: the full bundle's three-stage set is Soft up to 6 days overdue, Standard 7–29 days and Firm 30 days and over. The reminder is filled with the invoice number, client, amount, due date, days overdue and your name, and is ready in English, German, French, Japanese or Korean. This free page covers one invoice; InvoiceFlow Local ($19) adds A4 print and PDF, saved invoices with status and KPIs, and all three stages. Estimates for invoicing and planning only — not tax, legal or accounting advice."}}]}</script>
@@ -467,6 +479,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>How does the payment reminder pick a stage, and which languages does it support?</summary>
           <p class="faq-answer">The free preview always shows the Standard template, the 7–29 days overdue stage: the full bundle's three-stage set is Soft up to 6 days overdue, Standard 7–29 days and Firm 30 days and over. The reminder is filled with the invoice number, client, amount, due date, days overdue and your name, and is ready in English, German, French, Japanese or Korean. This free page covers one invoice; InvoiceFlow Local ($19) adds A4 print and PDF, saved invoices with status and KPIs, and all three stages. Estimates for invoicing and planning only — not tax, legal or accounting advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../eu-vat-lite/">
+          <span class="rel-tag">EU · 2026 · 27 countries</span>
+          <h3 class="rel-title">VAT reverse charge &amp; OSS</h3>
+          <p class="rel-desc">One invoice → place of supply, 0% reverse charge, Article 44/196 and the invoice total across 27 countries.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../eu-vat-return-lite/">
+          <span class="rel-tag">EU &amp; UK · VAT return · 2026</span>
+          <h3 class="rel-title">EU &amp; UK freelancer VAT return &amp; profit</h3>
+          <p class="rel-desc">One quarter of sales and receipts → output VAT, reverse-charge input VAT and what you keep.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../freelancer-tax-setaside-lite/">
+          <span class="rel-tag">US · freelancer tax · 2026</span>
+          <h3 class="rel-title">Freelancer tax &amp; quarterly set-aside</h3>
+          <p class="rel-desc">Gross income and Schedule C costs → SE tax, QBI, federal tax and what to set aside each quarter.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

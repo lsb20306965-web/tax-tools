@@ -270,6 +270,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wash Sale & Tax-Loss Harvest Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/", "description": "Free 2026 US tax-loss harvesting and wash sale checker: 61-day window, FIFO matching, disallowed loss and replacement basis, IRA repurchase warning, $3,000 capital loss limit, 2026 federal rates and the 3.8% NIIT.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the 61-day wash sale window work?","acceptedAnswer":{"@type":"Answer","text":"Under IRC §1091, a capital loss is disallowed if you acquire substantially identical stock or securities from 30 days before through 30 days after the sale — a 61-day window that includes the sale date and the edge days. The checker places your sale and any repurchase on that timeline and shows the first safe re-buy date: the day after the window closes, moved to Monday when it falls on a weekend (market holidays are not checked)."}},{"@type":"Question","name":"What happens to the disallowed loss and the replacement basis?","acceptedAnswer":{"@type":"Answer","text":"Replacement shares are matched first in, first out to the shares sold, including partial matches. The disallowed loss is added to the cost basis of the replacement shares and the sold lot's holding period tacks on — a deferral, not a lost loss. If the repurchase is inside an IRA or Roth IRA, the loss is disallowed with no basis increase (Rev. Rul. 2008-5), so it is lost for good."}},{"@type":"Question","name":"Does the calculator apply the $3,000 limit and the 2026 capital gain rates?","acceptedAnswer":{"@type":"Answer","text":"Yes. It nets the capital result, allows up to $3,000 of a leftover capital loss against ordinary income a year ($1,500 married filing separately), carries the excess forward without expiry, and applies the 2026 long-term capital gain rates of 0% / 15% / 20% (Rev. Proc. 2025-32) and the 3.8% net investment income tax. It models one sale lot and one repurchase lot for tax year 2026 only and is an estimate for planning only — not tax, legal or accounting advice."}}]}</script>
@@ -573,6 +585,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Does the calculator apply the $3,000 limit and the 2026 capital gain rates?</summary>
           <p class="faq-answer">Yes. It nets the capital result, allows up to $3,000 of a leftover capital loss against ordinary income a year ($1,500 married filing separately), carries the excess forward without expiry, and applies the 2026 long-term capital gain rates of 0% / 15% / 20% (Rev. Proc. 2025-32) and the 3.8% net investment income tax. It models one sale lot and one repurchase lot for tax year 2026 only and is an estimate for planning only — not tax, legal or accounting advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../crypto-8949-lite/">
+          <span class="rel-tag">US · crypto · FIFO / LIFO / HIFO</span>
+          <h3 class="rel-title">Crypto gains — FIFO / LIFO / HIFO</h3>
+          <p class="rel-desc">Three lots and one sale → short- and long-term gains under FIFO, LIFO and HIFO side by side.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-rsu-tax-withholding-lite/">
+          <span class="rel-tag">US · RSU &amp; bonus withholding · 2026</span>
+          <h3 class="rel-title">RSU vest &amp; bonus withholding — 22% vs your rate</h3>
+          <p class="rel-desc">Vest value, other wages and filing status → the real federal tax against the flat 22% withheld.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-rental-depreciation-lite/">
+          <span class="rel-tag">US · rental depreciation · 27.5 vs 39 yrs</span>
+          <h3 class="rel-title">Rental depreciation — 27.5 vs 39 years</h3>
+          <p class="rel-desc">Price, land share and in-service month → year-one MACRS and the 27.5 vs 39 year schedule.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

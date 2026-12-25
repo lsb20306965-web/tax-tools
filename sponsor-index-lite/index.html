@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SponsorIndex Lite — H-1B Sponsor Directory (USCIS FY2023 Sample)</title>
-<meta name="description" content="Searchable directory of the top 50 H-1B sponsors by petition approvals in the official USCIS H-1B Employer Data Hub export for fiscal year 2023. Search, filter by industry, state and approval volume, sort and export CSV. Not immigration or legal advice.">
+<title>Free SponsorIndex Lite — H-1B Top 50 Sponsors, USCIS FY2023</title>
+<meta name="description" content="Free 2026 top 50 H-1B sponsor directory from the USCIS FY2023 H-1B Employer Data Hub: 50,809 approvals, 97.6% approval rate. Search, filter, CSV. Offline.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LSB Creations — Free Tools">
-<meta property="og:title" content="SponsorIndex Lite — H-1B Sponsor Directory (USCIS FY2023 Sample)">
-<meta property="og:description" content="Searchable directory of the top 50 H-1B sponsors by petition approvals in the official USCIS H-1B Employer Data Hub export for fiscal year 2023. Search, filter by industry, state and approval volume, sort and export CSV. Not immigration or legal advice.">
+<meta property="og:title" content="Free SponsorIndex Lite — H-1B Top 50 Sponsors, USCIS FY2023">
+<meta property="og:description" content="Free 2026 top 50 H-1B sponsor directory from the USCIS FY2023 H-1B Employer Data Hub: 50,809 approvals, 97.6% approval rate. Search, filter, CSV. Offline.">
 <meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_sponsor-index-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SponsorIndex Lite — top 50 H-1B sponsors, USCIS FY2023: 50,809 approvals, 1,271 denials, 97.6% approval rate (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free SponsorIndex Lite — H-1B Top 50 Sponsors, USCIS FY2023">
+<meta name="twitter:description" content="Free 2026 top 50 H-1B sponsor directory from the USCIS FY2023 H-1B Employer Data Hub: 50,809 approvals, 97.6% approval rate. Search, filter, CSV. Offline.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_sponsor-index-lite_1200x630.png">
+<meta name="twitter:image:alt" content="SponsorIndex Lite — top 50 H-1B sponsors, USCIS FY2023: 50,809 approvals, 1,271 denials, 97.6% approval rate (1200 × 630 preview card)">
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -235,7 +244,18 @@ td.act{text-align:right;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
 }
+/* FAQ visible section — combined SEO patch 2026-12-25 batch 07 (additive only) */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+#faq .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 ui-serif,Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:700 20px/1 ui-monospace,Consolas,monospace;color:var(--accent)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the SponsorIndex data come from and what does it cover?","acceptedAnswer":{"@type":"Answer","text":"Every figure is summed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023), retrieved 24 December 2026 (KST), and covers the top 50 employers ranked by total approvals. The export splits rows by NAICS code, Tax ID last four digits, state, city and ZIP, and SponsorIndex sums the four official columns for each employer. One row with a blank employer name (1 approval) is excluded, and the 50th employer has 275 approvals against 272 for the next."}},{"@type":"Question","name":"What do the 50,809 approvals and the 97.6% rate mean?","acceptedAnswer":{"@type":"Answer","text":"Across the top 50 employers, initial and continuing approvals total 50,809 with 1,271 denials — a weighted approval rate of 97.6% (approvals ÷ all decisions), equal to 28.7% of all 176,949 FY2023 approvals. Amazon.com Services LLC ranks first with 4,576 approvals (259 initial and 4,317 continuing), 127 denials and a 97.3% rate. Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial, with the rate rounded to one decimal."}},{"@type":"Question","name":"Are these past approvals a prediction, and is this immigration advice?","acceptedAnswer":{"@type":"Answer","text":"No. Counts are USCIS first decisions on Form I-129 petitions for FY2023 and are not visas issued, current hiring activity or a promise of sponsorship. Affiliated companies that file under separate legal names appear as separate rows, and State is the employer's primary filing state in the USCIS export. This page is an informational directory of public government data — not immigration or legal advice — and because the FY2024–FY2026 bulk links returned 404 on 24 December 2026, the sample stays on FY2023, the latest complete annual file."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to the directory</a>
@@ -373,6 +393,26 @@ td.act{text-align:right;white-space:nowrap}
       </div>
     </div>
     <p class="table-note">Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial; rate = approvals ÷ all decisions, rounded to one decimal. USCIS describes each count as workers approved or denied on Form I-129 first decisions — not visas issued. “State” is the employer’s primary filing state in the USCIS export (the mailing-address state on Form I-129, by approval volume), not necessarily where a worker would be located. Affiliated companies that file under separate legal names appear as separate rows (for example, three Amazon entities).</p>
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <h2 id="faqTitle">Questions about the data source, the 50,809 approvals and past-count limits</h2>
+      <p>Answers from the same USCIS FY2023 H-1B Employer Data Hub export shown above.</p>
+    </div>
+    <div class="faq-list">
+        <details class="faq-item">
+          <summary>Where does the SponsorIndex data come from and what does it cover?</summary>
+          <p class="faq-answer">Every figure is summed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023), retrieved 24 December 2026 (KST), and covers the top 50 employers ranked by total approvals. The export splits rows by NAICS code, Tax ID last four digits, state, city and ZIP, and SponsorIndex sums the four official columns for each employer. One row with a blank employer name (1 approval) is excluded, and the 50th employer has 275 approvals against 272 for the next.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What do the 50,809 approvals and the 97.6% rate mean?</summary>
+          <p class="faq-answer">Across the top 50 employers, initial and continuing approvals total 50,809 with 1,271 denials — a weighted approval rate of 97.6% (approvals ÷ all decisions), equal to 28.7% of all 176,949 FY2023 approvals. Amazon.com Services LLC ranks first with 4,576 approvals (259 initial and 4,317 continuing), 127 denials and a 97.3% rate. Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial, with the rate rounded to one decimal.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are these past approvals a prediction, and is this immigration advice?</summary>
+          <p class="faq-answer">No. Counts are USCIS first decisions on Form I-129 petitions for FY2023 and are not visas issued, current hiring activity or a promise of sponsorship. Affiliated companies that file under separate legal names appear as separate rows, and State is the employer's primary filing state in the USCIS export. This page is an informational directory of public government data — not immigration or legal advice — and because the FY2024–FY2026 bulk links returned 404 on 24 December 2026, the sample stays on FY2023, the latest complete annual file.</p>
+        </details>
+    </div>
+  </section>
   </section>
 </main>
 

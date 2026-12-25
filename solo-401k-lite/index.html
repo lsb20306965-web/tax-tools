@@ -255,6 +255,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solo 401(k) vs SEP-IRA vs Defined Benefit Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/", "description": "Free 2026 US calculator: Solo 401(k) $24,500 deferral and $72,000 total limit vs SEP-IRA and a cash balance estimate, S-Corp 25% of W-2 vs Schedule C 20%, catch-up by age and federal tax saved.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the 2026 contribution limits for a Solo 401(k), SEP-IRA and cash balance plan?","acceptedAnswer":{"@type":"Answer","text":"From IRS Notice 2025-67 and IR-2025-111: the 2026 elective deferral is $24,500, the 415(c) annual additions limit is $72,000, the catch-up is $8,000 at age 50 and older and the super catch-up is $11,250 at ages 60–63 (paid on top of the 415(c) limit), the compensation limit is $360,000, the 415(b) annual benefit limit is $290,000 and the Social Security wage base is $184,500. A SEP-IRA takes employer money only, while a Solo 401(k) adds the $24,500 employee deferral, so the gap equals the deferral until the 415(c) limit binds. The cash balance line is a third-party actuarial estimate, not an IRS limit."}},{"@type":"Question","name":"Why is the employer contribution 20% for a Schedule C owner and 25% for an S-Corp?","acceptedAnswer":{"@type":"Answer","text":"A Schedule C sole proprietor pays self-employment tax first: net earnings are 92.35% of profit, 12.4% Social Security runs to $184,500 and 2.9% Medicare applies to all net earnings, and half of that tax is deductible. Plan compensation is profit less that half, so the employer contribution is 20% of it. For an S-Corp the base is the W-2 salary paid to the owner and the rate is 25%, capped at the $360,000 compensation limit. The employee deferral comes out of the same pay and does not shrink the employer base."}},{"@type":"Question","name":"What does the free check leave out, and is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"The free checker prices 2026 federal income tax only, using the Rev. Proc. 2025-32 brackets and standard deduction, with no QBI deduction, state tax, credits, itemized deductions, NIIT or capital gains. It does not model the Mega Backdoor 415(c) stack, the Roth catch-up rule, the QBI adjustment or the full Schedule C vs S-Corp comparison, and the cash balance figure needs an enrolled actuary with a plan document. A cash balance plan held alongside profit sharing keeps profit sharing to 6% of pay under IRC 404(a)(7)(C)(iii). The result is an estimate for planning only, not tax, legal or actuarial advice."}}]}</script>
@@ -508,6 +520,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the free check leave out, and is this tax advice?</summary>
           <p class="faq-answer">The free checker prices 2026 federal income tax only, using the Rev. Proc. 2025-32 brackets and standard deduction, with no QBI deduction, state tax, credits, itemized deductions, NIIT or capital gains. It does not model the Mega Backdoor 415(c) stack, the Roth catch-up rule, the QBI adjustment or the full Schedule C vs S-Corp comparison, and the cash balance figure needs an enrolled actuary with a plan document. A cash balance plan held alongside profit sharing keeps profit sharing to 6% of pay under IRC 404(a)(7)(C)(iii). The result is an estimate for planning only, not tax, legal or actuarial advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../scorp-reasonable-comp-lite/">
+          <span class="rel-tag">US · S-Corp · 2026</span>
+          <h3 class="rel-title">S-Corp reasonable comp &amp; Solo 401(k)</h3>
+          <p class="rel-desc">Net profit and W-2 salary → the salary ratio, the audit band and the Solo 401(k) room it opens.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../freelancer-tax-setaside-lite/">
+          <span class="rel-tag">US · freelancer tax · 2026</span>
+          <h3 class="rel-title">Freelancer tax &amp; quarterly set-aside</h3>
+          <p class="rel-desc">Gross income and Schedule C costs → SE tax, QBI, federal tax and what to set aside each quarter.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-aca-hsa-lite/">
+          <span class="rel-tag">US · ACA credit &amp; HSA · 400% FPL</span>
+          <h3 class="rel-title">ACA premium tax credit &amp; HSA</h3>
+          <p class="rel-desc">Income, family size and silver premium → the 400% FPL cliff and the 2026 premium tax credit.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

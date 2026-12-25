@@ -209,6 +209,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Crypto Tax Calculator 2026 — Short-Term vs Long-Term, FIFO / LIFO / HIFO", "url": "https://lsb20306965-web.github.io/tax-tools/crypto-8949-lite/", "description": "Free 2026 US crypto capital gains calculator: three lots and one sale, short-term vs long-term rates, FIFO / LIFO / HIFO comparison and the 3.8% NIIT.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator compare FIFO, LIFO and HIFO on the same sale?","acceptedAnswer":{"@type":"Answer","text":"FIFO sells the oldest units first, LIFO the newest, and HIFO the highest cost per coin first (specific identification needs records). On the default example — lots at $42,000, $86,000 and $60,000 per coin, selling 0.4 at $92,000 on Nov 10, 2026 — FIFO adds $3,760 to your 2026 federal tax, LIFO $3,033 and HIFO $451, so HIFO saves $3,309 against FIFO. The free page fixes the lot dates and maps the same sale through all three methods side by side."}},{"@type":"Question","name":"How are short-term and long-term gains taxed in 2026, and when does the 3.8% NIIT apply?","acceptedAnswer":{"@type":"Answer","text":"Holding one year or less is short-term and adds to your other income at the 2026 ordinary brackets of 10%–37%; more than one year is long-term and stacked on top at 0% / 15% / 20% — for a single filer 0% runs to $49,450 and 15% to $545,500. On the default example the $20,000 long-term gain carries $3,000 of tax, and the 3.8% NIIT adds $760 on $20,000 of net investment income because modified AGI exceeds the $200,000 threshold by $40,000. Total 2026 federal tax is $45,464, including $41,704 on $220,000 of other income; the short-term gain here is $0."}},{"@type":"Question","name":"What does the free crypto tax calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"It is 2026 US federal only: single filers get the $16,100 standard deduction, a 0% long-term band to $49,450 and a $200,000 NIIT threshold, while married filing jointly uses $32,200, $98,900, $613,700 and $250,000. It models three lots of one coin and one sale, with no state tax, no prior-year losses, no fees and no wash-sale adjustment (not current law for crypto). The full $29 simulator adds the Form 8949 line-by-line preview, DeFi income at fair market value, any number of lots, CSV import and a wash-sale what-if. Estimates only, not formal tax advice — speak to a qualified tax professional before making decisions."}}]}</script>
@@ -401,6 +413,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the free crypto tax calculator leave out?</summary>
           <p class="faq-answer">It is 2026 US federal only: single filers get the $16,100 standard deduction, a 0% long-term band to $49,450 and a $200,000 NIIT threshold, while married filing jointly uses $32,200, $98,900, $613,700 and $250,000. It models three lots of one coin and one sale, with no state tax, no prior-year losses, no fees and no wash-sale adjustment (not current law for crypto). The full $29 simulator adds the Form 8949 line-by-line preview, DeFi income at fair market value, any number of lots, CSV import and a wash-sale what-if. Estimates only, not formal tax advice — speak to a qualified tax professional before making decisions.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../us-wash-sale-lite/">
+          <span class="rel-tag">US · wash sale · 61-day window</span>
+          <h3 class="rel-title">Wash sale &amp; tax-loss harvest</h3>
+          <p class="rel-desc">Sale, basis and any buy-back inside 61 days → the disallowed loss and replacement basis.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-cgt-isa-lite/">
+          <span class="rel-tag">UK · 2026/27 · CGT &amp; ISA</span>
+          <h3 class="rel-title">CGT, crypto &amp; ISA allowance</h3>
+          <p class="rel-desc">One share or crypto sale and salary → CGT at 18% / 24% after the £3,000 allowance and ISA room.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · Q4 estimated tax · due Jan 15, 2027</span>
+          <h3 class="rel-title">Q4 estimated tax &amp; safe harbor</h3>
+          <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due January 15, 2027 under the 90% / 110% test.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

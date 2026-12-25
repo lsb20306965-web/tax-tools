@@ -194,6 +194,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 EU VAT Reverse Charge & OSS Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/eu-vat-lite/", "description": "Free 2026 EU VAT calculator: pick your country, client and service to get the right VAT treatment, the VAT to charge and the invoice total in one line. No sign-up, works offline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does a cross-border B2B service use the reverse charge?","acceptedAnswer":{"@type":"Answer","text":"When your client is a business in another EU country, the place of supply is where the client's business is (Article 44 of the EU VAT Directive 2006/112/EC), and the client accounts for the VAT under the reverse charge (Article 196). You invoice 0% VAT and add \"Reverse charge\" plus both VAT IDs. In the default example a freelancer in Germany invoices a French business €48,000, so the VAT to charge is €0 and the invoice total is €48,000."}},{"@type":"Question","name":"What changes for a private client or a client outside the EU?","acceptedAnswer":{"@type":"Answer","text":"A private client in another EU country: general services stay at your home country's standard VAT rate with the place of supply where you are established (Art. 45), and OSS does not apply to general B2C services. Digital or electronically supplied services — SaaS, courses, downloads — are compared with the €10,000 OSS threshold, assumed here to be your only EU cross-border digital B2C supply this year: below it the home rate applies (Art. 59c), above it you charge the client's country rate in a quarterly OSS return (Art. 58–59c). For a private client outside the EU, digital services sit where the client is (Art. 58) and general services on the Article 59 export list sit outside the EU — both outside the scope of EU VAT."}},{"@type":"Question","name":"What does the free EU VAT calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"It uses 2026 standard VAT rates only: reduced, zero and parking rates and special regions are not modelled, the small-business (SME) exemption is off, and every B2B client is treated as a taxable business with a valid VAT ID on VIES. Input VAT credit, the annual VAT account and net income after expenses are also left out. The full €22 calculator adds copy-ready invoice wording in 27 languages, up to five extra client streams, the OSS €10,000 and SME €100,000 thresholds and the 27-country 2026 rate table. Estimates only, not formal tax advice — check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing."}}]}</script>
@@ -411,6 +423,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What does the free EU VAT calculator leave out?</summary>
           <p class="faq-answer">It uses 2026 standard VAT rates only: reduced, zero and parking rates and special regions are not modelled, the small-business (SME) exemption is off, and every B2B client is treated as a taxable business with a valid VAT ID on VIES. Input VAT credit, the annual VAT account and net income after expenses are also left out. The full €22 calculator adds copy-ready invoice wording in 27 languages, up to five extra client streams, the OSS €10,000 and SME €100,000 thresholds and the 27-country 2026 rate table. Estimates only, not formal tax advice — check the treatment of your own invoice with a qualified accountant or tax adviser before invoicing.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../eu-vat-return-lite/">
+          <span class="rel-tag">EU &amp; UK · VAT return · 2026</span>
+          <h3 class="rel-title">EU &amp; UK freelancer VAT return &amp; profit</h3>
+          <p class="rel-desc">One quarter of sales and receipts → output VAT, reverse-charge input VAT and what you keep.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-vat-threshold-lite/">
+          <span class="rel-tag">UK · VAT threshold · 2026/27</span>
+          <h3 class="rel-title">VAT threshold &amp; Flat Rate Scheme</h3>
+          <p class="rel-desc">Rolling 12-month turnover → the £90,000 registration test, the £88,000 exit and flat-rate check.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../german-freiberufler-lite/">
+          <span class="rel-tag">Germany · 2026</span>
+          <h3 class="rel-title">Freiberufler take-home</h3>
+          <p class="rel-desc">Revenue, expenses and health cover → EÜR profit, Einkommensteuer + Soli and yearly take-home.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>
