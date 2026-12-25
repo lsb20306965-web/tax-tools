@@ -91,6 +91,11 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [2026 Subscription Killer & Net Worth Budget Dashboard](https://lsbcreations.gumroad.com/l/subscription-killer-budget) — $15
 - [2026 EU & UK Freelancer VAT & Expense Tracker — Excel & Google Sheets (€)](https://lsbcreations.gumroad.com/l/eu-freelancer-vat-tracker) — €17
 - [2026–2027 Minimalist Budget & Goal Planner PDF (US Letter, 43 Pages)](https://lsbcreations.gumroad.com/l/minimalist-budget-goal-planner) — $14
+- [2026/27 UK Capital Gains, Crypto & ISA/Pension Allowance Simulator](https://lsbcreations.gumroad.com/l/uk-cgt-crypto-isa-simulator) — £22
+- [2026 Japan Freelancer (確定申告 · 青色申告) Tax & Take-Home Simulator](https://lsbcreations.gumroad.com/l/japan-freelancer-tax-simulator) — ¥3,400
+- [2026 US Expat FEIE vs Foreign Tax Credit (Form 2555 vs 1116) Simulator](https://lsbcreations.gumroad.com/l/us-expat-feie-ftc-simulator) — $29
+- [2026/27 UK VAT Threshold, Flat Rate & Cross-Border VAT Simulator](https://lsbcreations.gumroad.com/l/uk-vat-threshold-frs-simulator) — £22
+- [2026 US 1099-K Fee & Payout Reconciliation Simulator](https://lsbcreations.gumroad.com/l/us-1099k-payment-fee-reconciliation-simulator) — $29
 
 ## Notes
 
