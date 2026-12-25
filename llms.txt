@@ -28,6 +28,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Estate tax & Form 706 / 706-NA filing checker](https://lsb20306965-web.github.io/tax-tools/estate-tax-706-lite/): someone died in 2026 → whether the estate must file Form 706 by 9 months after death under the $15,000,000 exclusion, whether portability requires a return, and the $60,000 Form 706-NA threshold.
 - [Form 5500-EZ checker — $250,000 test & July 31 deadline](https://lsb20306965-web.github.io/tax-tools/form-5500ez-lite/): one-participant plan or Solo 401(k) → whether you must file Form 5500-EZ when combined year-end assets exceed $250,000 or the plan ends, the July 31 → Aug 2, 2027 due date, Form 5558 to Oct 15, and the $250-a-day penalty.
 - [Inherited IRA & RMD checker — 10-year rule, deadline & 25% penalty](https://lsb20306965-web.github.io/tax-tools/rmd-inherited-ira-lite/): inherited an IRA after 2019 or turning 73 in 2026 → the rule (10-year rule, annual RMDs, life expectancy, 5-year rule), the December 31 deadline, the 2026 RMD and the 25% / 10% Form 5329 penalty.
+- [Schedule 1-A checker — tips, overtime, car loan & senior deductions](https://lsb20306965-web.github.io/tax-tools/schedule-1a-lite/): tips, overtime pay, a car loan or age 65+ in 2026 → the four Schedule 1-A deductions after caps and MAGI phase-outs ($25,000 / $12,500 / $10,000 / $6,000), the December 31, 2026 year end, and your Form 1040 line 13a amount.
 
 ## United Kingdom — 2026/27
 
