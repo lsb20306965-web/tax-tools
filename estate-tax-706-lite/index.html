@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Estate Tax &amp; Form 706 Checker — $15,000,000 Exclusion, Portability &amp; Form 706-NA 2026 | LSB Creations</title>
+<meta name="description" content="Free Form 706 checker: enter the estate and year of death → whether you must file Form 706 by 9 months after death under the $15,000,000 exclusion (2026), whether portability requires a return, and the $60,000 Form 706-NA threshold. Offline, no sign-up.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/estate-tax-706-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Estate Tax &amp; Form 706 Checker — $15,000,000 Exclusion, Portability &amp; Form 706-NA 2026 | LSB Creations">
+<meta property="og:description" content="Free Form 706 checker: enter the estate and year of death → whether you must file Form 706 by 9 months after death under the $15,000,000 exclusion (2026), whether portability requires a return, and the $60,000 Form 706-NA threshold. Offline, no sign-up.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/estate-tax-706-lite/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_estate-tax-706-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Form 706 checker — a 2026 death with a $16,000,000 estate above the $15,000,000 exclusion → Form 706 required, due 15 March 2027 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Estate Tax &amp; Form 706 Checker — $15,000,000 Exclusion, Portability &amp; Form 706-NA 2026 | LSB Creations">
+<meta name="twitter:description" content="Free Form 706 checker: enter the estate and year of death → whether you must file Form 706 by 9 months after death under the $15,000,000 exclusion (2026), whether portability requires a return, and the $60,000 Form 706-NA threshold. Offline, no sign-up.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_estate-tax-706-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Form 706 checker — a 2026 death with a $16,000,000 estate above the $15,000,000 exclusion → Form 706 required, due 15 March 2027 (1200 × 630 preview card)">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5GPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:#F8F4EC;text-decoration:none;background:var(--inside);border:1px solid var(--inside);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.topbar-link:hover,.topbar-link:focus-visible{background:#8C3A22;border-color:#8C3A22;outline:2px solid var(--ink);outline-offset:2px}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:720px}
+
+section{padding-top:26px}
+section[id]{scroll-margin-top:64px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.ghost:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent;max-width:100%}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.reasons{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.reasons li::marker{color:var(--inside)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule);min-width:0}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini.wide{grid-column:1 / -1}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.exempt{margin-top:12px;padding:11px 12px;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:680px;margin-top:8px}
+.section-head{margin-top:6px}
+.section-head h2{margin:0 0 8px}
+.section-head p{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:760px}
+
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.line-card{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--inside)}
+.line-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--inside)}
+.line-card h3{font-size:20px;line-height:1.15}
+.line-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 14px;border-top:3px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.stat-inside{border-top-color:var(--inside)}
+.stat-outside{border-top-color:var(--outside)}
+.stat-gold{border-top-color:var(--gold)}
+.stat-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stat-value{display:block;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.table-card{margin-top:16px;padding:16px 18px 18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:760px}
+.tbl-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.penalty-line{font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+
+.rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+.rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+.rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+.rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+.rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+#estate-706-planner .rel-card{margin-top:16px;max-width:760px}
+#estate-706-planner .rel-card{border-top-color:var(--inside)}
+#estate-706-planner .rel-card:hover{border-top-color:var(--inside)}
+.cta-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+
+.assume-card{margin-top:16px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.src-links{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FAQ visible section — tax-tools design tokens */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links, tax-tools design tokens */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+
+@media (max-width:860px){
+  .grid-calc,.three-grid,#related .rel-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Estate tax & Form 706 / 706-NA checker — free mini checker", "url": "https://lsb20306965-web.github.io/tax-tools/estate-tax-706-lite/", "description": "Free 2026 Form 706 checker: the $15,000,000 basic exclusion, the portability (DSUE) election, the $60,000 Form 706-NA threshold, the due date 9 months after death and the automatic 6-month Form 4768 extension, and the section 6651 and 6662 penalties.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to file Form 706 for a 2026 death?","acceptedAnswer":{"@type":"Answer","text":"A U.S. citizen or resident who dies in 2026 must file Form 706 when the gross estate plus adjusted taxable gifts is more than $15,000,000. The test is more than, not equal to: exactly $15,000,000 is not a filing case unless the executor elects portability. A portability election for a surviving spouse — transferring the deceased spousal unused exclusion (DSUE) — requires a timely, complete Form 706 even when the estate is far below $15,000,000. Form 706 is due 9 months after the date of death, and Form 4768 filed by that date gives an automatic 6-month extension to file. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"What is the Form 706 filing threshold for 2024, 2025, 2026 and 2027?","acceptedAnswer":{"@type":"Answer","text":"The basic exclusion — the filing threshold for a U.S. citizen or resident — is $13,610,000 for a 2024 death, $13,990,000 for 2025, $15,000,000 for 2026 and $15,480,000 for 2027. For a 2026 death the applicable credit is $5,945,800, the GST exemption is $15,000,000 and the annual gift exclusion is $19,000 ($20,000 for 2027). The 2026 amount comes from P.L. 119-21 section 70106 and the 2027 inflation adjustment from Rev. Proc. 2025-32."}},{"@type":"Question","name":"When is Form 706 due, and what does Form 4768 extend?","acceptedAnswer":{"@type":"Answer","text":"Form 706 is due 9 months after the date of death. If that date falls on a Saturday, Sunday or holiday, the return is due on the next business day — a death on 15 June 2026 gives a due date of 15 March 2027, and a death on 25 December 2026 gives 25 September 2027, a Saturday, so the due date moves to Monday 27 September 2027. File Form 4768 by the original due date for an automatic 6-month extension to file; the tax is still due 9 months after death, and an extension of time to pay is a separate section 6161 application. A portability election must be made on a timely Form 706; if no return was required and the due date passed, Rev. Proc. 2022-32 allows a late portability election up to 5 years after death."}},{"@type":"Question","name":"Do I have to file Form 706 or Form 706-NA as a nonresident not a citizen?","acceptedAnswer":{"@type":"Answer","text":"A nonresident not a citizen files Form 706-NA when U.S.-situs assets plus adjusted taxable gifts exceed $60,000. U.S.-situs assets include U.S. real estate and tangible personal property physically in the U.S., stock of U.S. corporations and certain U.S. debt obligations; U.S. bank deposits and life insurance on the decedent are generally not U.S.-situs. The unified credit on Form 706-NA is $13,000. Portability is not available to a nonresident not a citizen — a DSUE amount can only come from the estate of a U.S. citizen or resident."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the checker</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
+    <nav class="masthead-meta" aria-label="Planner and page information">
+      <span class="pill">US · Estate tax &amp; Form 706 / 706-NA · 2026 deaths</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+      <!-- CTA-SWAP: ESTATE_TAX_706_URL — the US Estate Tax & Form 706 Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/us-estate-tax-706-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/us-estate-tax-706-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=estate-tax-706-lite. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=estate-tax-706-lite" rel="noopener">Planner · $19</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CHECKER · US · ESTATE TAX &amp; FORM 706 / 706-NA · 2026 DEATHS · PORTABILITY</div>
+      <h1 id="pageTitle">Estate tax &amp; Form 706 checker — 2026</h1>
+      <p class="lede">A U.S. citizen or resident who dies in 2026 must file Form 706 when the gross estate plus adjusted taxable gifts is more than $15,000,000 — and a portability election for a surviving spouse needs a timely Form 706 even when the estate is smaller. A nonresident not a citizen files Form 706-NA when U.S.-situs assets exceed $60,000. Enter the date of death, the estate value and any portability election to see whether a return is required, the due date nine months after death, and the automatic six-month Form 4768 extension. Free, private and offline — no sign-up.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · DATE OF DEATH, ESTATE AND PORTABILITY → THE $15,000,000 AND $60,000 TESTS</div>
+      <h2 id="calcTitle">Do I have to file Form 706?</h2>
+      <div class="grid-calc">
+        <form class="card" id="form706" novalidate autocomplete="off">
+          <div class="card-label">FORM 706 FILING CHECKER · 2024–2027 DEATHS · $15,000,000 EXCLUSION · $60,000 FORM 706-NA</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="formChips">
+            <button type="button" class="chip is-active" data-preset="example">2026 · $16,000,000</button>
+            <button type="button" class="chip" data-preset="exactly15">Exactly $15,000,000</button>
+            <button type="button" class="chip" data-preset="portability">Portability · $5,000,000</button>
+            <button type="button" class="chip" data-preset="na1m">706-NA · $1,000,000</button>
+            <button type="button" class="chip" data-preset="na60k">706-NA · $60,000</button>
+          </div>
+          <label class="field" for="status"><span class="field-label">The decedent's status <span class="unit">at death — citizenship or domicile</span></span><span class="input-wrap select-wrap"><select id="status">
+            <option value="citizen" selected>U.S. citizen or resident — domiciled in the U.S.</option>
+            <option value="nrnc">Nonresident not a citizen</option>
+            <option value="not_sure">Not sure</option>
+          </select></span></label>
+          <div class="row-2">
+            <label class="field" for="deathDate"><span class="field-label">Date of death <span class="unit">YYYY-MM-DD · 2024–2027</span></span><span class="input-wrap"><input id="deathDate" type="text" inputmode="numeric" value="2026-06-15" aria-describedby="deathHint"></span></label>
+            <label class="field" for="grossEstate"><span class="field-label">Gross estate at death <span class="unit">US$ · nonresident not a citizen: U.S.-situs assets only</span></span><span class="input-wrap"><span class="prefix">$</span><input id="grossEstate" type="text" inputmode="decimal" value="16000000" aria-describedby="estateHint"></span></label>
+          </div>
+          <p class="hint" id="deathHint">Form 706 is due 9 months after the date of death; a Saturday, Sunday or holiday due date moves to the next business day. The year of death sets the exclusion: 2024 $13,610,000 · 2025 $13,990,000 · 2026 $15,000,000 · 2027 $15,480,000.</p>
+          <div class="row-2">
+            <label class="field" for="adjustedGifts"><span class="field-label">Adjusted taxable gifts after 1976 <span class="unit">US$ · added to the gross estate for the filing test</span></span><span class="input-wrap"><span class="prefix">$</span><input id="adjustedGifts" type="text" inputmode="decimal" value="0" aria-describedby="giftsHint"></span></label>
+            <label class="field" for="portability"><span class="field-label">Elect portability (DSUE) for a surviving spouse? <span class="unit">U.S. citizen or resident decedent only</span></span><span class="input-wrap select-wrap"><select id="portability">
+              <option value="no" selected>No — no portability election</option>
+              <option value="yes">Yes — elect portability on Form 706</option>
+            </select></span></label>
+          </div>
+          <p class="hint" id="estateHint">Everything the decedent owned or had an interest in at death — 26 U.S.C. 2031 — before debts and deductions. For a nonresident not a citizen, count only U.S.-situs assets such as U.S. real estate and stock of U.S. corporations.</p>
+          <p class="hint" id="giftsHint">Taxable gifts made after 1976 that were not excluded (for example by the $19,000 annual exclusion). They are added to the gross estate for the filing test only — deductions are not part of this free checker.</p>
+          <div class="form-foot"><span>Nothing you type leaves this page.</span><button type="button" class="ghost" id="formReset">Reset to the example</button></div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="resBadge">Required — Form 706 · due 15 March 2027</span>
+          <div class="result-line" id="resLine">2026 DEATH · U.S. CITIZEN OR RESIDENT · GROSS ESTATE $16,000,000 + ADJUSTED GIFTS $0</div>
+          <div class="result-big tone-inside" id="resBig">$1,000,000</div>
+          <p class="result-sub" id="resSub">$16,000,000 of gross estate plus $0 of adjusted taxable gifts is $1,000,000 over the 2026 $15,000,000 exclusion — Form 706 is required by 15 March 2027.</p>
+          <ul class="reasons" id="resReasons" aria-label="Filing reasons">
+            <li>Gross estate $16,000,000 + adjusted taxable gifts $0 = $16,000,000, more than the 2026 basic exclusion of $15,000,000.</li>
+            <li>Instructions for Form 706: a U.S. citizen or resident decedent files Form 706 when the gross estate plus adjusted taxable gifts exceeds the basic exclusion for the year of death.</li>
+            <li>Form 706 is due 9 months after the date of death (15 March 2027); Form 4768 filed by that date gives an automatic 6-month extension to file.</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini mini-neutral"><span class="mini-label">Gross estate + adjusted taxable gifts</span><span class="mini-value" id="resTotal">$16,000,000</span><span class="mini-sub" id="resTotalNote">against the 2026 exclusion of $15,000,000</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Filing threshold — year of death</span><span class="mini-value" id="resExcl">$15,000,000</span><span class="mini-sub" id="resExclNote">2026 death · basic exclusion</span></div>
+            <div class="mini mini-inside"><span class="mini-label">Form 706 due — 9 months after death</span><span class="mini-value" id="resDue">15 March 2027</span><span class="mini-sub" id="resDueNote">Monday · D-80 from 25 December 2026</span></div>
+            <div class="mini mini-gold"><span class="mini-label">Form 4768 automatic 6-month extension</span><span class="mini-value" id="resExt">15 September 2027</span><span class="mini-sub" id="resExtNote">Wednesday · D-264 from 25 December 2026 · file Form 4768 by 15 March 2027</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Portability (DSUE)</span><span class="mini-value" id="resPortability">Not elected</span><span class="mini-sub" id="resPortabilityNote">no DSUE — a surviving spouse needs a timely election</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Applicable credit — 2026 death</span><span class="mini-value" id="resCredit">$5,945,800</span><span class="mini-sub" id="resCreditNote">applicable credit on $15,000,000 — 2026 death</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Annual gift exclusion — 2026</span><span class="mini-value" id="resAnnual">$19,000</span><span class="mini-sub" id="resAnnualNote">2027 $20,000 · gift splitting $38,000</span></div>
+            <div class="mini mini-neutral wide"><span class="mini-label">Late filing and late payment</span><span class="mini-value" id="resPenalty">5% + 0.5% a month</span><span class="mini-sub" id="resPenaltyNote">26 U.S.C. 6651(a)(1) failure to file — 5% a month, maximum 25% · 6651(a)(2) failure to pay — 0.5% a month, maximum 25% · 6662 valuation understatement — 20% or 40%</span></div>
+          </div>
+          <p class="explain" id="resExplain">Status: U.S. citizen or resident, died 15 June 2026 (2026) — tested against the 2026 basic exclusion of $15,000,000. Gross estate $16,000,000 + adjusted taxable gifts $0 = $16,000,000. Portability elected: no. Form 706 is required — the total is over the 2026 exclusion. Form 706 is due 9 months after the date of death: 15 March 2027 (Monday) · D-80 from 25 December 2026; Form 4768 filed by 15 March 2027 gives an automatic 6-month extension to 15 September 2027 (Wednesday) · D-264 from 25 December 2026. A late Form 706 adds 5% of the tax a month (maximum 25%) under section 6651(a)(1), and a late payment adds 0.5% a month (maximum 25%) under section 6651(a)(2); a valuation understatement can add 20% or 40% under section 6662. Next: file Form 706 by 15 March 2027, or file Form 4768 by that date for the automatic 6-month extension to 15 September 2027 — the extension does not extend the time to pay.</p>
+          <p class="exempt" id="resNote">Not tested in this free checker: the 1976 specific exemption, the Schedule A–I gross estate inventory and Part V recapitulation, deductions and the taxable estate, the Part II tax computation and applicable credit, the DSUE amount, alternate and special-use valuation, 706-NA situs classification and proration, Form 8971 and the preparer pack. It checks the filing threshold for the year of death, the portability election and the $60,000 Form 706-NA test only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary" aria-labelledby="summaryTitle">
+      <div class="section-kicker">02 · 2026 AT A GLANCE · $15,000,000 EXCLUSION · $60,000 FORM 706-NA · PORTABILITY</div>
+      <h2 id="summaryTitle">The 2026 numbers that decide whether you file Form 706</h2>
+      <div class="stat-grid">
+        <div class="stat stat-inside"><span class="stat-label">2026 basic exclusion</span><span class="stat-value">$15,000,000</span><span class="stat-sub">decedents dying in 2026 · 2027 $15,480,000</span></div>
+        <div class="stat stat-inside"><span class="stat-label">Applicable credit — 2026</span><span class="stat-value">$5,945,800</span><span class="stat-sub">credit on $15,000,000 at Table A rates</span></div>
+        <div class="stat stat-inside"><span class="stat-label">GST exemption — 2026</span><span class="stat-value">$15,000,000</span><span class="stat-sub">equals the basic exclusion</span></div>
+        <div class="stat stat-outside"><span class="stat-label">Annual gift exclusion — 2026</span><span class="stat-value">$19,000</span><span class="stat-sub">2027 $20,000 · gift splitting $38,000</span></div>
+        <div class="stat stat-outside"><span class="stat-label">Form 706-NA threshold</span><span class="stat-value">$60,000</span><span class="stat-sub">U.S.-situs assets + adjusted taxable gifts</span></div>
+        <div class="stat stat-outside"><span class="stat-label">Form 706-NA unified credit</span><span class="stat-value">$13,000</span><span class="stat-sub">maximum credit against the Form 706-NA tax</span></div>
+        <div class="stat stat-gold"><span class="stat-label">Special-use valuation ceiling</span><span class="stat-value">$1,460,000</span><span class="stat-sub">section 2032A · 2026 deaths</span></div>
+        <div class="stat stat-gold"><span class="stat-label">Section 6166 2% portion</span><span class="stat-value">$1,940,000</span><span class="stat-sub">$1,940,000 taxed at 2% · 2026 deaths</span></div>
+      </div>
+      <p class="lg-note">A U.S. citizen or resident who dies in 2026 files Form 706 when the gross estate plus adjusted taxable gifts is more than $15,000,000 — or when the executor elects portability (DSUE) for a surviving spouse, at any estate size. A nonresident not a citizen files Form 706-NA when U.S.-situs assets plus adjusted taxable gifts exceed $60,000; the unified credit on Form 706-NA is $13,000. The 2026 basic exclusion comes from P.L. 119-21 section 70106 and Rev. Proc. 2025-32.</p>
+    </section>
+
+    <section id="thresholds" aria-labelledby="thresholdsTitle">
+      <div class="section-kicker">03 · FILING THRESHOLD BY YEAR OF DEATH · 2011 TO 2027</div>
+      <h2 id="thresholdsTitle">Form 706 filing threshold — the basic exclusion by year of death</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table threshold-table">
+            <caption class="tbl-cap">Filing threshold for the year of death — IRS, Estate tax (filing threshold table), checked 25 December 2026. A U.S. citizen or resident files Form 706 when the gross estate plus adjusted taxable gifts (and the 1976 specific exemption) is more than this amount.</caption>
+            <thead><tr><th>Year of death</th><th>Filing threshold</th><th>Increase over prior year</th></tr></thead>
+            <tbody>
+              <tr><td>2011</td><td>$5,000,000</td><td class="left">—</td></tr>
+              <tr><td>2012</td><td>$5,120,000</td><td>$120,000</td></tr>
+              <tr><td>2013</td><td>$5,250,000</td><td>$130,000</td></tr>
+              <tr><td>2014</td><td>$5,340,000</td><td>$90,000</td></tr>
+              <tr><td>2015</td><td>$5,430,000</td><td>$90,000</td></tr>
+              <tr><td>2016</td><td>$5,450,000</td><td>$20,000</td></tr>
+              <tr><td>2017</td><td>$5,490,000</td><td>$40,000</td></tr>
+              <tr><td>2018</td><td>$11,180,000</td><td>$5,690,000</td></tr>
+              <tr><td>2019</td><td>$11,400,000</td><td>$220,000</td></tr>
+              <tr><td>2020</td><td>$11,580,000</td><td>$180,000</td></tr>
+              <tr><td>2021</td><td>$11,700,000</td><td>$120,000</td></tr>
+              <tr><td>2022</td><td>$12,060,000</td><td>$360,000</td></tr>
+              <tr><td>2023</td><td>$12,920,000</td><td>$860,000</td></tr>
+              <tr><td>2024</td><td class="is-hi">$13,610,000</td><td>$690,000</td></tr>
+              <tr><td>2025</td><td class="is-hi">$13,990,000</td><td>$380,000</td></tr>
+              <tr><td>2026</td><td class="is-hi">$15,000,000</td><td>$1,010,000</td></tr>
+              <tr><td>2027</td><td class="is-hi">$15,480,000</td><td>$480,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">The 2026 and 2027 amounts follow P.L. 119-21 section 70106 (26 U.S.C. 2010(c)(3)) and Rev. Proc. 2025-32; the earlier years are the IRS filing threshold table. A nonresident not a citizen does not use this table — Form 706-NA is required when U.S.-situs assets plus adjusted taxable gifts exceed $60,000.</p>
+      </div>
+    </section>
+
+    <section id="deadlines" aria-labelledby="deadlinesTitle">
+      <div class="section-kicker">04 · DUE DATE AND EXTENSION · 9 MONTHS AFTER DEATH · FORM 4768</div>
+      <h2 id="deadlinesTitle">Form 706 due date — 9 months after death, plus an automatic 6-month extension</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">Form 706 (or Form 706-NA) is due 9 months after the date of death — when that day is a Saturday, Sunday or holiday, the next business day. File Form 4768 by the original due date for an automatic 6-month extension to file; the tax is still due 9 months after death.</p>
+        <p class="lg-note">Form 4768 does not extend the time to pay: an extension of time to pay is a separate application under section 6161 (Form 4768, Part III), and unpaid tax carries interest under section 6601. A portability election is made only on a timely, complete Form 706 — if no return was required and the due date has passed, Rev. Proc. 2022-32 allows a simplified late election up to 5 years after death on a return marked “Filed Pursuant to Rev. Proc. 2022-32 to Elect Portability under section 2010(c)(5)(A)”. Both forms are filed with the IRS in Kansas City, MO 64999 — see the form instructions for the mailing details.</p>
+      </div>
+    </section>
+
+    <section id="penalty" aria-labelledby="penaltyTitle">
+      <div class="section-kicker">05 · LATE FILING AND LATE PAYMENT · THE PENALTY IN ONE LINE</div>
+      <h2 id="penaltyTitle">What a late Form 706 costs</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">Under section 6651, a late Form 706 adds 5% of the tax for each month (or part of one) it is late, up to 25%, plus 0.5% a month for a late payment, up to 25%; a valuation understatement can add 20% or 40% under section 6662.</p>
+        <p class="lg-note">Section 6651(a)(1) — failure to file: 5% a month, maximum 25%. Section 6651(a)(2) — failure to pay: 0.5% a month, maximum 25%. Section 6651(c)(1) reduces the failure-to-file addition in a month when both apply. Section 6662 — substantial valuation understatement (reported value 65% or less of the correct value) 20%; gross valuation understatement (40% or less) 40%; no accuracy-related penalty when the underpayment is $5,000 or less. A reasonable cause statement can excuse the failure-to-file addition for a failure that was not due to willful neglect — send it after an IRS notice, not with the return. The full planner estimates the exposure.</p>
+      </div>
+    </section>
+
+    <section id="estate-706-planner" aria-labelledby="plannerTitle">
+      <div class="section-head">
+        <h2 id="plannerTitle">The full US Estate Tax &amp; Form 706 Planner — with Form 706-NA &amp; Portability</h2>
+        <p>The free checker shows the $15,000,000 and $60,000 tests. The full planner adds the Schedule A–I gross estate inventory and Part V recapitulation, alternate valuation comparison, Schedule J–L, M and O deductions, the state death tax deduction, the Part II computation with Table A and the $5,945,800 applicable credit, the Part VI DSUE and portability worksheet, 706-NA situs and Part IV proration, the deadline calendar with Form 4768 and filing addresses, the section 6166 installment worksheet, the section 6651 and 6662 penalty estimator, Form 8971, and a one-page preparer pack. One offline HTML file. $19 one-time — coming soon on Gumroad.</p>
+      </div>
+      <!-- CTA-SWAP: ESTATE_TAX_706_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/us-estate-tax-706-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=estate-tax-706-lite. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=estate-tax-706-lite" rel="noopener">
+        <span class="rel-tag">US Estate Tax &amp; Form 706 Planner · $19 one-time · coming soon</span>
+        <h3 class="rel-title">Get the full Form 706 planner and preparer pack</h3>
+        <p class="rel-desc">Schedule A–I gross estate inventory, deductions and taxable estate, Part II tax with Table A and the $5,945,800 credit, DSUE and portability (Part VI), 706-NA situs and proration, deadlines with Form 4768, section 6166, penalty exposure and a one-page preparer pack — offline HTML, no subscription. General information, not tax advice.</p>
+        <span class="rel-open">See the store — the planner is coming soon →</span>
+      </a>
+      <p class="cta-note">The Planner is coming soon. The link opens the LSB Creations store on Gumroad; this page will switch to the product page when the planner is live.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">06 · FAQ · $15,000,000 THRESHOLD · FORM 4768 · FORM 706-NA</div>
+      <h2 id="faqTitle">Questions about Form 706 and Form 706-NA</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do I have to file Form 706 for a 2026 death?</summary>
+          <p class="faq-answer">A U.S. citizen or resident who dies in 2026 must file Form 706 when the gross estate plus adjusted taxable gifts is more than $15,000,000. The test is more than, not equal to: exactly $15,000,000 is not a filing case unless the executor elects portability. A portability election for a surviving spouse — transferring the deceased spousal unused exclusion (DSUE) — requires a timely, complete Form 706 even when the estate is far below $15,000,000. Form 706 is due 9 months after the date of death, and Form 4768 filed by that date gives an automatic 6-month extension to file. General information only — not tax, legal or accounting advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the Form 706 filing threshold for 2024, 2025, 2026 and 2027?</summary>
+          <p class="faq-answer">The basic exclusion — the filing threshold for a U.S. citizen or resident — is $13,610,000 for a 2024 death, $13,990,000 for 2025, $15,000,000 for 2026 and $15,480,000 for 2027. For a 2026 death the applicable credit is $5,945,800, the GST exemption is $15,000,000 and the annual gift exclusion is $19,000 ($20,000 for 2027). The 2026 amount comes from P.L. 119-21 section 70106 and the 2027 inflation adjustment from Rev. Proc. 2025-32.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When is Form 706 due, and what does Form 4768 extend?</summary>
+          <p class="faq-answer">Form 706 is due 9 months after the date of death. If that date falls on a Saturday, Sunday or holiday, the return is due on the next business day — a death on 15 June 2026 gives a due date of 15 March 2027, and a death on 25 December 2026 gives 25 September 2027, a Saturday, so the due date moves to Monday 27 September 2027. File Form 4768 by the original due date for an automatic 6-month extension to file; the tax is still due 9 months after death, and an extension of time to pay is a separate section 6161 application. A portability election must be made on a timely Form 706; if no return was required and the due date passed, Rev. Proc. 2022-32 allows a late portability election up to 5 years after death.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I have to file Form 706 or Form 706-NA as a nonresident not a citizen?</summary>
+          <p class="faq-answer">A nonresident not a citizen files Form 706-NA when U.S.-situs assets plus adjusted taxable gifts exceed $60,000. U.S.-situs assets include U.S. real estate and tangible personal property physically in the U.S., stock of U.S. corporations and certain U.S. debt obligations; U.S. bank deposits and life insurance on the decedent are generally not U.S.-situs. The unified credit on Form 706-NA is $13,000. Portability is not available to a nonresident not a citizen — a DSUE amount can only come from the estate of a U.S. citizen or resident.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-kicker">07 · SOURCES AND METHOD</div>
+      <h2 id="sourcesTitle">Where these numbers come from</h2>
+      <div class="card assume-card">
+        <ul class="assume-list">
+          <li>Filing test — a U.S. citizen or resident decedent files Form 706 when the gross estate plus adjusted taxable gifts (and the 1976 specific exemption) is more than the basic exclusion for the year of death; or when the executor elects portability for a surviving spouse — IRS Instructions for Form 706 (Rev. July 2026) and 26 U.S.C. 6018.</li>
+          <li>Basic exclusion — 2024 $13,610,000 · 2025 $13,990,000 · 2026 $15,000,000 · 2027 $15,480,000 — IRS, Estate tax (filing threshold table). The 2026 amount is P.L. 119-21 section 70106, added to 26 U.S.C. 2010(c)(3), and the 2027 inflation adjustment is Rev. Proc. 2025-32.</li>
+          <li>2026 figures — applicable credit $5,945,800 · GST exemption $15,000,000 · annual gift exclusion $19,000 (2027 $20,000) · special-use valuation ceiling $1,460,000 · section 6166 2% portion $1,940,000 — Instructions for Form 706 (Rev. July 2026) and Rev. Proc. 2025-32.</li>
+          <li>Form 706-NA — a nonresident not a citizen files when U.S.-situs assets plus adjusted taxable gifts exceed $60,000; the unified credit is $13,000 (26 U.S.C. 2102) — Instructions for Form 706-NA (09/2025). U.S.-situs property is defined in 26 U.S.C. 2104 and 2105: U.S. bank deposits and life insurance on the decedent are generally not U.S.-situs.</li>
+          <li>Portability — a DSUE election requires a timely, complete Form 706 with a surviving spouse and is made on Part VI — 26 U.S.C. 2010(c)(5) and 26 CFR 20.2010-2; a nonresident not a citizen cannot elect portability; Rev. Proc. 2022-32 gives a simplified late election up to 5 years after death when no return was required.</li>
+          <li>Due date — 9 months after the date of death (26 U.S.C. 6075(a)); a Saturday, Sunday or holiday moves the date to the next business day. Form 4768 filed by the original due date gives an automatic 6-month extension to file (26 CFR 20.6081-1); it does not extend the time to pay, and a section 6161 extension of time to pay is a separate application.</li>
+          <li>Penalties — 26 U.S.C. 6651(a)(1) failure to file 5% a month, maximum 25%; 6651(a)(2) failure to pay 0.5% a month, maximum 25%; 6651(c)(1) coordination; 6662 substantial valuation understatement 20% and gross 40%, with a $5,000 threshold for an accuracy-related penalty.</li>
+          <li>Days (D-day) are counted from 25 December 2026. Dates before that date are shown with D+.</li>
+          <li>Not in this free checker: the 1976 specific exemption, the Schedule A–I inventory and Part V recapitulation, deductions and the taxable estate, the Part II tax computation, the DSUE amount, alternate and special-use valuation, 706-NA situs classification and proration, Form 8971 and the preparer pack. General information only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="src-links">Sources: <a href="https://www.irs.gov/instructions/i706" rel="noopener">IRS — Instructions for Form 706 (Rev. July 2026)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-706" rel="noopener">IRS — About Form 706</a> · <a href="https://www.irs.gov/pub/irs-pdf/f706.pdf" rel="noopener">IRS — Form 706 PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/i706.pdf" rel="noopener">IRS — Instructions for Form 706 PDF</a> · <a href="https://www.irs.gov/instructions/i706na" rel="noopener">IRS — Instructions for Form 706-NA (09/2025)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-706-na" rel="noopener">IRS — About Form 706-NA</a> · <a href="https://www.irs.gov/pub/irs-pdf/f706na.pdf" rel="noopener">IRS — Form 706-NA PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/i706na.pdf" rel="noopener">IRS — Instructions for Form 706-NA PDF</a> · <a href="https://www.irs.gov/forms-pubs/about-form-4768" rel="noopener">IRS — About Form 4768</a> · <a href="https://www.irs.gov/instructions/i4768" rel="noopener">IRS — Instructions for Form 4768</a> · <a href="https://www.irs.gov/pub/irs-pdf/f4768.pdf" rel="noopener">IRS — Form 4768 PDF</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/whats-new-estate-and-gift-tax" rel="noopener">IRS — What's new — estate and gift tax</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax" rel="noopener">IRS — Estate tax (filing threshold table)</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes" rel="noopener">IRS — Frequently asked questions on estate taxes</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS — Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes-for-nonresidents-not-citizens-of-the-united-states" rel="noopener">IRS — Estate tax FAQ for nonresidents not citizens</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns" rel="noopener">IRS — Some nonresidents with U.S. assets must file estate tax returns</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-22-32.pdf" rel="noopener">IRS — Rev. Proc. 2022-32</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2001" rel="noopener">26 U.S.C. 2001 — Imposition and rate of tax</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2010" rel="noopener">26 U.S.C. 2010 — Unified credit; applicable exclusion; portability</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2031" rel="noopener">26 U.S.C. 2031 — Definition of gross estate</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2102" rel="noopener">26 U.S.C. 2102 — Credits against tax (nonresident)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2104" rel="noopener">26 U.S.C. 2104 — Property within the United States</a> · <a href="https://www.law.cornell.edu/uscode/text/26/2105" rel="noopener">26 U.S.C. 2105 — Property without the United States</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6018" rel="noopener">26 U.S.C. 6018 — Estate tax returns</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6075" rel="noopener">26 U.S.C. 6075 — Time for filing estate and gift tax returns</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6651" rel="noopener">26 U.S.C. 6651 — Failure to file tax return or to pay tax</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6662" rel="noopener">26 U.S.C. 6662 — Accuracy-related penalty</a> · <a href="https://www.ecfr.gov/current/title-26/section-20.2010-2" rel="noopener">26 CFR 20.2010-2 — Portability provisions</a> · <a href="https://www.ecfr.gov/current/title-26/section-20.6081-1" rel="noopener">26 CFR 20.6081-1 — Extension of time for filing the return</a> · <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" rel="noopener">GovInfo — P.L. 119-21 (OBBBA)</a></p>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">08 · KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related US tax calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../gift-tax-709-lite/">
+          <span class="rel-tag">US · Gift tax &amp; Form 709 · 2026 gift year</span>
+          <h3 class="rel-title">Gift tax &amp; Form 709 — filing checker</h3>
+          <p class="rel-desc">2026 gifts → whether you must file Form 709 by 15 April 2027, the $19,000 annual exclusion and the $15,000,000 basic exclusion.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../form-3520-lite/">
+          <span class="rel-tag">US · Form 3520 &amp; 3520-A · 2026 tax year</span>
+          <h3 class="rel-title">Form 3520 &amp; 3520-A — foreign gift &amp; trust checker</h3>
+          <p class="rel-desc">2026 gifts from abroad → whether you must file Form 3520 by 15 April 2027 under the $100,000 threshold and the 2026 $20,573 foreign corporation threshold.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../form-5472-lite/">
+          <span class="rel-tag">US · Form 5472 &amp; Pro Forma 1120 · 2026 tax year</span>
+          <h3 class="rel-title">Form 5472 — foreign-owned LLC checker</h3>
+          <p class="rel-desc">Your foreign-owned U.S. LLC → whether you must file Form 5472 with a pro forma 1120 by 15 April 2027, what counts as a reportable transaction, and the $25,000 penalty.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>Free mini checker by LSB Creations · Estate tax &amp; Form 706 / 706-NA · 2026 deaths</div>
+      <div>General information only — not tax or legal advice. Not affiliated with or endorsed by the IRS or any government agency. Sources: IRS Instructions for Form 706 (Rev. July 2026), Instructions for Form 706-NA (09/2025), Form 4768, Rev. Proc. 2025-32, 26 U.S.C. 2001–6662, checked 2026-12-25.</div>
+    </div>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=estate-tax-706-lite" rel="noopener">Full planner · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Estate tax & Form 706 / 706-NA filing checker — IRS Instructions
+     for Form 706 (Rev. July 2026), Instructions for Form 706-NA
+     (09/2025), Form 4768, Rev. Proc. 2025-32 and 26 U.S.C. 2001, 2010,
+     2102, 6018, 6075, 6651, 6662, checked 2026-12-25. A U.S. citizen
+     or resident decedent files Form 706 when the gross estate plus
+     adjusted taxable gifts exceeds the basic exclusion for the year of
+     death, or when the executor elects portability (DSUE) for a
+     surviving spouse. A nonresident not a citizen files Form 706-NA
+     when U.S.-situs assets plus adjusted taxable gifts exceed $60,000.
+     The return is due 9 months after the date of death; Form 4768 filed
+     by that date gives an automatic 6-month extension to file.
+     ------------------------------------------------------------------ */
+  var ASOF = { y: 2026, m: 12, d: 25 };
+  var ASOF_TEXT = '25 December 2026';
+  var BEA = { 2024: 13610000, 2025: 13990000, 2026: 15000000, 2027: 15480000 };
+  var NA_THRESHOLD = 60000;
+  var DAY = 86400000;
+  var WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  var MSG_STATUS = "Choose the decedent's status: U.S. citizen or resident, nonresident not a citizen, or not sure.";
+  var MSG_DATE_FORMAT = 'Enter the date of death as YYYY-MM-DD, for example 2026-06-15.';
+  var MSG_DATE_YEAR = 'This checker covers deaths in 2024, 2025, 2026 and 2027 — enter a date of death in one of those years.';
+  var MSG_DATE_CAL = 'Enter a real calendar date for the date of death (YYYY-MM-DD).';
+  var MSG_GROSS = 'Enter the gross estate at date of death — or U.S.-situs assets for a nonresident not a citizen — as a number of US$0 or more.';
+  var MSG_GIFTS = 'Enter adjusted taxable gifts after 1976 as a number of US$0 or more.';
+  var MSG_POR = 'Choose whether the executor will elect portability (DSUE) for a surviving spouse.';
+
+  var PENALTY_SENTENCE = 'A late Form 706 adds 5% of the tax a month (maximum 25%) under section 6651(a)(1), and a late payment adds 0.5% a month (maximum 25%) under section 6651(a)(2); a valuation understatement can add 20% or 40% under section 6662.';
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = el(id); if (e) e.textContent = v; }
+
+  function toCents(x) { return Math.floor(x * 100 + 0.5 + 1e-9); }
+
+  function fmtMoneyC(c) {
+    var neg = c < 0; c = Math.abs(c);
+    var whole = Math.floor(c / 100);
+    var frac = c % 100;
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (frac) s += '.' + (frac < 10 ? '0' + frac : String(frac));
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function parseAmount(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[$, \u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^-?(\d+(\.\d+)?|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  function tsOf(ymd) { return Date.UTC(ymd.y, ymd.m - 1, ymd.d); }
+  function fromTs(ts) { var dt = new Date(ts); return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() }; }
+  function weekdayOf(ymd) { return WD[(new Date(tsOf(ymd)).getUTCDay() + 6) % 7]; }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function addMonths(ymd, months) {
+    var idx = ymd.m - 1 + months;
+    var y = ymd.y + Math.floor(idx / 12);
+    var m = (idx % 12) + 1;
+    var d = Math.min(ymd.d, daysInMonth(y, m));
+    return { y: y, m: m, d: d };
+  }
+  function nextBiz(ymd) {
+    var ts = tsOf(ymd);
+    while (true) {
+      var wd = new Date(ts).getUTCDay();
+      if (wd !== 0 && wd !== 6) break;
+      ts += DAY;
+    }
+    return fromTs(ts);
+  }
+  function fmtDate(ymd) { return ymd.d + ' ' + MONTHS[ymd.m - 1] + ' ' + ymd.y; }
+  function ddayStr(n) { if (n > 0) return 'D-' + n; if (n < 0) return 'D+' + (-n); return 'D-0'; }
+  function ddayPhrase(n) {
+    if (n > 30) return 'D-' + n + ' from ' + ASOF_TEXT;
+    if (n > 0) return 'D-' + n + ' · due soon';
+    if (n === 0) return 'due today';
+    return 'D+' + (-n) + ' — due date passed; file as soon as possible';
+  }
+
+  function parseDate(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return { err: 'format' };
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 2024 || y > 2027) return { err: 'year' };
+    if (mo < 1 || mo > 12) return { err: 'calendar' };
+    if (d < 1 || d > daysInMonth(y, mo)) return { err: 'calendar' };
+    return { y: y, m: mo, d: d };
+  }
+
+  function dueDates(dod) {
+    var raw = addMonths(dod, 9);
+    var due = nextBiz(raw);
+    var extRaw = addMonths(raw, 6);
+    var ext = nextBiz(extRaw);
+    return { raw: raw, due: due, extRaw: extRaw, ext: ext };
+  }
+
+  var UPPER_STATUS = { citizen: 'U.S. CITIZEN OR RESIDENT', nrnc: 'NONRESIDENT NOT A CITIZEN', not_sure: 'STATUS NOT SURE' };
+
+  function calc(inp) {
+    var status = inp.status;
+    if (status !== 'citizen' && status !== 'nrnc' && status !== 'not_sure') return { ok: false, error: MSG_STATUS };
+    var dod = parseDate(inp.deathDate);
+    if (dod.err === 'format') return { ok: false, error: MSG_DATE_FORMAT };
+    if (dod.err === 'year') return { ok: false, error: MSG_DATE_YEAR };
+    if (dod.err === 'calendar') return { ok: false, error: MSG_DATE_CAL };
+    if (!isFinite(inp.gross) || inp.gross < 0) return { ok: false, error: MSG_GROSS };
+    if (!isFinite(inp.gifts) || inp.gifts < 0) return { ok: false, error: MSG_GIFTS };
+    if (inp.portability !== 'no' && inp.portability !== 'yes') return { ok: false, error: MSG_POR };
+
+    var year = dod.y;
+    var grossC = toCents(inp.gross), giftsC = toCents(inp.gifts), totalC = grossC + giftsC;
+    var por = inp.portability === 'yes';
+    var dd2 = dueDates(dod);
+    var due = dd2.due, ext = dd2.ext;
+    var dd = Math.round((tsOf(due) - tsOf(ASOF)) / DAY);
+    var ddExt = Math.round((tsOf(ext) - tsOf(ASOF)) / DAY);
+    var beaC = BEA[year] * 100;
+    var naC = NA_THRESHOLD * 100;
+
+    var code, why;
+    if (status === 'citizen') {
+      if (totalC > beaC) { code = 'required_706'; why = 'threshold'; }
+      else if (por) { code = 'required_706'; why = 'portability'; }
+      else { code = 'not_required'; why = 'under'; }
+    } else if (status === 'nrnc') {
+      if (totalC > naC) { code = 'required_706na'; why = 'threshold'; }
+      else if (por) { code = 'confirm'; why = 'nrnc_portability'; }
+      else { code = 'not_required'; why = 'under'; }
+    } else {
+      code = 'confirm'; why = 'status_not_sure';
+    }
+
+    var verdict = code === 'required_706' ? 'Required — Form 706' : code === 'required_706na' ? 'Required — Form 706-NA' : code === 'not_required' ? 'Not required' : 'Confirm with a preparer';
+
+    var badge, badgeClass, bigClass, big;
+    if (code === 'required_706' || code === 'required_706na') {
+      badgeClass = 'badge badge-dom'; bigClass = 'result-big tone-inside';
+      if (dd > 0) badge = verdict + ' · due ' + fmtDate(due);
+      else if (dd === 0) badge = verdict + ' · due today';
+      else badge = verdict + ' · due date passed — file as soon as possible';
+      if (code === 'required_706') big = why === 'threshold' ? fmtMoneyC(totalC - beaC) : 'Portability';
+      else big = fmtMoneyC(totalC - naC);
+    } else if (code === 'not_required') {
+      badgeClass = 'badge badge-rc'; bigClass = 'result-big tone-outside';
+      badge = 'Not required · ' + (status === 'nrnc' ? 'Form 706-NA' : 'Form 706');
+      big = 'No return';
+    } else {
+      badgeClass = 'badge badge-oss'; bigClass = 'result-big';
+      badge = why === 'status_not_sure' ? 'Confirm with a preparer · status not sure' : 'Confirm with a preparer · portability not available for a nonresident not a citizen';
+      big = 'Confirm';
+    }
+
+    var resLine;
+    if (status === 'citizen') resLine = year + ' DEATH · ' + UPPER_STATUS.citizen + ' · GROSS ESTATE ' + fmtMoneyC(grossC) + ' + ADJUSTED GIFTS ' + fmtMoneyC(giftsC);
+    else if (status === 'nrnc') resLine = year + ' DEATH · ' + UPPER_STATUS.nrnc + ' · U.S.-SITUS ASSETS ' + fmtMoneyC(grossC) + ' + ADJUSTED GIFTS ' + fmtMoneyC(giftsC);
+    else resLine = year + ' DEATH · ' + UPPER_STATUS.not_sure + ' · GROSS ESTATE ' + fmtMoneyC(grossC) + ' + ADJUSTED GIFTS ' + fmtMoneyC(giftsC);
+
+    var resSub;
+    if (code === 'required_706' && why === 'threshold') {
+      resSub = fmtMoneyC(grossC) + ' of gross estate plus ' + fmtMoneyC(giftsC) + ' of adjusted taxable gifts is ' + fmtMoneyC(totalC - beaC) + ' over the ' + year + ' ' + fmtMoneyC(beaC) + ' exclusion — Form 706 is required by ' + fmtDate(due) + '.';
+    } else if (code === 'required_706' && why === 'portability') {
+      resSub = fmtMoneyC(grossC) + ' of gross estate plus ' + fmtMoneyC(giftsC) + ' of adjusted taxable gifts is under the ' + year + ' ' + fmtMoneyC(beaC) + ' exclusion, but a portability election for a surviving spouse requires a timely Form 706 by ' + fmtDate(due) + '.';
+    } else if (code === 'not_required' && status === 'citizen') {
+      resSub = fmtMoneyC(grossC) + ' of gross estate plus ' + fmtMoneyC(giftsC) + ' of adjusted taxable gifts is not more than the ' + year + ' ' + fmtMoneyC(beaC) + ' exclusion, and no portability election is elected — no Form 706 is required.';
+    } else if (code === 'required_706na') {
+      resSub = fmtMoneyC(grossC) + ' of U.S.-situs assets plus ' + fmtMoneyC(giftsC) + ' of adjusted taxable gifts is ' + fmtMoneyC(totalC - naC) + ' over the $60,000 Form 706-NA threshold — Form 706-NA is required by ' + fmtDate(due) + '.';
+    } else if (code === 'not_required' && status === 'nrnc') {
+      resSub = fmtMoneyC(grossC) + ' of U.S.-situs assets plus ' + fmtMoneyC(giftsC) + ' of adjusted taxable gifts is not more than the $60,000 Form 706-NA threshold — no Form 706-NA is required.';
+    } else if (why === 'status_not_sure') {
+      resSub = 'The filing test depends on the decedent\'s status — a U.S. citizen or resident uses the ' + year + ' ' + fmtMoneyC(beaC) + ' exclusion, while a nonresident not a citizen uses the $60,000 Form 706-NA test on U.S.-situs assets. Confirm the status, domicile and the year-of-death exclusion with a preparer.';
+    } else {
+      resSub = 'A nonresident not a citizen cannot transfer a DSUE amount — portability is available only to the estate of a U.S. citizen or resident with a surviving spouse. If the surviving spouse is a U.S. citizen, confirm the marital deduction and QDOT questions with a preparer.';
+    }
+
+    var reasons = [];
+    if (code === 'required_706' && why === 'threshold') {
+      reasons.push('Gross estate ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', more than the ' + year + ' basic exclusion of ' + fmtMoneyC(beaC) + '.');
+      reasons.push('Instructions for Form 706: a U.S. citizen or resident decedent files Form 706 when the gross estate plus adjusted taxable gifts exceeds the basic exclusion for the year of death.');
+      reasons.push('Form 706 is due 9 months after the date of death (' + fmtDate(due) + '); Form 4768 filed by that date gives an automatic 6-month extension to file.');
+      if (por) reasons.push('Portability (DSUE) is also elected — the election is made on Part VI of the same timely Form 706.');
+    } else if (code === 'required_706' && why === 'portability') {
+      reasons.push('Gross estate ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', not more than the ' + year + ' basic exclusion of ' + fmtMoneyC(beaC) + '.');
+      reasons.push('A portability election (DSUE) can be made only on a timely, complete Form 706 — even when no tax is due.');
+      reasons.push('Portability is available only when the decedent is survived by a spouse; the election is on Part VI of Form 706.');
+      reasons.push('Form 706 is due 9 months after the date of death (' + fmtDate(due) + '); Form 4768 filed by that date gives an automatic 6-month extension to file.');
+    } else if (code === 'not_required' && status === 'citizen') {
+      reasons.push('Gross estate ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', not more than the ' + year + ' basic exclusion of ' + fmtMoneyC(beaC) + '.');
+      if (totalC === beaC) reasons.push('Exactly ' + fmtMoneyC(beaC) + ' is not more than the exclusion — the filing test is “more than,” not “equal to.”');
+      else reasons.push(fmtMoneyC(beaC - totalC) + ' under the ' + year + ' exclusion — the filing test is “more than,” not “equal to.”');
+      reasons.push('No portability election is elected — no Form 706 is required.');
+      reasons.push('A state estate or inheritance tax return can still be required — this checker covers the federal Form 706 filing test only.');
+    } else if (code === 'required_706na') {
+      reasons.push('U.S.-situs assets ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', more than the $60,000 Form 706-NA threshold.');
+      reasons.push('Instructions for Form 706-NA: a nonresident not a citizen files Form 706-NA for U.S.-situs assets when the total exceeds $60,000; the unified credit is $13,000.');
+      reasons.push('Form 706-NA is due 9 months after the date of death (' + fmtDate(due) + '); Form 4768 filed by that date gives an automatic 6-month extension to file.');
+    } else if (code === 'not_required' && status === 'nrnc') {
+      reasons.push('U.S.-situs assets ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', not more than the $60,000 Form 706-NA threshold.');
+      reasons.push('A nonresident not a citizen files Form 706-NA only when U.S.-situs assets plus adjusted taxable gifts exceed $60,000.');
+      reasons.push('No portability election is available to a nonresident not a citizen.');
+    } else if (code === 'confirm' && why === 'status_not_sure') {
+      reasons.push('Status not sure — a U.S. citizen or resident uses the ' + year + ' basic exclusion of ' + fmtMoneyC(beaC) + '; a nonresident not a citizen uses the $60,000 Form 706-NA test on U.S.-situs assets.');
+      reasons.push('Confirm the decedent\'s citizenship and domicile at death with a preparer.');
+    } else {
+      reasons.push('U.S.-situs assets ' + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + ', not more than the $60,000 Form 706-NA threshold.');
+      reasons.push('A nonresident not a citizen cannot elect portability — a DSUE amount is available only to the estate of a U.S. citizen or resident.');
+      reasons.push('If the surviving spouse is a U.S. citizen, the marital deduction needs a QDOT election (Form 706-QDT) — confirm with a preparer.');
+    }
+
+    var statusSentence;
+    if (status === 'citizen') statusSentence = 'Status: U.S. citizen or resident, died ' + fmtDate(dod) + ' (' + year + ') — tested against the ' + year + ' basic exclusion of ' + fmtMoneyC(beaC) + '.';
+    else if (status === 'nrnc') statusSentence = 'Status: nonresident not a citizen, died ' + fmtDate(dod) + ' (' + year + ') — tested against the $60,000 Form 706-NA threshold on U.S.-situs assets.';
+    else statusSentence = 'Status: not sure, died ' + fmtDate(dod) + ' (' + year + ') — the test cannot be applied without the decedent\'s status.';
+
+    var amountSentence = (status === 'nrnc' ? 'U.S.-situs assets ' : 'Gross estate ') + fmtMoneyC(grossC) + ' + adjusted taxable gifts ' + fmtMoneyC(giftsC) + ' = ' + fmtMoneyC(totalC) + '. Portability elected: ' + (por ? 'yes' : 'no') + '.';
+
+    var verdictSentence;
+    if (code === 'required_706' && why === 'threshold') verdictSentence = 'Form 706 is required — the total is over the ' + year + ' exclusion.';
+    else if (code === 'required_706' && why === 'portability') verdictSentence = 'Form 706 is required — portability is elected for a surviving spouse.';
+    else if (code === 'required_706na') verdictSentence = 'Form 706-NA is required — the total is over $60,000.';
+    else if (code === 'not_required' && status === 'citizen') verdictSentence = 'No Form 706 is required — the total is not more than the ' + year + ' exclusion and no portability election is elected.';
+    else if (code === 'not_required' && status === 'nrnc') verdictSentence = 'No Form 706-NA is required — the total is not more than $60,000.';
+    else if (why === 'status_not_sure') verdictSentence = 'Confirm the decedent\'s status with a preparer.';
+    else verdictSentence = 'Confirm with a preparer — portability is not available to a nonresident not a citizen.';
+
+    var formName = status === 'nrnc' ? 'Form 706-NA' : 'Form 706';
+    var deadlineSentence = formName + ' is due 9 months after the date of death: ' + fmtDate(due) + ' (' + weekdayOf(due) + ') · ' + ddayPhrase(dd) + '; Form 4768 filed by ' + fmtDate(due) + ' gives an automatic 6-month extension to ' + fmtDate(ext) + ' (' + weekdayOf(ext) + ') · ' + ddayPhrase(ddExt) + '.';
+
+    var nextSentence;
+    if (code === 'required_706' || code === 'required_706na') nextSentence = 'Next: file ' + formName + ' by ' + fmtDate(due) + ', or file Form 4768 by that date for the automatic 6-month extension to ' + fmtDate(ext) + ' — the extension does not extend the time to pay.';
+    else if (code === 'not_required' && status === 'citizen') nextSentence = 'Next: keep records and re-run this test if the estate value, adjusted taxable gifts or a portability election changes; a state estate tax return is separate.';
+    else if (code === 'not_required' && status === 'nrnc') nextSentence = 'Next: keep records and re-run this test if U.S.-situs assets change.';
+    else nextSentence = 'Next: confirm the decedent\'s status, domicile and the filing route with a preparer.';
+
+    var resExplain = [statusSentence, amountSentence, verdictSentence, deadlineSentence, PENALTY_SENTENCE, nextSentence].join(' ');
+
+    var resTotal = fmtMoneyC(totalC);
+    var resTotalNote;
+    if (status === 'nrnc') resTotalNote = 'against the $60,000 Form 706-NA threshold';
+    else if (status === 'citizen') resTotalNote = 'against the ' + year + ' exclusion of ' + fmtMoneyC(beaC);
+    else resTotalNote = 'against the ' + year + ' exclusion of ' + fmtMoneyC(beaC) + ' if a U.S. citizen or resident';
+
+    var resExcl = status === 'nrnc' ? '$60,000' : fmtMoneyC(beaC);
+    var resExclNote = status === 'nrnc' ? 'Form 706-NA · unified credit $13,000' : year + ' death · basic exclusion';
+
+    var resPortability, resPortabilityNote;
+    if (status === 'citizen') {
+      resPortability = por ? 'Elected' : 'Not elected';
+      resPortabilityNote = por ? 'DSUE reported on Part VI of Form 706' : 'no DSUE — a surviving spouse needs a timely election';
+    } else if (status === 'nrnc') {
+      resPortability = 'Not available';
+      resPortabilityNote = 'a nonresident not a citizen cannot transfer DSUE';
+    } else {
+      resPortability = 'Confirm';
+      resPortabilityNote = 'portability needs a U.S. citizen or resident decedent';
+    }
+
+    return {
+      ok: true, code: code, why: why, status: status, year: year, por: por, totalC: totalC,
+      resBadge: badge, resBig: big, resSub: resSub, resLine: resLine, resExplain: resExplain,
+      reasons: reasons, badgeClass: badgeClass, bigClass: bigClass,
+      resTotal: resTotal, resTotalNote: resTotalNote,
+      resExcl: resExcl, resExclNote: resExclNote,
+      resDue: fmtDate(due), resDueNote: weekdayOf(due) + ' · ' + ddayPhrase(dd),
+      resExt: fmtDate(ext), resExtNote: weekdayOf(ext) + ' · ' + ddayPhrase(ddExt) + ' · file Form 4768 by ' + fmtDate(due),
+      resPortability: resPortability, resPortabilityNote: resPortabilityNote,
+      resCredit: '$5,945,800', resCreditNote: 'applicable credit on $15,000,000 — 2026 death',
+      resAnnual: '$19,000', resAnnualNote: '2027 $20,000 · gift splitting $38,000',
+      resPenalty: '5% + 0.5% a month',
+      resPenaltyNote: '26 U.S.C. 6651(a)(1) failure to file — 5% a month, maximum 25% · 6651(a)(2) failure to pay — 0.5% a month, maximum 25% · 6662 valuation understatement — 20% or 40%',
+      dd: dd, ddExt: ddExt
+    };
+  }
+
+  var VAL_VALUE_IDS = ['resTotal', 'resExcl', 'resDue', 'resExt', 'resPortability', 'resCredit', 'resAnnual', 'resPenalty'];
+  var VAL_NOTE_IDS = ['resTotalNote', 'resExclNote', 'resDueNote', 'resExtNote', 'resPortabilityNote', 'resCreditNote', 'resAnnualNote', 'resPenaltyNote'];
+
+  function render(r) {
+    var badge = el('resBadge');
+    var big = el('resBig');
+    var list = el('resReasons');
+    var note = el('resNote');
+    function setReasons(arr) {
+      if (!list) return;
+      while (list.firstChild) list.removeChild(list.firstChild);
+      for (var i = 0; i < arr.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = arr[i];
+        list.appendChild(li);
+      }
+      list.hidden = arr.length === 0;
+    }
+
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('resBadge', 'CHECK THE INPUTS');
+      setText('resBig', '—');
+      setText('resSub', r.error);
+      setText('resLine', 'CHECK THE INPUTS');
+      for (var i = 0; i < VAL_VALUE_IDS.length; i++) setText(VAL_VALUE_IDS[i], '—');
+      for (var j = 0; j < VAL_NOTE_IDS.length; j++) setText(VAL_NOTE_IDS[j], 'check the inputs');
+      setText('resExplain', r.error);
+      setReasons([]);
+      if (note) note.hidden = true;
+      return;
+    }
+    if (note) note.hidden = false;
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('resBadge', r.resBadge);
+    setText('resBig', r.resBig);
+    setText('resSub', r.resSub);
+    setText('resLine', r.resLine);
+    setText('resTotal', r.resTotal);
+    setText('resTotalNote', r.resTotalNote);
+    setText('resExcl', r.resExcl);
+    setText('resExclNote', r.resExclNote);
+    setText('resDue', r.resDue);
+    setText('resDueNote', r.resDueNote);
+    setText('resExt', r.resExt);
+    setText('resExtNote', r.resExtNote);
+    setText('resPortability', r.resPortability);
+    setText('resPortabilityNote', r.resPortabilityNote);
+    setText('resCredit', r.resCredit);
+    setText('resCreditNote', r.resCreditNote);
+    setText('resAnnual', r.resAnnual);
+    setText('resAnnualNote', r.resAnnualNote);
+    setText('resPenalty', r.resPenalty);
+    setText('resPenaltyNote', r.resPenaltyNote);
+    setText('resExplain', r.resExplain);
+    setReasons(r.reasons);
+  }
+
+  var PRESETS = {
+    example:     { status: 'citizen', deathDate: '2026-06-15', grossEstate: '16000000', adjustedGifts: '0', portability: 'no' },
+    exactly15:   { status: 'citizen', deathDate: '2026-06-15', grossEstate: '15000000', adjustedGifts: '0', portability: 'no' },
+    portability: { status: 'citizen', deathDate: '2026-06-15', grossEstate: '5000000', adjustedGifts: '0', portability: 'yes' },
+    na1m:        { status: 'nrnc', deathDate: '2026-06-15', grossEstate: '1000000', adjustedGifts: '0', portability: 'no' },
+    na60k:       { status: 'nrnc', deathDate: '2026-06-15', grossEstate: '60000', adjustedGifts: '0', portability: 'no' }
+  };
+  var FIELD_IDS = ['status', 'deathDate', 'grossEstate', 'adjustedGifts', 'portability'];
+
+  function readForm() {
+    return {
+      status: el('status').value,
+      deathDate: el('deathDate').value,
+      gross: parseAmount(el('grossEstate').value),
+      gifts: parseAmount(el('adjustedGifts').value),
+      portability: el('portability').value
+    };
+  }
+
+  function recalc() { render(calc(readForm())); }
+
+  function markChip(name) {
+    var chips = document.querySelectorAll('#formChips .chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-preset') === name);
+    }
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name] || PRESETS.example;
+    el('status').value = p.status;
+    el('deathDate').value = p.deathDate;
+    el('grossEstate').value = p.grossEstate;
+    el('adjustedGifts').value = p.adjustedGifts;
+    el('portability').value = p.portability;
+    markChip(name);
+    recalc();
+  }
+
+  var chips = document.querySelectorAll('#formChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) {
+      fe.addEventListener('input', function () { markChip(null); recalc(); });
+      fe.addEventListener('change', function () { markChip(null); recalc(); });
+    }
+  }
+  el('formReset').addEventListener('click', function () { applyPreset('example'); });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', qs.get('utm_source'));
+        if (qs.get('utm_medium')) u.searchParams.set('utm_medium', qs.get('utm_medium'));
+        if (qs.get('utm_campaign')) u.searchParams.set('utm_content', qs.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('example');
+})();
+</script>
+</body>
+</html>

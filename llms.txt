@@ -25,6 +25,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Gift tax & Form 709 filing checker](https://lsb20306965-web.github.io/tax-tools/gift-tax-709-lite/): 2026 gifts → whether you must file Form 709 by 15 April 2027 under the $19,000 annual exclusion, the 2025–2027 exclusion table and the $15,000,000 basic exclusion.
 - [Form 3520 & 3520-A foreign gift and trust checker](https://lsb20306965-web.github.io/tax-tools/form-3520-lite/): 2026 gifts from abroad → whether you must file Form 3520 by 15 April 2027 under the $100,000 threshold and the 2026 $20,573 foreign corporation threshold, plus the 2025–2026 threshold table and the Form 3520-A date.
 - [Form 5472 & pro forma 1120 foreign-owned LLC checker](https://lsb20306965-web.github.io/tax-tools/form-5472-lite/): your foreign-owned U.S. LLC → whether you must file Form 5472 with a pro forma 1120 by 15 April 2027, what counts as a reportable transaction, and the $25,000 penalty.
+- [Estate tax & Form 706 / 706-NA filing checker](https://lsb20306965-web.github.io/tax-tools/estate-tax-706-lite/): someone died in 2026 → whether the estate must file Form 706 by 9 months after death under the $15,000,000 exclusion, whether portability requires a return, and the $60,000 Form 706-NA threshold.
 
 ## United Kingdom — 2026/27
 
