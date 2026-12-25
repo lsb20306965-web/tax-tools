@@ -27,6 +27,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Inside vs Outside IR35](https://lsb20306965-web.github.io/tax-tools/uk-ir35-lite/): Day rate and billable days → the yearly take-home difference between an umbrella contract and a limited company.
 - [CGT, crypto & ISA allowance](https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/): One share or crypto sale and a SIPP → CGT at 18% / 24% after the £3,000 allowance, the £100,000 Personal Allowance trap and the £20,000 ISA limit.
 - [VAT threshold & Flat Rate Scheme checker](https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/): Rolling 12-month and next-30-day turnover → the £90,000 VAT registration test and deadline, the £88,000 deregistration line, and whether the £150,000 Flat Rate Scheme beats standard VAT.
+- [MTD for Income Tax — start-date checker 2027](https://lsb20306965-web.github.io/tax-tools/mtd-itsa-lite/): 2025-26 and 2026-27 turnover from self-employment and property → whether you start 6 April 2027 or 6 April 2028, joint-ownership share and annualisation, the £30,000 / £20,000 thresholds and a 12-row sample of HMRC's 218-product software list.
 
 ## Europe — 2026
 
