@@ -44,6 +44,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 
 - [T2125, CPP/CPP2 & GST/HST](https://lsb20306965-web.github.io/tax-tools/canada-t2125-lite/): Province, revenue and expenses → T2125 net income, CPP/CPP2, income tax and GST/HST take-home.
 - [RRSP vs TFSA — room, refund & after-tax gap](https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/): 2026 RRSP room ($33,810), TFSA room ($7,000; $7,500 from January 1, 2027), the provincial marginal rate, the immediate refund and the after-tax value of each account.
+- [T1135 foreign property checker](https://lsb20306965-web.github.io/tax-tools/canada-t1135-lite/): over C$100,000 of foreign property at any point in 2026 → whether you must file Form T1135 by 30 April 2027, Part A or Part B at C$250,000, and what a late form costs.
 
 ## Australia — FY 2026–27
 
