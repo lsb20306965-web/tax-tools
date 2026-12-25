@@ -76,6 +76,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [2026 EU Cross-Border Freelancer VAT Reverse-Charge & Net Income Calculator](https://lsbcreations.gumroad.com/l/eu-vat-reverse-charge-calculator) — €22
 - [2026 German Freelancer (Freiberufler) EÜR, Einkommensteuer & Soli Take-Home Simulator](https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator) — €24
 - [2026 Canada Self-Employed T2125, CPP/CPP2 & GST/HST Simulator](https://lsbcreations.gumroad.com/l/canada-self-employed-t2125-cpp-gst-hst-simulator) — CA$32
+- [2026/27 Canada RRSP vs TFSA, Meltdown & OAS Clawback Simulator](https://lsbcreations.gumroad.com/l/canada-rrsp-vs-tfsa-simulator) — CA$24
 - [2026 Australia Sole Trader PAYG, Stage 3 Tax, Medicare Levy & Super Simulator](https://lsbcreations.gumroad.com/l/australia-sole-trader-tax-simulator) — A$36
 - [2026–2027 US Rental Property Depreciation, Cap Rate & Schedule E Tax Simulator](https://lsbcreations.gumroad.com/l/rental-property-schedule-e-simulator) — $29
 - [2026–2027 US RSU, ESPP, Capital Gains & AMT Tax Simulator](https://lsbcreations.gumroad.com/l/rsu-espp-capital-gains-amt-tax-simulator) — $29
