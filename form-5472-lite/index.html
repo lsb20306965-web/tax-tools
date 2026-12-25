@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Form 5472 Checker — Foreign-Owned U.S. LLC &amp; Pro Forma 1120, 2026 Tax Year | LSB Creations</title>
+<meta name="description" content="Free Form 5472 checker: pick your foreign-owned U.S. LLC type, add contributions or payments → whether you must file Form 5472 with a pro forma 1120 by 15 April 2027, what counts as a reportable transaction, and the $25,000 penalty. Offline, no sign-up.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/form-5472-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Form 5472 Checker — Foreign-Owned U.S. LLC &amp; Pro Forma 1120, 2026 Tax Year | LSB Creations">
+<meta property="og:description" content="Free Form 5472 checker: pick your foreign-owned U.S. LLC type, add contributions or payments → whether you must file Form 5472 with a pro forma 1120 by 15 April 2027, what counts as a reportable transaction, and the $25,000 penalty. Offline, no sign-up.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/form-5472-lite/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_form-5472-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Form 5472 checker — foreign-owned U.S. LLC with a $12,000 owner contribution → Form 5472 with a pro forma 1120 required, due 15 April 2027 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Form 5472 Checker — Foreign-Owned U.S. LLC &amp; Pro Forma 1120, 2026 Tax Year | LSB Creations">
+<meta name="twitter:description" content="Free Form 5472 checker: pick your foreign-owned U.S. LLC type, add contributions or payments → whether you must file Form 5472 with a pro forma 1120 by 15 April 2027, what counts as a reportable transaction, and the $25,000 penalty. Offline, no sign-up.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_form-5472-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Form 5472 checker — foreign-owned U.S. LLC with a $12,000 owner contribution → Form 5472 with a pro forma 1120 required, due 15 April 2027 (1200 × 630 preview card)">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5GPC90ZXh0Pjwvc3ZnPg==">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:#F8F4EC;text-decoration:none;background:var(--inside);border:1px solid var(--inside);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.topbar-link:hover,.topbar-link:focus-visible{background:#8C3A22;border-color:#8C3A22;outline:2px solid var(--ink);outline-offset:2px}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:720px}
+
+section{padding-top:26px}
+section[id]{scroll-margin-top:64px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.ghost:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent;max-width:100%}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.reasons{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.reasons li::marker{color:var(--inside)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule);min-width:0}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini.wide{grid-column:1 / -1}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.exempt{margin-top:12px;padding:11px 12px;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:680px;margin-top:8px}
+.section-head{margin-top:6px}
+.section-head h2{margin:0 0 8px}
+.section-head p{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:760px}
+
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.line-card{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--inside)}
+.line-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--inside)}
+.line-card h3{font-size:20px;line-height:1.15}
+.line-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 14px;border-top:3px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.stat-inside{border-top-color:var(--inside)}
+.stat-outside{border-top-color:var(--outside)}
+.stat-gold{border-top-color:var(--gold)}
+.stat-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stat-value{display:block;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.table-card{margin-top:16px;padding:16px 18px 18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:760px}
+.tbl-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.penalty-line{font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+
+.rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+.rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+.rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+.rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+.rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+#form-5472-planner .rel-card{margin-top:16px;max-width:760px}
+#form-5472-planner .rel-card{border-top-color:var(--inside)}
+#form-5472-planner .rel-card:hover{border-top-color:var(--inside)}
+.cta-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+
+.assume-card{margin-top:16px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.src-links{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FAQ visible section — tax-tools design tokens */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links, tax-tools design tokens */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+
+@media (max-width:860px){
+  .grid-calc,.three-grid,#related .rel-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Form 5472 & pro forma 1120 checker — free mini checker", "url": "https://lsb20306965-web.github.io/tax-tools/form-5472-lite/", "description": "Free 2026 Form 5472 checker: the 25% foreign-owned U.S. corporation and foreign-owned U.S. DE tests, Part IV, V and VI reportable transactions, the 15 April 2027 deadline, the 15 October 2027 Form 7004 extension, the fax number and Ogden mailing address, and the $25,000 section 6038A(d) penalty.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to file Form 5472 for 2026 if I own a U.S. LLC from abroad?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the LLC has a reportable transaction. A U.S. LLC wholly owned by one foreign person is a foreign-owned U.S. DE — a domestic disregarded entity treated as a corporation for section 6038A — and it files Form 5472 with a pro forma Form 1120 for 2026 by 15 April 2027, even though the LLC has no U.S. income tax of its own. A reportable transaction includes Part IV money transactions with a foreign related party; Part V items for a foreign-owned U.S. DE such as owner contributions, distributions and fees the owner paid on behalf of the LLC (state filing fee, registered agent, IRS fee); and Part VI nonmonetary transactions. With no reportable transaction and no owner contribution, no Form 5472 is required. A 25% foreign-owned U.S. corporation attaches Form 5472 to Form 1120, and a foreign corporation engaged in a U.S. trade or business attaches it to Form 1120-F. File a separate Form 5472 for each related party. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"What are the Form 5472 deadline and the Form 7004 extension for 2026?","acceptedAnswer":{"@type":"Answer","text":"Form 5472 for the 2026 tax year, with the pro forma Form 1120, is due 15 April 2027 — the Form 1120 due date, the 15th day of the fourth month after the tax year ends (the next business day after a weekend or federal holiday). File Form 7004 by the same date to extend the time to file by six months to 15 October 2027. On Form 7004, Part I line 1 is the Form 1120 code, write Foreign-owned U.S. DE across the top, and send it to the same fax number or mailing address. A foreign-owned U.S. DE cannot file electronically: fax 855-887-7737 (300 DPI or higher) or mail to Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201. For calendar year 2027 the deadline is 17 April 2028 and the extended date is 16 October 2028, because 15 April 2028 is a Saturday and 15 October 2028 is a Sunday. A fiscal year ending 30 June uses the June 30 rule (15 September); a year ending 30 September 2026 is due 15 January 2027, extended 15 July 2027."}},{"@type":"Question","name":"What is the penalty for a missing Form 5472?","acceptedAnswer":{"@type":"Answer","text":"Section 6038A(d)(1) imposes $25,000 for each taxable year for failing to file, or for failing to keep the records required under section 6038A — per related party per year under the IRS manual. Section 6038A(d)(2) adds $25,000 for each 30-day period, or part of one, after the failure continues more than 90 days after an IRS notice, with no maximum. A substantially incomplete Form 5472 counts as a failure to file, and the small-corporation and de minimis record-maintenance exceptions do not apply to a foreign-owned U.S. DE. A reasonable cause statement can excuse the penalty when the failure was not due to willful neglect (section 6038A(d)(3)). A willful failure can bring criminal exposure under sections 7203, 7206 and 7207. The full planner estimates the exposure."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the checker</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
+    <nav class="masthead-meta" aria-label="Planner and page information">
+      <span class="pill">US · Form 5472 &amp; Pro Forma 1120 · 2026 tax year</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+      <!-- CTA-SWAP: FORM_5472_URL — the US Form 5472 & Pro Forma 1120 Foreign-Owned LLC Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/form-5472-pro-forma-1120-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/form-5472-pro-forma-1120-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=form-5472-lite. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5472-lite" rel="noopener">Planner · $19</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CHECKER · US · FORM 5472 &amp; PRO FORMA 1120 · 2026 TAX YEAR · $25,000 PENALTY</div>
+      <h1 id="pageTitle">Form 5472 checker — 2026 tax year</h1>
+      <p class="lede">A U.S. LLC owned by one foreign person — a foreign-owned U.S. DE — files Form 5472 with a pro forma Form 1120 for 2026 by 15 April 2027, even when the LLC has no U.S. income tax, as soon as it has a reportable transaction: owner contributions, distributions, fees the owner paid on its behalf, or money transactions with a foreign related party. A 25% foreign-owned U.S. corporation attaches Form 5472 to Form 1120, and a foreign corporation engaged in a U.S. trade or business attaches it to Form 1120-F. Missing it costs $25,000 for the year, plus $25,000 for each 30-day period after an IRS notice. Enter your entity and 2026 transactions to see whether you must file, the deadlines and the penalty. Free, private and offline — no sign-up.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · YOUR 2026 ENTITY AND TRANSACTIONS → THE 25% AND REPORTABLE TRANSACTION TESTS</div>
+      <h2 id="calcTitle">Do you have to file Form 5472 for 2026?</h2>
+      <div class="grid-calc">
+        <form class="card" id="form5472" novalidate autocomplete="off">
+          <div class="card-label">FORM 5472 FILING CHECKER · 2026 TAX YEAR · 25% FOREIGN OWNED · FOREIGN-OWNED U.S. DE · $25,000 PENALTY</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="formChips">
+            <button type="button" class="chip is-active" data-preset="de">Foreign-owned DE · $12,000</button>
+            <button type="button" class="chip" data-preset="dormant">No transactions</button>
+            <button type="button" class="chip" data-preset="corp">25% foreign corp</button>
+            <button type="button" class="chip" data-preset="limit">Just under 25%</button>
+            <button type="button" class="chip" data-preset="usonly">US related party only</button>
+          </div>
+          <label class="field" for="entity"><span class="field-label">Your 2026 entity type <span class="unit">pick the one that fits best</span></span><span class="input-wrap select-wrap"><select id="entity">
+            <option value="de" selected>Foreign-owned U.S. DE — U.S. LLC wholly owned by one foreign person</option>
+            <option value="corp25">25% foreign-owned U.S. corporation</option>
+            <option value="foreign_corp">Foreign corporation engaged in a U.S. trade or business</option>
+            <option value="us_owned">U.S.-owned LLC or corporation</option>
+            <option value="not_sure">Not sure</option>
+          </select></span></label>
+          <label class="field" for="ownership"><span class="field-label">Highest foreign ownership in 2026 <span class="unit">% · direct or indirect · vote or value · at any time in the year</span></span><span class="input-wrap"><input id="ownership" type="text" inputmode="decimal" value="100" aria-describedby="ownershipHint"><span class="suffix">%</span></span></label>
+          <p class="hint" id="ownershipHint">Exactly 25% counts as 25% foreign-owned; 24.9% does not. A foreign-owned U.S. DE needs one foreign person owning 100%, directly or indirectly. Include indirect stakes (for example through a foreign corporation or a disregarded entity) held at any time during 2026.</p>
+          <label class="field" for="part4"><span class="field-label">Part IV — money transactions with a foreign related party <span class="unit">sales, purchases, rents, royalties, services, commissions, loans, interest, premiums</span></span><span class="input-wrap select-wrap"><select id="part4">
+            <option value="no" selected>No — none of these in 2026</option>
+            <option value="yes">Yes — at least one money transaction</option>
+          </select></span></label>
+          <div class="row-2">
+            <label class="field" for="part5"><span class="field-label">Part V — contributions, distributions or fees paid by the owner <span class="unit">foreign-owned U.S. DE · §1.482-1(i)(7)</span></span><span class="input-wrap select-wrap"><select id="part5">
+              <option value="yes" selected>Yes — a contribution, distribution or fee paid on behalf of the LLC</option>
+              <option value="no">No — none of these</option>
+            </select></span></label>
+            <label class="field" for="part5Amount"><span class="field-label">Total Part V amount in 2026 <span class="unit">US$ · contributions + distributions + fees paid by the owner</span></span><span class="input-wrap"><span class="prefix">$</span><input id="part5Amount" type="text" inputmode="decimal" value="12000" aria-describedby="part5Hint"></span></label>
+          </div>
+          <p class="hint" id="part5Hint">A state filing fee, registered agent fee or IRS fee the owner paid on behalf of the LLC is a Part V contribution. Part V amounts go on an attached statement — not on Part IV — and are not added to line 1f.</p>
+          <div class="row-2">
+            <label class="field" for="part6"><span class="field-label">Part VI — nonmonetary or less-than-full consideration <span class="unit">property, rights, obligations or services</span></span><span class="input-wrap select-wrap"><select id="part6">
+              <option value="no" selected>No — none of these in 2026</option>
+              <option value="yes">Yes — a nonmonetary transaction</option>
+            </select></span></label>
+            <label class="field" for="usOnly"><span class="field-label">Were all 2026 transactions with U.S. related parties only? <span class="unit">not listed on Parts IV, V and VI</span></span><span class="input-wrap select-wrap"><select id="usOnly">
+              <option value="no" selected>No — at least one foreign related party</option>
+              <option value="yes">Yes — U.S. related parties only</option>
+            </select></span></label>
+          </div>
+          <div class="form-foot"><span>Nothing you type leaves this page.</span><button type="button" class="ghost" id="formReset">Reset to the example</button></div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="resBadge">FORM 5472 REQUIRED — PRO FORMA 1120 + FORM 5472 · DUE 15 APRIL 2027</span>
+          <div class="result-line" id="resLine">2026 TAX YEAR · FOREIGN-OWNED U.S. DE · PART V TRANSACTION</div>
+          <div class="result-big tone-inside" id="resBig">$12,000</div>
+          <p class="result-sub" id="resSub">$12,000 of owner contributions, distributions or fees paid by the owner — Part V applies. File a pro forma 1120 with Form 5472 by 15 April 2027.</p>
+          <ul class="reasons" id="resReasons" aria-label="Filing reasons">
+            <li>Reporting corporation: a foreign-owned U.S. DE (a domestic disregarded entity wholly owned by one foreign person) is treated as a corporation for section 6038A.</li>
+            <li>Part V transaction for a foreign-owned U.S. DE: owner contributions, distributions or fees paid by the owner on behalf of the LLC — reported on an attached statement, not Part IV.</li>
+            <li>File a separate Form 5472 for each related party with a reportable transaction, attached to the pro forma Form 1120.</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini mini-neutral"><span class="mini-label">Reporting corporation</span><span class="mini-value" id="resStatus">Yes</span><span class="mini-sub" id="resStatusNote">Foreign-owned U.S. DE · treated as a corporation for section 6038A</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Part V — contributions, distributions, fees paid by the owner</span><span class="mini-value" id="resPartV">$12,000</span><span class="mini-sub" id="resPartVNote">Part V — attached statement, not Part IV</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Line 2 — 50% or more foreign owned</span><span class="mini-value" id="resLine2">Yes</span><span class="mini-sub" id="resLine2Note">Check line 2 — 50% or more foreign owned at any time in 2026</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Line 3 — foreign-owned U.S. DE</span><span class="mini-value" id="resLine3">Yes</span><span class="mini-sub" id="resLine3Note">Check line 3 — foreign-owned U.S. DE</span></div>
+            <div class="mini mini-inside"><span class="mini-label">Form 5472 deadline</span><span class="mini-value" id="resDue">15 April 2027</span><span class="mini-sub" id="resDueNote">D-111 from 25 December 2026</span></div>
+            <div class="mini mini-gold"><span class="mini-label">Automatic extension — Form 7004</span><span class="mini-value" id="resExt">15 October 2027</span><span class="mini-sub" id="resExtNote">D-294 · file Form 7004 by 15 April 2027</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Section 6038A(d) penalty</span><span class="mini-value" id="resPenalty">$25,000</span><span class="mini-sub" id="resPenaltyNote">§6038A(d) per year per related party · +$25,000 per 30 days after a 90-day notice</span></div>
+            <div class="mini mini-neutral wide"><span class="mini-label">Where a foreign-owned U.S. DE sends it</span><span class="mini-value" id="resRoute">Fax 855-887-7737 · Ogden, UT 84201</span><span class="mini-sub" id="resRouteNote">Paper only — a foreign-owned U.S. DE cannot file electronically. Mail: Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Form 7004 goes to the same fax or address.</span></div>
+          </div>
+          <p class="explain" id="resExplain">Entity: a foreign-owned U.S. DE, 100% foreign ownership — wholly owned by one foreign person. Reportable transactions: Part IV no, Part V yes ($12,000), Part VI no. U.S. related parties only: no. Form 5472 for the 2026 tax year is due 15 April 2027 (D-111); Form 7004 extends it to 15 October 2027 (D-294). A foreign-owned U.S. DE files by fax 855-887-7737 or by mail to the IRS PIN Unit in Ogden, Utah — it cannot file electronically. A missing or incomplete Form 5472 costs $25,000 for the year — per related party per year under the IRS manual — plus $25,000 for each 30-day period after a 90-day IRS notice, with no maximum. Next: write Foreign-owned U.S. DE across the top of a pro forma Form 1120 — name, address, items B and E — and attach a separate Form 5472 for each related party.</p>
+          <p class="exempt" id="resNote">Not tested in this free checker: the statutory exceptions (Form 5471 Schedule M, foreign sales corporation, treaty Form 8833, section 883, both parties non-U.S. persons), the related-party definitions, the Part I–III owner and related party fields and reference ID, the Part IV line mapping (lines 9–36, 1f, 1g, 1h), the $50,000 or less rule, the 75%–125% estimate rule, Part VI statements, Part VII–IX, the pro forma 1120 fields, records, the full penalty exposure calculation and the preparer pack. It checks the reporting corporation test, the 25% and 100% ownership lines and the Part IV, Part V and Part VI transaction questions only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proforma" aria-labelledby="proformaTitle">
+      <div class="section-kicker">02 · THE PRO FORMA FORM 1120 IN THREE LINES</div>
+      <h2 id="proformaTitle">What goes on the pro forma Form 1120 for a foreign-owned U.S. DE</h2>
+      <div class="three-grid">
+        <div class="card line-card">
+          <span class="line-num">LINE 01 · NAME AND ADDRESS</span>
+          <h3>LLC name and address</h3>
+          <p>Page 1 asks for the entity's name and address — the only identifying fields on a pro forma Form 1120. Do not complete the income, tax or schedule lines.</p>
+        </div>
+        <div class="card line-card">
+          <span class="line-num">LINE 02 · ITEMS B AND E</span>
+          <h3>Item B and item E</h3>
+          <p>Item B is the employer identification number. Item E is one box: initial return, final return, name change or address change.</p>
+        </div>
+        <div class="card line-card">
+          <span class="line-num">LINE 03 · FOREIGN-OWNED U.S. DE</span>
+          <h3>Across the top</h3>
+          <p>Write “Foreign-owned U.S. DE” across the top of page 1. The tax year is the owner's U.S. tax year, or the calendar year if the owner has none.</p>
+        </div>
+      </div>
+      <p class="lg-note">A foreign-owned U.S. DE files Form 5472 attached to this pro forma Form 1120 — even when the LLC has no U.S. income tax. Do not use the Form 1120 mailing address: send the package to the PIN Unit in Ogden by fax or mail. A 25% foreign-owned U.S. corporation and a foreign corporation engaged in a U.S. trade or business attach Form 5472 to Form 1120 or Form 1120-F instead.</p>
+    </section>
+
+    <section id="summary" aria-labelledby="summaryTitle">
+      <div class="section-kicker">03 · 2026 AT A GLANCE · 25% TEST · $25,000 PENALTY · DEADLINES</div>
+      <h2 id="summaryTitle">The 2026 numbers that decide whether you file Form 5472</h2>
+      <div class="stat-grid">
+        <div class="stat stat-inside"><span class="stat-label">25% foreign ownership</span><span class="stat-value">25%</span><span class="stat-sub">direct or indirect · vote or value · at any time in 2026</span></div>
+        <div class="stat stat-inside"><span class="stat-label">Section 6038A(d)(1) penalty</span><span class="stat-value">$25,000</span><span class="stat-sub">per taxable year · per related party per year (IRS manual)</span></div>
+        <div class="stat stat-inside"><span class="stat-label">Continuation penalty</span><span class="stat-value">90 days</span><span class="stat-sub">then $25,000 for each 30-day period · no maximum</span></div>
+        <div class="stat stat-outside"><span class="stat-label">Small-amount label</span><span class="stat-value">$50,000 or less</span><span class="stat-sub">a transaction or series totaling $50,000 or less</span></div>
+        <div class="stat stat-outside"><span class="stat-label">Form 5472 + pro forma 1120 due</span><span class="stat-value">15 April 2027</span><span class="stat-sub">D-111 · 2026 tax year</span></div>
+        <div class="stat stat-gold"><span class="stat-label">Extended due date — Form 7004</span><span class="stat-value">15 October 2027</span><span class="stat-sub">D-294 · file by 15 April 2027</span></div>
+        <div class="stat stat-gold"><span class="stat-label">Fax for a foreign-owned U.S. DE</span><span class="stat-value">855-887-7737</span><span class="stat-sub">300 DPI or higher · or mail to Ogden, UT 84201</span></div>
+        <div class="stat"><span class="stat-label">Instructions for Form 5472</span><span class="stat-value">12/2026</span><span class="stat-sub">lines 38a–38c section 1059A · line 41a FDDEI</span></div>
+      </div>
+      <p class="lg-note">Form 5472 is an information return, not an income tax return: a foreign-owned U.S. DE owes no U.S. income tax of its own but still files Form 5472 every year it has a reportable transaction. IRS Statistics of Income for 2023: 1,938 foreign-owned U.S. corporations with gross receipts of $500 million or more attached Form 5472, reporting 37,704 related foreign persons; 169,617 foreign-controlled domestic corporations filed (2.4% of active corporations), up from 66,797 in 2013. The IRS does not publish the total number of Form 5472 returns or the number of foreign-owned single-member LLCs.</p>
+    </section>
+
+    <section id="deadlines" aria-labelledby="deadlinesTitle">
+      <div class="section-kicker">04 · 2026 TAX YEAR DEADLINES · FORM 5472 · PRO FORMA 1120 · FORM 7004</div>
+      <h2 id="deadlinesTitle">Form 5472 deadlines — 15 April 2027, extended 15 October 2027</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide dl-table">
+            <caption class="tbl-cap">2026 tax year deadlines — IRS Instructions for Form 5472 (12/2026), Instructions for Form 1120 and About Form 7004, checked 25 December 2026. D-day is counted from 25 December 2026.</caption>
+            <thead><tr><th>Form</th><th>Who files / what it covers</th><th>Deadline</th><th>D-day</th><th>Extended deadline</th></tr></thead>
+            <tbody>
+              <tr><td>Pro forma 1120 + Form 5472</td><td class="left">Foreign-owned U.S. DE — name, address, items B and E, and “Foreign-owned U.S. DE” across the top of page 1.</td><td>15 April 2027 (Thu)</td><td>D-111</td><td>15 October 2027 (Fri) · Form 7004 · D-294</td></tr>
+              <tr><td>Form 7004 — extension</td><td class="left">Automatic six-month extension. Part I, line 1 is the Form 1120 code; write Foreign-owned U.S. DE across the top; same fax number or address.</td><td>15 April 2027 (Thu)</td><td>D-111</td><td>Extends to 15 October 2027 (Fri) · D-294</td></tr>
+              <tr><td>Form 1120 + Form 5472 · Form 1120-F + Form 5472</td><td class="left">25% foreign-owned U.S. corporation (Form 1120); foreign corporation engaged in a U.S. trade or business (Form 1120-F).</td><td>15 April 2027 (Thu)</td><td>D-111</td><td>15 October 2027 (Fri) · Form 7004 · D-294</td></tr>
+              <tr><td>Tax year 2027 · pro forma 1120 + Form 5472</td><td class="left">Calendar year 2027 — 15 April 2028 is a Saturday, so the due date moves to the next business day.</td><td>17 April 2028 (Mon)</td><td>D-479</td><td>16 October 2028 (Mon) · Form 7004 · D-661</td></tr>
+              <tr><td>Where a foreign-owned U.S. DE sends it</td><td class="left">Fax 855-887-7737 (300 DPI or higher) or mail: Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201.</td><td>Paper only</td><td>—</td><td>No electronic filing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">A fiscal year ending 30 June uses the June 30 rule — the 15th day of the third month: a year ending 30 June 2026 is due 15 September 2026, extended six months. Other fiscal years use the 15th day of the fourth month: a year ending 30 September 2026 is due 15 January 2027, extended 15 July 2027. If a due date is a weekend or federal holiday it moves to the next business day. The 2026 calendar-year deadline (15 April 2027) falls on a Thursday and its extended date (15 October 2027) on a Friday. A foreign-owned U.S. DE's tax year is the owner's U.S. tax year, or the calendar year if the owner has none.</p>
+      </div>
+    </section>
+
+    <section id="penalty" aria-labelledby="penaltyTitle">
+      <div class="section-kicker">05 · LATE FILING AND MISSING FORMS · THE PENALTY IN ONE LINE</div>
+      <h2 id="penaltyTitle">What a missed Form 5472 costs</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">Under section 6038A(d), a missing or substantially incomplete Form 5472 costs $25,000 for each taxable year — per related party per year under the IRS manual — and after an IRS notice $25,000 for each 30-day period the failure continues, with no maximum.</p>
+        <p class="lg-note">Section 6038A(d)(1) covers a failure to file and a failure to keep records; 26 CFR 1.6038A-4(a)(3) treats failures for the same year and the same related party as one $25,000 penalty before the continuation penalty starts. A substantially incomplete Form 5472 counts as a failure to file. The small-corporation and de minimis record-maintenance exceptions do not apply to a foreign-owned U.S. DE. A reasonable cause statement can excuse the penalty when the failure was not due to willful neglect (section 6038A(d)(3)). Taxable years before 2018 carried $10,000 per year under the IRS manual. The full planner adds the records-maintenance penalty, reasonable-cause handling and a 12-item checklist.</p>
+      </div>
+      <form class="card assume-card" id="penForm" novalidate autocomplete="off">
+        <div class="card-label">PENALTY ESTIMATOR · SECTION 6038A(d) · NO MAXIMUM</div>
+        <div class="row-3">
+          <label class="field" for="penYears"><span class="field-label">Taxable years missed <span class="unit">years</span></span><span class="input-wrap"><input id="penYears" type="text" inputmode="numeric" value="1"></span></label>
+          <label class="field" for="penParties"><span class="field-label">Related parties with a Form 5472 due <span class="unit">related parties</span></span><span class="input-wrap"><input id="penParties" type="text" inputmode="numeric" value="1"></span></label>
+          <label class="field" for="penPeriods"><span class="field-label">30-day periods after the 90-day IRS notice <span class="unit">each 30 days, or part of one</span></span><span class="input-wrap"><input id="penPeriods" type="text" inputmode="numeric" value="0"></span></label>
+        </div>
+        <div class="mini-grid">
+          <div class="mini mini-inside"><span class="mini-label">Initial penalty</span><span class="mini-value" id="penInitial">$25,000</span><span class="mini-sub">$25,000 × years × related parties</span></div>
+          <div class="mini mini-outside"><span class="mini-label">Continuation penalty</span><span class="mini-value" id="penCont">$0</span><span class="mini-sub">$25,000 × related parties × 30-day periods</span></div>
+          <div class="mini mini-neutral wide"><span class="mini-label">Total exposure — no maximum</span><span class="mini-value" id="penTotal">$25,000</span><span class="mini-sub" id="penExplain">Initial penalty $25,000 — $25,000 × 1 year × 1 related party. Continuation penalty $0 — $25,000 × 1 related party × 0 30-day periods after the 90-day notice. Total $25,000.</span></div>
+        </div>
+        <div class="form-foot"><span>Nothing you type leaves this page.</span><button type="button" class="ghost" id="penReset">Reset to one year, one party</button></div>
+      </form>
+    </section>
+
+    <section id="form-5472-planner" aria-labelledby="plannerTitle">
+      <div class="section-head">
+        <h2 id="plannerTitle">The full US Form 5472 &amp; Pro Forma 1120 Foreign-Owned LLC Planner</h2>
+        <p>The free checker shows the 25% and foreign-owned U.S. DE tests. The full planner adds the transaction register with Part IV lines 9–36, Part V statements for contributions and distributions, Part VI nonmonetary statements, Part IV totals for lines 1f, 1g and 1h, the owner and related party classifier, the pro forma 1120 fields and Ogden fax and mailing route, the Form 7004 extension steps, a Part VII screen, the deadline calendar, the $25,000 penalty exposure estimator and a one-page preparer pack. One offline HTML file. $19 one-time — coming soon on Gumroad.</p>
+      </div>
+      <!-- CTA-SWAP: FORM_5472_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/form-5472-pro-forma-1120-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=form-5472-lite. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5472-lite" rel="noopener">
+        <span class="rel-tag">US Form 5472 &amp; Pro Forma 1120 Planner · $19 one-time · coming soon</span>
+        <h3 class="rel-title">Get the full Form 5472 planner and preparer pack</h3>
+        <p class="rel-desc">Transaction register mapped to Part IV lines 9–36, Part V and Part VI statements, line 1f, 1g and 1h totals, owner and related party fields, pro forma 1120 fields, the fax and Ogden mailing route, Form 7004 steps, Part VII screen, penalty exposure and a one-page preparer pack — offline HTML, no subscription. General information, not tax advice.</p>
+        <span class="rel-open">See the store — the planner is coming soon →</span>
+      </a>
+      <p class="cta-note">The Planner is coming soon. The link opens the LSB Creations store on Gumroad; this page will switch to the product page when the planner is live.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">06 · FAQ · 25% TEST · DEADLINES · PENALTY</div>
+      <h2 id="faqTitle">Questions about Form 5472 and foreign-owned U.S. LLCs</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do I have to file Form 5472 for 2026 if I own a U.S. LLC from abroad?</summary>
+          <p class="faq-answer">Yes, when the LLC has a reportable transaction. A U.S. LLC wholly owned by one foreign person is a foreign-owned U.S. DE — a domestic disregarded entity treated as a corporation for section 6038A — and it files Form 5472 with a pro forma Form 1120 for 2026 by 15 April 2027, even though the LLC has no U.S. income tax of its own. A reportable transaction includes Part IV money transactions with a foreign related party; Part V items for a foreign-owned U.S. DE such as owner contributions, distributions and fees the owner paid on behalf of the LLC (state filing fee, registered agent, IRS fee); and Part VI nonmonetary transactions. With no reportable transaction and no owner contribution, no Form 5472 is required. A 25% foreign-owned U.S. corporation attaches Form 5472 to Form 1120, and a foreign corporation engaged in a U.S. trade or business attaches it to Form 1120-F. File a separate Form 5472 for each related party. General information only — not tax, legal or accounting advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What are the Form 5472 deadline and the Form 7004 extension for 2026?</summary>
+          <p class="faq-answer">Form 5472 for the 2026 tax year, with the pro forma Form 1120, is due 15 April 2027 — the Form 1120 due date, the 15th day of the fourth month after the tax year ends (the next business day after a weekend or federal holiday). File Form 7004 by the same date to extend the time to file by six months to 15 October 2027. On Form 7004, Part I line 1 is the Form 1120 code, write Foreign-owned U.S. DE across the top, and send it to the same fax number or mailing address. A foreign-owned U.S. DE cannot file electronically: fax 855-887-7737 (300 DPI or higher) or mail to Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201. For calendar year 2027 the deadline is 17 April 2028 and the extended date is 16 October 2028, because 15 April 2028 is a Saturday and 15 October 2028 is a Sunday. A fiscal year ending 30 June uses the June 30 rule (15 September); a year ending 30 September 2026 is due 15 January 2027, extended 15 July 2027.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the penalty for a missing Form 5472?</summary>
+          <p class="faq-answer">Section 6038A(d)(1) imposes $25,000 for each taxable year for failing to file, or for failing to keep the records required under section 6038A — per related party per year under the IRS manual. Section 6038A(d)(2) adds $25,000 for each 30-day period, or part of one, after the failure continues more than 90 days after an IRS notice, with no maximum. A substantially incomplete Form 5472 counts as a failure to file, and the small-corporation and de minimis record-maintenance exceptions do not apply to a foreign-owned U.S. DE. A reasonable cause statement can excuse the penalty when the failure was not due to willful neglect (section 6038A(d)(3)). A willful failure can bring criminal exposure under sections 7203, 7206 and 7207. The full planner estimates the exposure.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-kicker">07 · SOURCES AND METHOD</div>
+      <h2 id="sourcesTitle">Where these numbers come from</h2>
+      <div class="card assume-card">
+        <ul class="assume-list">
+          <li>Reporting corporation: a 25% foreign-owned U.S. corporation — including a foreign-owned U.S. DE, a domestic disregarded entity wholly owned by one foreign person — and a foreign corporation engaged in a U.S. trade or business — IRS Instructions for Form 5472 (12/2026), 26 U.S.C. 6038A and 6038C.</li>
+          <li>25% foreign owned: a foreign person owned, directly or indirectly, at least 25% of the total voting power or total value at any time during the tax year. Exactly 25% counts. Section 318 constructive ownership is modified: the 50% in section 318(a)(2)(C) becomes 10%, and section 318(a)(3)(A) to (C) does not apply — IRS Instructions for Form 5472 (12/2026) and 26 U.S.C. 318.</li>
+          <li>Foreign-owned U.S. DE: a domestic disregarded entity wholly owned, directly or indirectly, by one foreign person. For tax years after 2017 it is treated as a corporation for section 6038A — 26 CFR 301.7701-3 and TD 9796.</li>
+          <li>Reportable transactions: Part IV money transactions (lines 9–36), Part V section 1.482-1(i)(7) items for a foreign-owned U.S. DE — formation, dissolution, acquisition, disposition, contributions and distributions — and Part VI nonmonetary or less-than-full consideration transactions. A separate Form 5472 is filed for each related party; transactions with a U.S. related party are not specifically listed in Parts IV, V and VI — IRS Instructions for Form 5472 (12/2026) and 26 CFR 1.482-1.</li>
+          <li>Line 2 is checked when a foreign person owned 50% or more — vote or value, directly or indirectly, at any time during the year. Line 3 is checked for a foreign-owned U.S. DE — Form 5472 (Rev. December 2026), lines 2 and 3.</li>
+          <li>Pro forma Form 1120: name and address, items B and E, and “Foreign-owned U.S. DE” across the top of page 1. The tax year is the owner's U.S. tax year, or the calendar year if the owner has none. Due the 15th day of the fourth month after the tax year ends (next business day if a weekend or holiday); the June 30 fiscal-year rule is the 15th day of the third month — Instructions for Form 1120.</li>
+          <li>Filing route: a foreign-owned U.S. DE cannot file electronically. Fax 855-887-7737 (300 DPI or higher) or mail Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Form 7004 for the automatic six-month extension goes to the same fax or address by the regular due date, with the Form 1120 code on Part I line 1 — IRS Instructions for Form 5472 (12/2026) and Instructions for Form 7004.</li>
+          <li>Penalty: 26 U.S.C. 6038A(d)(1) $25,000 for each taxable year for a failure to file or keep records; (d)(2) $25,000 for each 30-day period after the failure continues more than 90 days after an IRS notice, with no maximum (IRM 20.1.9); 26 CFR 1.6038A-4(a)(3); (d)(3) reasonable cause; sections 7203, 7206 and 7207 for a willful failure.</li>
+          <li>2026 revision: Instructions for Form 5472 (12/2026) revised Part VII lines 38a–38c (section 1059A) and line 41a (FDDEI, P.L. 119-21 section 70323).</li>
+          <li>Statistics: IRS SOI table for tax year 2023 — 1,938 returns with gross receipts of $500 million or more and 37,704 related foreign persons; 169,617 foreign-controlled domestic corporations (2.4% of active corporations) — IRS SOI.</li>
+          <li>Days (D-day) are counted from 25 December 2026. Days before that date are shown with D+.</li>
+          <li>Not in this free checker: the statutory exceptions (Form 5471 Schedule M, foreign sales corporation, treaty Form 8833, section 883, both parties non-U.S. persons), the related-party definitions, the Part I–III owner and related party fields and reference ID, the Part IV line mapping (lines 9–36, 1f, 1g, 1h), the $50,000 or less rule, the 75%–125% estimate rule, Part VI statements, Part VII–IX, the pro forma 1120 fields, records, the full penalty exposure calculation and the preparer pack. General information only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="src-links">Sources: <a href="https://www.irs.gov/instructions/i5472" rel="noopener">IRS — Instructions for Form 5472 (12/2026)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-5472" rel="noopener">IRS — About Form 5472</a> · <a href="https://www.irs.gov/pub/irs-pdf/f5472.pdf" rel="noopener">IRS — Form 5472 PDF (Rev. December 2026)</a> · <a href="https://www.irs.gov/pub/irs-pdf/i5472.pdf" rel="noopener">IRS — Instructions for Form 5472 PDF (12/2026)</a> · <a href="https://www.irs.gov/instructions/i1120" rel="noopener">IRS — Instructions for Form 1120</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1120" rel="noopener">IRS — About Form 1120</a> · <a href="https://www.irs.gov/forms-pubs/about-form-7004" rel="noopener">IRS — About Form 7004</a> · <a href="https://www.irs.gov/instructions/i7004" rel="noopener">IRS — Instructions for Form 7004</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1120-f" rel="noopener">IRS — About Form 1120-F</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6038A" rel="noopener">26 U.S.C. 6038A — Information reporting with respect to certain foreign-owned corporations</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6038C" rel="noopener">26 U.S.C. 6038C — Foreign corporations engaged in U.S. business</a> · <a href="https://www.law.cornell.edu/uscode/text/26/267" rel="noopener">26 U.S.C. 267 — Related taxpayers</a> · <a href="https://www.law.cornell.edu/uscode/text/26/482" rel="noopener">26 U.S.C. 482 — Allocation of income and deductions</a> · <a href="https://www.law.cornell.edu/uscode/text/26/318" rel="noopener">26 U.S.C. 318 — Constructive ownership of stock</a> · <a href="https://www.law.cornell.edu/uscode/text/26/7701" rel="noopener">26 U.S.C. 7701 — Definitions</a> · <a href="https://www.ecfr.gov/current/title-26/section-1.6038A-1" rel="noopener">26 CFR 1.6038A-1 — General requirements and definitions</a> · <a href="https://www.ecfr.gov/current/title-26/section-1.6038A-2" rel="noopener">26 CFR 1.6038A-2 — Requirement of return</a> · <a href="https://www.ecfr.gov/current/title-26/section-1.6038A-4" rel="noopener">26 CFR 1.6038A-4 — Monetary penalty</a> · <a href="https://www.ecfr.gov/current/title-26/section-301.7701-3" rel="noopener">26 CFR 301.7701-3 — Classification of certain business entities</a> · <a href="https://www.ecfr.gov/current/title-26/section-1.482-1" rel="noopener">26 CFR 1.482-1 — Allocation of income and deductions among taxpayers</a> · <a href="https://www.federalregister.gov/documents/2016/12/13/2016-29641/treatment-of-certain-domestic-entities-disregarded-as-separate-from-their-owners-as-corporations-for" rel="noopener">Federal Register — TD 9796</a> · <a href="https://www.irs.gov/irm/part20/irm_20-001-009" rel="noopener">IRS — IRM 20.1.9 International Penalties</a> · <a href="https://www.irs.gov/irm/part8/irm_08-011-005" rel="noopener">IRS — IRM 8.11.5 International Penalties</a> · <a href="https://www.irs.gov/statistics/soi-tax-stats-transactions-of-foreign-owned-domestic-corporations" rel="noopener">IRS — SOI Statistics of Income: foreign-owned domestic corporations</a> · <a href="https://www.irs.gov/statistics/soi-tax-stats-foreign-controlled-domestic-corporations" rel="noopener">IRS — SOI Statistics of Income: foreign-controlled domestic corporations</a></p>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">08 · KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related US tax calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../fbar-8938-lite/">
+          <span class="rel-tag">US · FBAR &amp; Form 8938 · 2026 report year</span>
+          <h3 class="rel-title">FBAR &amp; Form 8938 — foreign account checker</h3>
+          <p class="rel-desc">2026 peak foreign account total → whether you must file FinCEN Form 114 by 15 April 2027 under the $10,000 test, the Form 8938 thresholds by filing status and where you live, and the 2027 deadlines.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../us-expat-feie-lite/">
+          <span class="rel-tag">US · FEIE vs FTC · 2026</span>
+          <h3 class="rel-title">FEIE vs Foreign Tax Credit</h3>
+          <p class="rel-desc">Foreign pay, days abroad and foreign tax paid → credit only, exclusion only and hybrid routes with the $132,900 cap and the stacking rule.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · Q4 estimated tax · due 15 January 2027</span>
+          <h3 class="rel-title">Q4 estimated tax &amp; safe harbor</h3>
+          <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due 15 January 2027 under the 90% / 110% test.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>Free mini checker by LSB Creations · Form 5472 &amp; pro forma 1120 · 2026 tax year</div>
+      <div>General information only — not tax or legal advice. Not affiliated with or endorsed by the IRS or any government agency. Sources: IRS Instructions for Form 5472 (December 2026), Form 5472 (Rev. December 2026), Instructions for Form 1120, 26 U.S.C. 6038A, checked 2026-12-25.</div>
+    </div>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5472-lite" rel="noopener">Full planner · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Form 5472 filing checker — IRS Instructions for Form 5472 (12/2026),
+     Form 5472 (Rev. December 2026), Instructions for Form 1120, About
+     Form 7004, 26 U.S.C. 6038A and 6038C, 26 CFR 1.6038A-1 to -4 and
+     TD 9796, checked 2026-12-25. A foreign-owned U.S. DE (a domestic
+     disregarded entity wholly owned by one foreign person) and a 25%
+     foreign-owned U.S. corporation are reporting corporations under
+     section 6038A; a foreign corporation engaged in a U.S. trade or
+     business is a reporting corporation under section 6038C. Form 5472
+     is required when the corporation has a Part IV, Part V or Part VI
+     reportable transaction with a foreign related party. A foreign-owned
+     U.S. DE files Form 5472 with a pro forma Form 1120 by 15 April 2027
+     for the 2026 tax year; Form 7004 extends it to 15 October 2027.
+     The section 6038A(d) penalty is $25,000 for the year (per related
+     party per year under the IRS manual) plus $25,000 for each 30-day
+     period after 90 days from an IRS notice, with no maximum.
+     ------------------------------------------------------------------ */
+  var ANNUAL_C = 2500000;  /* $25,000.00 in cents */
+  var ASOF_TEXT = '25 December 2026';
+  var DUE_LABEL = '15 April 2027';
+  var DUE_DAYS = 111;
+  var EXT_LABEL = '15 October 2027';
+  var EXT_DAYS = 294;
+
+  var DEADLINES_SENTENCE = 'Form 5472 for the 2026 tax year is due 15 April 2027 (D-111); Form 7004 extends it to 15 October 2027 (D-294). A foreign-owned U.S. DE files by fax 855-887-7737 or by mail to the IRS PIN Unit in Ogden, Utah — it cannot file electronically.';
+  var PENALTY_SENTENCE = 'A missing or incomplete Form 5472 costs $25,000 for the year — per related party per year under the IRS manual — plus $25,000 for each 30-day period after a 90-day IRS notice, with no maximum.';
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = el(id); if (e) e.textContent = v; }
+
+  function toCents(x) { return Math.floor(x * 100 + 0.5 + 1e-9); }
+
+  function fmtMoneyC(c) {
+    var neg = c < 0; c = Math.abs(c);
+    var whole = Math.floor(c / 100);
+    var frac = c % 100;
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (frac) s += '.' + (frac < 10 ? '0' + frac : String(frac));
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function parseAmount(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[$, \u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^-?(\d+(\.\d+)?|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  function parsePct(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[%, \u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  function parseCount(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[,\u00a0 ]/g, '');
+    if (s === '') return NaN;
+    if (!/^\d+$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  function fmtPct(p) {
+    var r = Math.round(p * 100) / 100;
+    if (r % 1 === 0) return String(r);
+    return r.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  }
+
+  function ddayStr(n) {
+    if (n > 0) return 'D-' + n;
+    if (n < 0) return 'D+' + (-n);
+    return 'D-0';
+  }
+
+  function joinParts(p4, p5, p6) {
+    var arr = [];
+    if (p4) arr.push('Part IV money transactions');
+    if (p5) arr.push('Part V contributions, distributions or fees paid by the owner');
+    if (p6) arr.push('Part VI nonmonetary transactions');
+    if (arr.length <= 1) return arr.join('');
+    if (arr.length === 2) return arr[0] + ' and ' + arr[1];
+    return arr[0] + ', ' + arr[1] + ' and ' + arr[2];
+  }
+
+  function entitySentence(r) {
+    if (r.entity === 'de') return 'Entity: a foreign-owned U.S. DE, ' + fmtPct(r.pct) + '% foreign ownership — ' + (r.deValid ? 'wholly owned by one foreign person.' : 'a foreign-owned U.S. DE must be wholly owned by one foreign person.');
+    if (r.entity === 'corp25') return 'Entity: a 25% foreign-owned U.S. corporation, ' + fmtPct(r.pct) + '% foreign ownership — ' + (r.is25 ? '25% or more, so the 25% test is met.' : 'under the 25% line, so the 25% test is not met.');
+    if (r.entity === 'foreign_corp') return 'Entity: a foreign corporation engaged in a U.S. trade or business — a reporting corporation under section 6038C.';
+    if (r.entity === 'us_owned') return 'Entity: a U.S.-owned LLC or corporation — not a reporting corporation.';
+    return 'Entity: not sure.';
+  }
+
+  function txSentence(r) {
+    return 'Reportable transactions: Part IV ' + (r.p4 ? 'yes' : 'no') + ', Part V ' + (r.p5 ? 'yes' : 'no') + (r.p5 ? ' (' + fmtMoneyC(r.p5C) + ')' : '') + ', Part VI ' + (r.p6 ? 'yes' : 'no') + '. U.S. related parties only: ' + (r.us ? 'yes' : 'no') + '.';
+  }
+
+  function nextSentence(r) {
+    if (r.code === 'required') {
+      if (r.entity === 'de') return 'Next: write Foreign-owned U.S. DE across the top of a pro forma Form 1120 — name, address, items B and E — and attach a separate Form 5472 for each related party.';
+      if (r.entity === 'corp25') return 'Next: attach a separate Form 5472 to Form 1120 for each related party.';
+      return 'Next: attach a separate Form 5472 to Form 1120-F for each related party.';
+    }
+    if (r.code === 'confirm') return 'Confirm the entity type, the ownership facts and any reportable transaction with a preparer.';
+    return 'Keep records and re-run this test if a contribution, distribution, fee paid by the owner or foreign related-party transaction arises in 2026.';
+  }
+
+  function calc(inp) {
+    var ENT = ['de', 'corp25', 'foreign_corp', 'us_owned', 'not_sure'];
+    if (ENT.indexOf(inp.entity) === -1) return { ok: false, error: 'Choose your 2026 entity type.' };
+    if (!isFinite(inp.pct) || inp.pct < 0 || inp.pct > 100) return { ok: false, error: 'Enter the highest foreign ownership in 2026 as a percentage from 0 to 100.' };
+    if (inp.part4 !== 'no' && inp.part4 !== 'yes') return { ok: false, error: 'Choose whether there was a Part IV money transaction with a foreign related party.' };
+    if (inp.part5 !== 'no' && inp.part5 !== 'yes') return { ok: false, error: 'Choose whether there was a Part V contribution, distribution or fee paid by the owner.' };
+    if (!isFinite(inp.p5Amount) || inp.p5Amount < 0) return { ok: false, error: 'Enter the 2026 Part V contributions, distributions or fees paid by the owner as a number of US$0 or more.' };
+    if (inp.part6 !== 'no' && inp.part6 !== 'yes') return { ok: false, error: 'Choose whether there was a Part VI nonmonetary or less-than-full-consideration transaction.' };
+    if (inp.usOnly !== 'no' && inp.usOnly !== 'yes') return { ok: false, error: 'Choose whether all transactions were with U.S. related parties only.' };
+
+    var pct = inp.pct;
+    var entity = inp.entity;
+    var isDe = entity === 'de';
+    var deValid = isDe && pct >= 99.999;
+    var is25 = pct >= 25;
+    var line2 = pct >= 50;
+    var line3 = deValid;
+    var p4 = inp.part4 === 'yes', p5 = inp.part5 === 'yes', p6 = inp.part6 === 'yes', us = inp.usOnly === 'yes';
+    var p5C = toCents(inp.p5Amount);
+    var reportable = p4 || p5 || p6;
+    var reporting = deValid || (entity === 'corp25' && is25) || entity === 'foreign_corp';
+    var code, why, formLabel = '';
+    if (entity === 'not_sure') { code = 'confirm'; why = 'not_sure'; }
+    else if (entity === 'us_owned') { code = 'not_required'; why = 'us_owned'; }
+    else if (isDe && !deValid) { code = 'confirm'; why = 'de_partial'; }
+    else if (entity === 'corp25' && !is25) { code = 'not_required'; why = 'under_25'; }
+    else if (!reporting) { code = 'not_required'; why = 'not_reporting'; }
+    else if (us) { code = 'confirm'; why = 'us_only'; }
+    else if (!reportable) { code = 'not_required'; why = 'no_tx'; }
+    else {
+      code = 'required'; why = 'required';
+      formLabel = isDe ? 'pro forma 1120 + Form 5472' : (entity === 'corp25' ? 'Form 1120 + Form 5472' : 'Form 1120-F + Form 5472');
+    }
+
+    var reasons = [];
+    if (reporting) {
+      if (deValid) reasons.push('Reporting corporation: a foreign-owned U.S. DE (a domestic disregarded entity wholly owned by one foreign person) is treated as a corporation for section 6038A.');
+      if (entity === 'corp25' && is25) reasons.push('A foreign person owned at least 25% of the total voting power or total value in 2026 — a 25% foreign-owned U.S. corporation.');
+      if (entity === 'foreign_corp') reasons.push('A foreign corporation engaged in a U.S. trade or business is a reporting corporation under section 6038C.');
+    }
+    if (reportable && reporting) {
+      if (p4) reasons.push('Part IV monetary transaction with a foreign related party (sales, purchases, rents, royalties, services, commissions, loans, interest, premiums).');
+      if (p5) reasons.push('Part V transaction for a foreign-owned U.S. DE: owner contributions, distributions or fees paid by the owner on behalf of the LLC — reported on an attached statement, not Part IV.');
+      if (p6) reasons.push('Part VI nonmonetary or less-than-full-consideration transaction.');
+    }
+    if (us) reasons.push('Transactions with a U.S. related party are not required to be specifically identified in Parts IV, V and VI. Confirm with a preparer.');
+    if (isDe && !deValid) reasons.push('A foreign-owned U.S. DE must be wholly owned, directly or indirectly, by one foreign person. With less than 100% foreign ownership the entity may not be a foreign-owned U.S. DE.');
+    if (entity === 'corp25' && !is25) reasons.push(fmtPct(pct) + '% is under the 25% line — not a 25% foreign-owned U.S. corporation.');
+    if (entity === 'us_owned') reasons.push('A U.S.-owned LLC or corporation is not a reporting corporation.');
+    if (entity === 'not_sure') reasons.push('Entity type not sure — confirm the entity type and the ownership facts with a preparer.');
+    if (!reportable && reporting && !us) reasons.push('No reportable transaction was identified for the tax year.');
+    if (code === 'required') reasons.push('File a separate Form 5472 for each related party with a reportable transaction' + (isDe ? ', attached to the pro forma Form 1120.' : (entity === 'corp25' ? ', attached to Form 1120.' : ', attached to Form 1120-F.')));
+
+    var badge, big, sub, badgeClass, bigClass;
+    if (code === 'required') {
+      badgeClass = 'badge badge-dom'; bigClass = 'result-big tone-inside';
+      badge = 'FORM 5472 REQUIRED — ' + formLabel.toUpperCase() + ' · DUE 15 APRIL 2027';
+      if (p5 && p5C > 0) big = fmtMoneyC(p5C);
+      else if (p4 && p6) big = 'Parts IV + VI';
+      else if (p4) big = 'Part IV';
+      else if (p5) big = 'Part V';
+      else big = 'Part VI';
+      if (isDe) {
+        if (p5 && p5C > 0) sub = fmtMoneyC(p5C) + ' of owner contributions, distributions or fees paid by the owner — Part V applies. File a pro forma 1120 with Form 5472 by 15 April 2027.';
+        else sub = 'A reportable transaction (' + joinParts(p4, p5, p6) + ') — file a pro forma 1120 with Form 5472 by 15 April 2027.';
+      } else if (entity === 'corp25') {
+        sub = 'A 25% foreign-owned U.S. corporation with a reportable transaction (' + joinParts(p4, p5, p6) + ') — file Form 1120 with Form 5472 attached by 15 April 2027.';
+      } else {
+        sub = 'A foreign corporation engaged in a U.S. trade or business with a reportable transaction (' + joinParts(p4, p5, p6) + ') — attach Form 5472 to Form 1120-F by 15 April 2027.';
+      }
+    } else if (code === 'confirm') {
+      badgeClass = 'badge badge-oss'; bigClass = 'result-big';
+      big = 'Confirm';
+      if (why === 'not_sure') { badge = 'CONFIRM WITH A PREPARER · ENTITY TYPE NOT SURE'; sub = 'Confirm the entity type, the ownership facts and any reportable transaction with a preparer.'; }
+      else if (why === 'de_partial') { badge = 'CONFIRM WITH A PREPARER · NOT WHOLLY FOREIGN-OWNED'; sub = fmtPct(pct) + '% foreign ownership — a foreign-owned U.S. DE must be wholly owned by one foreign person. With more than one owner the LLC may report as a partnership (Form 1065 and Form 8865) — confirm with a preparer.'; }
+      else { badge = 'CONFIRM WITH A PREPARER · U.S. RELATED PARTY ONLY'; sub = 'Transactions with a U.S. related party are not required to be specifically identified in Parts IV, V and VI. Confirm with a preparer.'; }
+    } else {
+      badgeClass = 'badge badge-rc'; bigClass = 'result-big tone-outside';
+      big = 'No Form 5472';
+      if (why === 'us_owned') { badge = 'NO FORM 5472 · U.S.-OWNED LLC OR CORPORATION'; sub = 'A U.S.-owned LLC or corporation is not a reporting corporation — no Form 5472 is required.'; }
+      else if (why === 'under_25') { badge = 'NO FORM 5472 REQUIRED · UNDER THE 25% LINE'; sub = fmtPct(pct) + '% is under the 25% line — not a 25% foreign-owned U.S. corporation, so no Form 5472 is required.'; }
+      else if (why === 'not_reporting') { badge = 'NO FORM 5472 REQUIRED · NOT A REPORTING CORPORATION'; sub = 'No reporting corporation on these answers — no Form 5472 is required.'; }
+      else { badge = 'NO FORM 5472 REQUIRED · NO REPORTABLE TRANSACTION'; sub = 'No reportable transaction in Part IV, Part V or Part VI for 2026 — no Form 5472 is required. A contribution, distribution or fee paid by the owner in 2026 would change this.'; }
+    }
+
+    var r = { ok: true, entity: entity, pct: pct, isDe: isDe, deValid: deValid, is25: is25, line2: line2, line3: line3,
+      p4: p4, p5: p5, p6: p6, us: us, p5C: p5C, reportable: reportable, reporting: reporting,
+      code: code, why: why, formLabel: formLabel };
+    var explain = entitySentence(r) + ' ' + txSentence(r) + ' ' + DEADLINES_SENTENCE + ' ' + PENALTY_SENTENCE + ' ' + nextSentence(r);
+
+    var status, statusNote;
+    if (deValid) { status = 'Yes'; statusNote = 'Foreign-owned U.S. DE · treated as a corporation for section 6038A'; }
+    else if (entity === 'corp25' && is25) { status = 'Yes'; statusNote = '25% foreign-owned U.S. corporation'; }
+    else if (entity === 'foreign_corp') { status = 'Yes'; statusNote = 'Foreign corporation · U.S. trade or business (section 6038C)'; }
+    else if (entity === 'us_owned') { status = 'No'; statusNote = 'Not a reporting corporation'; }
+    else if (isDe && !deValid) { status = 'Confirm'; statusNote = 'Not wholly owned by one foreign person'; }
+    else if (entity === 'corp25' && !is25) { status = 'No'; statusNote = 'Under the 25% line'; }
+    else { status = 'Confirm'; statusNote = 'Entity type not sure'; }
+
+    var partVNote = p5 ? 'Part V — attached statement, not Part IV' : 'No Part V transaction';
+
+    return {
+      ok: true,
+      entity: entity, pct: pct, deValid: deValid, is25: is25, line2: line2, p5C: p5C, p5: p5, code: code, why: why,
+      resBadge: badge, resBig: big, resSub: sub, resExplain: explain, reasons: reasons,
+      badgeClass: badgeClass, bigClass: bigClass,
+      resStatus: status, resStatusNote: statusNote,
+      resPartV: p5 ? fmtMoneyC(p5C) : '$0', resPartVNote: partVNote,
+      resLine2: line2 ? 'Yes' : 'No', resLine2Note: line2 ? 'Check line 2 — 50% or more foreign owned at any time in 2026' : '50% or more foreign owned at any time in 2026',
+      resLine3: deValid ? 'Yes' : 'No', resLine3Note: deValid ? 'Check line 3 — foreign-owned U.S. DE' : 'Foreign-owned U.S. DE',
+      resDue: DUE_LABEL, resDueNote: ddayStr(DUE_DAYS) + ' from ' + ASOF_TEXT,
+      resExt: EXT_LABEL, resExtNote: ddayStr(EXT_DAYS) + ' · file Form 7004 by ' + DUE_LABEL,
+      resPenalty: '$25,000', resPenaltyNote: '§6038A(d) per year per related party · +$25,000 per 30 days after a 90-day notice',
+      resRoute: 'Fax 855-887-7737 · Ogden, UT 84201',
+      resRouteNote: 'Paper only — a foreign-owned U.S. DE cannot file electronically. Mail: Internal Revenue Service, 1973 Rulon White Blvd M/S 6112, Attn: PIN Unit, Ogden, UT 84201. Form 7004 goes to the same fax or address.'
+    };
+  }
+
+  function calcPen(inp) {
+    if (!isFinite(inp.years)) return { ok: false, error: 'Enter the number of taxable years as a whole number of 0 or more.' };
+    if (!isFinite(inp.parties)) return { ok: false, error: 'Enter the number of related parties as a whole number of 0 or more.' };
+    if (!isFinite(inp.periods)) return { ok: false, error: 'Enter the number of 30-day periods as a whole number of 0 or more.' };
+    var initialC = ANNUAL_C * inp.years * inp.parties;
+    var contC = ANNUAL_C * inp.parties * inp.periods;
+    var totalC = initialC + contC;
+    var explain = 'Initial penalty ' + fmtMoneyC(initialC) + ' — $25,000 × ' + inp.years + ' ' + (inp.years === 1 ? 'year' : 'years') + ' × ' + inp.parties + ' ' + (inp.parties === 1 ? 'related party' : 'related parties') + '. Continuation penalty ' + fmtMoneyC(contC) + ' — $25,000 × ' + inp.parties + ' ' + (inp.parties === 1 ? 'related party' : 'related parties') + ' × ' + inp.periods + ' ' + (inp.periods === 1 ? '30-day period' : '30-day periods') + ' after the 90-day notice. Total ' + fmtMoneyC(totalC) + '.';
+    return { ok: true, penInitial: fmtMoneyC(initialC), penCont: fmtMoneyC(contC), penTotal: fmtMoneyC(totalC), penExplain: explain };
+  }
+
+  var VAL_VALUE_IDS = ['resStatus', 'resPartV', 'resLine2', 'resLine3', 'resDue', 'resExt', 'resPenalty', 'resRoute'];
+  var VAL_NOTE_IDS = ['resStatusNote', 'resPartVNote', 'resLine2Note', 'resLine3Note', 'resDueNote', 'resExtNote', 'resPenaltyNote', 'resRouteNote'];
+
+  function render(r) {
+    var badge = el('resBadge');
+    var big = el('resBig');
+    var list = el('resReasons');
+    var note = el('resNote');
+    function setReasons(arr) {
+      if (!list) return;
+      while (list.firstChild) list.removeChild(list.firstChild);
+      for (var i = 0; i < arr.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = arr[i];
+        list.appendChild(li);
+      }
+      list.hidden = arr.length === 0;
+    }
+
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('resBadge', 'CHECK THE INPUTS');
+      setText('resBig', '—');
+      setText('resSub', r.error);
+      for (var i = 0; i < VAL_VALUE_IDS.length; i++) setText(VAL_VALUE_IDS[i], '—');
+      for (var j = 0; j < VAL_NOTE_IDS.length; j++) setText(VAL_NOTE_IDS[j], 'check the inputs');
+      setText('resExplain', r.error);
+      setReasons([]);
+      if (note) note.hidden = true;
+      return;
+    }
+    if (note) note.hidden = false;
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('resBadge', r.resBadge);
+    setText('resBig', r.resBig);
+    setText('resSub', r.resSub);
+    setText('resStatus', r.resStatus);
+    setText('resStatusNote', r.resStatusNote);
+    setText('resPartV', r.resPartV);
+    setText('resPartVNote', r.resPartVNote);
+    setText('resLine2', r.resLine2);
+    setText('resLine2Note', r.resLine2Note);
+    setText('resLine3', r.resLine3);
+    setText('resLine3Note', r.resLine3Note);
+    setText('resDue', r.resDue);
+    setText('resDueNote', r.resDueNote);
+    setText('resExt', r.resExt);
+    setText('resExtNote', r.resExtNote);
+    setText('resPenalty', r.resPenalty);
+    setText('resPenaltyNote', r.resPenaltyNote);
+    setText('resRoute', r.resRoute);
+    setText('resRouteNote', r.resRouteNote);
+    setText('resExplain', r.resExplain);
+    setReasons(r.reasons);
+  }
+
+  function renderPen(p) {
+    if (!p.ok) {
+      setText('penInitial', '—');
+      setText('penCont', '—');
+      setText('penTotal', '—');
+      setText('penExplain', p.error);
+      return;
+    }
+    setText('penInitial', p.penInitial);
+    setText('penCont', p.penCont);
+    setText('penTotal', p.penTotal);
+    setText('penExplain', p.penExplain);
+  }
+
+  var PRESETS = {
+    de:      { entity: 'de', ownership: '100', part4: 'no', part5: 'yes', part5Amount: '12000', part6: 'no', usOnly: 'no' },
+    dormant: { entity: 'de', ownership: '100', part4: 'no', part5: 'no', part5Amount: '0', part6: 'no', usOnly: 'no' },
+    corp:    { entity: 'corp25', ownership: '30', part4: 'yes', part5: 'no', part5Amount: '0', part6: 'no', usOnly: 'no' },
+    limit:   { entity: 'corp25', ownership: '24.9', part4: 'yes', part5: 'no', part5Amount: '0', part6: 'no', usOnly: 'no' },
+    usonly:  { entity: 'de', ownership: '100', part4: 'no', part5: 'yes', part5Amount: '12000', part6: 'no', usOnly: 'yes' }
+  };
+  var FIELD_IDS = ['entity', 'ownership', 'part4', 'part5', 'part5Amount', 'part6', 'usOnly'];
+  var PEN_IDS = ['penYears', 'penParties', 'penPeriods'];
+
+  function readForm() {
+    return {
+      entity: el('entity').value,
+      pct: parsePct(el('ownership').value),
+      part4: el('part4').value,
+      part5: el('part5').value,
+      p5Amount: parseAmount(el('part5Amount').value),
+      part6: el('part6').value,
+      usOnly: el('usOnly').value
+    };
+  }
+
+  function recalc() { render(calc(readForm())); }
+
+  function readPen() {
+    return {
+      years: parseCount(el('penYears').value),
+      parties: parseCount(el('penParties').value),
+      periods: parseCount(el('penPeriods').value)
+    };
+  }
+
+  function recalcPen() { renderPen(calcPen(readPen())); }
+
+  function markChip(name) {
+    var chips = document.querySelectorAll('#formChips .chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-preset') === name);
+    }
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name] || PRESETS.de;
+    el('entity').value = p.entity;
+    el('ownership').value = p.ownership;
+    el('part4').value = p.part4;
+    el('part5').value = p.part5;
+    el('part5Amount').value = p.part5Amount;
+    el('part6').value = p.part6;
+    el('usOnly').value = p.usOnly;
+    markChip(name);
+    recalc();
+  }
+
+  var chips = document.querySelectorAll('#formChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) {
+      fe.addEventListener('input', function () { markChip(null); recalc(); });
+      fe.addEventListener('change', function () { markChip(null); recalc(); });
+    }
+  }
+  el('formReset').addEventListener('click', function () { applyPreset('de'); });
+
+  for (var q = 0; q < PEN_IDS.length; q++) {
+    var pe = el(PEN_IDS[q]);
+    if (pe) {
+      pe.addEventListener('input', function () { recalcPen(); });
+      pe.addEventListener('change', function () { recalcPen(); });
+    }
+  }
+  el('penReset').addEventListener('click', function () {
+    el('penYears').value = '1';
+    el('penParties').value = '1';
+    el('penPeriods').value = '0';
+    recalcPen();
+  });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', qs.get('utm_source'));
+        if (qs.get('utm_medium')) u.searchParams.set('utm_medium', qs.get('utm_medium'));
+        if (qs.get('utm_campaign')) u.searchParams.set('utm_content', qs.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('de');
+  recalcPen();
+})();
+</script>
+</body>
+</html>
