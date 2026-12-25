@@ -263,6 +263,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings Goal & Debt Payoff Planner — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/savings-debt-payoff-lite/", "description": "Free 2026 savings goal and debt payoff calculator: the monthly deposit a goal needs, snowball vs avalanche payoff order for up to three debts, months to debt-free, interest saved against minimum payments and a 12-month payoff ladder.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 29-month debt-free date and the $4,235 interest saving worked out?","acceptedAnswer":{"@type":"Answer","text":"The monthly pool is $790.00 — $540.00 of minimum payments plus the $250.00 extra — on $20,000 across 3 debts. In the avalanche order (highest APR first, Card A at 22.9%) the balance clears in 29 months with $2,573.34 of interest and $22,573.34 paid in all, against 68 months and $6,808.81 under minimums only: $4,235.47 of interest saved and 39 months earlier. Each month interest is APR ÷ 12 on the balance, every minimum is paid, then the rest goes to the focus debt; when Card A clears in month 20 its payment rolls into the next debt."}},{"@type":"Question","name":"Is the snowball order ever cheaper than avalanche on these debts?","acceptedAnswer":{"@type":"Answer","text":"No — on these three debts the snowball order (smallest balance first) takes 30 months and $3,303.10 of interest, $729.76 more than the avalanche order's 29 months and $2,573.34. Both orders pay the same $790.00 pool and roll a cleared debt's payment to the next one; only the order of the focus debt changes. Avalanche pays the least interest overall, while snowball clears the smallest balance first for an earlier win. The free page shows only the avalanche ladder and the chosen order's totals; the $14 planner tracks 5 debts with a 12-month grid."}},{"@type":"Question","name":"Is the $10,000 savings goal on track, and what monthly outlay does the plan need?","acceptedAnswer":{"@type":"Answer","text":"Still to save is $8,000.00 over 24 months, so the goal needs $333.33 a month — your $400.00 deposit reaches $10,000.00 in 20 months, 4 months early, with $0.00 short at the deadline. The monthly outlay is $1,190.00: $400.00 savings + $540.00 minimums + $250.00 extra, leaving $60.00 of the $1,250.00 budget. The free checker does not model fees, late payments, variable APRs, balance transfers or tax on savings interest. Estimates for planning only — not financial advice."}}]}</script>
@@ -587,6 +599,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Is the $10,000 savings goal on track, and what monthly outlay does the plan need?</summary>
           <p class="faq-answer">Still to save is $8,000.00 over 24 months, so the goal needs $333.33 a month — your $400.00 deposit reaches $10,000.00 in 20 months, 4 months early, with $0.00 short at the deadline. The monthly outlay is $1,190.00: $400.00 savings + $540.00 minimums + $250.00 extra, leaving $60.00 of the $1,250.00 budget. The free checker does not model fees, late payments, variable APRs, balance transfers or tax on savings interest. Estimates for planning only — not financial advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../subscription-budget-lite/">
+          <span class="rel-tag">Budget · subscription audit · 2026</span>
+          <h3 class="rel-title">Subscription audit &amp; 50/30/20 budget</h3>
+          <p class="rel-desc">Up to six subscriptions → the true annual cost, the cut list and a 50/30/20 budget check.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../invoice-tracker-lite/">
+          <span class="rel-tag">Invoicing · 5 languages · 2026</span>
+          <h3 class="rel-title">Invoice total, tax &amp; late interest</h3>
+          <p class="rel-desc">Line items, tax and due date → the total due, days overdue and the late interest you can charge.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../ca-rrsp-tfsa-lite/">
+          <span class="rel-tag">Canada · RRSP vs TFSA · 2026</span>
+          <h3 class="rel-title">RRSP vs TFSA — room, refund &amp; gap</h3>
+          <p class="rel-desc">2026 RRSP room ($33,810) and TFSA room ($7,000) → the refund and the after-tax gap.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

@@ -258,6 +258,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RRSP vs TFSA Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/ca-rrsp-tfsa-lite/", "description": "Free Canadian calculator: 2026 RRSP room (18% of 2025 earned income, max $33,810), 2026 TFSA room ($7,000; 2027 $7,500), combined marginal rate by province, the immediate RRSP refund and the after-tax value of RRSP vs TFSA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the $2,257 RRSP refund worked out on $110,000 of Ontario income?","acceptedAnswer":{"@type":"Answer","text":"At $110,000 of taxable income in Ontario the combined marginal rate is 33.89%. A $7,000 RRSP contribution cuts taxable income to $103,000, taking combined federal and provincial tax from $23,972 to $21,715 — federal tax $16,443 to $15,008 and Ontario tax $7,529 to $6,707 — so the refund now is $2,257. On the last dollar of the contribution, at $103,000, the combined rate is 31.48%."}},{"@type":"Question","name":"Why does the RRSP lead by $504 after 20 years?","acceptedAnswer":{"@type":"Answer","text":"Both routes invest the same $7,000 for 20 years at a 6% annual return. The RRSP produces a $2,257 refund now and the comparison reinvests it in a TFSA, so the TFSA ends at $22,450 while the RRSP balance pays 30% tax at withdrawal and is worth $22,954 after tax — a $504 lead for the RRSP at year 20. Without reinvesting the refund, the RRSP trails the TFSA by $6,735."}},{"@type":"Question","name":"What are the 2026 and 2027 RRSP and TFSA limits, and what does the free checker leave out?","acceptedAnswer":{"@type":"Answer","text":"For 2026 the RRSP dollar limit is $33,810 — the lesser of 18% of 2025 earned income and the cap, plus unused room — and the TFSA limit is $7,000; 2027 moves to $35,390 and $7,500 (cumulative TFSA room $116,500), and the 2026 RRSP deadline is March 1, 2027. On $200,000 of 2025 earned income, 18% is $36,000, capped at $33,810. This free checker covers ordinary income only in Ontario, British Columbia, Alberta and Quebec and leaves out the pension adjustment, spousal attribution, HBP/LLP/FHSA, OAS/GIS clawback and capital-gains or dividend rates. Estimates for planning only — not tax advice."}}]}</script>
@@ -499,6 +511,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What are the 2026 and 2027 RRSP and TFSA limits, and what does the free checker leave out?</summary>
           <p class="faq-answer">For 2026 the RRSP dollar limit is $33,810 — the lesser of 18% of 2025 earned income and the cap, plus unused room — and the TFSA limit is $7,000; 2027 moves to $35,390 and $7,500 (cumulative TFSA room $116,500), and the 2026 RRSP deadline is March 1, 2027. On $200,000 of 2025 earned income, 18% is $36,000, capped at $33,810. This free checker covers ordinary income only in Ontario, British Columbia, Alberta and Quebec and leaves out the pension adjustment, spousal attribution, HBP/LLP/FHSA, OAS/GIS clawback and capital-gains or dividend rates. Estimates for planning only — not tax advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../canada-t2125-lite/">
+          <span class="rel-tag">Canada · 2026</span>
+          <h3 class="rel-title">T2125, CPP/CPP2 &amp; GST/HST</h3>
+          <p class="rel-desc">Province, revenue and expenses → take-home after income tax and CPP, plus the GST/HST you charge.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../roth-irmaa-lite/">
+          <span class="rel-tag">US · Roth conversion &amp; IRMAA</span>
+          <h3 class="rel-title">Roth conversion &amp; IRMAA cliff</h3>
+          <p class="rel-desc">Pre-tax IRA and basis → the Form 8606 taxable share, the 24% bracket and the IRMAA cliff.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-cgt-isa-lite/">
+          <span class="rel-tag">UK · 2026/27 · CGT &amp; ISA</span>
+          <h3 class="rel-title">CGT, crypto &amp; ISA allowance</h3>
+          <p class="rel-desc">One share or crypto sale and salary → CGT at 18% / 24% after the £3,000 allowance and ISA room.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

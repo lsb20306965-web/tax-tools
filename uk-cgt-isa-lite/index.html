@@ -205,6 +205,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026/27 UK CGT, Crypto & ISA Allowance Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/", "description": "Free 2026/27 UK capital gains calculator: £3,000 annual exempt amount, CGT at 18% and 24%, Personal Allowance £100k taper, SIPP band extension and ISA £20,000 limit.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the £3,103.80 CGT bill worked out on a £30,000 sale?","acceptedAnswer":{"@type":"Answer","text":"Proceeds £30,000 minus the £12,000 cost give an £18,000 gain. The £3,000 annual exempt amount leaves £15,000 taxable. With £42,000 of salary, £8,270 of the gain falls in the basic rate band at 18% (£1,488.60) and £6,730 sits above it at 24% (£1,615.20), so Capital Gains Tax is £3,103.80 for 2026/27. The calculator treats the disposal as one holding bought 10 June 2024 and sold 14 September 2026, with no same-day or 30-day bed and breakfast match."}},{"@type":"Question","name":"What happens to the £12,570 Personal Allowance above £100,000?","acceptedAnswer":{"@type":"Answer","text":"The Personal Allowance is £12,570 for 2026/27 and is tapered by £1 for every £2 of adjusted net income over £100,000, so it is gone by £125,140. On the default £42,000 salary, adjusted net income stays below £100,000 and the full £12,570 is available, leaving taxable income of £29,430 and income tax of £5,886.00. A gross personal pension contribution such as a SIPP reduces adjusted net income and extends the basic rate band, which can pull more of a gain into the 18% rate; the free calculator shows no SIPP contribution in the default case, leaving the full £60,000 annual allowance unused."}},{"@type":"Question","name":"How much ISA room is left, and what does the free calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"ISA subscriptions of £8,000 against the £20,000 annual limit leave £12,000 of room for 2026/27; the £4,000 Lifetime ISA sub-limit is not tested separately. The free calculator fixes a single UK resident in England, Wales or Northern Ireland with one disposal and no fees, losses or BADR — it does not model Scottish income tax bands, dividends, residential property gains, company shares and options, or crypto income such as staking and airdrops. The full £22 simulator adds the share and crypto ledger with HMRC same-day, 30-day and Section 104 matching, losses brought forward, BADR, Bed & ISA and Bed & SIPP what-ifs, the pension annual allowance taper, charts and CSV export. Estimates only — not tax advice."}}]}</script>
@@ -376,6 +388,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>How much ISA room is left, and what does the free calculator leave out?</summary>
           <p class="faq-answer">ISA subscriptions of £8,000 against the £20,000 annual limit leave £12,000 of room for 2026/27; the £4,000 Lifetime ISA sub-limit is not tested separately. The free calculator fixes a single UK resident in England, Wales or Northern Ireland with one disposal and no fees, losses or BADR — it does not model Scottish income tax bands, dividends, residential property gains, company shares and options, or crypto income such as staking and airdrops. The full £22 simulator adds the share and crypto ledger with HMRC same-day, 30-day and Section 104 matching, losses brought forward, BADR, Bed &amp; ISA and Bed &amp; SIPP what-ifs, the pension annual allowance taper, charts and CSV export. Estimates only — not tax advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../uk-ir35-lite/">
+          <span class="rel-tag">UK · 2026/27</span>
+          <h3 class="rel-title">Inside vs Outside IR35</h3>
+          <p class="rel-desc">Day rate and billable days → yearly take-home under an umbrella contract and a limited company.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-vat-threshold-lite/">
+          <span class="rel-tag">UK · VAT threshold · 2026/27</span>
+          <h3 class="rel-title">VAT threshold &amp; Flat Rate Scheme</h3>
+          <p class="rel-desc">Rolling 12-month turnover → the £90,000 registration test, the £88,000 exit and flat-rate check.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../crypto-8949-lite/">
+          <span class="rel-tag">US · crypto · FIFO / LIFO / HIFO</span>
+          <h3 class="rel-title">Crypto gains — FIFO / LIFO / HIFO</h3>
+          <p class="rel-desc">Three lots and one sale → short- and long-term gains under FIFO, LIFO and HIFO side by side.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

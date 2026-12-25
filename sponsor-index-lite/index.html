@@ -254,6 +254,18 @@ td.act{text-align:right;white-space:nowrap}
 #faq .faq-item summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only, SponsorIndex tokens) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--accent);box-shadow:0 14px 34px -18px rgba(11,37,69,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#related .rel-tag{font-family:ui-monospace,Consolas,'Liberation Mono',monospace;font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-ink);line-height:1.35}
+#related .rel-title{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:18px;font-weight:700;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--accent)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the SponsorIndex data come from and what does it cover?","acceptedAnswer":{"@type":"Answer","text":"Every figure is summed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023), retrieved 24 December 2026 (KST), and covers the top 50 employers ranked by total approvals. The export splits rows by NAICS code, Tax ID last four digits, state, city and ZIP, and SponsorIndex sums the four official columns for each employer. One row with a blank employer name (1 approval) is excluded, and the 50th employer has 275 approvals against 272 for the next."}},{"@type":"Question","name":"What do the 50,809 approvals and the 97.6% rate mean?","acceptedAnswer":{"@type":"Answer","text":"Across the top 50 employers, initial and continuing approvals total 50,809 with 1,271 denials — a weighted approval rate of 97.6% (approvals ÷ all decisions), equal to 28.7% of all 176,949 FY2023 approvals. Amazon.com Services LLC ranks first with 4,576 approvals (259 initial and 4,317 continuing), 127 denials and a 97.3% rate. Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial, with the rate rounded to one decimal."}},{"@type":"Question","name":"Are these past approvals a prediction, and is this immigration advice?","acceptedAnswer":{"@type":"Answer","text":"No. Counts are USCIS first decisions on Form I-129 petitions for FY2023 and are not visas issued, current hiring activity or a promise of sponsorship. Affiliated companies that file under separate legal names appear as separate rows, and State is the employer's primary filing state in the USCIS export. This page is an informational directory of public government data — not immigration or legal advice — and because the FY2024–FY2026 bulk links returned 404 on 24 December 2026, the sample stays on FY2023, the latest complete annual file."}}]}</script>
 </head>
@@ -413,6 +425,33 @@ td.act{text-align:right;white-space:nowrap}
         </details>
     </div>
   </section>
+  </section>
+
+  <section id="related" aria-labelledby="relatedTitle">
+    <div class="section-head">
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p>Free calculators that pair with this one — browser-side, no sign-up.</p>
+    </div>
+    <div class="rel-grid">
+      <a class="card rel-card" href="../eaa-readiness-lite/">
+        <span class="rel-tag">EU · EAA · WCAG 2.2 AA</span>
+        <h3 class="rel-title">EAA Readiness — 25-point check</h3>
+        <p class="rel-desc">25 checks across WCAG 2.2 AA, EN 301 549 and the EAA duties → a readiness score and statement.</p>
+        <span class="rel-open">Open free calculator →</span>
+      </a>
+      <a class="card rel-card" href="../pdf-redact-lite/">
+        <span class="rel-tag">Privacy · browser-only</span>
+        <h3 class="rel-title">Sensitive-data redaction preview</h3>
+        <p class="rel-desc">Find and mask SSNs, EINs, card numbers, emails, phones and IBANs before you share a file.</p>
+        <span class="rel-open">Open free calculator →</span>
+      </a>
+      <a class="card rel-card" href="../w2-vs-1099-lite/">
+        <span class="rel-tag">US · W-2 vs 1099 · 2026</span>
+        <h3 class="rel-title">W-2 vs 1099 take-home</h3>
+        <p class="rel-desc">Salary, 401(k) match, health and HSA against contract revenue, SE tax, QBI and benefits.</p>
+        <span class="rel-open">Open free calculator →</span>
+      </a>
+    </div>
   </section>
 </main>
 

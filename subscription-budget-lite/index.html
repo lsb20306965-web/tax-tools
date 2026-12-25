@@ -269,6 +269,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Subscription Audit & 50/30/20 Budget Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/subscription-budget-lite/", "description": "Free 2026 subscription audit and budget calculator: annual cost of up to six subscriptions by billing cycle, the never-used cut list, the 50/30/20 budget check and a 12-month net worth ladder.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator turn a weekly, monthly, quarterly or yearly subscription into a true annual cost?","acceptedAnswer":{"@type":"Answer","text":"Each row is the billed amount multiplied by 52 for weekly, 12 for monthly, 4 for quarterly or 1 for yearly, rounded to the cent, and the monthly equivalent is the annual cost divided by 12. In the default example the six plans add up to $1,391.52 a year, shown as $1,392, or $115.96 a month — a $3.99 weekly plan is $207.48 a year, not $51.87. Rows with no amount are ignored, and the free checker takes up to six subscriptions."}},{"@type":"Question","name":"How is the cut list decided, and how much does it save?","acceptedAnswer":{"@type":"Answer","text":"The rules apply in this order: a Never-used plan is Cancel whatever it costs, a Rarely-used plan is Review, any plan whose annual cost is $120 or more is Review, and everything else stays Keep. In the default example the one never-used plan (News + magazines, $16.00 a month) is cancelled for $192.00 a year, taking the bill from $1,391.52 to $1,199.52 ($99.96 a month). Four more plans are flagged for review at $1,079.64 a year and one stays."}},{"@type":"Question","name":"How do the 50/30/20 check and the 12-month net worth ladder work?","acceptedAnswer":{"@type":"Answer","text":"The three targets are editable percentages of your monthly take-home pay — 50% needs, 30% wants and 20% savings — and the active subscriptions left after the cancel list are added to wants so the same dollar is never counted twice. On the default $5,800 a month the targets are $2,900 needs, $1,740 wants and $1,160 savings; actual wants are $1,450 and savings $1,700, a 29.3% savings rate. Net worth today is $83,300 ($92,500 assets − $9,200 liabilities); adding $1,700 a month with liabilities held flat gives $103,700 at month 12. No investment return, debt interest or tax is modelled — an estimate for planning only, not financial advice."}}]}</script>
@@ -607,6 +619,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>How do the 50/30/20 check and the 12-month net worth ladder work?</summary>
           <p class="faq-answer">The three targets are editable percentages of your monthly take-home pay — 50% needs, 30% wants and 20% savings — and the active subscriptions left after the cancel list are added to wants so the same dollar is never counted twice. On the default $5,800 a month the targets are $2,900 needs, $1,740 wants and $1,160 savings; actual wants are $1,450 and savings $1,700, a 29.3% savings rate. Net worth today is $83,300 ($92,500 assets − $9,200 liabilities); adding $1,700 a month with liabilities held flat gives $103,700 at month 12. No investment return, debt interest or tax is modelled — an estimate for planning only, not financial advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../savings-debt-payoff-lite/">
+          <span class="rel-tag">Savings goal · debt payoff · 2026</span>
+          <h3 class="rel-title">Savings goal &amp; debt payoff</h3>
+          <p class="rel-desc">A savings target and up to three debts → the monthly deposit and the month you are debt-free.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../meeting-cost-lite/">
+          <span class="rel-tag">Global teams · 6 regions</span>
+          <h3 class="rel-title">Meeting cost &amp; timezone overlap</h3>
+          <p class="rel-desc">People × hourly cost → the live price of a meeting and a 6-region overlap window.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../saas-churn-lite/">
+          <span class="rel-tag">SaaS · unit economics · 2026</span>
+          <h3 class="rel-title">SaaS churn, NRR, GRR &amp; LTV</h3>
+          <p class="rel-desc">One month of MRR movement → churn, NRR, GRR, LTV, CAC payback and LTV:CAC.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

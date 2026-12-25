@@ -236,6 +236,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meeting Cost & Timezone Overlay — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/meeting-cost-lite/", "description": "Free meeting cost timer and six-region timezone overlap calculator: live cost per second, per minute and per hour, plus working-hours overlay and golden overlap window.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the $300.00 hourly meeting cost worked out for 5 people?","acceptedAnswer":{"@type":"Answer","text":"Cost is headcount × average hourly cost per person × elapsed time. With 5 people at $60.00 per hour, the meeting burns $300.00 per hour — $5.00 per minute, $0.08 per second, and $150.00 for a 30-minute meeting. The live timer starts at 00:00:00 with $0.00 cost so far and ticks every tenth of a second while running; the average cost per person is the $60.00 per hour you enter."}},{"@type":"Question","name":"When is the golden overlap window for the US, EU and UK?","acceptedAnswer":{"@type":"Answer","text":"With United States (ET), European Union (CET) and United Kingdom selected for 23:30 UTC on 24 December 2026, the golden window is 14:00–17:00 UTC — 3 hours when all three are open in business hours. That is 09:00–12:00 in New York, 15:00–18:00 in Brussels and 14:00–17:00 in London; in Seoul (KST) it is 23:00–02:00 the next day."}},{"@type":"Question","name":"Which regions and business hours does the overlay use, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"The overlay covers United States (ET, America/New_York), European Union (CET, Europe/Brussels), United Kingdom (GMT/BST, Europe/London), Germany (CET, Europe/Berlin), Japan (JST, Asia/Tokyo) and South Korea (KST, Asia/Seoul), with daylight saving applied automatically from the browser's timezone data. Business hours are 09:00–18:00 local time, Monday to Friday, tested in 30-minute steps across the UTC date. This free page uses one blended rate for everyone. Pro is $19 one-time or $5 / month and adds all six regions in one view, a role-based hourly rate matrix, an unlimited meeting log and CSV export. Estimates for planning only — not payroll, accounting or legal advice."}}]}</script>
@@ -464,6 +476,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Which regions and business hours does the overlay use, and what does Pro add?</summary>
           <p class="faq-answer">The overlay covers United States (ET, America/New_York), European Union (CET, Europe/Brussels), United Kingdom (GMT/BST, Europe/London), Germany (CET, Europe/Berlin), Japan (JST, Asia/Tokyo) and South Korea (KST, Asia/Seoul), with daylight saving applied automatically from the browser's timezone data. Business hours are 09:00–18:00 local time, Monday to Friday, tested in 30-minute steps across the UTC date. This free page uses one blended rate for everyone. Pro is $19 one-time or $5 / month and adds all six regions in one view, a role-based hourly rate matrix, an unlimited meeting log and CSV export. Estimates for planning only — not payroll, accounting or legal advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../saas-fundraise-kpi-lite/">
+          <span class="rel-tag">SaaS · fundraise KPI · 2026</span>
+          <h3 class="rel-title">B2B SaaS fundraise KPI scorecard</h3>
+          <p class="rel-desc">MRR, S&amp;M spend and burn → Rule of 40, NDR, Magic Number, burn multiple and 36-month runway.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../saas-runway-lite/">
+          <span class="rel-tag">US · SaaS · 2026</span>
+          <h3 class="rel-title">SaaS runway &amp; QSBS exit</h3>
+          <p class="rel-desc">MRR, growth and burn → months of runway, plus a QSBS section 1202 exit at 3 / 4 / 5 years.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../subscription-budget-lite/">
+          <span class="rel-tag">Budget · subscription audit · 2026</span>
+          <h3 class="rel-title">Subscription audit &amp; 50/30/20 budget</h3>
+          <p class="rel-desc">Up to six subscriptions → the true annual cost, the cut list and a 50/30/20 budget check.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

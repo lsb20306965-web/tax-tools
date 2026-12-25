@@ -376,6 +376,18 @@ textarea.ta:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -619,6 +631,32 @@ textarea.ta:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
           <summary>Who has to comply with the European Accessibility Act, and what does this free check leave out?</summary>
           <p class="faq-answer">Directive (EU) 2019/882 applies to products and services placed on the EU market from 28 June 2025, including online shops, ticketing and banking; service businesses with fewer than 10 employees and under €2 million in turnover are exempt, and relying on a disproportionate burden needs a documented assessment kept for 5 years and renewed at least every 5 years. This page is a self-assessment — not an audit, certification or legal opinion — and checks 25 items against WCAG 2.2 AA and EN 301 549. The $39 Core Kit described on the page is pending approval, so its link opens the store home page.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../sponsor-index-lite/">
+          <span class="rel-tag">US · H-1B · USCIS FY2023</span>
+          <h3 class="rel-title">SponsorIndex — H-1B sponsor directory</h3>
+          <p class="rel-desc">Search and filter the top 50 H-1B employers by petition approvals from the USCIS data hub.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../pdf-redact-lite/">
+          <span class="rel-tag">Privacy · browser-only</span>
+          <h3 class="rel-title">Sensitive-data redaction preview</h3>
+          <p class="rel-desc">Find and mask SSNs, EINs, card numbers, emails, phones and IBANs before you share a file.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../meeting-cost-lite/">
+          <span class="rel-tag">Global teams · 6 regions</span>
+          <h3 class="rel-title">Meeting cost &amp; timezone overlap</h3>
+          <p class="rel-desc">People × hourly cost → the live price of a meeting and a 6-region overlap window.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

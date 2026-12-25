@@ -254,6 +254,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK VAT Threshold & Flat Rate Scheme Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/", "description": "Free 2026/27 UK VAT checker: £90,000 rolling 12-month and 30-day registration tests, £88,000 deregistration threshold, and a Flat Rate Scheme comparison with the 16.5% limited cost rate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the £90,000 rolling 12-month VAT test work?","acceptedAnswer":{"@type":"Answer","text":"At the end of every month you add up the taxable turnover of the previous 12 months. If it goes over £90,000, you must tell HMRC within 30 days of that month end, and registration takes effect from the first day of the second month after the month you went over. In the default example the 12 months to 31 December 2026 come to £96,400 — £6,400 over the £90,000 line — so you tell HMRC by 30 Jan 2027 and account for VAT from 1 February 2027. Taxable turnover includes zero-rated and reduced-rated sales; exempt supplies and capital assets you sold are left out."}},{"@type":"Question","name":"What is the 30-day forward test, and when is the £88,000 deregistration line relevant?","acceptedAnswer":{"@type":"Answer","text":"The 30-day test looks forward separately: if you expect taxable turnover to go over £90,000 in the next 30 days alone, register by the end of that 30-day period, effective from the date you realised. In the default case expected next-30-day turnover is £8,000, leaving £82,000 of room. The £88,000 line is the deregistration limit: if you are VAT registered and expect the next 12 months to stay below £88,000 you can apply to cancel, and if a rise was temporary you can apply for an exception from registration. Here the next 12 months are expected at £112,000, which is £24,000 above the £88,000 line, so the checker says stay registered."}},{"@type":"Question","name":"Is the Flat Rate Scheme cheaper than standard VAT on these numbers?","acceptedAnswer":{"@type":"Answer","text":"It can be joined if expected VAT-taxable turnover for the next 12 months is £150,000 or less, and the default £112,000 is within that limit. Your relevant goods of £1,200 are below the £2,688 threshold (the higher of 2% of VAT-inclusive turnover or £1,000 a year), so the 16.5% limited cost rate applies; the first-year reduction of 1 percentage point makes it 15.5%. On £134,400 of VAT-inclusive turnover the flat rate pays £20,832 a year, while standard VAT is £22,400 output VAT less £2,400 input VAT = £20,000, so standard VAT saves £832. The scheme has a £230,000 leaving line on the anniversary, and HMRC may allow you to stay if the next 12 months will be £191,500 or less. Estimates for planning only — not tax, legal or accounting advice."}}]}</script>
@@ -550,6 +562,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>Is the Flat Rate Scheme cheaper than standard VAT on these numbers?</summary>
           <p class="faq-answer">It can be joined if expected VAT-taxable turnover for the next 12 months is £150,000 or less, and the default £112,000 is within that limit. Your relevant goods of £1,200 are below the £2,688 threshold (the higher of 2% of VAT-inclusive turnover or £1,000 a year), so the 16.5% limited cost rate applies; the first-year reduction of 1 percentage point makes it 15.5%. On £134,400 of VAT-inclusive turnover the flat rate pays £20,832 a year, while standard VAT is £22,400 output VAT less £2,400 input VAT = £20,000, so standard VAT saves £832. The scheme has a £230,000 leaving line on the anniversary, and HMRC may allow you to stay if the next 12 months will be £191,500 or less. Estimates for planning only — not tax, legal or accounting advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../uk-ir35-lite/">
+          <span class="rel-tag">UK · 2026/27</span>
+          <h3 class="rel-title">Inside vs Outside IR35</h3>
+          <p class="rel-desc">Day rate and billable days → yearly take-home under an umbrella contract and a limited company.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../uk-cgt-isa-lite/">
+          <span class="rel-tag">UK · 2026/27 · CGT &amp; ISA</span>
+          <h3 class="rel-title">CGT, crypto &amp; ISA allowance</h3>
+          <p class="rel-desc">One share or crypto sale and salary → CGT at 18% / 24% after the £3,000 allowance and ISA room.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../eu-vat-lite/">
+          <span class="rel-tag">EU · 2026 · 27 countries</span>
+          <h3 class="rel-title">VAT reverse charge &amp; OSS</h3>
+          <p class="rel-desc">One invoice → place of supply, 0% reverse charge, Article 44/196 and the invoice total across 27 countries.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

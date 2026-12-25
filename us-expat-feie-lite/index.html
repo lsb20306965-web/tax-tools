@@ -253,6 +253,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FEIE vs Foreign Tax Credit Calculator — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-expat-feie-lite/", "description": "Free 2026 US expat calculator: compare the foreign earned income exclusion (Form 2555, $132,900 cap), the foreign tax credit (Form 1116) and a hybrid route on your foreign pay, days abroad and foreign tax paid.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is total federal tax $0 on $135,000 of foreign pay, and which route wins?","acceptedAnswer":{"@type":"Answer","text":"With $36,000 of foreign tax paid on $135,000 of wages and 365 qualifying days, credit only, exclusion only and hybrid all land at $0 of total federal tax — the foreign tax credit (limit $21,134) wipes out the $21,134 of US income tax. Ties go to the route that carries forward more foreign tax: credit only carries $14,866, hybrid $560 and exclusion only $0, so the calculator picks credit only. The effective rate on the foreign pay is 0.0%."}},{"@type":"Question","name":"How does the $132,900 FEIE cap work with 365 qualifying days?","acceptedAnswer":{"@type":"Answer","text":"The 2026 foreign earned income exclusion maximum is $132,900, prorated by qualifying days ÷ 365 rounded to three decimals — at 365 of 365 days that is 1.000 × $132,900. Your $135,000 of foreign pay is $2,100 over the cap, so exclusion only removes $132,900 and claims no foreign tax credit at all, while the hybrid takes the full $132,900 exclusion and then credits the foreign tax left on the pay above it. The free version counts only wages, with no housing exclusion, self-employment tax, passive basket or prior-year carryforward."}},{"@type":"Question","name":"What is the section 911(f) stacking rule, and what does the $29 simulator add?","acceptedAnswer":{"@type":"Answer","text":"Under section 911(f), excluded pay is not deleted — it fills the bottom brackets first. Tax is figured on taxable income plus the excluded amount, minus the tax on the excluded amount alone. This route excludes nothing, so the stacking add-back is $0 and income tax is $21,134 on taxable income of $118,900 after the $16,100 standard deduction. The free checker is wage-only; the full $29 simulator adds the housing exclusion by city (2026 limits such as London $68,600), self-employment tax, the 10-year carryforward table, the child tax credit, the IRA and Roth checks and a smart-hybrid optimizer. Estimates for planning only — not tax advice."}}]}</script>
@@ -507,6 +519,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>What is the section 911(f) stacking rule, and what does the $29 simulator add?</summary>
           <p class="faq-answer">Under section 911(f), excluded pay is not deleted — it fills the bottom brackets first. Tax is figured on taxable income plus the excluded amount, minus the tax on the excluded amount alone. This route excludes nothing, so the stacking add-back is $0 and income tax is $21,134 on taxable income of $118,900 after the $16,100 standard deduction. The free checker is wage-only; the full $29 simulator adds the housing exclusion by city (2026 limits such as London $68,600), self-employment tax, the 10-year carryforward table, the child tax credit, the IRA and Roth checks and a smart-hybrid optimizer. Estimates for planning only — not tax advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · Q4 estimated tax · due Jan 15, 2027</span>
+          <h3 class="rel-title">Q4 estimated tax &amp; safe harbor</h3>
+          <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due January 15, 2027 under the 90% / 110% test.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../roth-irmaa-lite/">
+          <span class="rel-tag">US · Roth conversion &amp; IRMAA</span>
+          <h3 class="rel-title">Roth conversion &amp; IRMAA cliff</h3>
+          <p class="rel-desc">Pre-tax IRA and basis → the Form 8606 taxable share, the 24% bracket and the IRMAA cliff.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../us-rental-depreciation-lite/">
+          <span class="rel-tag">US · rental depreciation · 27.5 vs 39 yrs</span>
+          <h3 class="rel-title">Rental depreciation — 27.5 vs 39 years</h3>
+          <p class="rel-desc">Price, land share and in-service month → year-one MACRS and the 27.5 vs 39 year schedule.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>

@@ -259,6 +259,18 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
 #faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
 @media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links patch 2026-12-25 (additive only) */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#related .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+#related .rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+#related .rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+#related .rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+#related .rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+@media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099-K Threshold & Payout Adjustment Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/us-1099k-payment-fee-lite/", "description": "Free 2026 Form 1099-K threshold checker: federal $20,000 and 200-transaction test, nine jurisdictions with a lower floor, and a Box 1a to Schedule C adjustment worksheet for fees, refunds, sales tax and personal transfers.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 2026 federal Form 1099-K threshold, and which states set a lower floor?","acceptedAnswer":{"@type":"Answer","text":"A payment app or online marketplace (a third-party settlement organization) must file Form 1099-K when gross reportable payments exceed $20,000 and there are more than 200 transactions — the pre-2022 test restored by the One, Big, Beautiful Bill (P.L. 119-21) and confirmed in IRS FS-2025-08 and the 2026 instructions. Payment card payments are reported at any amount. On the default $48,500 Box 1a and 312 sales both tests are met. Below the federal line, nine jurisdictions set a lower floor: Massachusetts $600, Illinois $1,000 plus 4 sales, Vermont $2,000, Virginia and Maryland $600 (sources conflict), District of Columbia $600, Montana $600, New Jersey $1,000 and Arkansas $2,500. The threshold decides whether a form is filed, not whether the income is taxable."}},{"@type":"Question","name":"How do you adjust Box 1a down to the Schedule C line 1 gross receipts?","acceptedAnswer":{"@type":"Answer","text":"Box 1a is a gross payment total before fees and refunds, not profit. In the default example $48,500 Box 1a less $2,425 platform and processing fees, $1,150 refunds and chargebacks, $1,940 sales tax collected and remitted, and $600 of personal transfers removes $6,115 that was never income, leaving $42,385 for Schedule C line 1. After $18,000 of other business expenses the net profit is $24,385, with estimated self-employment tax of $3,445 (92.35% × 15.3% up to the $184,500 Social Security wage base). Reporting the whole Box 1a would overstate income by $6,115 — about $2,209 of extra tax at the 22% rate ($864 self-employment tax plus $1,345 income tax)."}},{"@type":"Question","name":"How do personal items, shared card terminals and a wrong form change the answer?","acceptedAnswer":{"@type":"Answer","text":"Personal items sold at a loss can be zeroed out on Schedule 1 (top entry space) or reported on Form 8949 and Schedule D; for personal items sold at a gain only the gain is taxable. A shared card terminal means you may owe the other seller their own 1099-K or 1099-MISC. If the form is wrong, ask the issuer for a corrected 1099-K and file on time — do not wait for the correction. This free checker handles one 1099-K, one state and one adjustment pass. The full $29 edition adds up to eight forms across platforms, a month-by-month state tracker, a personal-item gain and loss split, QBI and income tax estimates, CSV import and export. Estimates for planning only — not tax or legal advice."}}]}</script>
@@ -510,6 +522,32 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <summary>How do personal items, shared card terminals and a wrong form change the answer?</summary>
           <p class="faq-answer">Personal items sold at a loss can be zeroed out on Schedule 1 (top entry space) or reported on Form 8949 and Schedule D; for personal items sold at a gain only the gain is taxable. A shared card terminal means you may owe the other seller their own 1099-K or 1099-MISC. If the form is wrong, ask the issuer for a corrected 1099-K and file on time — do not wait for the correction. This free checker handles one 1099-K, one state and one adjustment pass. The full $29 edition adds up to eight forms across platforms, a month-by-month state tracker, a personal-item gain and loss split, QBI and income tax estimates, CSV import and export. Estimates for planning only — not tax or legal advice.</p>
         </details>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">KEEP GOING · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../w2-vs-1099-lite/">
+          <span class="rel-tag">US · W-2 vs 1099 · 2026</span>
+          <h3 class="rel-title">W-2 vs 1099 take-home</h3>
+          <p class="rel-desc">Salary, 401(k) match, health and HSA against contract revenue, SE tax, QBI and benefits.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../seller-margin-lite/">
+          <span class="rel-tag">Etsy · Shopify · Amazon · 2026</span>
+          <h3 class="rel-title">Seller margin — fees &amp; ROAS ↔ ACOS</h3>
+          <p class="rel-desc">Price, COGS and ad spend → net profit, margin, ROI, break-even price and target ROAS / ACOS.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../freelancer-tax-setaside-lite/">
+          <span class="rel-tag">US · freelancer tax · 2026</span>
+          <h3 class="rel-title">Freelancer tax &amp; quarterly set-aside</h3>
+          <p class="rel-desc">Gross income and Schedule C costs → SE tax, QBI, federal tax and what to set aside each quarter.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
       </div>
     </section>
   </div>
