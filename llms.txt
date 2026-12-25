@@ -21,6 +21,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Wash sale & tax-loss harvest — the 61-day window](https://lsb20306965-web.github.io/tax-tools/us-wash-sale-lite/): Sale price, basis, acquisition date and any repurchase inside 30 days before or after → the loss disallowed by IRC §1091, the new basis and holding period of the replacement shares (or a lost loss in an IRA), the safe re-buy date, Schedule D netting, the $3,000 limit and the 2026 federal tax.
 - [W-2 vs 1099 take-home — SE tax, QBI & benefits](https://lsb20306965-web.github.io/tax-tools/w2-vs-1099-lite/): Salary, 401(k) match, health cover, HSA and paid days off against contract revenue, business expenses, self-employment tax, QBI and benefits → the after-tax value of each and the 1099 revenue (and hourly rate) that matches your W-2 job.
 - [Freelancer tax & quarterly set-aside — what to put aside every quarter](https://lsb20306965-web.github.io/tax-tools/freelancer-tax-setaside-lite/): Gross income, platform fees and six Schedule C categories with business-use % and the 50% meals limit → net profit, self-employment tax, the QBI deduction, 2026 federal income tax and the quarterly set-aside.
+- [FBAR & Form 8938 checker](https://lsb20306965-web.github.io/tax-tools/fbar-8938-lite/): 2026 peak foreign account total → the $10,000 aggregate test for FinCEN Form 114, the Form 8938 thresholds and the 15 April 2027 deadline.
 
 ## United Kingdom — 2026/27
 
