@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料 相続税・贈与税チェッカー 令和8年 — 基礎控除・法定相続分・申告期限 | LSB Creations</title>
+<meta name="description" content="無料の相続税・贈与税チェッカー。死亡日・相続人・財産を入力 → 基礎控除（3,000万円＋600万円×法定相続人の数）、課税遺産総額、相続税の総額、申告要否、申告期限（死亡の翌日から10か月）。贈与税は110万円の基礎控除と速算表で計算。オフライン・登録不要。">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/jp-inheritance-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="無料 相続税・贈与税チェッカー 令和8年 — 基礎控除・法定相続分・申告期限 | LSB Creations">
+<meta property="og:description" content="無料の相続税・贈与税チェッカー。死亡日・相続人・財産を入力 → 基礎控除（3,000万円＋600万円×法定相続人の数）、課税遺産総額、相続税の総額、申告要否、申告期限（死亡の翌日から10か月）。贈与税は110万円の基礎控除と速算表で計算。オフライン・登録不要。">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/jp-inheritance-lite/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_jp-inheritance-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="無料 相続税・贈与税チェッカー 令和8年 — 2026年6月15日死亡・配偶者＋子2人・1億円 → 基礎控除 4,800万円、課税遺産総額 5,200万円、相続税の総額 630万円、申告期限 2027年4月15日（1200 × 630 プレビューカード）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="無料 相続税・贈与税チェッカー 令和8年 — 基礎控除・法定相続分・申告期限 | LSB Creations">
+<meta name="twitter:description" content="無料の相続税・贈与税チェッカー。死亡日・相続人・財産を入力 → 基礎控除（3,000万円＋600万円×法定相続人の数）、課税遺産総額、相続税の総額、申告要否、申告期限（死亡の翌日から10か月）。贈与税は110万円の基礎控除と速算表で計算。オフライン・登録不要。">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_jp-inheritance-lite_1200x630.png">
+<meta name="twitter:image:alt" content="無料 相続税・贈与税チェッカー 令和8年 — 2026年6月15日死亡・配偶者＋子2人・1億円 → 基礎控除 4,800万円、課税遺産総額 5,200万円、相続税の総額 630万円、申告期限 2027年4月15日（1200 × 630 プレビューカード）">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzM0JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz7CpTwvdGV4dD48L3N2Zz4=">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:#F8F4EC;text-decoration:none;background:var(--inside);border:1px solid var(--inside);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.topbar-link:hover,.topbar-link:focus-visible{background:#8C3A22;border-color:#8C3A22;outline:2px solid var(--ink);outline-offset:2px}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:720px}
+
+section{padding-top:26px}
+section[id]{scroll-margin-top:64px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.ghost:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent;max-width:100%}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.reasons{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.reasons li::marker{color:var(--inside)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule);min-width:0}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini.wide{grid-column:1 / -1}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.exempt{margin-top:12px;padding:11px 12px;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:680px;margin-top:8px}
+.section-head{margin-top:6px}
+.section-head h2{margin:0 0 8px}
+.section-head p{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:760px}
+
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.line-card{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--inside)}
+.line-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--inside)}
+.line-card h3{font-size:20px;line-height:1.15}
+.line-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 14px;border-top:3px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.stat-inside{border-top-color:var(--inside)}
+.stat-outside{border-top-color:var(--outside)}
+.stat-gold{border-top-color:var(--gold)}
+.stat-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stat-value{display:block;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.table-card{margin-top:16px;padding:16px 18px 18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:760px}
+.tbl-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.penalty-line{font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+
+.rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+.rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+.rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+.rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+.rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+#jp-inheritance-planner .rel-card{margin-top:16px;max-width:760px}
+#jp-inheritance-planner .rel-card{border-top-color:var(--inside)}
+#jp-inheritance-planner .rel-card:hover{border-top-color:var(--inside)}
+.cta-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+
+.assume-card{margin-top:16px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.src-links{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FAQ visible section — tax-tools design tokens */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links, tax-tools design tokens */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+
+@media (max-width:860px){
+  .grid-calc,.three-grid,#related .rel-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* jp-inheritance-lite page only: keep the result line, due-date mini and breakdown table inside the result card */
+#resLine{word-break:keep-all}
+#resDue{font-size:clamp(18px,2.2vw,24px)}
+#breakdownTable{min-width:0}
+#breakdownTable th{white-space:normal;font-size:9px;padding:0 4px 7px}
+#breakdownTable td{padding:8px 4px;font-size:11.5px}
+#breakdownTable td:first-child{font-size:11.5px}
+#breakdownTable th:last-child,#breakdownTable td:last-child{white-space:nowrap}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "相続税・贈与税チェッカー — 基礎控除・法定相続分・申告期限", "url": "https://lsb20306965-web.github.io/tax-tools/jp-inheritance-lite/", "description": "無料の相続税・贈与税チェッカー。死亡日・相続人・財産から、基礎控除（3,000万円＋600万円×法定相続人の数）、課税遺産総額、相続税の総額、申告要否、申告期限（死亡の翌日から10か月）を計算し、贈与税は年110万円の基礎控除と速算表で計算する。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相続税の申告は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"課税価格の合計額（相続や遺贈で取得した財産 − 債務 − 葬式費用 ＋ 加算対象期間の暦年課税の贈与など）が、遺産に係る基礎控除額（3,000万円＋600万円×法定相続人の数）を超えると、相続税の申告が必要です。基礎控除額と同じか下回るときは申告も納税も不要です。法定相続人の数は、相続放棄をした人がいても放棄がなかったものとして数え、養子は実子がいる場合は1人まで、いない場合は2人までを含めます。一般情報であり、税務・法律の助言ではありません。"}},{"@type":"Question","name":"相続税の申告期限はいつですか？","acceptedAnswer":{"@type":"Answer","text":"相続税の申告と納税は、被相続人が死亡したことを知った日（通常は死亡の日）の翌日から10か月以内です。例えば、2026年6月15日に死亡した場合は2027年4月15日（木）が期限です。期限が土曜日・日曜日・祝日に当たるときは、その翌日が期限です。贈与税は、贈与を受けた年の翌年2月1日から3月15日までに申告・納付します（令和8年分は2027年2月1日〜3月15日）。提出先は、被相続人の死亡時の住所地を所轄する税務署です。"}},{"@type":"Question","name":"贈与税はいくら・いつ払いますか？","acceptedAnswer":{"@type":"Answer","text":"暦年課税の贈与税は、その年（1月1日〜12月31日）に受けた贈与の価額の合計から基礎控除110万円を引き、残りの課税価格に速算表の税率を掛けて控除額を引いた額です。贈与額が110万円以下なら贈与税はかかりません。直系尊属から18歳以上の人への贈与は特例税率、それ以外は一般税率を使います。例えば、父から500万円の贈与（特例税率）は、500万円 − 110万円 ＝ 390万円、390万円 × 15% − 10万円 ＝ 48.5万円です。申告・納付は贈与を受けた年の翌年2月1日から3月15日までです。"}},{"@type":"Question","name":"2024年の改正で何が変わりましたか？","acceptedAnswer":{"@type":"Answer","text":"2024年（令和6年）1月1日以後の贈与から、暦年課税の贈与財産の加算対象期間が3年から7年に延びました。ただし経過措置があり、相続開始日が令和8年12月31日以前なら相続開始前3年以内、令和9年1月1日から令和12年12月31日までは令和6年1月1日以後の贈与（2027年1月1日以後の相続開始分はすべて加算）、令和13年1月1日以後は相続開始前7年以内が対象です。相続開始日が令和9年1月2日以後の場合、相続開始前3年以内以外の贈与は合計100万円まで加算されません。また、相続時精算課税にも年110万円の基礎控除が設けられました。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">チェッカーへスキップ</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> 無料ミニ計算機</a>
+    <nav class="masthead-meta" aria-label="プランナーとページ情報">
+      <span class="pill">Japan · 相続税・贈与税 · 令和8年 (2026)</span>
+      <span class="pill pill-strong">無料 · 登録不要</span>
+      <!-- CTA-SWAP: JP_INHERITANCE_PLANNER_URL — the Japan Inheritance & Gift Tax Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/japan-inheritance-tax-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/japan-inheritance-tax-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=jp-inheritance-lite. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=jp-inheritance-lite" rel="noopener">プランナー · ¥3,400</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CHECKER · JAPAN · 相続税・贈与税 · 令和8年 (2026) · 基礎控除・法定相続分・申告期限</div>
+      <h1 id="pageTitle">相続税・贈与税チェッカー — 令和8年 (2026)</h1>
+      <p class="lede">死亡日・相続人・財産の評価額を入力すると、遺産に係る基礎控除（3,000万円＋600万円×法定相続人の数）、課税遺産総額、相続税の総額、申告の要否、申告期限（死亡の翌日から10か月）がわかります。贈与税は、その年に受けた贈与額から110万円の基礎控除を引いて速算表で計算します。登録不要・オフラインで動作します。</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · 相続税の申告は必要ですか？ — 令和8年 (2026) · 基礎控除 3,000万円＋600万円×法定相続人の数</div>
+      <h2 id="calcTitle">相続税の申告は必要ですか？</h2>
+      <div class="grid-calc">
+        <form class="card" id="formInheritance" novalidate autocomplete="off">
+          <div class="card-label">相続税の申告要否チェッカー · 令和8年 (2026) · 基礎控除 3,000万円＋600万円×法定相続人の数</div>
+          <div class="chips" role="group" aria-label="プリセット" id="formChips">
+            <button type="button" class="chip is-active" data-preset="example">基本例 · 2026-06-15 · 配偶者＋子2 · 1億円</button>
+            <button type="button" class="chip" data-preset="boundary">基礎控除ちょうど（申告不要）</button>
+            <button type="button" class="chip" data-preset="nospouse">配偶者なし · 子2人</button>
+            <button type="button" class="chip" data-preset="adopted">養子3人（実子なし）</button>
+            <button type="button" class="chip" data-preset="yearend">2026-12-31 死亡（期限 2027-11-01）</button>
+          </div>
+          <div class="row-2">
+            <label class="field" for="deathDate"><span class="field-label">相続開始日（死亡日） <span class="unit">令和8年 (2026)</span></span><span class="input-wrap"><input id="deathDate" type="date" value="2026-06-15" min="2026-01-01" max="2026-12-31"></span></label>
+            <label class="field" for="spouse"><span class="field-label">配偶者 <span class="unit">配偶者は常に相続人</span></span><span class="input-wrap select-wrap"><select id="spouse">
+              <option value="yes" selected>あり</option>
+              <option value="no">なし</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="children"><span class="field-label">子の数（実子） <span class="unit">人</span></span><span class="input-wrap"><input id="children" type="number" min="0" max="20" step="1" value="2" inputmode="numeric"></span></label>
+            <label class="field" for="adopted"><span class="field-label">養子の数 <span class="unit">実子がいる場合1人まで・いない場合2人まで</span></span><span class="input-wrap"><input id="adopted" type="number" min="0" max="20" step="1" value="0" inputmode="numeric"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="hasBio"><span class="field-label">実子の有無 <span class="unit">養子の上限を判定</span></span><span class="input-wrap select-wrap"><select id="hasBio">
+              <option value="yes" selected>あり</option>
+              <option value="no">なし（養子のみ）</option>
+            </select></span></label>
+            <label class="field" for="parents"><span class="field-label">父母の有無（直系尊属） <span class="unit">子がいない場合の第2順位</span></span><span class="input-wrap select-wrap"><select id="parents">
+              <option value="no" selected>なし</option>
+              <option value="yes">あり（父母2人）</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="siblings"><span class="field-label">兄弟姉妹の数 <span class="unit">人 · 第3順位</span></span><span class="input-wrap"><input id="siblings" type="number" min="0" max="20" step="1" value="0" inputmode="numeric"></span></label>
+            <label class="field" for="assets"><span class="field-label">財産の合計 <span class="unit">円 · 評価額の合計</span></span><span class="input-wrap"><span class="prefix">¥</span><input id="assets" type="text" inputmode="numeric" value="100000000"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="debts"><span class="field-label">債務（借入金など） <span class="unit">円</span></span><span class="input-wrap"><span class="prefix">¥</span><input id="debts" type="text" inputmode="numeric" value="0"></span></label>
+            <label class="field" for="funeral"><span class="field-label">葬式費用 <span class="unit">円</span></span><span class="input-wrap"><span class="prefix">¥</span><input id="funeral" type="text" inputmode="numeric" value="0"></span></label>
+          </div>
+          <p class="hint" id="deathHint">相続開始日は令和8年（2026年）の日付を入力してください。申告期限は「死亡の翌日から10か月」で計算し、土日祝日に当たるときは翌日（翌日も休日ならその翌日）にします。</p>
+          <p class="hint" id="heirHint">法定相続人の数は、相続放棄をした人がいても、その放棄がなかったものとして数えます。養子は、実子がいる場合は1人まで、いない場合は2人までを数えます（実子の有無が「なし」のときは、子の数は0として扱います）。</p>
+          <p class="hint" id="assetHint">財産の合計は評価額の合計を入力してください。このチェッカーは財産の評価（路線価・上場株式・非上場株式など）を行いません。</p>
+          <div class="form-foot"><span>入力内容は送信されません。ページは外部へ通信しません。</span><button type="button" class="ghost" id="formReset">基本例に戻す</button></div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="resBadge">申告が必要です · 期限 2027年4月15日（木）</span>
+          <div class="result-line" id="resLine">令和8年 (2026) · 相続開始日 2026年6月15日（月） · 法定相続人 3人 · 配偶者1 + 子2</div>
+          <div class="result-big tone-inside" id="resBig">630万円</div>
+          <p class="result-sub" id="resSub">課税価格の合計 1億円 は基礎控除額 4,800万円 を 5,200万円 上回ります。課税遺産総額 5,200万円、相続税の総額は 630万円、申告期限は 2027年4月15日（木）です。</p>
+          <ul class="reasons" id="resReasons" aria-label="判定の理由">
+            <li>課税価格の合計 1億円 は、基礎控除額 4,800万円 を 5,200万円 上回るため、相続税の申告が必要です。</li>
+            <li>基礎控除額 = 3,000万円 + 600万円 × 法定相続人の数 3人 = 4,800万円。</li>
+            <li>法定相続人の数は 3人（配偶者1 + 子2）。</li>
+            <li>課税価格の合計 = 財産 1億円 − 債務 0円 − 葬式費用 0円 = 1億円。</li>
+            <li>相続税の総額 = 630万円（課税遺産総額 5,200万円 を法定相続分であん分し、千円未満切捨て）。</li>
+            <li>申告期限は死亡の翌日から10か月以内で 2027年4月15日（木） です。</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini mini-inside"><span class="mini-label">基礎控除額</span><span class="mini-value" id="resBase">4,800万円</span><span class="mini-sub" id="resBaseNote">3,000万円 + 600万円 × 3人</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">法定相続人の数</span><span class="mini-value" id="resHeirs">3人</span><span class="mini-sub" id="resHeirsNote">配偶者1 + 子2</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">課税価格の合計</span><span class="mini-value" id="resTaxableValue">1億円</span><span class="mini-sub" id="resTaxableValueNote">財産 1億円 − 債務 0円 − 葬式費用 0円</span></div>
+            <div class="mini mini-inside"><span class="mini-label">課税遺産総額</span><span class="mini-value" id="resTaxableEstate">5,200万円</span><span class="mini-sub" id="resTaxableEstateNote">課税価格 − 基礎控除</span></div>
+            <div class="mini mini-inside"><span class="mini-label">相続税の総額</span><span class="mini-value" id="resTotal">630万円</span><span class="mini-sub" id="resTotalNote">法定相続分であん分 · 千円未満切捨て</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">申告</span><span class="mini-value" id="resFiling">必要</span><span class="mini-sub" id="resFilingNote">課税価格 &gt; 基礎控除</span></div>
+            <div class="mini mini-outside wide"><span class="mini-label">申告期限</span><span class="mini-value" id="resDue">2027年4月15日（木）</span><span class="mini-sub" id="resDueNote">木 · D-111（2026年12月25日基準）</span></div>
+            <div class="mini mini-gold wide"><span class="mini-label">贈与財産の加算対象期間</span><span class="mini-value" id="resKasan">2023年6月15日〜2026年6月15日</span><span class="mini-sub" id="resKasanNote">相続開始前3年以内（令和8年12月31日以前の相続開始）</span></div>
+          </div>
+          <div class="tbl-scroll" id="breakdownWrap" style="margin-top:14px">
+            <table class="lim-table" id="breakdownTable">
+              <caption class="tbl-cap">相続税の総額の内訳 — 課税遺産総額を法定相続分であん分し、千円未満切捨てで計算</caption>
+              <thead><tr><th>相続人</th><th>法定相続分</th><th>取得金額（1人あたり）</th><th>税率</th><th>控除額</th><th>算出税額（1人あたり）</th></tr></thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+          <p class="explain" id="resExplain">判定: 課税価格の合計 1億円 &gt; 基礎控除額 4,800万円 のため、相続税の申告が必要です。基礎控除 = 3,000万円 + 600万円 × 3人 = 4,800万円。課税価格の合計 = 財産 1億円 − 債務 0円 − 葬式費用 0円 = 1億円。課税遺産総額 = 1億円 − 4,800万円 = 5,200万円。相続税の総額 = 630万円（配偶者 340万円、子 145万円 × 2）。申告期限は 2027年4月15日（木）· D-111（2026年12月25日基準）。提出先は被相続人の死亡時の住所地を所轄する税務署です。次: 期限までに申告・納税します。</p>
+          <p class="exempt" id="resNote">この無料チェッカーでは、各人の税額（2割加算・配偶者軽減・未成年者控除・障害者控除・相次相続控除）、3年/7年の贈与加算、相続時精算課税、小規模宅地等の特例、生命保険金・死亡退職金の非課税、延納・物納、チェックリスト・CSV・引継ぎパックは扱っていません。計算するのは、法定相続人の数、基礎控除、課税価格の合計、課税遺産総額、相続税の総額、申告要否、申告期限、贈与財産の加算対象期間と、贈与税の一行計算です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="base" aria-labelledby="baseTitle">
+      <div class="section-kicker">02 · 遺産に係る基礎控除 — 3,000万円＋600万円×法定相続人の数</div>
+      <h2 id="baseTitle">基礎控除の式と法定相続人の数え方</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">遺産に係る基礎控除額 ＝ 3,000万円 ＋ 600万円 × 法定相続人の数</p>
+        <p class="lg-note">相続税がかかるのは、課税価格の合計額（相続や遺贈で取得した財産 − 債務 − 葬式費用 ＋ 加算対象期間の暦年課税の贈与など）が、この基礎控除額を超える場合です。基礎控除額以下なら申告も納税も不要です。相続放棄をした人がいても、その放棄がなかったものとして数えます。</p>
+      </div>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">法定相続人の数え方（令和8年 (2026) · 基礎控除と非課税限度額の計算で使う人数）</caption>
+            <thead><tr><th>立場</th><th>相続人になる条件</th><th>数え方</th></tr></thead>
+            <tbody>
+              <tr><td>配偶者</td><td class="left">常に相続人</td><td class="left">1人</td></tr>
+              <tr><td>子</td><td class="left">第1順位。子がいるときは、父母・兄弟姉妹は相続人にならない</td><td class="left">実子は全員。養子は、実子がいる場合は1人まで、実子がいない場合は2人まで</td></tr>
+              <tr><td>直系尊属（父母）</td><td class="left">第2順位。子がいないときに相続人になる</td><td class="left">父母2人</td></tr>
+              <tr><td>兄弟姉妹</td><td class="left">第3順位。子も直系尊属もいないときに相続人になる</td><td class="left">全員</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">例: 配偶者と子2人 → 法定相続人の数 3人 → 基礎控除 3,000万円 ＋ 600万円 × 3 ＝ 4,800万円。実子1人と養子2人（配偶者あり）→ 養子は1人までなので 1＋1＋1＝3人 → 4,800万円。実子がおらず養子3人 → 養子は2人までなので 2人 → 4,200万円。代襲相続（子が先に死亡した場合の孫など）や相続放棄の入力は、この無料チェッカーにはありません。</p>
+      </div>
+    </section>
+
+    <section id="shares" aria-labelledby="sharesTitle">
+      <div class="section-kicker">03 · 法定相続分 — 民法の法定相続分で課税遺産総額をあん分</div>
+      <h2 id="sharesTitle">法定相続分の表</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">法定相続分（民法）— 相続税の総額は、実際の分け方ではなく、この法定相続分で課税遺産総額をあん分して計算します。</caption>
+            <thead><tr><th>相続人の構成</th><th>配偶者</th><th>子</th><th>直系尊属</th><th>兄弟姉妹</th></tr></thead>
+            <tbody>
+              <tr><td>配偶者と子</td><td>1/2</td><td>1/2（均等）</td><td>—</td><td>—</td></tr>
+              <tr><td>配偶者と直系尊属</td><td>2/3</td><td>—</td><td>1/3（均等）</td><td>—</td></tr>
+              <tr><td>配偶者と兄弟姉妹</td><td>3/4</td><td>—</td><td>—</td><td>1/4（均等）</td></tr>
+              <tr><td>配偶者のみ</td><td>全部</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>子のみ</td><td>—</td><td>全部（均等）</td><td>—</td><td>—</td></tr>
+              <tr><td>直系尊属のみ</td><td>—</td><td>—</td><td>全部（均等）</td><td>—</td></tr>
+              <tr><td>兄弟姉妹のみ</td><td>—</td><td>—</td><td>—</td><td>全部（均等）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">順位: 第1順位 子（子が先に死亡した場合は、その直系卑属が代襲相続）→ 第2順位 直系尊属 → 第3順位 兄弟姉妹（その子が代襲）。内縁関係の人は相続人ではありません。配偶者は常に相続人です。</p>
+      </div>
+    </section>
+
+    <section id="rates" aria-labelledby="ratesTitle">
+      <div class="section-kicker">04 · 相続税の速算表 — 8段階 10%〜55%</div>
+      <h2 id="ratesTitle">相続税の速算表（令和8年 (2026)）</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table">
+            <caption class="tbl-cap">法定相続分に応ずる取得金額（千円未満切捨て）に税率を掛け、控除額を引きます。</caption>
+            <thead><tr><th>法定相続分に応ずる取得金額</th><th>税率</th><th>控除額</th></tr></thead>
+            <tbody>
+              <tr><td>1,000万円以下</td><td>10%</td><td>—</td></tr>
+              <tr><td>1,000万円超 3,000万円以下</td><td>15%</td><td>50万円</td></tr>
+              <tr><td>3,000万円超 5,000万円以下</td><td>20%</td><td>200万円</td></tr>
+              <tr><td>5,000万円超 1億円以下</td><td>30%</td><td>700万円</td></tr>
+              <tr><td>1億円超 2億円以下</td><td>40%</td><td>1,700万円</td></tr>
+              <tr><td>2億円超 3億円以下</td><td>45%</td><td>2,700万円</td></tr>
+              <tr><td>3億円超 6億円以下</td><td>50%</td><td>4,200万円</td></tr>
+              <tr><td>6億円超</td><td>55%</td><td>7,200万円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">計算の順序: ① 各人の課税価格の合計 − 基礎控除 ＝ 課税遺産総額 → ② 課税遺産総額 × 法定相続分（千円未満切捨て）→ ③ 速算表で算出税額 → ④ 合計が「相続税の総額」。例: 課税遺産総額 5,200万円・配偶者と子2人 → 配偶者 2,600万円 × 15% − 50万円 ＝ 340万円、子は1人 1,300万円 × 15% − 50万円 ＝ 145万円ずつ → 相続税の総額 630万円。</p>
+      </div>
+    </section>
+
+    <section id="gift" aria-labelledby="giftTitle">
+      <div class="section-kicker">05 · 贈与税の一行チェッカー — 暦年課税・年110万円の基礎控除</div>
+      <h2 id="giftTitle">贈与税の一行チェッカー — 令和8年 (2026)</h2>
+      <div class="grid-calc">
+        <form class="card" id="giftForm" novalidate autocomplete="off">
+          <div class="card-label">暦年課税の贈与税 · 令和8年分（2027年2月1日〜3月15日に申告）</div>
+          <div class="chips" role="group" aria-label="贈与税のプリセット" id="giftChips">
+            <button type="button" class="chip is-active" data-gpreset="example">500万円 · 特例</button>
+            <button type="button" class="chip" data-gpreset="under">110万円（非課税）</button>
+            <button type="button" class="chip" data-gpreset="general">1,000万円 · 一般</button>
+          </div>
+          <label class="field" for="giftAmount"><span class="field-label">その年に受けた贈与の合計 <span class="unit">円 · 1月1日〜12月31日</span></span><span class="input-wrap"><span class="prefix">¥</span><input id="giftAmount" type="text" inputmode="numeric" value="5000000" aria-describedby="giftHint"></span></label>
+          <label class="field" for="giftType"><span class="field-label">税率の区分 <span class="unit">特例税率 / 一般税率</span></span><span class="input-wrap select-wrap"><select id="giftType">
+            <option value="special" selected>特例税率 — 直系尊属 → 受贈者が贈与の年の1月1日時点で18歳以上</option>
+            <option value="general">一般税率 — それ以外</option>
+          </select></span></label>
+          <p class="hint" id="giftHint">その年の1月1日から12月31日までの1年間に受けた贈与の価額を合計します。同じ人から2回以上、2人以上の人から受けた贈与も、すべて合算します。贈与額が110万円以下なら贈与税はかかりません。</p>
+          <div class="form-foot"><span>入力内容は送信されません。</span><button type="button" class="ghost" id="giftReset">例に戻す</button></div>
+        </form>
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="gBadge">申告が必要です · 期限 2027年3月15日（月）</span>
+          <div class="result-line" id="gLine">令和8年分 · 特例税率 · 贈与額 500万円</div>
+          <div class="result-big tone-inside" id="gBig">48.5万円</div>
+          <p class="result-sub" id="gSub">贈与額 500万円 − 基礎控除 110万円 = 課税価格 390万円。特例税率 15% − 控除額 10万円 = 贈与税額 48.5万円。申告期限は 2027年3月15日（月）· D-80（2026年12月25日基準）です。</p>
+          <div class="mini-grid">
+            <div class="mini mini-inside"><span class="mini-label">基礎控除後の課税価格</span><span class="mini-value" id="gTaxable">390万円</span><span class="mini-sub" id="gTaxableNote">贈与額 − 基礎控除 110万円</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">税率</span><span class="mini-value" id="gRate">15%</span><span class="mini-sub" id="gRateNote">特例税率（直系尊属 → 18歳以上）</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">控除額</span><span class="mini-value" id="gDeduction">10万円</span><span class="mini-sub" id="gDeductionNote">速算表の控除額</span></div>
+            <div class="mini mini-inside"><span class="mini-label">贈与税額</span><span class="mini-value" id="gTax">48.5万円</span><span class="mini-sub" id="gTaxNote">100円未満切捨て</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">申告</span><span class="mini-value" id="gFiling">必要</span><span class="mini-sub" id="gFilingNote">課税価格 &gt; 0</span></div>
+            <div class="mini mini-outside"><span class="mini-label">申告期間・納期限</span><span class="mini-value" id="gDue">2027年3月15日（月）</span><span class="mini-sub" id="gDueNote">D-80 · 申告期間 2027年2月1日〜3月15日</span></div>
+          </div>
+          <p class="explain" id="gExplain">計算: 500万円 − 110万円 = 390万円。特例税率（4,000万円以下）15% × 390万円 − 10万円 = 48.5万円（100円未満切捨て）。贈与税の申告・納付は、贈与を受けた年の翌年2月1日から3月15日までです。</p>
+        </div>
+      </div>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table">
+            <caption class="tbl-cap">贈与税の速算表 — 特例贈与財産用（直系尊属から、贈与の年の1月1日時点で18歳以上の人へ）</caption>
+            <thead><tr><th>基礎控除後の課税価格</th><th>税率</th><th>控除額</th></tr></thead>
+            <tbody>
+              <tr><td>200万円以下</td><td>10%</td><td>—</td></tr>
+              <tr><td>400万円以下</td><td>15%</td><td>10万円</td></tr>
+              <tr><td>600万円以下</td><td>20%</td><td>30万円</td></tr>
+              <tr><td>1,000万円以下</td><td>30%</td><td>90万円</td></tr>
+              <tr><td>1,500万円以下</td><td>40%</td><td>190万円</td></tr>
+              <tr><td>3,000万円以下</td><td>45%</td><td>265万円</td></tr>
+              <tr><td>4,500万円以下</td><td>50%</td><td>415万円</td></tr>
+              <tr><td>4,500万円超</td><td>55%</td><td>640万円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-scroll" style="margin-top:14px">
+          <table class="lim-table">
+            <caption class="tbl-cap">贈与税の速算表 — 一般贈与財産用（直系尊属以外からの贈与、または受贈者が18歳未満）</caption>
+            <thead><tr><th>基礎控除後の課税価格</th><th>税率</th><th>控除額</th></tr></thead>
+            <tbody>
+              <tr><td>200万円以下</td><td>10%</td><td>—</td></tr>
+              <tr><td>300万円以下</td><td>15%</td><td>10万円</td></tr>
+              <tr><td>400万円以下</td><td>20%</td><td>25万円</td></tr>
+              <tr><td>600万円以下</td><td>30%</td><td>65万円</td></tr>
+              <tr><td>1,000万円以下</td><td>40%</td><td>125万円</td></tr>
+              <tr><td>1,500万円以下</td><td>45%</td><td>175万円</td></tr>
+              <tr><td>3,000万円以下</td><td>50%</td><td>250万円</td></tr>
+              <tr><td>3,000万円超</td><td>55%</td><td>400万円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">一般贈与財産と特例贈与財産の両方がある年の按分計算、相続時精算課税（年110万円の基礎控除＋特別控除2,500万円・一律20%）、住宅取得等資金・教育資金・結婚子育て資金の非課税、贈与税の配偶者控除は、この無料チェッカーでは扱いません（フル版で対応）。</p>
+      </div>
+    </section>
+
+    <section id="deadlines" aria-labelledby="deadlinesTitle">
+      <div class="section-kicker">06 · 申告期限 — 死亡の翌日から10か月 · 贈与税は翌年2月1日〜3月15日</div>
+      <h2 id="deadlinesTitle">申告期限の一覧（令和8年 (2026)）</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">期限が土曜日・日曜日・祝日に当たるときは、これらの日の翌日が期限です（翌日も休日ならその翌日）。</caption>
+            <thead><tr><th>申告</th><th>期限</th><th>ルール</th></tr></thead>
+            <tbody>
+              <tr><td>相続税の申告・納税</td><td>死亡の翌日から10か月以内（例: 2026年6月15日死亡 → 2027年4月15日（木））</td><td class="left">申告期限までに申告と納税。提出先は被相続人の死亡時の住所地を所轄する税務署（相続人の住所地ではない）</td></tr>
+              <tr><td>贈与税の申告・納付（令和8年分）</td><td>2027年2月1日（月）〜 2027年3月15日（月）</td><td class="left">贈与を受けた年の翌年2月1日から3月15日まで。納期限も2027年3月15日</td></tr>
+              <tr><td>相続時精算課税選択届出書</td><td>最初に贈与を受けた年の翌年2月1日〜3月15日</td><td class="left">期限後の選択はできない。一度選択すると暦年課税には戻せない</td></tr>
+              <tr><td>贈与財産の加算対象期間の切替</td><td>令和9年(2027)1月1日 / 令和13年(2031)1月1日</td><td class="left">下の「2024年改正の経過措置」を参照</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">提出方法: e-Tax（電子申告）、郵便・信書便、税務署の時間外収受箱。申告期限までに申告しなかった場合や少ない額で申告した場合は、加算税や延滞税がかかることがあります。</p>
+      </div>
+    </section>
+
+    <section id="reform" aria-labelledby="reformTitle">
+      <div class="section-kicker">07 · 2024年改正の経過措置 — 3年 / 2024年1月1日以降 / 7年</div>
+      <h2 id="reformTitle">暦年課税の贈与加算 — 相続開始日ごとの加算対象期間</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">令和5年度税制改正（2024年1月1日以後の贈与から）— 相続開始日によって加算対象期間が変わります。</caption>
+            <thead><tr><th>相続開始日</th><th>加算対象期間（暦年課税の贈与）</th><th>備考</th></tr></thead>
+            <tbody>
+              <tr><td>令和8年(2026)12月31日以前</td><td class="left">相続開始前3年以内（死亡の日から遡って3年前の日〜死亡の日）</td><td class="left">このチェッカーの令和8年 (2026) の相続はここ</td></tr>
+              <tr><td>令和9年(2027)1月1日〜令和12年(2030)12月31日</td><td class="left">令和6年(2024)1月1日〜死亡の日</td><td class="left">2027年1月1日以後の相続開始分から、2024年1月1日以後の贈与がすべて加算対象</td></tr>
+              <tr><td>令和13年(2031)1月1日以後</td><td class="left">相続開始前7年以内（死亡の日から遡って7年前の日〜死亡の日）</td><td class="left">7年加算の全面施行</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">相続開始日が令和9年1月2日以後の場合、加算対象期間のうち相続開始前3年以内ではない贈与（3年超7年以内）の合計額から総額100万円までは課税価格に加算しません。110万円以下の贈与や死亡した年の贈与も加算対象です。贈与税の配偶者控除額相当額、住宅取得等資金・教育資金・結婚子育て資金の非課税額は加算しません。相続時精算課税は、令和6年1月1日以後の贈与について年110万円の基礎控除を引いた残額を相続税の課税価格に加算します（相続時精算課税の計算はフル版）。</p>
+      </div>
+    </section>
+
+    <section id="jp-inheritance-planner" aria-labelledby="plannerTitle">
+      <div class="section-head">
+        <h2 id="plannerTitle">フル版 相続税・贈与税プランナー — 令和8年 (2026)</h2>
+        <p>無料チェッカーは基礎控除と相続税の総額まで。フル版では、各人の課税価格、2割加算、配偶者軽減（1億6,000万円または法定相続分）、未成年者控除・障害者控除・相次相続控除、贈与税（一般・特例・混合）、相続時精算課税、3年/7年の贈与加算と100万円の非課税、小規模宅地等の特例の併用判定、申告期限カレンダー、延納・物納の案内、税理士への引継ぎ1枚、CSV 8種が使えます。オフラインHTML 1ファイル。JPY 3,400 買い切り。</p>
+      </div>
+      <!-- CTA-SWAP: JP_INHERITANCE_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/japan-inheritance-tax-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=jp-inheritance-lite. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=jp-inheritance-lite" rel="noopener">
+        <span class="rel-tag">Japan Inheritance &amp; Gift Tax Planner · ¥3,400 買い切り</span>
+        <h3 class="rel-title">フル版プランナーと税理士への引継ぎパック</h3>
+        <p class="rel-desc">各人の税額（2割加算・配偶者軽減・未成年者控除・障害者控除・相次相続控除）、贈与税と相続時精算課税、3年/7年贈与加算、小規模宅地等の特例の併用判定、申告期限・延納、CSV 8種、引継ぎ1枚 — オフラインHTML、サブスクなし。一般情報であり、税務助言ではありません。</p>
+        <span class="rel-open">フル版プランナーを見る — ¥3,400 →</span>
+      </a>
+      <p class="cta-note">フル版プランナーは Gumroad で公開準備中です。リンクは LSB Creations のストアを開きます。公開後、このページの3つのリンクは商品ページに切り替わります。</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">08 · FAQ · 基礎控除・申告期限・贈与税・2024年改正</div>
+      <h2 id="faqTitle">よくある質問</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>相続税の申告は必要ですか？</summary>
+          <p class="faq-answer">課税価格の合計額（相続や遺贈で取得した財産 − 債務 − 葬式費用 ＋ 加算対象期間の暦年課税の贈与など）が、遺産に係る基礎控除額（3,000万円＋600万円×法定相続人の数）を超えると、相続税の申告が必要です。基礎控除額と同じか下回るときは申告も納税も不要です。法定相続人の数は、相続放棄をした人がいても放棄がなかったものとして数え、養子は実子がいる場合は1人まで、いない場合は2人までを含めます。一般情報であり、税務・法律の助言ではありません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>相続税の申告期限はいつですか？</summary>
+          <p class="faq-answer">相続税の申告と納税は、被相続人が死亡したことを知った日（通常は死亡の日）の翌日から10か月以内です。例えば、2026年6月15日に死亡した場合は2027年4月15日（木）が期限です。期限が土曜日・日曜日・祝日に当たるときは、その翌日が期限です。贈与税は、贈与を受けた年の翌年2月1日から3月15日までに申告・納付します（令和8年分は2027年2月1日〜3月15日）。提出先は、被相続人の死亡時の住所地を所轄する税務署です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>贈与税はいくら・いつ払いますか？</summary>
+          <p class="faq-answer">暦年課税の贈与税は、その年（1月1日〜12月31日）に受けた贈与の価額の合計から基礎控除110万円を引き、残りの課税価格に速算表の税率を掛けて控除額を引いた額です。贈与額が110万円以下なら贈与税はかかりません。直系尊属から18歳以上の人への贈与は特例税率、それ以外は一般税率を使います。例えば、父から500万円の贈与（特例税率）は、500万円 − 110万円 ＝ 390万円、390万円 × 15% − 10万円 ＝ 48.5万円です。申告・納付は贈与を受けた年の翌年2月1日から3月15日までです。</p>
+        </details>
+        <details class="faq-item">
+          <summary>2024年の改正で何が変わりましたか？</summary>
+          <p class="faq-answer">2024年（令和6年）1月1日以後の贈与から、暦年課税の贈与財産の加算対象期間が3年から7年に延びました。ただし経過措置があり、相続開始日が令和8年12月31日以前なら相続開始前3年以内、令和9年1月1日から令和12年12月31日までは令和6年1月1日以後の贈与（2027年1月1日以後の相続開始分はすべて加算）、令和13年1月1日以後は相続開始前7年以内が対象です。相続開始日が令和9年1月2日以後の場合、相続開始前3年以内以外の贈与は合計100万円まで加算されません。また、相続時精算課税にも年110万円の基礎控除が設けられました。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-kicker">09 · 出典・方法</div>
+      <h2 id="sourcesTitle">この数字の出典と計算方法</h2>
+      <div class="card assume-card">
+        <ul class="assume-list">
+          <li>基礎控除 — 3,000万円＋600万円×法定相続人の数。養子は実子がいる場合1人まで、いない場合2人まで — 国税庁 No.4102・No.4152・No.4170。</li>
+          <li>相続税の総額 — 課税価格の合計 − 基礎控除 ＝ 課税遺産総額、法定相続分であん分（千円未満切捨て）→ 速算表 → 合計 — 国税庁 No.4152・No.4155。</li>
+          <li>法定相続人と法定相続分 — 第1順位 子、第2順位 直系尊属、第3順位 兄弟姉妹。配偶者と子 1/2・1/2、配偶者と直系尊属 2/3・1/3、配偶者と兄弟姉妹 3/4・1/4 — 国税庁 No.4132。</li>
+          <li>申告要否と期限 — 課税価格の合計が基礎控除額を超える場合に申告。死亡したことを知った日の翌日から10か月以内。土日祝日に当たるときは翌日 — 国税庁 No.4205。</li>
+          <li>申告期限の休日 — 令和8年（2026年）・令和9年（2027年）の国民の祝日（内閣府）を反映。祝日が日曜日に当たる場合の休日（振替休日）と、前日・翌日が祝日の休日も含む — 内閣府「国民の祝日について」。</li>
+          <li>贈与税（暦年課税） — 年110万円の基礎控除、一般税率・特例税率の速算表、100円未満切捨て — 国税庁 No.4402・No.4408。</li>
+          <li>贈与税の申告 — 贈与を受けた年の翌年2月1日から3月15日まで — 国税庁 No.4429、令和8年分 贈与税の申告のしかた。</li>
+          <li>贈与財産の加算 — 相続開始日が令和8年12月31日以前は3年、令和9年1月1日〜令和12年12月31日は令和6年1月1日以後、令和13年1月1日以後は7年。3年超7年以内の合計100万円まで非課税 — 国税庁 No.4161。</li>
+          <li>相続時精算課税 — 60歳以上の贈与者から18歳以上の直系卑属へ。年110万円の基礎控除、特別控除2,500万円、一律20%（計算はフル版）— 国税庁 No.4103。</li>
+          <li>日数（D-day）は2026年12月25日を基準に計算。金額は円。財産の評価（路線価・株価など）は行いません。</li>
+          <li>この無料チェッカーで扱わないこと — 各人の税額（2割加算・配偶者軽減・未成年者控除・障害者控除・相次相続控除）、暦年課税の贈与加算額の計算、相続時精算課税、小規模宅地等の特例、生命保険金・死亡退職金の非課税、延納・物納、代襲相続、相続放棄。一般情報であり、税務・法律の助言ではありません。入力内容は送信されず、ページは外部へ通信しません。</li>
+        </ul>
+        <p class="src-links">出典: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm" rel="noopener">国税庁 No.4102 相続税がかかる場合</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm" rel="noopener">No.4152 相続税の計算</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm" rel="noopener">No.4155 相続税の税率</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4158.htm" rel="noopener">No.4158 配偶者の税額の軽減</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm" rel="noopener">No.4161 贈与財産の加算と税額控除（暦年課税）</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4103.htm" rel="noopener">No.4103 相続時精算課税の選択</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm" rel="noopener">No.4205 相続税の申告と納税</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm" rel="noopener">No.4132 相続人の範囲と法定相続分</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm" rel="noopener">No.4170 相続人の中に養子がいるとき</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4402.htm" rel="noopener">No.4402 贈与税がかかる場合</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm" rel="noopener">No.4408 贈与税の計算と税率（暦年課税）</a> · <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4429.htm" rel="noopener">No.4429 贈与税の申告と納税</a> · <a href="https://www.nta.go.jp/publication/pamph/sozoku/shikata-sozoku2026/index.htm" rel="noopener">令和8年分 相続税の申告のしかた</a> · <a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/pdf/all.pdf" rel="noopener">令和8年分 贈与税の申告のしかた（PDF）</a> · <a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" rel="noopener">内閣府 国民の祝日について</a></p>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">10 · 関連する無料計算機</div>
+      <h2 id="relatedTitle">関連する無料計算機</h2>
+      <p class="section-note">あわせて使える無料の計算機 — ブラウザだけで動き、登録は不要です。</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../jp-kakutei-lite/">
+          <span class="rel-tag">Japan · 令和8年 (2026) · 日本語 / EN</span>
+          <h3 class="rel-title">確定申告・青色申告 計算機 — 青色65万円 vs 白色</h3>
+          <p class="rel-desc">売上と経費 → 所得税・復興特別所得税・住民税・実質手取り。青色申告65万円と白色申告の差を計算。</p>
+          <span class="rel-open">無料計算機を開く →</span>
+        </a>
+        <a class="card rel-card" href="../estate-tax-706-lite/">
+          <span class="rel-tag">US · Estate tax &amp; Form 706 · 2026</span>
+          <h3 class="rel-title">米国 連邦遺産税・Form 706 チェッカー</h3>
+          <p class="rel-desc">2026年の死亡 → $15,000,000の基礎控除、Form 706の期限、$60,000のForm 706-NA。</p>
+          <span class="rel-open">無料チェッカーを開く →</span>
+        </a>
+        <a class="card rel-card" href="../gift-tax-709-lite/">
+          <span class="rel-tag">US · Gift tax &amp; Form 709 · 2026 gift year</span>
+          <h3 class="rel-title">米国 贈与税・Form 709 申告チェッカー</h3>
+          <p class="rel-desc">2026年の贈与 → $19,000の年次控除、Form 709の申告要否、$15,000,000の基本控除。</p>
+          <span class="rel-open">無料チェッカーを開く →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>無料ミニチェッカー by LSB Creations · 相続税・贈与税 · 令和8年 (2026)</div>
+      <div>一般情報であり、税務・法律の助言ではありません。国税庁またはいかなる政府機関とも関係がなく、承認も受けていません。出典: 国税庁タックスアンサー No.4102・4152・4155・4158・4161・4103・4205・4402・4408・4429、令和8年分 相続税の申告のしかた、2026-12-25確認。</div>
+    </div>
+    <span class="foot-links">
+      <a href="../">無料計算ツール一覧</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=jp-inheritance-lite" rel="noopener">フルプランナー · ¥3,400</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">ストア</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Japan inheritance & gift tax checker — 令和8年 (2026)
+     国税庁タックスアンサー No.4102 / 4152 / 4155 / 4158 / 4161 / 4103 /
+     4205 / 4132 / 4170 / 4402 / 4408 / 4429, 令和8年分 相続税の申告の
+     しかた, 令和8年分 贈与税の申告のしかた, 内閣府 国民の祝日, checked
+     2026-12-25. 基礎控除 = 3,000万円 + 600万円 × 法定相続人の数.
+     ------------------------------------------------------------------ */
+  var ASOF = { y: 2026, m: 12, d: 25 };
+  var ASOF_TEXT = '2026年12月25日';
+  var BASE_DEDUCTION = 30000000;
+  var PER_HEIR = 6000000;
+  var GIFT_DEDUCTION = 1100000;
+  var DAY = 86400000;
+  var WD_JA = ['日', '月', '火', '水', '木', '金', '土'];
+  var HOLIDAYS = {};
+  [
+    '2025-01-01', '2025-01-13', '2025-02-11', '2025-02-23', '2025-02-24', '2025-03-20', '2025-04-29',
+    '2025-05-03', '2025-05-04', '2025-05-05', '2025-05-06', '2025-07-21', '2025-08-11', '2025-09-15',
+    '2025-09-23', '2025-10-13', '2025-11-03', '2025-11-23', '2025-11-24', '2026-01-01', '2026-01-12',
+    '2026-02-11', '2026-02-23', '2026-03-20', '2026-04-29', '2026-05-03', '2026-05-04', '2026-05-05',
+    '2026-05-06', '2026-07-20', '2026-08-11', '2026-09-21', '2026-09-22', '2026-09-23', '2026-10-12',
+    '2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21',
+    '2027-03-22', '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05', '2027-07-19', '2027-08-11',
+    '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23'
+  ].forEach(function (x) { HOLIDAYS[x] = true; });
+
+  var MSG_DATE = '相続開始日を令和8年（2026年1月1日〜12月31日）の日付で入力してください。';
+  var MSG_CHILD = '子の数は0〜20の整数で入力してください。';
+  var MSG_ADOPT = '養子の数は0〜20の整数で入力してください。';
+  var MSG_SIBLING = '兄弟姉妹の数は0〜20の整数で入力してください。';
+  var MSG_ASSETS = '財産の合計は0円以上の数字で入力してください（例: 100000000）。';
+  var MSG_DEBTS = '債務は0円以上の数字で入力してください。';
+  var MSG_FUNERAL = '葬式費用は0円以上の数字で入力してください。';
+  var MSG_GIFT = 'その年に受けた贈与額を0円以上の数字で入力してください（例: 5000000）。';
+
+  var INH_BRACKETS = [
+    { max: 10000000, pct: 10, ded: 0 },
+    { max: 30000000, pct: 15, ded: 500000 },
+    { max: 50000000, pct: 20, ded: 2000000 },
+    { max: 100000000, pct: 30, ded: 7000000 },
+    { max: 200000000, pct: 40, ded: 17000000 },
+    { max: 300000000, pct: 45, ded: 27000000 },
+    { max: 600000000, pct: 50, ded: 42000000 },
+    { max: Infinity, pct: 55, ded: 72000000 }
+  ];
+  var GIFT_SPECIAL = [
+    { max: 2000000, pct: 10, ded: 0 },
+    { max: 4000000, pct: 15, ded: 100000 },
+    { max: 6000000, pct: 20, ded: 300000 },
+    { max: 10000000, pct: 30, ded: 900000 },
+    { max: 15000000, pct: 40, ded: 1900000 },
+    { max: 30000000, pct: 45, ded: 2650000 },
+    { max: 45000000, pct: 50, ded: 4150000 },
+    { max: Infinity, pct: 55, ded: 6400000 }
+  ];
+  var GIFT_GENERAL = [
+    { max: 2000000, pct: 10, ded: 0 },
+    { max: 3000000, pct: 15, ded: 100000 },
+    { max: 4000000, pct: 20, ded: 250000 },
+    { max: 6000000, pct: 30, ded: 650000 },
+    { max: 10000000, pct: 40, ded: 1250000 },
+    { max: 15000000, pct: 45, ded: 1750000 },
+    { max: 30000000, pct: 50, ded: 2500000 },
+    { max: Infinity, pct: 55, ded: 4000000 }
+  ];
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = el(id); if (e) e.textContent = v; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad4(n) { var s = String(n); return '0000'.slice(s.length) + s; }
+  function pad8(n) { var s = String(n); return '00000000'.slice(s.length) + s; }
+  function isoOf(ymd) { return ymd.y + '-' + pad2(ymd.m) + '-' + pad2(ymd.d); }
+  function tsOf(ymd) { return Date.UTC(ymd.y, ymd.m - 1, ymd.d); }
+  function fromTs(ts) { var dt = new Date(ts); return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() }; }
+  function parseYmd(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str == null ? '' : str).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, da));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== mo || dt.getUTCDate() !== da) return null;
+    return { y: y, m: mo, d: da };
+  }
+  function weekdayJa(ymd) { return WD_JA[new Date(tsOf(ymd)).getUTCDay()]; }
+  function fmtDateNoWk(ymd) { return ymd.y + '年' + ymd.m + '月' + ymd.d + '日'; }
+  function fmtDateJP(ymd) { return fmtDateNoWk(ymd) + '（' + weekdayJa(ymd) + '）'; }
+  function isClosed(ymd) {
+    var wd = new Date(tsOf(ymd)).getUTCDay();
+    return wd === 0 || wd === 6 || HOLIDAYS[isoOf(ymd)] === true;
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function addMonths(ymd, n) {
+    var t = ymd.y * 12 + (ymd.m - 1) + n;
+    var y = Math.floor(t / 12), m = t % 12 + 1;
+    return { y: y, m: m, d: Math.min(ymd.d, daysInMonth(y, m)) };
+  }
+  function addYears(ymd, n) {
+    var y = ymd.y + n;
+    return { y: y, m: ymd.m, d: Math.min(ymd.d, daysInMonth(y, ymd.m)) };
+  }
+  function nextOpenDay(ymd) {
+    var t = tsOf(ymd); var cur = fromTs(t);
+    while (isClosed(cur)) { t += DAY; cur = fromTs(t); }
+    return cur;
+  }
+  function diffDays(a, b) { return Math.round((tsOf(a) - tsOf(b)) / DAY); }
+
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtYen(n) { return fmtNum(n) + '円'; }
+  function fmtMan(n) {
+    if (n === 0) return '0円';
+    if (n < 0) return '-' + fmtMan(-n);
+    if (n < 10000) return fmtNum(n) + '円';
+    if (n >= 100000000) {
+      var ow = Math.floor(n / 100000000), of = n % 100000000;
+      if (of === 0) return fmtNum(ow) + '億円';
+      return fmtNum(ow) + '.' + pad8(of).replace(/0+$/, '') + '億円';
+    }
+    var mw = Math.floor(n / 10000), mf = n % 10000;
+    if (mf === 0) return fmtNum(mw) + '万円';
+    return fmtNum(mw) + '.' + pad4(mf).replace(/0+$/, '') + '万円';
+  }
+  function fmtAmt(n) {
+    if (n === 0) return '0円';
+    if (n < 10000) return fmtYen(n);
+    if (n % 10000 === 0) return fmtMan(n);
+    return fmtYen(n);
+  }
+  function parseYen(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[¥￥,，\s\u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    return Number(s);
+  }
+  function parseCount(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!/^\d+$/.test(s)) return NaN;
+    return Number(s);
+  }
+  function bracketOf(brackets, amount) {
+    for (var i = 0; i < brackets.length; i++) if (amount <= brackets[i].max) return brackets[i];
+    return brackets[brackets.length - 1];
+  }
+  function inheritanceTax(acq) {
+    if (acq <= 0) return 0;
+    var b = bracketOf(INH_BRACKETS, acq);
+    return Math.floor(acq * b.pct / 100) - b.ded;
+  }
+  function ddayPhrase(n) {
+    if (n > 30) return 'D-' + n + '（' + ASOF_TEXT + '基準）';
+    if (n > 0) return 'D-' + n + '・期限間近';
+    if (n === 0) return '本日が期限';
+    return 'D+' + (-n) + '・期限を過ぎています';
+  }
+  function kasanPeriod(death) {
+    var ds = tsOf(death);
+    if (death.y < 2027) {
+      return { start: addYears(death, -3), end: death, label: '相続開始前3年以内（令和8年12月31日以前の相続開始）' };
+    }
+    if (death.y <= 2030) {
+      return { start: { y: 2024, m: 1, d: 1 }, end: death, label: '令和6年1月1日〜死亡の日（令和9年1月1日〜令和12年12月31日の相続開始）' };
+    }
+    return { start: addYears(death, -7), end: death, label: '相続開始前7年以内（令和13年1月1日以後の相続開始）' };
+  }
+  function shareText(num, den) {
+    if (num === den) return '全部';
+    return num + '/' + den;
+  }
+
+  function calc(inp) {
+    var death = parseYmd(inp.death);
+    if (!death || death.y !== 2026) return { ok: false, error: MSG_DATE };
+    var children = parseCount(inp.children);
+    if (!isFinite(children) || children < 0 || children > 20) return { ok: false, error: MSG_CHILD };
+    var adopted = parseCount(inp.adopted);
+    if (!isFinite(adopted) || adopted < 0 || adopted > 20) return { ok: false, error: MSG_ADOPT };
+    var siblings = parseCount(inp.siblings);
+    if (!isFinite(siblings) || siblings < 0 || siblings > 20) return { ok: false, error: MSG_SIBLING };
+    var assets = parseYen(inp.assets);
+    if (!isFinite(assets) || assets < 0) return { ok: false, error: MSG_ASSETS };
+    var debts = parseYen(inp.debts);
+    if (!isFinite(debts) || debts < 0) return { ok: false, error: MSG_DEBTS };
+    var funeral = parseYen(inp.funeral);
+    if (!isFinite(funeral) || funeral < 0) return { ok: false, error: MSG_FUNERAL };
+
+    var spouse = inp.spouse === 'yes';
+    var hasBio = inp.hasBio === 'yes';
+    var parents = inp.parents === 'yes';
+    var realChildren = hasBio ? children : 0;
+    var adoptedCounted = Math.min(adopted, realChildren > 0 ? 1 : 2);
+    var childHeirs = realChildren + adoptedCounted;
+    var hasChildBranch = (realChildren + adopted) > 0;
+    var branch = hasChildBranch ? 'children' : (parents ? 'parents' : (siblings > 0 ? 'siblings' : 'none'));
+    var branchCount = branch === 'children' ? childHeirs : (branch === 'parents' ? 2 : (branch === 'siblings' ? siblings : 0));
+    var spouseCount = spouse ? 1 : 0;
+    var heirs = spouseCount + branchCount;
+    var aInt = Math.floor(assets), dInt = Math.floor(debts), fInt = Math.floor(funeral);
+    var taxableValue = Math.max(0, aInt - dInt - fInt);
+
+    var rawDue = addMonths(death, 10);
+    var due = nextOpenDay(rawDue);
+    var shifted = tsOf(due) !== tsOf(rawDue);
+    var dd = diffDays(due, ASOF);
+    var kasan = kasanPeriod(death);
+    var kasanStr = fmtDateNoWk(kasan.start) + '〜' + fmtDateNoWk(kasan.end);
+
+    var parts = [];
+    if (spouse) parts.push('配偶者1');
+    if (branch === 'children') parts.push('子' + childHeirs);
+    else if (branch === 'parents') parts.push('直系尊属2');
+    else if (branch === 'siblings') parts.push('兄弟姉妹' + siblings);
+    var composition = parts.join(' + ');
+
+    var resDue = fmtDateJP(due);
+    var resDueNote = weekdayJa(due) + ' · ' + ddayPhrase(dd) + (shifted ? ' · 休日のため翌日' : '');
+
+    if (heirs === 0) {
+      var cReasons = [
+        '配偶者・子・父母・兄弟姉妹のいずれかが相続人です。',
+        '代襲相続（子が先に死亡した場合の孫など）は、この無料チェッカーでは入力できません。'
+      ];
+      return {
+        ok: true, code: 'confirm',
+        badge: '要確認 — 相続人を入力してください', badgeClass: 'badge badge-oss',
+        big: '—', bigClass: 'result-big',
+        sub: '配偶者・子・父母・兄弟姉妹のいずれかが相続人です。相続人の構成を入力してください。',
+        line: '令和8年 (2026) · 相続開始日 ' + fmtDateJP(death) + ' · 法定相続人 0人',
+        explain: '相続人がいないため、基礎控除と相続税の総額を計算できません。配偶者・子・父母・兄弟姉妹のいずれかを入力してください。',
+        reasons: cReasons, noteHidden: false,
+        resBase: '3,000万円', resBaseNote: '3,000万円 + 600万円 × 0人',
+        resHeirs: '0人', resHeirsNote: '相続人が入力されていません',
+        resTaxableValue: fmtAmt(taxableValue), resTaxableValueNote: '財産 ' + fmtAmt(aInt) + ' − 債務 ' + fmtAmt(dInt) + ' − 葬式費用 ' + fmtAmt(fInt),
+        resTaxableEstate: fmtMan(Math.max(0, taxableValue - BASE_DEDUCTION)), resTaxableEstateNote: '課税価格 − 基礎控除',
+        resTotal: '—', resTotalNote: '相続人を入力してください',
+        resFiling: '要確認', resFilingNote: '相続人を入力してください',
+        resDue: resDue, resDueNote: resDueNote,
+        resKasan: kasanStr, resKasanNote: kasan.label,
+        breakdown: []
+      };
+    }
+
+    var base = BASE_DEDUCTION + PER_HEIR * heirs;
+    var filingRequired = taxableValue > base;
+    var taxableEstate = Math.max(0, taxableValue - base);
+    var code = filingRequired ? 'required' : 'not_required';
+
+    var units = [];
+    if (spouse) {
+      if (branch === 'children') units.push({ kind: 'spouse', label: '配偶者', count: 1, num: 1, den: 2 });
+      else if (branch === 'parents') units.push({ kind: 'spouse', label: '配偶者', count: 1, num: 2, den: 3 });
+      else if (branch === 'siblings') units.push({ kind: 'spouse', label: '配偶者', count: 1, num: 3, den: 4 });
+      else units.push({ kind: 'spouse', label: '配偶者', count: 1, num: 1, den: 1 });
+    }
+    if (branch === 'children') {
+      var cden = (spouse ? 2 : 1) * childHeirs;
+      units.push({ kind: 'children', label: '子', count: childHeirs, num: 1, den: cden });
+    } else if (branch === 'parents') {
+      var pden = spouse ? 6 : 2;
+      units.push({ kind: 'parents', label: '直系尊属', count: 2, num: 1, den: pden });
+    } else if (branch === 'siblings') {
+      var sden = (spouse ? 4 : 1) * siblings;
+      units.push({ kind: 'siblings', label: '兄弟姉妹', count: siblings, num: 1, den: sden });
+    }
+
+    var totalTax = 0;
+    var breakdown = [];
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      u.acq = Math.floor(taxableEstate * u.num / (u.den * 1000)) * 1000;
+      if (u.acq > 0) {
+        var b = bracketOf(INH_BRACKETS, u.acq);
+        u.pct = b.pct;
+        u.ded = b.ded;
+        u.taxEach = Math.floor(u.acq * b.pct / 100) - b.ded;
+      } else {
+        u.pct = 0; u.ded = 0; u.taxEach = 0;
+      }
+      u.subtotal = u.taxEach * u.count;
+      totalTax += u.subtotal;
+      var blabel = u.kind === 'spouse' ? '配偶者' : (u.label + '（' + u.count + '人）');
+      breakdown.push([
+        blabel,
+        shareText(u.num, u.den),
+        fmtYen(u.acq),
+        u.acq > 0 ? u.pct + '%' : '—',
+        u.acq > 0 ? fmtMan(u.ded) : '—',
+        fmtYen(u.taxEach)
+      ]);
+    }
+    breakdown.push(['相続税の総額', '—', '—', '—', '—', fmtYen(totalTax)]);
+
+    var unitSummary = [];
+    for (var j = 0; j < units.length; j++) {
+      var uu = units[j];
+      var us = uu.label + ' ' + fmtAmt(uu.taxEach);
+      if (uu.count > 1) us += ' × ' + uu.count;
+      unitSummary.push(us);
+    }
+    var unitSummaryStr = unitSummary.join('、');
+
+    var adoptNote = '';
+    if (adopted > 0) {
+      if (realChildren > 0) adoptNote = '養子は実子がいるため1人まで（入力 ' + adopted + '人 → ' + adoptedCounted + '人を算入）。';
+      else adoptNote = '養子は実子がいないため2人まで（入力 ' + adopted + '人 → ' + adoptedCounted + '人を算入）。';
+    }
+
+    var reasons = [];
+    if (code === 'required') {
+      reasons.push('課税価格の合計 ' + fmtAmt(taxableValue) + ' は、基礎控除額 ' + fmtAmt(base) + ' を ' + fmtAmt(taxableValue - base) + ' 上回るため、相続税の申告が必要です。');
+    } else {
+      reasons.push('課税価格の合計 ' + fmtAmt(taxableValue) + ' は基礎控除額 ' + fmtAmt(base) + (taxableValue === base ? ' と同額' : ' 以下') + 'のため、相続税の申告は不要です。');
+    }
+    reasons.push('基礎控除額 = 3,000万円 + 600万円 × 法定相続人の数 ' + heirs + '人 = ' + fmtAmt(base) + '。');
+    reasons.push('法定相続人の数は ' + heirs + '人（' + composition + '）。' + adoptNote);
+    reasons.push('課税価格の合計 = 財産 ' + fmtAmt(aInt) + ' − 債務 ' + fmtAmt(dInt) + ' − 葬式費用 ' + fmtAmt(fInt) + ' = ' + fmtAmt(taxableValue) + '。');
+    if (code === 'required') {
+      reasons.push('相続税の総額 = ' + fmtAmt(totalTax) + '（課税遺産総額 ' + fmtAmt(taxableEstate) + ' を法定相続分であん分し、千円未満切捨て）。');
+      reasons.push('申告期限は死亡の翌日から10か月以内で ' + fmtDateJP(due) + ' です' + (shifted ? '（土日祝日のため翌日に変更）' : '') + '。');
+    } else {
+      reasons.push('課税遺産総額は0円のため、相続税の総額は0円です。');
+      reasons.push('申告期限は ' + fmtDateJP(due) + ' です（申告は不要ですが、期限は確認してください）。');
+    }
+
+    var badgeText, badgeClass, bigClass, big;
+    if (code === 'required') {
+      badgeText = '申告が必要です · 期限 ' + fmtDateJP(due);
+      badgeClass = 'badge badge-dom'; bigClass = 'result-big tone-inside'; big = fmtMan(totalTax);
+    } else {
+      badgeText = '申告は不要です · 課税価格 ≤ 基礎控除';
+      badgeClass = 'badge badge-rc'; bigClass = 'result-big tone-outside'; big = '0円';
+    }
+
+    var sub;
+    if (code === 'required') {
+      sub = '課税価格の合計 ' + fmtAmt(taxableValue) + ' は基礎控除額 ' + fmtAmt(base) + ' を ' + fmtAmt(taxableValue - base) + ' 上回ります。課税遺産総額 ' + fmtAmt(taxableEstate) + '、相続税の総額は ' + fmtAmt(totalTax) + '、申告期限は ' + fmtDateJP(due) + 'です。';
+    } else {
+      sub = '課税価格の合計 ' + fmtAmt(taxableValue) + ' は基礎控除額 ' + fmtAmt(base) + (taxableValue === base ? ' と同額' : ' 以下') + 'のため、相続税の申告は不要です。';
+    }
+
+    var explain;
+    if (code === 'required') {
+      explain = '判定: 課税価格の合計 ' + fmtAmt(taxableValue) + ' > 基礎控除額 ' + fmtAmt(base) + ' のため、相続税の申告が必要です。' +
+        '基礎控除 = 3,000万円 + 600万円 × ' + heirs + '人 = ' + fmtAmt(base) + '。' +
+        '課税価格の合計 = 財産 ' + fmtAmt(aInt) + ' − 債務 ' + fmtAmt(dInt) + ' − 葬式費用 ' + fmtAmt(fInt) + ' = ' + fmtAmt(taxableValue) + '。' +
+        '課税遺産総額 = ' + fmtAmt(taxableValue) + ' − ' + fmtAmt(base) + ' = ' + fmtAmt(taxableEstate) + '。' +
+        '相続税の総額 = ' + fmtAmt(totalTax) + '（' + unitSummaryStr + '）。' +
+        '申告期限は ' + fmtDateJP(due) + '（' + weekdayJa(due) + '）· ' + ddayPhrase(dd) + '。' +
+        '土日祝日に当たるときは翌日が期限です。提出先は被相続人の死亡時の住所地を所轄する税務署です。' +
+        '次: 期限までに申告・納税します。';
+    } else {
+      explain = '判定: 課税価格の合計 ' + fmtAmt(taxableValue) + ' ≤ 基礎控除額 ' + fmtAmt(base) + ' のため、相続税の申告は不要です。' +
+        '基礎控除 = 3,000万円 + 600万円 × ' + heirs + '人 = ' + fmtAmt(base) + '。' +
+        '課税価格の合計 = 財産 ' + fmtAmt(aInt) + ' − 債務 ' + fmtAmt(dInt) + ' − 葬式費用 ' + fmtAmt(fInt) + ' = ' + fmtAmt(taxableValue) + '。' +
+        '課税遺産総額 = 0円、相続税の総額 = 0円。' +
+        '申告期限は ' + fmtDateJP(due) + '（' + weekdayJa(due) + '）· ' + ddayPhrase(dd) + '。' +
+        '次: 財産や贈与の状況が変わったら再判定してください。';
+    }
+
+    var heirsNote = composition + (adopted > 0 ? '（養子' + adopted + '人中' + adoptedCounted + '人を算入）' : '');
+
+    return {
+      ok: true, code: code,
+      badge: badgeText, badgeClass: badgeClass, big: big, bigClass: bigClass,
+      sub: sub, line: '令和8年 (2026) · 相続開始日 ' + fmtDateJP(death) + ' · 法定相続人 ' + heirs + '人 · ' + composition,
+      explain: explain, reasons: reasons, noteHidden: false,
+      resBase: fmtMan(base), resBaseNote: '3,000万円 + 600万円 × ' + heirs + '人',
+      resHeirs: heirs + '人', resHeirsNote: heirsNote,
+      resTaxableValue: fmtMan(taxableValue), resTaxableValueNote: '財産 ' + fmtAmt(aInt) + ' − 債務 ' + fmtAmt(dInt) + ' − 葬式費用 ' + fmtAmt(fInt),
+      resTaxableEstate: fmtMan(taxableEstate), resTaxableEstateNote: '課税価格 − 基礎控除',
+      resTotal: fmtMan(totalTax), resTotalNote: '法定相続分であん分 · 千円未満切捨て',
+      resFiling: code === 'required' ? '必要' : '不要', resFilingNote: code === 'required' ? '課税価格 > 基礎控除' : '課税価格 ≤ 基礎控除',
+      resDue: resDue, resDueNote: resDueNote,
+      resKasan: kasanStr, resKasanNote: kasan.label,
+      breakdown: breakdown, units: units, totalTax: totalTax,
+      heirs: heirs, base: base, taxableValue: taxableValue, taxableEstate: taxableEstate,
+      due: due, dd: dd, shifted: shifted
+    };
+  }
+
+  var VAL_VALUE_IDS = ['resBase', 'resHeirs', 'resTaxableValue', 'resTaxableEstate', 'resTotal', 'resFiling', 'resDue', 'resKasan'];
+  var VAL_NOTE_IDS = ['resBaseNote', 'resHeirsNote', 'resTaxableValueNote', 'resTaxableEstateNote', 'resTotalNote', 'resFilingNote', 'resDueNote', 'resKasanNote'];
+
+  function buildBreakdown(rows) {
+    var tb = el('breakdownBody');
+    if (!tb) return;
+    while (tb.firstChild) tb.removeChild(tb.firstChild);
+    for (var i = 0; i < rows.length; i++) {
+      var tr = document.createElement('tr');
+      for (var j = 0; j < rows[i].length; j++) {
+        var td = document.createElement('td');
+        td.textContent = rows[i][j];
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  }
+
+  function render(r) {
+    var badge = el('resBadge');
+    var big = el('resBig');
+    var list = el('resReasons');
+    var note = el('resNote');
+    var bw = el('breakdownWrap');
+    function setReasons(arr) {
+      if (!list) return;
+      while (list.firstChild) list.removeChild(list.firstChild);
+      for (var i = 0; i < arr.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = arr[i];
+        list.appendChild(li);
+      }
+      list.hidden = arr.length === 0;
+    }
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('resBadge', '入力値を確認してください');
+      setText('resBig', '—');
+      setText('resSub', r.error);
+      setText('resLine', '入力値を確認してください');
+      for (var i = 0; i < VAL_VALUE_IDS.length; i++) setText(VAL_VALUE_IDS[i], '—');
+      for (var j = 0; j < VAL_NOTE_IDS.length; j++) setText(VAL_NOTE_IDS[j], '入力値を確認してください');
+      setText('resExplain', r.error);
+      setReasons([]);
+      if (note) note.hidden = true;
+      if (bw) bw.hidden = true;
+      buildBreakdown([]);
+      return;
+    }
+    if (note) note.hidden = !!r.noteHidden;
+    if (bw) bw.hidden = !(r.breakdown && r.breakdown.length > 0 && r.code !== 'confirm');
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('resBadge', r.badge);
+    setText('resBig', r.big);
+    setText('resSub', r.sub);
+    setText('resLine', r.line);
+    setText('resBase', r.resBase);
+    setText('resBaseNote', r.resBaseNote);
+    setText('resHeirs', r.resHeirs);
+    setText('resHeirsNote', r.resHeirsNote);
+    setText('resTaxableValue', r.resTaxableValue);
+    setText('resTaxableValueNote', r.resTaxableValueNote);
+    setText('resTaxableEstate', r.resTaxableEstate);
+    setText('resTaxableEstateNote', r.resTaxableEstateNote);
+    setText('resTotal', r.resTotal);
+    setText('resTotalNote', r.resTotalNote);
+    setText('resFiling', r.resFiling);
+    setText('resFilingNote', r.resFilingNote);
+    setText('resDue', r.resDue);
+    setText('resDueNote', r.resDueNote);
+    setText('resKasan', r.resKasan);
+    setText('resKasanNote', r.resKasanNote);
+    setText('resExplain', r.explain);
+    setReasons(r.reasons);
+    buildBreakdown(r.breakdown || []);
+  }
+
+  var PRESETS = {
+    example:  { death: '2026-06-15', spouse: 'yes', children: '2', adopted: '0', hasBio: 'yes', parents: 'no', siblings: '0', assets: '100000000', debts: '0', funeral: '0' },
+    boundary: { death: '2026-06-15', spouse: 'yes', children: '2', adopted: '0', hasBio: 'yes', parents: 'no', siblings: '0', assets: '48000000', debts: '0', funeral: '0' },
+    nospouse: { death: '2026-06-15', spouse: 'no', children: '2', adopted: '0', hasBio: 'yes', parents: 'no', siblings: '0', assets: '100000000', debts: '0', funeral: '0' },
+    adopted:  { death: '2026-06-15', spouse: 'no', children: '0', adopted: '3', hasBio: 'no', parents: 'no', siblings: '0', assets: '60000000', debts: '0', funeral: '0' },
+    yearend:  { death: '2026-12-31', spouse: 'yes', children: '1', adopted: '0', hasBio: 'yes', parents: 'no', siblings: '0', assets: '80000000', debts: '0', funeral: '0' }
+  };
+  var FIELD_IDS = ['deathDate', 'spouse', 'children', 'adopted', 'hasBio', 'parents', 'siblings', 'assets', 'debts', 'funeral'];
+
+  function readForm() {
+    return {
+      death: el('deathDate').value,
+      spouse: el('spouse').value,
+      children: el('children').value,
+      adopted: el('adopted').value,
+      hasBio: el('hasBio').value,
+      parents: el('parents').value,
+      siblings: el('siblings').value,
+      assets: el('assets').value,
+      debts: el('debts').value,
+      funeral: el('funeral').value
+    };
+  }
+
+  function recalc() { render(calc(readForm())); }
+
+  function markChip(name) {
+    var chips = document.querySelectorAll('#formChips .chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-preset') === name);
+    }
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name] || PRESETS.example;
+    for (var k in p) {
+      if (Object.prototype.hasOwnProperty.call(p, k)) {
+        var id = k === 'death' ? 'deathDate' : k;
+        if (el(id)) el(id).value = p[k];
+      }
+    }
+    markChip(name);
+    recalc();
+  }
+
+  var chips = document.querySelectorAll('#formChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) {
+      fe.addEventListener('input', function () { markChip(null); recalc(); });
+      fe.addEventListener('change', function () { markChip(null); recalc(); });
+    }
+  }
+  el('formReset').addEventListener('click', function () { applyPreset('example'); });
+
+  /* ---------------- gift tax one-line checker ---------------- */
+  function calcGift(inp) {
+    var amt = parseYen(inp.amount);
+    if (!isFinite(amt) || amt < 0) return { ok: false, error: MSG_GIFT };
+    var gift = Math.floor(amt);
+    var taxable = Math.max(0, gift - GIFT_DEDUCTION);
+    var special = inp.type !== 'general';
+    var brackets = special ? GIFT_SPECIAL : GIFT_GENERAL;
+    var b = taxable > 0 ? bracketOf(brackets, taxable) : null;
+    var rate = b ? b.pct : 0;
+    var ded = b ? b.ded : 0;
+    var rawTax = taxable > 0 ? Math.floor(taxable * rate / 100) - ded : 0;
+    var tax = Math.max(0, Math.floor(rawTax / 100) * 100);
+    var filing = taxable > 0;
+    var typeLabel = special ? '特例税率' : '一般税率';
+    var rateLabel = special ? '特例税率（直系尊属 → 18歳以上）' : '一般税率（それ以外）';
+    var dueStr = '2027年3月15日（月）';
+    var dd = 80;
+    var badgeText = filing ? ('申告が必要です · 期限 ' + dueStr) : '申告は不要です · 贈与額 110万円以下';
+    var badgeClass = filing ? 'badge badge-dom' : 'badge badge-rc';
+    var bigClass = filing ? 'result-big tone-inside' : 'result-big tone-outside';
+    var sub;
+    if (filing) {
+      sub = '贈与額 ' + fmtAmt(gift) + ' − 基礎控除 110万円 = 課税価格 ' + fmtAmt(taxable) + '。' + typeLabel + ' ' + rate + '% − 控除額 ' + fmtAmt(ded) + ' = 贈与税額 ' + fmtAmt(tax) + '。申告期限は ' + dueStr + '· ' + ddayPhrase(dd) + 'です。';
+    } else {
+      sub = '贈与額 ' + fmtAmt(gift) + ' は基礎控除 110万円以下のため、贈与税額は 0円で申告は不要です。';
+    }
+    var explain;
+    if (filing) {
+      var range = b.max === Infinity ? '4,500万円超' : fmtAmt(b.max) + '以下';
+      if (!special) range = b.max === Infinity ? '3,000万円超' : fmtAmt(b.max) + '以下';
+      explain = '計算: ' + fmtAmt(gift) + ' − 110万円 = ' + fmtAmt(taxable) + '。' + typeLabel + '（' + range + '）' + rate + '% × ' + fmtAmt(taxable) + ' − ' + fmtAmt(ded) + ' = ' + fmtAmt(tax) + '（100円未満切捨て）。贈与税の申告・納付は、贈与を受けた年の翌年2月1日から3月15日までです。';
+    } else {
+      explain = '贈与額 ' + fmtAmt(gift) + ' は基礎控除 110万円以下なので、課税価格は0円、贈与税額は0円です。申告は不要です。';
+    }
+    return {
+      ok: true, filing: filing,
+      badge: badgeText, badgeClass: badgeClass, big: fmtMan(tax), bigClass: bigClass,
+      line: '令和8年分 · ' + typeLabel + ' · 贈与額 ' + fmtAmt(gift),
+      sub: sub, explain: explain,
+      gTaxable: fmtMan(taxable), gRate: filing ? rate + '%' : '—', gRateNote: rateLabel,
+      gDeduction: filing ? fmtMan(ded) : '—', gTax: fmtMan(tax), gTaxNote: '100円未満切捨て',
+      gFiling: filing ? '必要' : '不要', gFilingNote: filing ? '課税価格 > 0' : '課税価格 = 0',
+      gDue: dueStr, gDueNote: 'D-' + dd + ' · 申告期間 2027年2月1日〜3月15日'
+    };
+  }
+
+  var GIFT_VAL_IDS = ['gTaxable', 'gRate', 'gDeduction', 'gTax', 'gFiling', 'gDue'];
+  var GIFT_NOTE_IDS = ['gTaxableNote', 'gRateNote', 'gDeductionNote', 'gTaxNote', 'gFilingNote', 'gDueNote'];
+
+  function renderGift(r) {
+    var badge = el('gBadge'), big = el('gBig');
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('gBadge', '入力値を確認してください');
+      setText('gBig', '—');
+      setText('gSub', r.error);
+      setText('gLine', '入力値を確認してください');
+      for (var i = 0; i < GIFT_VAL_IDS.length; i++) setText(GIFT_VAL_IDS[i], '—');
+      for (var j = 0; j < GIFT_NOTE_IDS.length; j++) setText(GIFT_NOTE_IDS[j], '入力値を確認してください');
+      setText('gExplain', r.error);
+      return;
+    }
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('gBadge', r.badge);
+    setText('gBig', r.big);
+    setText('gSub', r.sub);
+    setText('gLine', r.line);
+    setText('gExplain', r.explain);
+    setText('gTaxable', r.gTaxable);
+    setText('gTaxableNote', '贈与額 − 基礎控除 110万円');
+    setText('gRate', r.gRate);
+    setText('gRateNote', r.gRateNote);
+    setText('gDeduction', r.gDeduction);
+    setText('gDeductionNote', '速算表の控除額');
+    setText('gTax', r.gTax);
+    setText('gTaxNote', r.gTaxNote);
+    setText('gFiling', r.gFiling);
+    setText('gFilingNote', r.gFilingNote);
+    setText('gDue', r.gDue);
+    setText('gDueNote', r.gDueNote);
+  }
+
+  var GIFT_PRESETS = {
+    example: { amount: '5000000', type: 'special' },
+    under: { amount: '1100000', type: 'special' },
+    general: { amount: '10000000', type: 'general' }
+  };
+  function giftRecalc() { renderGift(calcGift({ amount: el('giftAmount').value, type: el('giftType').value })); }
+  function giftMarkChip(name) {
+    var chips2 = document.querySelectorAll('#giftChips .chip');
+    for (var c = 0; c < chips2.length; c++) chips2[c].classList.toggle('is-active', chips2[c].getAttribute('data-gpreset') === name);
+  }
+  function giftPreset(name) {
+    var p = GIFT_PRESETS[name] || GIFT_PRESETS.example;
+    el('giftAmount').value = p.amount;
+    el('giftType').value = p.type;
+    giftMarkChip(name);
+    giftRecalc();
+  }
+  var gchips = document.querySelectorAll('#giftChips .chip');
+  for (var gc = 0; gc < gchips.length; gc++) {
+    gchips[gc].addEventListener('click', function () { giftPreset(this.getAttribute('data-gpreset')); });
+  }
+  var gphone = el('giftAmount');
+  var gptype = el('giftType');
+  if (gphone) {
+    gphone.addEventListener('input', function () { giftMarkChip(null); giftRecalc(); });
+    gphone.addEventListener('change', function () { giftMarkChip(null); giftRecalc(); });
+  }
+  if (gptype) {
+    gptype.addEventListener('change', function () { giftMarkChip(null); giftRecalc(); });
+  }
+  el('giftReset').addEventListener('click', function () { giftPreset('example'); });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', qs.get('utm_source'));
+        if (qs.get('utm_medium')) u.searchParams.set('utm_medium', qs.get('utm_medium'));
+        if (qs.get('utm_campaign')) u.searchParams.set('utm_content', qs.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('example');
+  giftPreset('example');
+})();
+</script>
+</body>
+</html>
