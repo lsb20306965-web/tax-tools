@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Social Security Taxability Checker 2026 — Provisional Income, 50% / 85% &amp; Form 1040 Line 6b | LSB Creations</title>
+<meta name="description" content="Free Social Security taxability checker for 2026. Enter your SSA-1099 box 5 benefits, other income and tax-exempt interest → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, your taxable benefits (Form 1040 line 6b) and federal tax. Offline, no sign-up.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/social-security-taxability-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Free Social Security Taxability Checker 2026 — Provisional Income, 50% / 85% &amp; Form 1040 Line 6b | LSB Creations">
+<meta property="og:description" content="Free Social Security taxability checker for 2026. Enter your SSA-1099 box 5 benefits, other income and tax-exempt interest → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, your taxable benefits (Form 1040 line 6b) and federal tax. Offline, no sign-up.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/social-security-taxability-lite/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_social-security-taxability-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free Social Security taxability checker — 2026 tax year: Form 1040 line 6b $11,300 from provisional income $42,000, AGI $41,300 and 2026 federal tax $2,776 (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Social Security Taxability Checker 2026 — Provisional Income, 50% / 85% &amp; Form 1040 Line 6b | LSB Creations">
+<meta name="twitter:description" content="Free Social Security taxability checker for 2026. Enter your SSA-1099 box 5 benefits, other income and tax-exempt interest → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, your taxable benefits (Form 1040 line 6b) and federal tax. Offline, no sign-up.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_social-security-taxability-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Free Social Security taxability checker — 2026 tax year: Form 1040 line 6b $11,300 from provisional income $42,000, AGI $41,300 and 2026 federal tax $2,776 (1200 × 630 preview card)">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzI4JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz42YjwvdGV4dD48L3N2Zz4=">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:#F8F4EC;text-decoration:none;background:var(--inside);border:1px solid var(--inside);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.topbar-link:hover,.topbar-link:focus-visible{background:#8C3A22;border-color:#8C3A22;outline:2px solid var(--ink);outline-offset:2px}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:720px}
+
+section{padding-top:26px}
+section[id]{scroll-margin-top:64px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.ghost:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent;max-width:100%}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.reasons{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.reasons li::marker{color:var(--inside)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule);min-width:0}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini.wide{grid-column:1 / -1}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.exempt{margin-top:12px;padding:11px 12px;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:680px;margin-top:8px}
+.section-head{margin-top:6px}
+.section-head h2{margin:0 0 8px}
+.section-head p{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:760px}
+
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.line-card{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--inside)}
+.line-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--inside)}
+.line-card h3{font-size:20px;line-height:1.15}
+.line-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 14px;border-top:3px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.stat-inside{border-top-color:var(--inside)}
+.stat-outside{border-top-color:var(--outside)}
+.stat-gold{border-top-color:var(--gold)}
+.stat-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stat-value{display:block;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.table-card{margin-top:16px;padding:16px 18px 18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:760px}
+.tbl-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.penalty-line{font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+
+.rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+.rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+.rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+.rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+.rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+#social-security-planner .rel-card{margin-top:16px;max-width:760px}
+#social-security-planner .rel-card{border-top-color:var(--inside)}
+#social-security-planner .rel-card:hover{border-top-color:var(--inside)}
+.cta-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+
+.assume-card{margin-top:16px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.src-links{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FAQ visible section — tax-tools design tokens */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links, tax-tools design tokens */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+
+@media (max-width:860px){
+  .grid-calc,.three-grid,#related .rel-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* social-security-taxability-lite page only: keep the result line, verdict and key values inside the result card */
+#resLine{word-break:keep-all}
+#resBig{font-size:clamp(38px,5.2vw,58px)}
+#resTax,#resCap{font-size:clamp(17px,2vw,22px)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Security taxability checker — provisional income, 50% / 85% & 2026 Form 1040 line 6b", "url": "https://lsb20306965-web.github.io/tax-tools/social-security-taxability-lite/", "description": "Free 2026 Social Security taxability checker: SSA-1099 box 5 benefits, other income, tax-exempt interest and Schedule 1 adjustments → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, the 0% / 50% / 85% lines, taxable benefits on Form 1040 line 6b, AGI and a 2026 federal income tax estimate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is provisional income and how is it calculated for 2026?","acceptedAnswer":{"@type":"Answer","text":"Provisional income is one-half of your Social Security benefits plus your other income (Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a and 8), plus tax-exempt interest from line 2a, minus the Schedule 1 adjustments on lines 11 through 20, 23 and 25 — student loan interest on line 21 is not subtracted. Benefits are the total of box 5 on your Forms SSA-1099 and RRB-1099 Tier 1. The standard deduction, the age-65 addition and the senior deduction do not enter provisional income. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"How much of my Social Security is taxable in 2026 — 0%, 50% or 85%?","acceptedAnswer":{"@type":"Answer","text":"With provisional income at or below the base amount ($25,000 single, head of household or qualifying surviving spouse; $32,000 married filing jointly), none of your benefits is taxable. Over the base amount but not over the adjusted base amount ($34,000 / $44,000), the taxable amount is the smaller of 50% of your benefits or 50% of provisional income over the base amount. Over the adjusted base amount, it is the smaller of 85% of your benefits or 85% of the excess over the adjusted base amount plus the smaller of 50% of benefits or 50% of the $9,000 / $12,000 gap. The amount goes on Form 1040 line 6b. These thresholds are fixed by 26 U.S.C. section 86 and are not indexed for inflation."}},{"@type":"Question","name":"What is new on the 2026 Form 1040 for Social Security?","acceptedAnswer":{"@type":"Answer","text":"Form 1040 (2026) has line 6a for Social Security benefits and line 6b for the taxable amount, plus two new checkboxes: line 6c for a lump-sum election under section 86(e) when benefits for an earlier year were paid in 2026, and line 6d for a married taxpayer filing separately who lived apart from their spouse the entire year. A married taxpayer filing separately who lived with a spouse at any time during the year has a $0 base amount — that branch is in the full planner. Publication 915 (2026) was released November 13, 2026, and Form 1040 is due April 15, 2027."}},{"@type":"Question","name":"Does this checker include the tax torpedo, the senior deduction or Roth conversions?","acceptedAnswer":{"@type":"Answer","text":"No. This free checker stops at one screen: provisional income, the 0% / 50% / 85% lines, the 85% cap, Form 1040 line 6b, AGI, taxable income after the base standard deduction, a 2026 federal income tax estimate and the effective rate. The tax torpedo table, Roth conversion room, Form W-4V (7% / 10% / 12% / 22%) withholding and Form 1040-ES safe harbor, the lump-sum election worksheets, the married-filing-separately branches and the 2026 senior deduction calculation are in the full planner. The page explains how the torpedo and the senior deduction interact but does not calculate them."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the checker</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
+    <nav class="masthead-meta" aria-label="Planner and page information">
+      <span class="pill">US · Social Security taxability · 2026 tax year</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+      <!-- CTA-SWAP: SOCIAL_SECURITY_TAXABILITY_PLANNER_URL — the US Social Security Taxability & Provisional Income Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/social-security-taxability-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/social-security-taxability-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=social-security-taxability-lite. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Planner · $19</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE MINI CHECKER · US · SOCIAL SECURITY TAXABILITY · 2026 TAX YEAR (FILED 2027) · PROVISIONAL INCOME · 50% / 85% · FORM 1040 LINE 6b</div>
+      <h1 id="pageTitle">Social Security taxability checker — 2026 tax year</h1>
+      <p class="lede">Enter your filing status, the total of box 5 on your 2026 Forms SSA-1099 and RRB-1099, your other income, tax-exempt interest and any Schedule 1 adjustments — to see your provisional income, whether you are in the 0% / 50% / 85% line, the taxable part of your Social Security benefits on Form 1040 line 6b, your adjusted gross income, taxable income and a 2026 federal income tax estimate. Free, private and offline — no sign-up.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · FILING STATUS · SSA-1099 BOX 5 · OTHER INCOME · TAX-EXEMPT INTEREST · ADJUSTMENTS → PROVISIONAL INCOME, LINE 6b, 2026 TAX</div>
+      <h2 id="calcTitle">Social Security taxability checker 2026</h2>
+      <div class="grid-calc">
+        <form class="card" id="ssForm" novalidate autocomplete="off">
+          <div class="card-label">SOCIAL SECURITY TAXABILITY CHECKER · 2026 TAX YEAR · $25,000 / $32,000 BASE · $34,000 / $44,000 ADJUSTED BASE · UP TO 85% TAXABLE</div>
+          <div class="chips" role="group" aria-label="Preset scenarios" id="ssChips">
+            <button type="button" class="chip is-active" data-preset="example">Single · $24,000 + $30,000</button>
+            <button type="button" class="chip" data-preset="mfj">Married filing jointly · $40,000 + $70,000</button>
+            <button type="button" class="chip" data-preset="torpedo">Tax torpedo · single $60,000 + $40,000</button>
+          </div>
+          <label class="field" for="filingStatus"><span class="field-label">Filing status <span class="unit">sets the base amount, adjusted base amount and standard deduction</span></span><span class="input-wrap select-wrap"><select id="filingStatus" aria-describedby="fsHint">
+            <option value="single" selected>Single</option>
+            <option value="mfj">Married filing jointly</option>
+            <option value="hoh">Head of household</option>
+            <option value="qss">Qualifying surviving spouse</option>
+          </select></span></label>
+          <div class="row-2">
+            <label class="field" for="benefits"><span class="field-label">2026 Social Security benefits <span class="unit">SSA-1099 box 5 total · RRB-1099 Tier 1 box 5</span></span><span class="input-wrap"><span class="prefix">$</span><input id="benefits" type="text" inputmode="numeric" value="24000" aria-describedby="benHint"></span></label>
+            <label class="field" for="other"><span class="field-label">Other income <span class="unit">Form 1040 lines 1z + 2b + 3b + 4b + 5b + 7a + 8</span></span><span class="input-wrap"><span class="prefix">$</span><input id="other" type="text" inputmode="numeric" value="30000" aria-describedby="othHint"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="exempt"><span class="field-label">Tax-exempt interest <span class="unit">Form 1040 line 2a · municipal bond interest</span></span><span class="input-wrap"><span class="prefix">$</span><input id="exempt" type="text" inputmode="numeric" value="0" aria-describedby="exHint"></span></label>
+            <label class="field" for="adjust"><span class="field-label">Adjustments (optional) <span class="unit">Schedule 1 lines 11–20, 23, 25 · not line 21</span></span><span class="input-wrap"><span class="prefix">$</span><input id="adjust" type="text" inputmode="numeric" value="0" aria-describedby="adjHint"></span></label>
+          </div>
+          <p class="hint" id="fsHint">Your filing status sets the base amount ($25,000 single, head of household or qualifying surviving spouse; $32,000 married filing jointly) and the adjusted base amount ($34,000 / $44,000). Married filing separately (the $0 base amount branch) is in the full planner.</p>
+          <p class="hint" id="benHint">Add up box 5 (net benefits) on all of your 2026 Forms SSA-1099 and RRB-1099 Tier 1. Box 5 is box 3 gross benefits minus box 4 benefits repaid. Do not include Supplemental Security Income (SSI) or a lump-sum death benefit; a child's benefits are figured on the child's own return.</p>
+          <p class="hint" id="othHint">Add up the income lines that feed provisional income: Form 1040 lines 1z (wages), 2b (taxable interest), 3b (dividends), 4b (IRA distributions), 5b (pensions and annuities), 7a (capital gains) and 8 (Schedule 1 extra income). Enter one total.</p>
+          <p class="hint" id="exHint">Tax-exempt interest from Form 1040 line 2a, such as municipal bond interest. It is not part of adjusted gross income (AGI), but it is added to provisional income.</p>
+          <p class="hint" id="adjHint">Schedule 1 adjustments on lines 11 through 20, 23 and 25 — for example the health savings account deduction (line 13), half of self-employment tax (line 15) and self-employed retirement contributions (line 16). Student loan interest on line 21 is not subtracted.</p>
+          <div class="form-foot"><span>Nothing you type leaves this page.</span><button type="button" class="ghost" id="ssReset">Reset to the example</button></div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="resBadge">Form 1040 line 6b · $11,300</span>
+          <div class="result-line" id="resLine">Single · benefits $24,000 · other income $30,000 · tax-exempt interest $0 · adjustments $0</div>
+          <div class="result-big tone-inside" id="resBig">$11,300</div>
+          <p class="result-sub" id="resSub">Provisional income $42,000 is over the $34,000 adjusted base amount — the 85% tier applies: $11,300 on Form 1040 line 6b (below the $20,400 85% cap). AGI $41,300, taxable income $25,200, 2026 federal income tax $2,776.</p>
+          <ul class="reasons" id="resReasons" aria-label="Why this result">
+            <li>Provisional income = 50% of benefits $12,000 + other income $30,000 + tax-exempt interest $0 − adjustments $0 = $42,000.</li>
+            <li>Single base amount $25,000 · adjusted base amount $34,000. Provisional income $42,000 is over the $34,000 adjusted base amount → 85% tier: 85% of the excess plus the smaller of 50% of benefits or 50% of the gap, capped at 85% × $24,000 = $20,400.</li>
+            <li>Worksheet: line 9 = $42,000 − $25,000 = $17,000; line 11 = $17,000 − $9,000 = $8,000; line 12 = $9,000; line 13 = 50% × $9,000 = $4,500; line 14 = smaller of 50% × benefits $12,000 or $4,500 = $4,500; line 15 = 85% × $8,000 = $6,800; line 16 = $4,500 + $6,800 = $11,300; line 17 = 85% × $24,000 = $20,400; line 18 = smaller of $11,300 or $20,400 = $11,300 → Form 1040 line 6b.</li>
+            <li>Form 1040 (2026): AGI = other income $30,000 + taxable benefits $11,300 = $41,300; taxable income = $41,300 − $16,100 standard deduction (single) = $25,200; 2026 federal income tax $2,776 (effective rate 6.7% of AGI).</li>
+            <li>The $16,100 standard deduction, the age-65 addition and the 2026 senior deduction do not reduce provisional income or the taxable share of benefits — they only reduce taxable income, so they are not part of the 0% / 50% / 85% test above.</li>
+            <li>Not in this free checker: married filing separately (the $0 base amount), the Form 2555 / 4563 / 8839 exclusions, the lump-sum election on Form 1040 line 6c, Roth conversion room, Form W-4V / 1040-ES withholding and the senior deduction calculation — the full planner adds them.</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini mini-inside"><span class="mini-label">Provisional income</span><span class="mini-value" id="resPI">$42,000</span><span class="mini-sub" id="resPINote">50% of benefits $12,000 + other $30,000 + tax-exempt $0 − adjustments $0</span></div>
+            <div class="mini mini-gold"><span class="mini-label">Taxable benefits — Form 1040 line 6b</span><span class="mini-value" id="res6b">$11,300</span><span class="mini-sub" id="res6bNote">Form 1040 line 6b · 47% of benefits</span></div>
+            <div class="mini mini-outside"><span class="mini-label">AGI — Form 1040 line 11a</span><span class="mini-value" id="resAgi">$41,300</span><span class="mini-sub" id="resAgiNote">other income $30,000 + taxable benefits $11,300</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">2026 standard deduction</span><span class="mini-value" id="resStd">$16,100</span><span class="mini-sub" id="resStdNote">single · 2026 standard deduction, base amount</span></div>
+            <div class="mini mini-neutral wide"><span class="mini-label">2026 tier</span><span class="mini-value" id="resTier">85% tier</span><span class="mini-sub" id="resTierNote">over the $34,000 adjusted base · 85% cap $20,400 not reached</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Taxable income — Form 1040 line 15</span><span class="mini-value" id="resTaxable">$25,200</span><span class="mini-sub" id="resTaxableNote">AGI $41,300 − $16,100 standard deduction</span></div>
+            <div class="mini mini-outside"><span class="mini-label">2026 federal income tax</span><span class="mini-value" id="resTax">$2,776</span><span class="mini-sub" id="resTaxNote">2026 brackets · single</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Effective rate on AGI</span><span class="mini-value" id="resRate">6.7%</span><span class="mini-sub" id="resRateNote">federal income tax $2,776 ÷ AGI $41,300</span></div>
+            <div class="mini mini-outside"><span class="mini-label">85% cap on taxable benefits — line 17</span><span class="mini-value" id="resCap">$20,400</span><span class="mini-sub" id="resCapNote">line 17 · 85% of your $24,000 benefits</span></div>
+          </div>
+          <p class="explain" id="resExplain">Single · benefits $24,000 · other income $30,000 · tax-exempt interest $0 · adjustments $0 → provisional income $42,000 (85% tier). Taxable benefits $11,300 on Form 1040 line 6b. AGI $41,300 − $16,100 standard deduction = taxable income $25,200 → 2026 federal income tax $2,776 (6.7% of AGI). Next: carry line 6b to Form 1040 (due April 15, 2027) and keep your SSA-1099 box 5 with your records.</p>
+          <p class="exempt" id="resNote">Not tested in this free checker: married filing separately (the $0 base amount), the Form 2555, 4563, 8839 and Puerto Rico exclusions, the 18-line worksheet detail, the lump-sum election on Form 1040 line 6c, the tax torpedo table, Roth conversion room, Form W-4V / W-4P / 1040-ES withholding and the 2026 senior deduction calculation. It checks provisional income, the 0% / 50% / 85% lines, the 85% cap, Form 1040 line 6b, AGI, taxable income and a 2026 federal income tax estimate only. General information only — not tax, legal, or accounting advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="thresholds" aria-labelledby="thresholdsTitle">
+      <div class="section-kicker">02 · 2026 THRESHOLDS · 0% / 50% / 85% · PROVISIONAL INCOME · FORM 1040 LINE 6a / 6b / 6c / 6d</div>
+      <h2 id="thresholdsTitle">2026 Social Security taxability thresholds — base amounts, adjusted base amounts and line 6b</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">2026 thresholds: base amount $25,000 (single, head of household, qualifying surviving spouse) / $32,000 (married filing jointly) · adjusted base amount $34,000 / $44,000 · up to 85% of benefits taxable · step constants $9,000 / $12,000 (50% of the $9,000 or $12,000 gap between the base and adjusted base amounts).</p>
+        <p class="lg-note">Provisional income = 50% of Social Security benefits + other income (Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a, 8) + tax-exempt interest (line 2a) − Schedule 1 adjustments (lines 11–20, 23, 25; line 21 student loan interest is not subtracted). Form 1040 (2026): line 6a Social security benefits · line 6b taxable amount · line 6c lump-sum election checkbox (new for 2026) · line 6d married filing separately and lived apart from your spouse the entire year checkbox (new for 2026). Publication 915 (2026) was released November 13, 2026.</p>
+      </div>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table">
+            <caption class="tbl-cap">2026 Social Security taxability thresholds and the 0% / 50% / 85% lines — fixed by 26 U.S.C. section 86 and not indexed for inflation</caption>
+            <thead><tr><th>Filing status</th><th>Base amount (0% up to)</th><th>Adjusted base amount</th><th>Step constant</th><th>Most that is taxable</th></tr></thead>
+            <tbody>
+              <tr><td>Single <span>also head of household and qualifying surviving spouse</span></td><td>$25,000</td><td>$34,000</td><td>$9,000</td><td>85% of benefits</td></tr>
+              <tr><td>Married filing jointly</td><td>$32,000</td><td>$44,000</td><td>$12,000</td><td>85% of benefits</td></tr>
+              <tr><td>Married filing separately <span>lived with a spouse at any time in 2026</span></td><td>$0</td><td>$0</td><td>—</td><td>85% of benefits · full planner</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">0% line: provisional income at or below the base amount → none of your benefits is taxable. 50% line: provisional income over the base amount but not over the adjusted base amount → the smaller of 50% of benefits or 50% of the excess over the base amount. 85% line: provisional income over the adjusted base amount → 85% of the excess over the adjusted base amount plus the smaller of 50% of benefits or 50% of the gap between the base and adjusted base amounts, capped at 85% of benefits. Line 17 of the worksheet is that 85% cap: 85% × your benefits.</p>
+      </div>
+    </section>
+
+    <section id="torpedo" aria-labelledby="torpedoTitle">
+      <div class="section-kicker">03 · TAX TORPEDO · MARGINAL RATES · 2026 SENIOR DEDUCTION</div>
+      <h2 id="torpedoTitle">The tax torpedo and the 2026 senior deduction — what to watch</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">Every extra $1 of other income in the 50% tier can add $0.50 of taxable benefits; in the 85% tier it can add $0.85. Your real marginal rate becomes 1.5× or 1.85× the bracket: 22% × 1.85 = 40.7% (for example, $1,000 more other income adds $850 of taxable benefits and $407 of federal tax in the 22% bracket).</p>
+        <p class="lg-note">Marginal rate by 2026 bracket — first tier (× 1.5) / second tier (× 1.85): 10% → 15% / 18.5% · 12% → 18% / 22.2% · 22% → 33% / 40.7% · 24% → 36% / 44.4% · 32% → 48% / 59.2% · 35% → 52.5% / 64.75% · 37% → 55.5% / 68.45%.</p>
+        <p class="lg-note">2026 senior deduction interaction: the $6,000 senior deduction ($12,000 when both spouses qualify, born before January 2, 1962) is reduced by 6% of modified adjusted gross income (MAGI) over $75,000 ($150,000 joint). Taxable benefits are part of AGI, so each extra $1 of taxable benefits can also cut a partial senior deduction by $0.06 — on top of the extra income tax. The 2026 standard deduction is $16,100 single or married filing separately, $32,200 married filing jointly or qualifying surviving spouse, and $24,150 head of household, plus $2,050 (unmarried) or $1,650 each spouse (married) at age 65 or older. None of these deductions reduces provisional income or the taxable share — they only reduce taxable income. This free checker uses the base standard deduction only; the age-65 addition and the senior deduction are in the full planner.</p>
+      </div>
+    </section>
+
+    <section id="dates" aria-labelledby="datesTitle">
+      <div class="section-kicker">04 · KEY DATES — 2026 TAX YEAR (2027 FILING)</div>
+      <h2 id="datesTitle">Key dates for the 2026 tax year (2027 filing)</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table">
+            <caption class="tbl-cap">Social Security taxability deadlines for the 2026 tax year — days counted from 25 December 2026</caption>
+            <thead><tr><th>Date</th><th>What happens</th><th>Days from 25 December 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Dec 31, 2026 (Thu)</td><td class="left">2026 tax year ends — last day for a 2026 Roth conversion, a Form W-4V withholding change and a year-end withholding check</td><td>D-6</td></tr>
+              <tr><td>Jan 15, 2027 (Fri)</td><td class="left">2026 Q4 estimated tax payment (Form 1040-ES) due</td><td>D-21</td></tr>
+              <tr><td>Apr 15, 2027 (Thu)</td><td class="left">Form 1040 / Form 1040-SR due — carry your taxable benefits from line 6b (Form SSA-1099 and RRB-1099 arrive in January 2027)</td><td>D-111</td></tr>
+              <tr><td>Oct 15, 2027 (Fri)</td><td class="left">Form 4868 extension deadline — extends the filing date, not the payment date</td><td>D-294</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">The 2026 tax year ends December 31, 2026 (Thu) · D-6. A 2026 Q4 estimated tax payment is due January 15, 2027 (Fri) · D-21, and filing by February 1, 2027 can skip that payment. Form 1040 is due April 15, 2027 (Thu) · D-111; Form 4868 extends the filing date to October 15, 2027 (Fri) · D-294. Taxpayers 65 or older may use Form 1040-SR.</p>
+      </div>
+    </section>
+
+    <section id="social-security-planner" aria-labelledby="plannerTitle">
+      <div class="section-head">
+        <h2 id="plannerTitle">Full Social Security taxability &amp; provisional income planner — 2026 tax year (2027 filing)</h2>
+        <p>The free checker stops at one screen. The full planner adds the 18-line worksheet, the married-filing-separately branches, exclusions and Schedule 1 line-by-line adjustments, the lump-sum election worksheets 2–4, the tax torpedo and marginal-rate table, Roth conversion room, Form W-4V / W-4 / W-4P withholding and Form 1040-ES safe harbor, the 2026 senior deduction interplay, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
+      </div>
+      <!-- CTA-SWAP: SOCIAL_SECURITY_TAXABILITY_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/social-security-taxability-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=social-security-taxability-lite. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">
+        <span class="rel-tag">US Social Security Taxability &amp; Provisional Income Planner · $19 one-time</span>
+        <h3 class="rel-title">Full planner and CPA handoff pack</h3>
+        <p class="rel-desc">Provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, the 0% / 50% / 85% lines, the tax torpedo (40.7% at 22%), Roth conversion room, W-4V (7/10/12/22%) and 1040-ES safe harbor, lump-sum election, 2026 senior deduction, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
+        <span class="rel-open">See the full planner — $19 →</span>
+      </a>
+      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">05 · FAQ · PROVISIONAL INCOME · 0% / 50% / 85% · 2026 FORM 1040 LINE 6b</div>
+      <h2 id="faqTitle">Questions about Social Security taxability in 2026</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is provisional income and how is it calculated for 2026?</summary>
+          <p class="faq-answer">Provisional income is one-half of your Social Security benefits plus your other income (Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a and 8), plus tax-exempt interest from line 2a, minus the Schedule 1 adjustments on lines 11 through 20, 23 and 25 — student loan interest on line 21 is not subtracted. Benefits are the total of box 5 on your Forms SSA-1099 and RRB-1099 Tier 1. The standard deduction, the age-65 addition and the senior deduction do not enter provisional income. General information only — not tax, legal or accounting advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much of my Social Security is taxable in 2026 — 0%, 50% or 85%?</summary>
+          <p class="faq-answer">With provisional income at or below the base amount ($25,000 single, head of household or qualifying surviving spouse; $32,000 married filing jointly), none of your benefits is taxable. Over the base amount but not over the adjusted base amount ($34,000 / $44,000), the taxable amount is the smaller of 50% of your benefits or 50% of provisional income over the base amount. Over the adjusted base amount, it is the smaller of 85% of your benefits or 85% of the excess over the adjusted base amount plus the smaller of 50% of benefits or 50% of the $9,000 / $12,000 gap. The amount goes on Form 1040 line 6b. These thresholds are fixed by 26 U.S.C. section 86 and are not indexed for inflation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is new on the 2026 Form 1040 for Social Security?</summary>
+          <p class="faq-answer">Form 1040 (2026) has line 6a for Social Security benefits and line 6b for the taxable amount, plus two new checkboxes: line 6c for a lump-sum election under section 86(e) when benefits for an earlier year were paid in 2026, and line 6d for a married taxpayer filing separately who lived apart from their spouse the entire year. A married taxpayer filing separately who lived with a spouse at any time during the year has a $0 base amount — that branch is in the full planner. Publication 915 (2026) was released November 13, 2026, and Form 1040 is due April 15, 2027.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does this checker include the tax torpedo, the senior deduction or Roth conversions?</summary>
+          <p class="faq-answer">No. This free checker stops at one screen: provisional income, the 0% / 50% / 85% lines, the 85% cap, Form 1040 line 6b, AGI, taxable income after the base standard deduction, a 2026 federal income tax estimate and the effective rate. The tax torpedo table, Roth conversion room, Form W-4V (7% / 10% / 12% / 22%) withholding and Form 1040-ES safe harbor, the lump-sum election worksheets, the married-filing-separately branches and the 2026 senior deduction calculation are in the full planner. The page explains how the torpedo and the senior deduction interact but does not calculate them.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-kicker">06 · SOURCES AND METHOD</div>
+      <h2 id="sourcesTitle">Where these numbers come from</h2>
+      <div class="card assume-card">
+        <ul class="assume-list">
+          <li>Thresholds and lines — 26 U.S.C. section 86: base amount $25,000 single, head of household or qualifying surviving spouse and $32,000 married filing jointly; adjusted base amount $34,000 and $44,000; 85% cap; a $0 base for a married taxpayer filing separately who lived with a spouse at any time during the year; lump-sum election in section 86(e). These amounts are fixed by statute and are not indexed for inflation.</li>
+          <li>Worksheet — draft 2026 Instructions for Form 1040, Social Security Benefits Worksheet — Lines 6a and 6b (pp. 35–36): lines 1–8 take 50% of benefits, other income, tax-exempt interest and Schedule 1 adjustments (11–20, 23, 25 — not line 21 student loan interest); lines 9–18 apply the base amount, the $9,000 / $12,000 step constant (line 10), 50% of the first slice, 85% of the excess and the 85% cap on line 17.</li>
+          <li>Form 1040 (2026) — line 6a Social security benefits, line 6b taxable amount, line 6c lump-sum election checkbox, line 6d married filing separately lived apart the entire year checkbox, line 9 total income, line 11a AGI, line 12e standard deduction, line 15 taxable income. Form 1040-SR (2026) uses the same lines for taxpayers 65 or older.</li>
+          <li>Benefits — Publication 915 (2026, released November 13, 2026): box 5 of Form SSA-1099 is box 3 gross benefits minus box 4 benefits repaid; SSI is not taxable; a lump-sum death benefit is not taxable; RRB-1099 Tier 1 only; a child's benefits are figured on the child's own return.</li>
+          <li>Exclusions not in this checker — Form 2555 lines 45 and 50, Form 4563 line 15, Form 8839 line 30 and Puerto Rico bona fide resident income are added to provisional income in Publication 915 Worksheet 1 (the full planner).</li>
+          <li>2026 standard deduction — $16,100 single or married filing separately, $32,200 married filing jointly or qualifying surviving spouse, $24,150 head of household (Rev. Proc. 2025-32); age-65 addition $2,050 unmarried, $1,650 each spouse on a joint return (IRS Tax Tip 2026-89).</li>
+          <li>2026 rate brackets — 10% / 12% / 22% / 24% / 32% / 35% / 37% with bracket thresholds $12,400 / $50,400 / $105,700 / $201,775 / $256,225 / $640,600 single, $24,800 / $100,800 / $211,400 / $403,550 / $512,450 / $768,700 married filing jointly and qualifying surviving spouse, $17,700 / $67,450 / $105,700 / $201,750 / $256,200 / $640,600 head of household (Rev. Proc. 2025-32).</li>
+          <li>2026 senior deduction — $6,000 per qualifying individual ($12,000 when both spouses qualify; born before January 2, 1962), reduced by 6% of MAGI over $75,000 ($150,000 joint); Schedule 1-A Part V, line 44 → Form 1040 line 13a (26 U.S.C. section 151(d)(5)(C)). Not calculated here.</li>
+          <li>AGI and tax estimate — AGI = other income + taxable benefits (Form 1040 line 6b); taxable income = AGI − the base standard deduction; 2026 federal income tax from the 2026 rate brackets, rounded to the nearest dollar; effective rate = federal income tax ÷ AGI. The estimate ignores other credits, the age-65 addition, the senior deduction, capital gain and dividend preferential rates, the additional Medicare tax and state tax.</li>
+          <li>Not tested in this free checker — married filing separately ($0 base), the exclusions above, the 18-line worksheet detail, the lump-sum election, the tax torpedo and marginal-rate table, Roth conversion room, Form W-4V / W-4P / 1040-ES withholding, the senior deduction and the CPA handoff (the full planner). General information only — not tax, legal, or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="src-links">Sources: <a href="https://www.irs.gov/pub/irs-pdf/p915.pdf" rel="noopener">IRS — Publication 915 (2026) PDF</a> · <a href="https://www.irs.gov/publications/p915" rel="noopener">IRS — Publication 915 (HTML)</a> · <a href="https://www.irs.gov/forms-pubs/about-publication-915" rel="noopener">IRS — About Publication 915</a> · <a href="https://www.irs.gov/taxtopics/tc423" rel="noopener">IRS — Topic No. 423: Social Security and equivalent railroad retirement benefits</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040.pdf" rel="noopener">IRS — Form 1040 (2026) PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040sr.pdf" rel="noopener">IRS — Form 1040-SR (2026) PDF</a> · <a href="https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf" rel="noopener">IRS — Draft Instructions for Form 1040 (2026) PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/i1040gi.pdf" rel="noopener">IRS — Instructions for Form 1040 (2025) PDF</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040" rel="noopener">IRS — About Form 1040</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s1.pdf" rel="noopener">IRS — Schedule 1 (Form 1040) 2026 PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">IRS — Schedule 1-A (Form 1040) 2026 PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" rel="noopener">IRS — Form 1040-ES (2026) PDF</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="noopener">IRS — About Form 1040-ES</a> · <a href="https://www.irs.gov/pub/irs-pdf/p505.pdf" rel="noopener">IRS — Publication 505 (2026) PDF</a> · <a href="https://www.irs.gov/pub/irs-pdf/fw4v.pdf" rel="noopener">IRS — Form W-4V (Rev. January 2026) PDF</a> · <a href="https://www.irs.gov/forms-pubs/about-form-w-4v" rel="noopener">IRS — About Form W-4V</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">IRS — Rev. Proc. 2025-32 PDF (2026 rate tables and standard deduction)</a> · <a href="https://www.irs.gov/newsroom/what-to-know-about-taxes-when-turning-65" rel="noopener">IRS — Tax Tip 2026-89: taxes when turning 65</a> · <a href="https://www.irs.gov/forms-pubs/about-form-4868" rel="noopener">IRS — About Form 4868</a> · <a href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf" rel="noopener">IRS — Notice 2025-67 PDF (2026 retirement plan amounts)</a> · <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers" rel="noopener">IRS — Working Families Tax Cuts: individuals and workers</a> · <a href="https://www.law.cornell.edu/uscode/text/26/86" rel="noopener">26 U.S.C. 86 — Social security benefits (Cornell LII)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/1" rel="noopener">26 U.S.C. 1 — tax imposed (Cornell LII)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/63" rel="noopener">26 U.S.C. 63 — taxable income (Cornell LII)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/151" rel="noopener">26 U.S.C. 151 — enhanced deduction for seniors (Cornell LII)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/7703" rel="noopener">26 U.S.C. 7703 — determination of marital status (Cornell LII)</a></p>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">07 · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related free calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../roth-irmaa-lite/">
+          <span class="rel-tag">US · Roth conversion, pro-rata &amp; IRMAA cliff · 2026</span>
+          <h3 class="rel-title">Roth conversion, backdoor pro-rata &amp; IRMAA cliff</h3>
+          <p class="rel-desc">2026 AGI, pre-tax IRA balance and a conversion → the Form 8606 pro-rata taxable share, the 2026 federal tax and the 2028 Medicare IRMAA cliff set by this year's MAGI.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+        <a class="card rel-card" href="../rmd-inherited-ira-lite/">
+          <span class="rel-tag">US · Inherited IRA &amp; RMD · 2026 tax year</span>
+          <h3 class="rel-title">Inherited IRA &amp; RMD checker — 10-year rule &amp; deadline</h3>
+          <p class="rel-desc">Inherited an IRA after 2019 or turning 73 in 2026? Which rule applies, the December 31 deadline, the 2026 RMD and the 25% / 10% Form 5329 penalty.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../us-aca-hsa-lite/">
+          <span class="rel-tag">US · ACA premium tax credit &amp; HSA · 2026</span>
+          <h3 class="rel-title">ACA premium tax credit — 400% FPL cliff &amp; HSA</h3>
+          <p class="rel-desc">Household income, family size, benchmark silver premium and advance credit → the 2026 applicable figure, Form 8962 line 8a and the annual credit, and the 2026 HSA limit and tax saving.</p>
+          <span class="rel-open">Open free calculator →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>Free mini checker by LSB Creations · Social Security taxability · 2026 tax year</div>
+      <div>General information only — not tax, legal, or accounting advice. Not affiliated with, or endorsed by the Social Security Administration, the Internal Revenue Service, or any government agency. Sources: IRS Publication 915 (2026), Form 1040 (2026), draft 2026 Instructions for Form 1040, Form 1040-ES (2026), Form W-4V (Rev. January 2026), Rev. Proc. 2025-32, 26 U.S.C. section 86. Checked 2026-12-25.</div>
+    </div>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Full planner · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Social Security taxability checker — 2026 tax year (filed 2027).
+     IRS Publication 915 (2026), Form 1040 (2026) lines 6a/6b/6c/6d,
+     draft 2026 Instructions for Form 1040 (Social Security Benefits
+     Worksheet — Lines 6a and 6b), 26 U.S.C. 86, Rev. Proc. 2025-32,
+     checked 2026-12-25.
+     ------------------------------------------------------------------ */
+  var BASE_AMOUNT = { single: 25000, mfj: 32000, hoh: 25000, qss: 25000 };
+  var ADJ_BASE = { single: 34000, mfj: 44000, hoh: 34000, qss: 34000 };
+  var STEP_CONST = { single: 9000, mfj: 12000, hoh: 9000, qss: 9000 };
+  var STD = { single: 16100, mfj: 32200, hoh: 24150, qss: 32200 };
+  var BRACKETS = {
+    single: { thresholds: [12400, 50400, 105700, 201775, 256225, 640600], rates: [10, 12, 22, 24, 32, 35, 37] },
+    mfj: { thresholds: [24800, 100800, 211400, 403550, 512450, 768700], rates: [10, 12, 22, 24, 32, 35, 37] },
+    hoh: { thresholds: [17700, 67450, 105700, 201750, 256200, 640600], rates: [10, 12, 22, 24, 32, 35, 37] },
+    qss: { thresholds: [24800, 100800, 211400, 403550, 512450, 768700], rates: [10, 12, 22, 24, 32, 35, 37] }
+  };
+  var FS_LABEL = { single: 'Single', mfj: 'Married filing jointly', hoh: 'Head of household', qss: 'Qualifying surviving spouse' };
+  var FS_SHORT = { single: 'single', mfj: 'married filing jointly', hoh: 'head of household', qss: 'qualifying surviving spouse' };
+
+  var MSG_FS = 'Choose a filing status — single, married filing jointly, head of household, or qualifying surviving spouse.';
+  var MSG_BEN = 'Enter the 2026 Social Security benefits (SSA-1099 box 5 total) as an amount of $0 or more, for example 24000.';
+  var MSG_OTH = 'Enter your other income for 2026 (Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a and 8) as an amount of $0 or more.';
+  var MSG_EXE = 'Enter your tax-exempt interest (Form 1040 line 2a) as an amount of $0 or more (0 if none).';
+  var MSG_ADJ = 'Enter your Schedule 1 adjustments (lines 11–20, 23 and 25) as an amount of $0 or more (0 if none).';
+
+  var FINAL_TEXT = 'Not tested in this free checker: married filing separately (the $0 base amount), the Form 2555, 4563, 8839 and Puerto Rico exclusions, the 18-line worksheet detail, the lump-sum election on Form 1040 line 6c, the tax torpedo table, Roth conversion room, Form W-4V / W-4P / 1040-ES withholding and the 2026 senior deduction calculation. It checks provisional income, the 0% / 50% / 85% lines, the 85% cap, Form 1040 line 6b, AGI, taxable income and a 2026 federal income tax estimate only. General information only — not tax, legal, or accounting advice.';
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = el(id); if (e) e.textContent = v; }
+  function commaNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtCents(c) {
+    var neg = c < 0; c = Math.abs(c);
+    var d = Math.floor(c / 100), r = c % 100;
+    var s = commaNum(d);
+    if (!r) return (neg ? '-$' : '$') + s;
+    return (neg ? '-$' : '$') + s + '.' + (r < 10 ? '0' : '') + r;
+  }
+  function fmtDollars(n) { return fmtCents(n * 100); }
+  function fmtS(s) { return fmtCents(Math.floor((s + 50) / 100)); }
+  function parseAmount(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[$, \u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    var v = Number(s);
+    if (!isFinite(v) || v > 1e9) return NaN;
+    return Math.floor(v + 0.5);
+  }
+  function taxCents(status, taxableC) {
+    /* 2026 tax in cents from taxable income in cents (rates are whole percents) */
+    var b = BRACKETS[status], t = Math.max(0, taxableC);
+    if (t <= 0) return 0;
+    var total = 0, lower = 0, i, thc;
+    for (i = 0; i < b.thresholds.length; i++) {
+      thc = b.thresholds[i] * 100;
+      if (t <= thc) { total += (t - lower) * b.rates[i] / 100; return Math.floor(total + 0.5 + 1e-9); }
+      total += (thc - lower) * b.rates[i] / 100;
+      lower = thc;
+    }
+    total += (t - lower) * b.rates[b.rates.length - 1] / 100;
+    return Math.floor(total + 0.5 + 1e-9);
+  }
+
+  function calc(inp) {
+    var fs = inp.filingStatus;
+    if (!FS_LABEL.hasOwnProperty(fs)) return { ok: false, error: MSG_FS };
+    var b = parseAmount(inp.benefits);
+    if (!isFinite(b)) return { ok: false, error: MSG_BEN };
+    var o = parseAmount(inp.other);
+    if (!isFinite(o)) return { ok: false, error: MSG_OTH };
+    var e = parseAmount(inp.exempt);
+    if (!isFinite(e)) return { ok: false, error: MSG_EXE };
+    var a = parseAmount(inp.adjust);
+    if (!isFinite(a)) return { ok: false, error: MSG_ADJ };
+
+    var base = BASE_AMOUNT[fs], adjb = ADJ_BASE[fs], k = STEP_CONST[fs], std = STD[fs];
+
+    /* ---- Social Security Benefits Worksheet (draft 2026 i1040 lines 6a/6b), in 1/10000-dollar units */
+    var line1s = b * 10000;
+    var line2s = b * 5000;                     /* 50% of benefits */
+    var line3s = o * 10000;                    /* other income (lines 1z, 2b, 3b, 4b, 5b, 7a, 8) */
+    var line4s = e * 10000;                    /* tax-exempt interest (line 2a) */
+    var line5s = line2s + line3s + line4s;
+    var line6s = a * 10000;                    /* Schedule 1 adjustments (11–20, 23, 25; not line 21) */
+    var line7s = Math.max(0, line5s - line6s); /* provisional income */
+    var line8s = base * 10000;
+    var line9s = Math.max(0, line7s - line8s);
+    var line10s = k * 10000;
+    var line11s = Math.max(0, line9s - line10s);
+    var line12s = Math.min(line9s, line10s);
+    var line13s = Math.floor(line12s / 2);
+    var line14s = Math.min(line2s, line13s);
+    var line15s = Math.floor(line11s * 17 / 20);   /* 85% of line 11 */
+    var line16s = line14s + line15s;
+    var line17s = Math.floor(line1s * 17 / 20);    /* 85% of benefits (cap) */
+    var line18s = Math.min(line16s, line17s);
+    var taxable = Math.floor((line18s + 5000) / 10000);   /* half-up to whole dollars → Form 1040 line 6b */
+
+    /* ---- tier */
+    var tier;
+    if (line7s <= line8s) tier = 'zero';
+    else if (line7s <= adjb * 10000) tier = 'first';
+    else if (line17s <= line16s) tier = 'cap';
+    else tier = 'second';
+
+    /* ---- Form 1040 (2026) */
+    var agi = o + taxable;
+    var agiC = agi * 100;
+    var taxableIncome = Math.max(0, agi - std);
+    var tiC = taxableIncome * 100;
+    var taxC = taxCents(fs, tiC);
+    var tax = Math.floor((taxC + 50) / 100);      /* whole dollars, half-up */
+    taxC = tax * 100;
+    var rateTenths = agiC > 0 ? Math.floor((taxC * 1000 + Math.floor(agiC / 2)) / agiC) : 0;
+    var rateTxt = Math.floor(rateTenths / 10) + '.' + (rateTenths % 10) + '%';
+
+    var piTxt = fmtS(line7s);
+    var halfTxt = fmtS(line2s);
+    var bTxt = fmtDollars(b), oTxt = fmtDollars(o), eTxt = fmtDollars(e), aTxt = fmtDollars(a);
+    var baseTxt = fmtDollars(base), adjbTxt = fmtDollars(adjb), kTxt = fmtDollars(k);
+    var capTxt = fmtS(line17s), taxableTxt = fmtDollars(taxable);
+    var agiTxt = fmtDollars(agi), stdTxt = fmtDollars(std), tiTxt = fmtDollars(taxableIncome), taxTxt = fmtDollars(tax);
+    var pctOfBenefits = b > 0 ? Math.floor((taxable * 100 + Math.floor(b / 2)) / b) : 0;
+
+    var line = FS_LABEL[fs] + ' · benefits ' + bTxt + ' · other income ' + oTxt +
+      ' · tax-exempt interest ' + eTxt + ' · adjustments ' + aTxt;
+
+    var badge, badgeClass, bigClass, sub, tierValue, tierNote, r2, r3;
+    if (tier === 'zero') {
+      badge = 'No taxable benefits — Form 1040 line 6b $0';
+      badgeClass = 'badge badge-rc';
+      bigClass = 'result-big tone-outside';
+      sub = 'Provisional income ' + piTxt + ' is at or below the ' + baseTxt + ' base amount, so none of your ' +
+        bTxt + ' of Social Security benefits is taxable for 2026 — Form 1040 line 6b is $0. AGI ' + agiTxt +
+        ', taxable income ' + tiTxt + ', 2026 federal income tax ' + taxTxt + '.';
+      tierValue = '0% — none taxable';
+      tierNote = 'provisional income ' + piTxt + ' is at or below the ' + baseTxt + ' base amount';
+      r2 = FS_LABEL[fs] + ' base amount ' + baseTxt + ' · adjusted base amount ' + adjbTxt +
+        '. Provisional income ' + piTxt + ' is not over the ' + baseTxt + ' base amount → 0% tier: ' +
+        'Form 1040 line 6b is $0.';
+      r3 = 'Worksheet: provisional income ' + piTxt + ' − base amount ' + baseTxt + ' is $0 or less, so line 9 ' +
+        'is $0, line 16 is $0 and line 18 is $0 → Form 1040 line 6b ' + taxableTxt + '.';
+    } else if (tier === 'first') {
+      badge = 'Form 1040 line 6b · ' + taxableTxt;
+      badgeClass = 'badge badge-dom';
+      bigClass = 'result-big tone-inside';
+      sub = 'Provisional income ' + piTxt + ' is over the ' + baseTxt + ' base amount but not over the ' +
+        adjbTxt + ' adjusted base amount, so up to 50% of your benefits is taxable: ' + taxableTxt +
+        ' on Form 1040 line 6b. AGI ' + agiTxt + ', taxable income ' + tiTxt +
+        ', 2026 federal income tax ' + taxTxt + '.';
+      tierValue = '50% tier';
+      tierNote = 'over the ' + baseTxt + ' base · not over the ' + adjbTxt + ' adjusted base';
+      r2 = FS_LABEL[fs] + ' base amount ' + baseTxt + ' · adjusted base amount ' + adjbTxt +
+        '. Provisional income ' + piTxt + ' is over the ' + baseTxt + ' base amount and not over the ' +
+        adjbTxt + ' adjusted base amount → 50% tier: up to 50% of benefits, limited to 50% × ' + bTxt +
+        ' = ' + fmtS(line2s) + '.';
+      r3 = 'Worksheet: line 9 = ' + piTxt + ' − ' + baseTxt + ' = ' + fmtS(line9s) + '; line 11 = ' +
+        fmtS(line9s) + ' − ' + kTxt + ' = $0; line 12 = ' + fmtS(line12s) + '; line 13 = 50% × ' +
+        fmtS(line12s) + ' = ' + fmtS(line13s) + '; line 14 = smaller of 50% × benefits ' + fmtS(line2s) +
+        ' or ' + fmtS(line13s) + ' = ' + fmtS(line14s) + '; line 16 = ' + fmtS(line16s) + '; line 17 = 85% × ' +
+        bTxt + ' = ' + capTxt + '; line 18 = smaller of ' + fmtS(line16s) + ' or ' + capTxt + ' = ' +
+        taxableTxt + ' → Form 1040 line 6b.';
+    } else if (tier === 'second') {
+      badge = 'Form 1040 line 6b · ' + taxableTxt;
+      badgeClass = 'badge badge-dom';
+      bigClass = 'result-big tone-inside';
+      sub = 'Provisional income ' + piTxt + ' is over the ' + adjbTxt + ' adjusted base amount — the 85% tier ' +
+        'applies: ' + taxableTxt + ' on Form 1040 line 6b (below the ' + capTxt + ' 85% cap). AGI ' + agiTxt +
+        ', taxable income ' + tiTxt + ', 2026 federal income tax ' + taxTxt + '.';
+      tierValue = '85% tier';
+      tierNote = 'over the ' + adjbTxt + ' adjusted base · 85% cap ' + capTxt + ' not reached';
+      r2 = FS_LABEL[fs] + ' base amount ' + baseTxt + ' · adjusted base amount ' + adjbTxt +
+        '. Provisional income ' + piTxt + ' is over the ' + adjbTxt + ' adjusted base amount → 85% tier: ' +
+        '85% of the excess plus the smaller of 50% of benefits or 50% of the gap, capped at 85% × ' + bTxt +
+        ' = ' + capTxt + '.';
+      r3 = 'Worksheet: line 9 = ' + piTxt + ' − ' + baseTxt + ' = ' + fmtS(line9s) + '; line 11 = ' +
+        fmtS(line9s) + ' − ' + kTxt + ' = ' + fmtS(line11s) + '; line 12 = ' + fmtS(line12s) + '; line 13 = 50% × ' +
+        fmtS(line12s) + ' = ' + fmtS(line13s) + '; line 14 = smaller of 50% × benefits ' + fmtS(line2s) + ' or ' +
+        fmtS(line13s) + ' = ' + fmtS(line14s) + '; line 15 = 85% × ' + fmtS(line11s) + ' = ' + fmtS(line15s) +
+        '; line 16 = ' + fmtS(line14s) + ' + ' + fmtS(line15s) + ' = ' + fmtS(line16s) + '; line 17 = 85% × ' +
+        bTxt + ' = ' + capTxt + '; line 18 = smaller of ' + fmtS(line16s) + ' or ' + capTxt + ' = ' +
+        taxableTxt + ' → Form 1040 line 6b.';
+    } else {
+      badge = 'Form 1040 line 6b · ' + taxableTxt + ' · 85% cap';
+      badgeClass = 'badge badge-dom';
+      bigClass = 'result-big tone-inside';
+      sub = 'Provisional income ' + piTxt + ' is over the ' + adjbTxt + ' adjusted base amount and the 85% cap ' +
+        'binds: ' + taxableTxt + ' (85% of your ' + bTxt + ' benefits) on Form 1040 line 6b. AGI ' + agiTxt +
+        ', taxable income ' + tiTxt + ', 2026 federal income tax ' + taxTxt + '.';
+      tierValue = '85% cap';
+      tierNote = '85% × ' + bTxt + ' benefits = ' + capTxt + ' · the cap is reached';
+      r2 = FS_LABEL[fs] + ' base amount ' + baseTxt + ' · adjusted base amount ' + adjbTxt +
+        '. Provisional income ' + piTxt + ' is over the ' + adjbTxt + ' adjusted base amount → 85% tier, and ' +
+        'the cap binds: no more than 85% × ' + bTxt + ' = ' + capTxt + ' of benefits can be taxable.';
+      r3 = 'Worksheet: line 9 = ' + piTxt + ' − ' + baseTxt + ' = ' + fmtS(line9s) + '; line 11 = ' +
+        fmtS(line9s) + ' − ' + kTxt + ' = ' + fmtS(line11s) + '; line 12 = ' + fmtS(line12s) + '; line 13 = 50% × ' +
+        fmtS(line12s) + ' = ' + fmtS(line13s) + '; line 14 = smaller of 50% × benefits ' + fmtS(line2s) + ' or ' +
+        fmtS(line13s) + ' = ' + fmtS(line14s) + '; line 15 = 85% × ' + fmtS(line11s) + ' = ' + fmtS(line15s) +
+        '; line 16 = ' + fmtS(line14s) + ' + ' + fmtS(line15s) + ' = ' + fmtS(line16s) + '; line 17 = 85% × ' +
+        bTxt + ' = ' + capTxt + '; line 18 = smaller of ' + fmtS(line16s) + ' or ' + capTxt + ' = ' +
+        taxableTxt + ' → Form 1040 line 6b.';
+    }
+
+    var r1 = 'Provisional income = 50% of benefits ' + halfTxt + ' + other income ' + oTxt + ' + tax-exempt interest ' +
+      eTxt + ' − adjustments ' + aTxt + ' = ' + piTxt + '.';
+    var r4 = 'Form 1040 (2026): AGI = other income ' + oTxt + ' + taxable benefits ' + taxableTxt + ' = ' + agiTxt +
+      '; taxable income = ' + agiTxt + ' − ' + stdTxt + ' standard deduction (' + FS_SHORT[fs] + ') = ' + tiTxt +
+      '; 2026 federal income tax ' + taxTxt + ' (effective rate ' + rateTxt + ' of AGI).';
+    var r5 = 'The ' + stdTxt + ' standard deduction, the age-65 addition and the 2026 senior deduction do not reduce ' +
+      'provisional income or the taxable share of benefits — they only reduce taxable income, so they are not part ' +
+      'of the 0% / 50% / 85% test above.';
+    var r6 = 'Not in this free checker: married filing separately (the $0 base amount), the Form 2555 / 4563 / 8839 ' +
+      'exclusions, the lump-sum election on Form 1040 line 6c, Roth conversion room, Form W-4V / 1040-ES ' +
+      'withholding and the senior deduction calculation — the full planner adds them.';
+
+    var explain = FS_LABEL[fs] + ' · benefits ' + bTxt + ' · other income ' + oTxt + ' · tax-exempt interest ' + eTxt +
+      ' · adjustments ' + aTxt + ' → provisional income ' + piTxt + ' (' + tierValue + '). Taxable benefits ' +
+      taxableTxt + ' on Form 1040 line 6b. AGI ' + agiTxt + ' − ' + stdTxt + ' standard deduction = taxable ' +
+      'income ' + tiTxt + ' → 2026 federal income tax ' + taxTxt + ' (' + rateTxt + ' of AGI). Next: carry ' +
+      'line 6b to Form 1040 (due April 15, 2027) and keep your SSA-1099 box 5 with your records.';
+
+    return {
+      ok: true,
+      tier: tier,
+      badge: badge, badgeClass: badgeClass, big: taxableTxt, bigClass: bigClass,
+      sub: sub, line: line, explain: explain, reasons: [r1, r2, r3, r4, r5, r6],
+      resPI: piTxt,
+      resPINote: '50% of benefits ' + halfTxt + ' + other ' + oTxt + ' + tax-exempt ' + eTxt + ' − adjustments ' + aTxt,
+      resTier: tierValue, resTierNote: tierNote,
+      res6b: taxableTxt,
+      res6bNote: 'Form 1040 line 6b · ' + pctOfBenefits + '% of benefits',
+      resAgi: agiTxt, resAgiNote: 'other income ' + oTxt + ' + taxable benefits ' + taxableTxt,
+      resStd: stdTxt, resStdNote: FS_SHORT[fs] + ' · 2026 standard deduction, base amount',
+      resTaxable: tiTxt, resTaxableNote: 'AGI ' + agiTxt + ' − ' + stdTxt + ' standard deduction',
+      resTax: taxTxt, resTaxNote: '2026 brackets · ' + FS_SHORT[fs],
+      resRate: rateTxt, resRateNote: 'federal income tax ' + taxTxt + ' ÷ AGI ' + agiTxt,
+      resCap: capTxt, resCapNote: 'line 17 · 85% of your ' + bTxt + ' benefits'
+    };
+  }
+
+  var VALUE_IDS = ['resPI', 'resPINote', 'resTier', 'resTierNote', 'res6b', 'res6bNote', 'resAgi', 'resAgiNote',
+    'resStd', 'resStdNote', 'resTaxable', 'resTaxableNote', 'resTax', 'resTaxNote', 'resRate', 'resRateNote',
+    'resCap', 'resCapNote'];
+
+  function render(r) {
+    var badge = el('resBadge'), big = el('resBig');
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('resBadge', 'Check the inputs');
+      setText('resBig', '—');
+      setText('resSub', r.error);
+      setText('resLine', 'Check the inputs');
+      for (var i = 0; i < VALUE_IDS.length; i++) setText(VALUE_IDS[i], '—');
+      setText('resExplain', r.error);
+      var ul = el('resReasons');
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      var li = document.createElement('li');
+      li.textContent = r.error;
+      ul.appendChild(li);
+      return;
+    }
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('resBadge', r.badge);
+    setText('resBig', r.big);
+    setText('resSub', r.sub);
+    setText('resLine', r.line);
+    setText('resExplain', r.explain);
+    for (var k = 0; k < VALUE_IDS.length; k++) setText(VALUE_IDS[k], r[VALUE_IDS[k]]);
+    var ul2 = el('resReasons');
+    while (ul2.firstChild) ul2.removeChild(ul2.firstChild);
+    for (var j = 0; j < r.reasons.length; j++) {
+      var item = document.createElement('li');
+      item.textContent = r.reasons[j];
+      ul2.appendChild(item);
+    }
+  }
+
+  var FIELD_IDS = ['filingStatus', 'benefits', 'other', 'exempt', 'adjust'];
+  function readForm() {
+    return {
+      filingStatus: el('filingStatus').value,
+      benefits: el('benefits').value,
+      other: el('other').value,
+      exempt: el('exempt').value,
+      adjust: el('adjust').value
+    };
+  }
+  function recalc() { render(calc(readForm())); }
+
+  var PRESETS = {
+    example: { filingStatus: 'single', benefits: '24000', other: '30000', exempt: '0', adjust: '0' },
+    mfj: { filingStatus: 'mfj', benefits: '40000', other: '70000', exempt: '0', adjust: '0' },
+    torpedo: { filingStatus: 'single', benefits: '60000', other: '40000', exempt: '0', adjust: '0' }
+  };
+
+  function markChip(name) {
+    var chips = document.querySelectorAll('#ssChips .chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-preset') === name);
+    }
+  }
+  function applyPreset(name) {
+    var p = PRESETS[name] || PRESETS.example;
+    for (var k in p) {
+      if (Object.prototype.hasOwnProperty.call(p, k)) {
+        if (el(k)) el(k).value = p[k];
+      }
+    }
+    markChip(name);
+    recalc();
+  }
+  var chips = document.querySelectorAll('#ssChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) {
+      fe.addEventListener('input', function () { markChip(null); recalc(); });
+      fe.addEventListener('change', function () { markChip(null); recalc(); });
+    }
+  }
+  el('ssReset').addEventListener('click', function () { applyPreset('example'); });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', qs.get('utm_source'));
+        if (qs.get('utm_medium')) u.searchParams.set('utm_medium', qs.get('utm_medium'));
+        if (qs.get('utm_campaign')) u.searchParams.set('utm_content', qs.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('example');
+  window.__ssCalc = calc;
+  window.__ssDefault = function () { return PRESETS.example; };
+})();
+</script>
+</body>
+</html>
