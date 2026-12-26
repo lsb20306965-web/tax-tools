@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 1040-NR Nonresident Tax Checker 2026 — Substantial Presence Test, FDAP 30% &amp; 15 January 2027 Estimate</title>
+<meta name="description" content="Are you a U.S. nonresident alien for 2026? Check the substantial presence test, Form 8843, 1040-NR tax on wages and scholarships, Schedule NEC 30% or treaty rates, the 183-day rule and the 15 January 2027 estimated tax payment. Free, offline, no sign-up.">
+<link rel="canonical" href="https://lsb20306965-web.github.io/tax-tools/us-nonresident-lite/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LSB Creations — Free Calculators">
+<meta property="og:title" content="Form 1040-NR Nonresident Tax Checker 2026 — Substantial Presence Test, FDAP 30% &amp; 15 January 2027 Estimate">
+<meta property="og:description" content="Are you a U.S. nonresident alien for 2026? Check the substantial presence test, Form 8843, 1040-NR tax on wages and scholarships, Schedule NEC 30% or treaty rates, the 183-day rule and the 15 January 2027 estimated tax payment. Free, offline, no sign-up.">
+<meta property="og:url" content="https://lsb20306965-web.github.io/tax-tools/us-nonresident-lite/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-nonresident-lite_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Form 1040-NR nonresident tax checker — default F-1 student example: ECI tax $4,432 + Schedule NEC $600 − withholding $1,260 = $3,772 balance due; Form 8843 required; 15 January 2027 estimated payment (1200 × 630 preview card)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Form 1040-NR Nonresident Tax Checker 2026 — Substantial Presence Test, FDAP 30% &amp; 15 January 2027 Estimate">
+<meta name="twitter:description" content="Are you a U.S. nonresident alien for 2026? Check the substantial presence test, Form 8843, 1040-NR tax on wages and scholarships, Schedule NEC 30% or treaty rates, the 183-day rule and the 15 January 2027 estimated tax payment. Free, offline, no sign-up.">
+<meta name="twitter:image" content="https://lsb20306965-web.github.io/tax-tools/assets/og/og_us-nonresident-lite_1200x630.png">
+<meta name="twitter:image:alt" content="Form 1040-NR nonresident tax checker — default F-1 student example: ECI tax $4,432 + Schedule NEC $600 − withholding $1,260 = $3,772 balance due; Form 8843 required; 15 January 2027 estimated payment (1200 × 630 preview card)">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMxNDIxMkInLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtZmFtaWx5PSdHZW9yZ2lhLHNlcmlmJyBmb250LXNpemU9JzI4JyBmb250LXdlaWdodD0nNjAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjRjVFRkU0Jz5VUzwvdGV4dD48L3N2Zz4=">
+<style>
+:root{
+  --paper:#F5EFE4;--paper-2:#FBF8F1;--paper-3:#EFE7D8;
+  --ink:#14212B;--ink-2:#2E3E49;--muted:#5F6E78;
+  --rule:#D8CEBD;--rule-2:#E7DFD1;
+  --inside:#A8472A;--inside-soft:#F3DDD3;
+  --outside:#0D5C56;--outside-soft:#D5E7E3;
+  --gold:#B6851F;--gold-soft:#F6E9C8;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,33,43,.05),0 10px 30px -18px rgba(20,33,43,.25);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(rgba(20,33,43,.045) 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--outside);text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none !important}
+
+.masthead{border-bottom:1px solid var(--rule);background:rgba(245,239,228,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.brand .dot{color:var(--inside);padding:0 4px}
+.masthead-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper-2);white-space:nowrap}
+.pill-strong{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.topbar-link{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:#F8F4EC;text-decoration:none;background:var(--inside);border:1px solid var(--inside);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.topbar-link:hover,.topbar-link:focus-visible{background:#8C3A22;border-color:#8C3A22;outline:2px solid var(--ink);outline-offset:2px}
+
+.hero{padding:34px 0 2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:12px}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--outside)}
+.lede{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:720px}
+
+section{padding-top:26px}
+section[id]{scroll-margin-top:64px}
+.grid-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin-top:20px}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.field{display:block;margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.unit{font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.input-wrap{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:9px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,33,43,.10)}
+.input-wrap .prefix,.input-wrap .suffix{display:flex;align-items:center;padding:0 10px;background:var(--paper-3);color:var(--ink-2);font-size:13px;font-weight:600;border-right:1px solid var(--rule-2);min-width:30px;justify-content:center}
+.input-wrap .suffix{border-right:0;border-left:1px solid var(--rule-2);font-weight:500;color:var(--muted)}
+.input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px;font:600 15px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.input-wrap select{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 32px 10px 10px;font:500 14px/1.3 var(--sans);color:var(--ink);appearance:none;cursor:pointer;width:100%}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.7px solid var(--ink-2);border-bottom:1.7px solid var(--ink-2);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:2px 0 4px;cursor:pointer}
+.checkline input{margin-top:2px;accent-color:var(--outside)}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{border:1px solid var(--rule);background:#fff;color:var(--ink-2);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:#F8F4EC;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+.form-foot span{font-size:12px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.ghost:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+
+.result{border-top:3px solid var(--ink);display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:7px 12px;margin-bottom:14px;border:1px solid transparent;max-width:100%}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.badge-rc{background:var(--outside-soft);color:var(--outside);border-color:#B9D8D3}
+.badge-dom{background:var(--inside-soft);color:var(--inside);border-color:#E6C3B6}
+.badge-oss{background:var(--gold-soft);color:#7A5A10;border-color:#E3CF96}
+.badge-out{background:var(--paper-3);color:var(--ink-2);border-color:var(--rule)}
+.result-line{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.result-big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.result-big.tone-outside{color:var(--outside)}
+.result-big.tone-inside{color:var(--inside)}
+.result-sub{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.reasons{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.reasons li::marker{color:var(--inside)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;border-top:3px solid var(--rule);min-width:0}
+.mini-inside{border-top-color:var(--inside)}
+.mini-outside{border-top-color:var(--outside)}
+.mini-neutral{border-top-color:var(--ink)}
+.mini-gold{border-top-color:var(--gold)}
+.mini.wide{grid-column:1 / -1}
+.mini-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.mini-value{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mini-inside .mini-value{color:var(--inside)}
+.mini-outside .mini-value{color:var(--outside)}
+.mini-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:13px;line-height:1.55;color:var(--ink-2)}
+.exempt{margin-top:12px;padding:11px 12px;background:var(--outside-soft);border:1px solid #B9D8D3;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+
+.section-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inside);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--muted);max-width:680px;margin-top:8px}
+.section-head{margin-top:6px}
+.section-head h2{margin:0 0 8px}
+.section-head p{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:760px}
+
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.line-card{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--inside)}
+.line-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--inside)}
+.line-card h3{font-size:20px;line-height:1.15}
+.line-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:13px 14px;border-top:3px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.stat-inside{border-top-color:var(--inside)}
+.stat-outside{border-top-color:var(--outside)}
+.stat-gold{border-top-color:var(--gold)}
+.stat-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.stat-value{display:block;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.05;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.table-card{margin-top:16px;padding:16px 18px 18px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding-bottom:4px}
+.lim-table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lim-table th{font:700 9.5px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.lim-table th:first-child{text-align:left;white-space:normal}
+.lim-table td{font:600 12.5px/1.35 var(--mono);color:var(--ink);text-align:right;padding:9px 6px;border-bottom:1px dotted var(--rule-2);white-space:nowrap}
+.lim-table td:first-child{text-align:left;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table td:first-child span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+.lim-table td.is-hi{color:var(--outside)}
+.lim-table td.left{text-align:left;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-2);white-space:normal;line-height:1.4}
+.lim-table tr:last-child td{border-bottom:0}
+.lim-table.wide{min-width:760px}
+.tbl-cap{caption-side:top;text-align:left;font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.lg-note{margin-top:12px;padding:11px 12px;background:var(--paper-3);border:1px solid var(--rule);border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.lg-note strong{color:var(--ink)}
+.penalty-line{font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+
+.rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;border-top:3px solid var(--rule);transition:transform .12s,box-shadow .12s}
+.rel-card:hover{transform:translateY(-2px);border-top-color:var(--outside);box-shadow:0 14px 34px -18px rgba(20,33,43,.38)}
+.rel-card:focus-visible{outline:2px solid var(--outside);outline-offset:2px}
+.rel-tag{font-family:var(--mono);font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--inside);line-height:1.35}
+.rel-title{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+.rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+.rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
+#us-nra-planner .rel-card{margin-top:16px;max-width:760px}
+#us-nra-planner .rel-card{border-top-color:var(--inside)}
+#us-nra-planner .rel-card:hover{border-top-color:var(--inside)}
+.cta-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+
+.assume-card{margin-top:16px}
+.assume-list{margin:0;padding:0 0 0 18px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.src-links{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+.foot-in a{color:var(--ink-2)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FAQ visible section — tax-tools design tokens */
+#faq .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#faq .faq-item{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+#faq .faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:15px 20px;font:600 17px/1.35 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+#faq .faq-item summary::-webkit-details-marker{display:none}
+#faq .faq-item summary::after{content:"+";flex:0 0 auto;font:600 20px/1 var(--mono);color:var(--inside)}
+#faq .faq-item[open] summary::after{content:"\2212"}
+#faq .faq-item summary:focus-visible{outline:2px solid var(--outside);outline-offset:2px;border-radius:var(--radius)}
+#faq .faq-answer{padding:0 20px 17px;font-size:14px;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+@media (max-width:560px){#faq .faq-item summary{padding:14px 16px;font-size:15.5px}#faq .faq-answer{padding:0 16px 15px;font-size:13.5px}}
+
+/* Related calculators — internal cross-links, tax-tools design tokens */
+#related{padding-top:34px}
+#related .rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+
+@media (max-width:860px){
+  .grid-calc,.three-grid,#related .rel-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .row-2,.row-3{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .result-big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+/* us-nonresident-lite page only: keep the result line and key values inside the result card, and keep every
+   two-column field inside its grid cell on narrow screens */
+#resLine{word-break:keep-all}
+#resBig{font-size:clamp(38px,5.2vw,58px)}
+#resECI,#resNEC,#resTotal,#resBalance,#resEst,#resWithheld{font-size:clamp(17px,2vw,22px)}
+.field{min-width:0}
+.field-label{flex-wrap:wrap}
+.field-label .unit{min-width:0;overflow-wrap:anywhere}
+.row-2 .field:last-child{margin-bottom:13px}
+.row-3 .field{margin-bottom:13px}
+.checkline{min-width:0}
+.assume-list li{overflow-wrap:anywhere}
+@media (max-width:480px){.masthead-meta{justify-content:flex-start}.pill{white-space:normal}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Form 1040-NR nonresident tax checker — substantial presence test, FDAP 30% & treaty rates, 183-day capital gains", "url": "https://lsb20306965-web.github.io/tax-tools/us-nonresident-lite/", "description": "Free 2026 Form 1040-NR checker for U.S. nonresident aliens: days in the U.S. in 2026, 2025 and 2024, visa or exempt-individual status, filing status, U.S. wages, taxable scholarship, U.S. dividends, U.S. interest and royalties, U.S.-source capital gain, Form 1042-S withholding, treaty country for FDAP and 2026 estimated tax paid → substantial presence test, exempt individual, Form 8843, filing date 15 April 2027 or 15 June 2027, ECI tax at 2026 rates, Schedule NEC 30% or South Korea treaty 15%, the 183-day capital gains rule, balance due or refund, the 15 January 2027 estimated payment and the 1 February 2027 skip rule.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Am I a nonresident alien for 2026?","acceptedAnswer":{"@type":"Answer","text":"You are a nonresident alien if you did not pass the green card test or the substantial presence test. The test is met when you were in the United States at least 31 days in 2026 and your testing days — all of 2026, one-third of 2025 and one-sixth of 2024 — reach 183. Exempt individuals do not count their days: F, J, M or Q students for up to 5 calendar years, J or Q teachers and trainees for 2 of 6 years, A or G visa holders and charitable-event athletes file Form 8843 instead. If you were in the United States fewer than 183 days in 2026 and have a tax home and closer connection in a foreign country, Form 8840 can keep you a nonresident alien. This free checker covers the substantial presence test and the exempt-individual limits; the green card test, closer connection and a dual-status year are in the $19 full planner. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"Can I skip the 15 January 2027 estimated payment?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you file your 2026 Form 1040-NR by 1 February 2027 (Mon, D-37) and pay the entire balance due with the return — the 1040-ES (NR) instructions say you do not have to make the payment due 15 January 2027 in that case. Estimated tax is required in the first place when the tax you expect to owe after withholding is at least $1,000 and your withholding is less than the smaller of 90% of your 2026 tax and 100% of your 2025 tax (110% if your 2025 adjusted gross income was over $150,000). Payments are due 15 April, 15 June and 15 September 2026 and 15 January 2027, or in three installments (one-half, one-quarter, one-quarter) if you have no wages subject to withholding. This checker uses the 90% of 2026 tax safe harbour only; the prior-year test and the penalty and interest calculation are in the full planner."}},{"@type":"Question","name":"What changed for 2026?","acceptedAnswer":{"@type":"Answer","text":"New for 2026: a charitable deduction for non-itemizers of up to $1,000 on line 12b ($2,000 married filing jointly); a 0.5% of AGI floor on itemized charitable gifts; the state and local tax cap of $40,400 ($20,200 married filing separately), phased down over $505,000; Schedule 1-A additional deductions on line 13a (qualified tips up to $25,000, overtime up to $12,500 or $25,000 jointly, car loan interest up to $10,000 and the $6,000 senior deduction — a valid Social Security number is required); the section 1062 farmland installment on line 24b; and the new Schedule 3-A. The Child Tax Credit is up to $2,200 per qualifying child and the Additional Child Tax Credit up to $1,700. The nonresident standard deduction is still $0 and the personal exemption is $0."}},{"@type":"Question","name":"What does this free checker leave out?","acceptedAnswer":{"@type":"Answer","text":"This free checker handles the substantial presence test, the exempt-individual year limits, Form 8843, one U.S. wage figure, one taxable scholarship figure, one Schedule NEC rate on U.S. dividends and one combined interest / royalties figure, the 183-day capital gain rule, Form 1042-S withholding, estimated tax paid and the 15 January 2027 estimated payment. It does not cover Schedule A (Form 1040-NR), the $40,400 SALT cap and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, the full Schedule NEC lines and treaty table, the Child Tax Credit, other withholding types, penalties and interest, ITIN, the green card test and closer connection (Form 8840), a dual-status year, CSV worksheets or a print summary — the $19 full planner adds them. It does not file a return, connect to the IRS or sign anything, and it is general information only — not tax, legal or accounting advice."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the checker</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
+    <nav class="masthead-meta" aria-label="Planner and page information">
+      <span class="pill">US · Form 1040-NR · 2026 tax year (filed 2027)</span>
+      <span class="pill pill-strong">Free · no sign-up</span>
+      <!-- CTA-SWAP: US_1040NR_PLANNER_URL · US_1040NR_URL — the US Nonresident (1040-NR) Tax Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/us-nonresident-1040nr-planner returned 404 on 2026-12-26; paid #51 is still building). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/us-nonresident-1040nr-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=us-nonresident-lite. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-nonresident-lite" rel="noopener">Planner · $19</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="kicker">FREE FORM 1040-NR NONRESIDENT TAX CHECKER · 2026 TAX YEAR (FILED 2027) · 15 JANUARY 2027 ESTIMATED TAX · 15 APRIL 2027 / 15 JUNE 2027 RETURN · SUBSTANTIAL PRESENCE TEST · FORM 8843 · FDAP 30%</div>
+      <h1 id="pageTitle">Form 1040-NR nonresident tax checker — are you a nonresident alien for 2026?</h1>
+      <p class="lede">Enter your days in the U.S., visa, income and withholding to see your substantial presence test result, whether you need Form 8843, your 1040-NR income tax, Schedule NEC 30% or treaty rates, the 183-day capital gains rule, and what you owe on 15 January 2027 and 15 April 2027. Free, offline, no sign-up.</p>
+    </section>
+
+    <section id="calc" aria-labelledby="calcTitle">
+      <div class="section-kicker">01 · 2026 DAYS · VISA · EXEMPT INDIVIDUAL · ECI · SCHEDULE NEC · 183-DAY RULE · 1042-S WITHHOLDING → YOUR 2026 FORM 1040-NR BALANCE</div>
+      <h2 id="calcTitle">Form 1040-NR nonresident tax checker</h2>
+      <div class="grid-calc">
+        <form class="card" id="usNraForm" novalidate autocomplete="off">
+          <div class="chips" role="group" aria-label="Preset scenarios" id="usNraChips">
+            <button type="button" class="chip is-active" data-preset="student">F-1 student · $30k wages + $9k scholarship</button>
+            <button type="button" class="chip" data-preset="h1b">H-1B · $120,000 wages</button>
+            <button type="button" class="chip" data-preset="investor">Korean investor · dividends + interest</button>
+          </div>
+          <div class="row-3">
+            <label class="field" for="days2026"><span class="field-label">Days in the U.S. in 2026 <span class="unit">actual days of presence</span></span><span class="input-wrap"><input id="days2026" type="text" inputmode="numeric" value="300" aria-describedby="days2026Hint"></span></label>
+            <label class="field" for="days2025"><span class="field-label">Days in the U.S. in 2025 <span class="unit">1/3 counts for the test</span></span><span class="input-wrap"><input id="days2025" type="text" inputmode="numeric" value="0" aria-describedby="days2025Hint"></span></label>
+            <label class="field" for="days2024"><span class="field-label">Days in the U.S. in 2024 <span class="unit">1/6 counts for the test</span></span><span class="input-wrap"><input id="days2024" type="text" inputmode="numeric" value="0" aria-describedby="days2024Hint"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="visa"><span class="field-label">Visa / status <span class="unit">who is an exempt individual</span></span><span class="input-wrap select-wrap"><select id="visa" aria-describedby="visaHint">
+              <option value="student" selected>F-1 / J-1 / M-1 / Q-1 student (exempt)</option>
+              <option value="teacher">J-1 / Q-1 teacher or trainee</option>
+              <option value="ag">A / G visa</option>
+              <option value="other">None / other</option>
+            </select></span></label>
+            <label class="field" for="exemptYear"><span class="field-label">Exempt calendar year (this visa) <span class="unit">students 5 years · teachers 2 of 6</span></span><span class="input-wrap"><input id="exemptYear" type="text" inputmode="numeric" value="1" aria-describedby="exemptYearHint"></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="filingStatus"><span class="field-label">Filing status <span class="unit">sets the 2026 rate table</span></span><span class="input-wrap select-wrap"><select id="filingStatus" aria-describedby="filingStatusHint">
+              <option value="single" selected>Single</option>
+              <option value="mfs">Married filing separately</option>
+              <option value="qss">Qualifying surviving spouse</option>
+            </select></span></label>
+            <label class="field" for="treaty"><span class="field-label">Treaty country for FDAP <span class="unit">dividends, interest, royalties</span></span><span class="input-wrap select-wrap"><select id="treaty" aria-describedby="treatyHint">
+              <option value="none" selected>None (30%)</option>
+              <option value="korea">South Korea</option>
+              <option value="other">Other treaty country</option>
+            </select></span></label>
+          </div>
+          <div class="row-2">
+            <label class="field" for="wages"><span class="field-label">U.S. wages (Form W-2) <span class="unit">box 1 — effectively connected</span></span><span class="input-wrap"><span class="prefix">$</span><input id="wages" type="text" inputmode="numeric" value="30,000" aria-describedby="wagesHint"></span></label>
+            <label class="field" for="scholarship"><span class="field-label">Taxable scholarship (1042-S) <span class="unit">degree candidate: room, board, travel</span></span><span class="input-wrap"><span class="prefix">$</span><input id="scholarship" type="text" inputmode="numeric" value="9,000" aria-describedby="scholarshipHint"></span></label>
+            <label class="field" for="dividends"><span class="field-label">U.S. dividends <span class="unit">Schedule NEC line 1a</span></span><span class="input-wrap"><span class="prefix">$</span><input id="dividends" type="text" inputmode="numeric" value="2,000" aria-describedby="dividendsHint"></span></label>
+            <label class="field" for="interestRoyalties"><span class="field-label">U.S. interest / royalties <span class="unit">Schedule NEC — one combined figure</span></span><span class="input-wrap"><span class="prefix">$</span><input id="interestRoyalties" type="text" inputmode="numeric" value="0" aria-describedby="interestRoyaltiesHint"></span></label>
+            <label class="field" for="capitalGain"><span class="field-label">U.S.-source capital gain <span class="unit">183-day rule → 30%</span></span><span class="input-wrap"><span class="prefix">$</span><input id="capitalGain" type="text" inputmode="numeric" value="0" aria-describedby="capitalGainHint"></span></label>
+            <label class="field" for="withheld"><span class="field-label">1042-S tax withheld <span class="unit">box 10 — withholding credit</span></span><span class="input-wrap"><span class="prefix">$</span><input id="withheld" type="text" inputmode="numeric" value="1,260" aria-describedby="withheldHint"></span></label>
+            <label class="field" for="estPaid"><span class="field-label">Estimated tax paid in 2026 <span class="unit">Form 1040-ES (NR) payments</span></span><span class="input-wrap"><span class="prefix">$</span><input id="estPaid" type="text" inputmode="numeric" value="0" aria-describedby="estPaidHint"></span></label>
+          </div>
+          <p class="hint" id="days2026Hint">Actual days you were in the United States in 2026, including days that are exempt for the substantial presence test (those count for the 183-day capital gains rule).</p>
+          <p class="hint" id="days2025Hint">Days in the United States in 2025. One-third of them count toward the 2026 substantial presence test, unless 2025 was an exempt year for your visa.</p>
+          <p class="hint" id="days2024Hint">Days in the United States in 2024. One-sixth of them count toward the 2026 substantial presence test, unless 2024 was an exempt year for your visa.</p>
+          <p class="hint" id="visaHint">F, J, M or Q students are exempt individuals for up to 5 calendar years; J or Q teachers, researchers and trainees for 2 of 6 years; A or G visa holders are generally exempt. None / other includes H-1B, L-1, O-1, TN, B, ESTA and everyone else — every day counts.</p>
+          <p class="hint" id="exemptYearHint">How many calendar years you have held this visa, counting 2026 as one: 1 means 2026 is your first year. Exempt years are the first 5 for a student and the first 2 for a teacher or trainee.</p>
+          <p class="hint" id="filingStatusHint">2026 brackets: Single and Married filing separately start at $12,400 at 10%; Qualifying surviving spouse uses the wider table (10% to $24,800).</p>
+          <p class="hint" id="treatyHint">None (30%): the default 30% rate on U.S.-source FDAP (fixed or determinable annual or periodical) income. South Korea: the treaty rate — this free checker applies 15% to dividends and to the combined interest / royalties line. Other treaty country: 30% is shown; treaty rates differ by country.</p>
+          <p class="hint" id="wagesHint">U.S. wages subject to withholding (Form W-2 box 1) — effectively connected income (ECI) taxed at the 2026 graduated rates with no standard deduction.</p>
+          <p class="hint" id="scholarshipHint">The taxable part of a scholarship on Form 1042-S: for a degree candidate, only the amount used for room, board and travel (not tuition, required fees and required books). Taxable scholarships are ECI on Schedule 1, line 8r.</p>
+          <p class="hint" id="dividendsHint">U.S.-source dividends reported on Form 1042-S — fixed or determinable income on Schedule NEC line 1a, taxed at 30% unless a treaty lowers it.</p>
+          <p class="hint" id="interestRoyaltiesHint">U.S.-source interest and royalties on Form 1042-S, entered as one combined amount — taxed at 30% unless the South Korea treaty rate applies.</p>
+          <p class="hint" id="capitalGainHint">Net U.S.-source capital gain for 2026. If you were in the United States 183 days or more in 2026 (even as an exempt student), it is taxed at 30% on Schedule NEC line 9. Under 183 days it is not taxed unless effectively connected with a U.S. trade or business.</p>
+          <p class="hint" id="withheldHint">The tax already withheld on your Form 1042-S (box 10). It is credited on Form 1040-NR line 25g.</p>
+          <p class="hint" id="estPaidHint">Estimated tax you already paid for 2026 with Form 1040-ES (NR) — Form 1040-NR line 26.</p>
+          <div class="form-foot"><span>Nothing you type leaves this page.</span><button type="button" class="ghost" id="usNraReset">Reset to the example</button></div>
+        </form>
+
+        <div class="card result" aria-live="polite">
+          <span class="badge badge-dom" id="resBadge">Nonresident alien · Form 1040-NR · Form 8843 required</span>
+          <div class="result-line" id="resLine">F-1 / J-1 / M-1 / Q-1 student (exempt) · 300 / 0 / 0 days · exempt year 1 · Single · wages $30,000 · scholarship $9,000 · dividends $2,000 · interest / royalties $0 · capital gain $0 · withheld $1,260 · treaty None (30%) · estimated paid $0</div>
+          <div class="result-big tone-inside" id="resBig">$3,772.00</div>
+          <p class="result-sub" id="resSub">Your 2026 Form 1040-NR balance is $3,772.00 = ECI tax $4,432.00 + Schedule NEC $600.00 − withholding $1,260.00. Form 8843 is required. The fourth 2026 estimated payment is due 15 January 2027; file by 1 February 2027 and pay in full to skip it.</p>
+          <ul class="reasons" id="resReasons" aria-label="Why this result">
+            <li>Substantial presence test: exempt individual — F-1 / J-1 / M-1 / Q-1 student, exempt calendar year 1 of 5 — so your 300 days in 2026 count as 0. Testing days = counted 2026 0 + 2025 0 ÷ 3 + 2024 0 ÷ 6 = 0.00 → not met (the test needs 183 testing days and 31 counted days in 2026).</li>
+            <li>Effectively connected income (ECI) $39,000 = U.S. wages $30,000 + taxable scholarship $9,000. No standard deduction for a nonresident alien → taxable income $39,000. 2026 Single brackets: $12,400 at 10% = $1,240 + $26,600 at 12% = $3,192 → ECI tax $4,432.00.</li>
+            <li>Schedule NEC — fixed or determinable annual or periodical (FDAP) income: dividends $2,000 × 30% = $600.00; interest / royalties $0 × 30% = $0; no U.S.-source capital gain entered. No treaty selected → the 30% default rate. Schedule NEC tax $600.00.</li>
+            <li>Total tax $5,032.00 = ECI tax $4,432.00 + Schedule NEC tax $600.00. Tax withheld $1,260.00 (Form 1042-S) → balance due $3,772.00.</li>
+            <li>2026 estimated tax (Form 1040-ES (NR)): 90% of $5,032.00 = $4,528.80 − withholding $1,260.00 = $3,268.80 required. 4 equal installments of $817.20 — due 15 Apr, 15 Jun and 15 Sep 2026 and 15 Jan 2027. The fourth 2026 installment due 15 January 2027 is $817.20. File the 2026 Form 1040-NR by 1 February 2027 and pay $3,772.00 in full to skip it.</li>
+            <li>File the 2026 Form 1040-NR by 15 Apr 2027 (Thu, D-110) because you had U.S. wages subject to withholding. Form 4868 extends the time to file to 15 October 2027 (Fri, D-293) but not the time to pay. Form 8843 is required because you are an exempt individual.</li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini mini-neutral"><span class="mini-label">Substantial presence test · testing days</span><span class="mini-value" id="resSPT">0.00</span><span class="mini-sub" id="resSPTNote">counted 0 + 0 ÷ 3 + 0 ÷ 6 = 0.00 · under 31 days in 2026 → not met</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Exempt individual</span><span class="mini-value" id="resExempt">Yes</span><span class="mini-sub" id="resExemptNote">F-1 / J-1 / M-1 / Q-1 student, exempt calendar year 1 of 5</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Nonresident or resident</span><span class="mini-value" id="resStatus">Nonresident alien</span><span class="mini-sub" id="resStatusNote">Form 1040-NR · 2026</span></div>
+            <div class="mini mini-inside"><span class="mini-label">Form 8843 required</span><span class="mini-value" id="res8843">Yes</span><span class="mini-sub" id="res8843Note">exempt individual with 300 days in 2026 — file Form 8843 even with zero income</span></div>
+            <div class="mini mini-gold"><span class="mini-label">Filing deadline</span><span class="mini-value" id="resDueDate">15 Apr 2027</span><span class="mini-sub" id="resDueDateNote">Thu · D-110 · U.S. wages subject to withholding</span></div>
+            <div class="mini mini-inside"><span class="mini-label">ECI tax (2026 rates)</span><span class="mini-value" id="resECI">$4,432.00</span><span class="mini-sub" id="resECINote">ECI $39,000 → taxable $39,000 · Single brackets</span></div>
+            <div class="mini mini-inside"><span class="mini-label">Schedule NEC tax</span><span class="mini-value" id="resNEC">$600.00</span><span class="mini-sub" id="resNECNote">dividends $2,000 × 30% + interest / royalties $0 × 30%</span></div>
+            <div class="mini mini-gold"><span class="mini-label">Total tax</span><span class="mini-value" id="resTotal">$5,032.00</span><span class="mini-sub" id="resTotalNote">ECI tax $4,432.00 + Schedule NEC tax $600.00</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Tax withheld</span><span class="mini-value" id="resWithheld">$1,260.00</span><span class="mini-sub" id="resWithheldNote">Form 1042-S box 10 withholding</span></div>
+            <div class="mini mini-inside"><span class="mini-label">Balance due or refund</span><span class="mini-value" id="resBalance">$3,772.00</span><span class="mini-sub" id="resBalanceNote">balance due · total tax $5,032.00 − withholding $1,260.00 − estimated paid $0</span></div>
+            <div class="mini mini-gold"><span class="mini-label">15 Jan 2027 estimated payment</span><span class="mini-value" id="resEst">$817.20</span><span class="mini-sub" id="resEstNote">fourth of 4 equal installments of $817.20 · 90% of $5,032.00 − $1,260.00 withheld</span></div>
+            <div class="mini mini-outside"><span class="mini-label">File by 1 Feb 2027 to skip it</span><span class="mini-value" id="resSkip">Yes</span><span class="mini-sub" id="resSkipNote">file the 2026 Form 1040-NR by 1 Feb 2027 (Mon, D-37) and pay $3,772.00 in full</span></div>
+          </div>
+          <p class="explain" id="resExplain">F-1 / J-1 / M-1 / Q-1 student (exempt) → 300 days in 2026 → exempt individual (F-1 / J-1 / M-1 / Q-1 student, exempt calendar year 1 of 5) → counted 0 days → testing days 0.00 → nonresident alien (Form 1040-NR) → ECI $39,000 → ECI tax $4,432.00 → Schedule NEC $600.00 → total tax $5,032.00 → less withholding $1,260.00 → balance due $3,772.00 → 15 January 2027 estimated payment $817.20 (file by 1 February 2027 and pay in full to skip it) → file by 15 Apr 2027 (Thu, D-110) with Form 8843.</p>
+          <p class="exempt" id="resWarn" style="display:none"></p>
+          <p class="exempt" id="resNote">Not in this free checker: Schedule A (Form 1040-NR) with the $40,400 SALT cap and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, the full Schedule NEC lines and treaty table, the Child Tax Credit, all withholding types (W-2, 1099, 8805, 8288-A, 1042-S), the 2026 Form 1040-ES (NR) penalty and interest, ITIN and the Form 8843 / 8840 / W-7 / W-8BEN / 8833 / 4868 / 1040-X checklist, CSV worksheets and the print summary — the $19 full planner adds them. It estimates the 2026 Form 1040-NR for one wage figure, one scholarship figure and one FDAP rate only. General information only — not tax, legal or accounting advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="brackets" aria-labelledby="bracketsTitle">
+      <div class="section-kicker">02 · 2026 RATES AND NONRESIDENT RULES · 10% TO $12,400 · STANDARD DEDUCTION $0 · SALT $40,400 · FDAP 30% · 183 DAYS · SCHOLARSHIP 14%</div>
+      <h2 id="bracketsTitle">2026 U.S. rates, thresholds and nonresident rules in one place</h2>
+      <div class="card assume-card">
+        <p class="penalty-line">2026 in one line: 10% to $12,400 · 12% to $50,400 · 22% to $105,700 · 24% to $201,775 · 32% to $256,225 · 35% to $640,600 · 37% above (Single) · nonresident standard deduction $0 · SALT cap $40,400 · 0.5% charitable floor · non-itemizer charity line 12b up to $1,000 · Schedule 1-A line 13a · FDAP 30% · 183-day capital gain 30% · Social Security 85% × 30% · scholarship withholding 14%.</p>
+        <p class="lg-note">Deadlines: 15 January 2027 (Fri, D-20) is the fourth 2026 Form 1040-ES (NR) estimated payment; file the 2026 Form 1040-NR by 1 February 2027 (Mon, D-37) and pay in full to skip it · 15 April 2027 (Thu, D-110) with U.S. wages subject to withholding · 15 June 2027 (Tue, D-171) without · Form 4868 extends filing to 15 October 2027 (Fri, D-293) or 15 December 2027 (Wed, D-354) but not the time to pay.</p>
+      </div>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">2026 ordinary income tax brackets — Rev. Proc. 2025-32 (taxable income, tax year 2026, filed 2027)</caption>
+            <thead><tr><th>Rate</th><th>Single</th><th>Married filing separately</th><th>Qualifying surviving spouse (and married filing jointly)</th></tr></thead>
+            <tbody>
+              <tr><td>10%</td><td>$0 – $12,400</td><td>$0 – $12,400</td><td>$0 – $24,800</td></tr>
+              <tr><td>12%</td><td>$12,400 – $50,400</td><td>$12,400 – $50,400</td><td>$24,800 – $100,800</td></tr>
+              <tr><td>22%</td><td>$50,400 – $105,700</td><td>$50,400 – $105,700</td><td>$100,800 – $211,400</td></tr>
+              <tr><td>24%</td><td>$105,700 – $201,775</td><td>$105,700 – $201,775</td><td>$211,400 – $403,550</td></tr>
+              <tr><td>32%</td><td>$201,775 – $256,225</td><td>$201,775 – $256,225</td><td>$403,550 – $512,450</td></tr>
+              <tr><td>35%</td><td>$256,225 – $640,600</td><td>$256,225 – $384,350</td><td>$512,450 – $768,700</td></tr>
+              <tr><td>37%</td><td>Over $640,600</td><td>Over $384,350</td><td>Over $768,700</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">The IRS Tax Table applies to taxable income under $100,000 (in $50 rows) and can differ from the bracket formula by a few dollars. Preferential rates on capital gains need the Schedule D worksheet and are outside this free checker: ECI capital gains are shown at ordinary rates and U.S.-source capital gains of a nonresident present 183 days or more at 30%.</p>
+      </div>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table wide">
+            <caption class="tbl-cap">2026 Form 1040-NR (nonresident alien) rules, thresholds and rates</caption>
+            <thead><tr><th>Item</th><th>2026 figure</th><th>How it works</th></tr></thead>
+            <tbody>
+              <tr><td>Standard deduction</td><td>$0</td><td class="left">A nonresident alien generally cannot claim the standard deduction ($16,100 Single / $32,200 QSS or MFJ only for an India student under Article 21(2) or a section 6013(g)/(h) election). Itemized deductions use Schedule A (Form 1040-NR)</td></tr>
+              <tr><td>Personal exemption</td><td>$0</td><td class="left">Permanently zero — the 2026 exemption amount is $0 (One Big Beautiful Bill Act)</td></tr>
+              <tr><td>SALT cap</td><td>$40,400</td><td class="left">$40,400 ($20,200 MFS); reduced by 30% of MAGI over $505,000 ($252,000 MFS); floor $10,000 ($5,000). Only state and local income tax connected with U.S. ECI on Schedule A (Form 1040-NR) line 1b</td></tr>
+              <tr><td>Charitable floor</td><td>0.5% of AGI</td><td class="left">From 2026 itemized gifts are allowed only above 0.5% of AGI; 60% AGI limit for cash and 30% for non-cash gifts</td></tr>
+              <tr><td>Non-itemizer charity — line 12b</td><td>$1,000</td><td class="left">New for 2026: up to $1,000 ($2,000 MFJ) of cash gifts when you do not itemize; not for donor-advised funds, non-cash gifts or carryovers</td></tr>
+              <tr><td>Schedule 1-A — line 13a</td><td>Tips $25,000 · overtime $12,500 ($25,000 MFJ) · car loan interest $10,000 · senior $6,000</td><td class="left">2026 only; phase-outs apply and a valid Social Security number is required — an ITIN alone does not qualify</td></tr>
+              <tr><td>QBI deduction — line 13b</td><td>Form 8995</td><td class="left">20% qualified business income deduction (line numbers swap in 2026: 13a is Schedule 1-A, 13b is QBI)</td></tr>
+              <tr><td>FDAP default rate</td><td>30%</td><td class="left">U.S.-source dividends, interest, royalties, pensions, real property income and other fixed or determinable income on Schedule NEC (columns 10% / 15% / 30% / other)</td></tr>
+              <tr><td>U.S.–Korea treaty</td><td>Dividends 15% · interest 12% · royalties 15%</td><td class="left">Dividends 10% for a corporation holding at least 10% of the voting stock; royalties 10% for literary, artistic and film royalties (Articles 12, 13 and 14). Students: 5 years, up to $2,000 a year of personal services (Article 21); teachers: 2 years (Article 20)</td></tr>
+              <tr><td>183-day capital gain rule</td><td>30%</td><td class="left">Net U.S.-source capital gain of a nonresident present in the United States 183 days or more in 2026 → 30%. Actual days count, even for an exempt student. Under 183 days the gain is not taxed unless effectively connected</td></tr>
+              <tr><td>Social Security benefits</td><td>85% × 30%</td><td class="left">85% of the benefit is included and taxed at 30% (25.5% effective) unless a treaty exempts it</td></tr>
+              <tr><td>Scholarship withholding</td><td>14%</td><td class="left">F / J / M / Q visa holders: 14% on the taxable, non-service part (30% otherwise). The taxable part goes on Schedule 1, line 8r as ECI</td></tr>
+              <tr><td>Substantial presence test</td><td>31 days · 183 testing days</td><td class="left">At least 31 days in 2026 AND 2026 days + 1/3 of 2025 days + 1/6 of 2024 days ≥ 183</td></tr>
+              <tr><td>Exempt individuals</td><td>Students 5 years · teachers 2 of 6</td><td class="left">F, J, M, Q students up to 5 calendar years; J, Q teachers and trainees 2 of 6 years; A or G visa holders; charitable-event athletes → Form 8843 (even with zero income)</td></tr>
+              <tr><td>Closer connection</td><td>Form 8840</td><td class="left">Under 183 days in 2026 + tax home in a foreign country + closer connection to that country → nonresident alien</td></tr>
+              <tr><td>Filing deadline</td><td>15 April 2027 or 15 June 2027</td><td class="left">15 April 2027 if you had U.S. wages subject to withholding or a U.S. office or place of business; otherwise 15 June 2027 (15th day of the 6th month). Form 4868 gives 6 months to file, not to pay</td></tr>
+              <tr><td>Estimated tax</td><td>$1,000 threshold</td><td class="left">Required when tax − withholding ≥ $1,000 and withholding is less than the smaller of 90% of 2026 tax and 100% of 2025 tax (110% if 2025 AGI was over $150,000). Due 15 Apr, 15 Jun, 15 Sep 2026 and 15 Jan 2027 — or 1/2, 1/4, 1/4 with no wage withholding</td></tr>
+              <tr><td>Skip 15 January 2027</td><td>1 February 2027</td><td class="left">File the 2026 Form 1040-NR by 1 February 2027 and pay the entire balance due — then the 15 January 2027 payment is not required</td></tr>
+              <tr><td>Interest and penalties</td><td>8% · 5% · 0.5%</td><td class="left">2027 Q1 underpayment rate 8% a year (daily compounding); failure to file 5% a month (max 25%; minimum $525 if more than 60 days late); failure to pay 0.5% a month (max 25%)</td></tr>
+              <tr><td>Child Tax Credit</td><td>$2,200 · ACTC $1,700</td><td class="left">Per qualifying child with a valid SSN — only for U.S. nationals and residents of Canada, Mexico or South Korea (and India students). The Additional Child Tax Credit is up to $1,700 a child</td></tr>
+              <tr><td>ITIN — Form W-7</td><td>7 weeks · 9–11 weeks</td><td class="left">About 7 weeks normally; 9 to 11 weeks from 15 January to 30 April or if you apply from overseas. Form 4868 can be filed without an ITIN</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">The 2026 Instructions for Form 1040-NR were released in draft on 10 December 2026 (DRAFT — NOT FOR FILING); the 2026 Form 1040-NR, Schedule NEC and Schedule OI were posted 1 December 2026 and 9 June 2026. The latest posted Schedule A (Form 1040-NR) is the 2025 version (it prints the $40,000 SALT cap — the 2026 draft instructions and section 164(b)(7) give $40,400 for 2026). 2027 figures are not yet published.</p>
+      </div>
+    </section>
+
+    <section id="dates" aria-labelledby="datesTitle">
+      <div class="section-kicker">03 · KEY DATES — 2026 FORM 1040-NR (2027 FILING) · 15 JANUARY 2027 · 1 FEBRUARY 2027 · 15 APRIL 2027 · 15 JUNE 2027</div>
+      <h2 id="datesTitle">Key dates for the 2026 Form 1040-NR</h2>
+      <div class="card table-card">
+        <div class="tbl-scroll">
+          <table class="lim-table">
+            <caption class="tbl-cap">2026 Form 1040-NR (filed 2027) dates — days counted from 26 December 2026</caption>
+            <thead><tr><th>Date</th><th>What happens</th><th>Days from 26 December 2026</th></tr></thead>
+            <tbody>
+              <tr><td>31 Dec 2026 (Thu)</td><td class="left">2026 tax year ends (1 January – 31 December 2026)</td><td>D-5</td></tr>
+              <tr><td>15 Jan 2027 (Fri)</td><td class="left">Fourth 2026 Form 1040-ES (NR) estimated tax payment; ITIN filing season opens (9–11 weeks)</td><td>D-20</td></tr>
+              <tr><td>1 Feb 2027 (Mon)</td><td class="left">File the 2026 Form 1040-NR by today and pay in full to skip the 15 January 2027 payment</td><td>D-37</td></tr>
+              <tr><td>15 Apr 2027 (Thu)</td><td class="left">2026 Form 1040-NR due — U.S. wages subject to withholding or a U.S. office or place of business</td><td>D-110</td></tr>
+              <tr><td>30 Apr 2027 (Fri)</td><td class="left">ITIN filing season closes — about 7 weeks again from May</td><td>D-125</td></tr>
+              <tr><td>15 Jun 2027 (Tue)</td><td class="left">2026 Form 1040-NR due — no wages subject to withholding</td><td>D-171</td></tr>
+              <tr><td>15 Oct 2027 (Fri)</td><td class="left">Form 4868 extended due date — 15 April filers</td><td>D-293</td></tr>
+              <tr><td>15 Dec 2027 (Wed)</td><td class="left">Form 4868 extended due date — 15 June filers</td><td>D-354</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lg-note">Form 4868 extends the time to file by six months but not the time to pay: interest runs from the original due date at 8% a year for the first quarter of 2027. Filing more than 60 days late brings a failure-to-file penalty of 5% a month (max 25%, at least $525 or 100% of the tax due, whichever is less); failure to pay adds 0.5% a month (max 25%). The 2 February 2027 weekend rule does not apply: 1 February 2027 is a Monday.</p>
+      </div>
+    </section>
+
+    <section id="whats-new" aria-labelledby="newTitle">
+      <div class="section-kicker">04 · WHAT IS NEW FOR 2026 · 15 JANUARY 2027 · LINE 12b · SCHEDULE 1-A · SALT $40,400</div>
+      <h2 id="newTitle">Three things that change your 2026 Form 1040-NR</h2>
+      <div class="three-grid">
+        <div class="card line-card">
+          <span class="line-num">15 JANUARY 2027 · FRI · D-20</span>
+          <h3>The fourth estimated payment comes first</h3>
+          <p>15 January 2027 is the fourth 2026 estimated tax payment for nonresident aliens (Form 1040-ES (NR)). If you file your 2026 Form 1040-NR by 1 February 2027 (Mon, D-37) and pay the entire balance due, you do not have to make that payment.</p>
+        </div>
+        <div class="card line-card">
+          <span class="line-num">NEW FOR 2026 · LINE 12b AND SCHEDULE 1-A LINE 13a</span>
+          <h3>A charity deduction without itemizing, and four Schedule 1-A deductions</h3>
+          <p>Up to $1,000 of cash gifts to U.S. charities ($2,000 married filing jointly) on line 12b when you do not itemize. Schedule 1-A moves to line 13a: qualified tips up to $25,000, overtime up to $12,500 ($25,000 jointly), car loan interest up to $10,000 and the senior deduction of $6,000 a person — a valid Social Security number is required.</p>
+        </div>
+        <div class="card line-card">
+          <span class="line-num">2026 · SALT $40,400 AND THE 0.5% CHARITABLE FLOOR</span>
+          <h3>Higher state and local tax cap, and a charitable floor</h3>
+          <p>The 2026 state and local income tax cap rises to $40,400 ($20,200 married filing separately), phased down by 30% of MAGI over $505,000 (floor $10,000). Itemized charitable gifts are allowed only above 0.5% of AGI — a $300 gift on $80,000 of income becomes $0. The standard deduction for a nonresident alien stays $0.</p>
+        </div>
+      </div>
+      <div class="card assume-card">
+        <p class="penalty-line">What changes next: the 2027 tax tables are not yet published (the 2026 tables come from Rev. Proc. 2025-32). The SALT cap rises by 101% in 2027 and returns to $10,000 in 2030; Schedule 1-A (tips, overtime, car loan interest, senior deduction) runs for 2025 to 2028 only. The Child Tax Credit of $2,200 and the Additional Child Tax Credit of $1,700 are 2026 figures.</p>
+        <p class="lg-note">The 2026 Form 1040-NR has new lines for this year only: line 12b non-itemizer charity, line 13a Schedule 1-A, line 24b (section 1062 farmland installment, Form 1062), line 28 and lines 32a / 32b (Schedule 3-A) and line 38 (estimated tax penalty). The 2026 Form 1040-NR was posted on 1 December 2026; the instructions are the 10 December 2026 draft.</p>
+      </div>
+    </section>
+
+    <section id="us-nra-planner" aria-labelledby="plannerTitle">
+      <div class="section-head">
+        <h2 id="plannerTitle">Full US Nonresident (1040-NR) Tax Planner — 2026 tax year (filed 2027)</h2>
+        <p>The free checker stops at one screen. The full planner adds the full Form 1040-NR lines 1a to 11a, Schedule A (Form 1040-NR) with the $40,400 SALT cap and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI (Form 8995), the full Schedule NEC lines and treaty table, the Child Tax Credit and ACTC, all withholding types (W-2, 1099, 8805, 8288-A, 1042-S), the 2026 Form 1040-ES (NR) schedule with penalties and interest, ITIN timing, the Form 8843 / 8840 / W-7 / W-8BEN / 8833 / 4868 / 1040-X checklist, the March 2027 calendar, CSV 8 worksheets, a one-page print summary and 6 handover email templates. Offline HTML, one file. $19 one-time.</p>
+      </div>
+      <!-- CTA-SWAP: US_1040NR_PLANNER_URL · US_1040NR_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/us-nonresident-1040nr-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=us-nonresident-lite. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-nonresident-lite" rel="noopener">
+        <span class="rel-tag">US Nonresident (1040-NR) Tax Planner · $19 one-time</span>
+        <h3 class="rel-title">Full US Nonresident (1040-NR) Tax Planner — 2026 tax year (filed 2027)</h3>
+        <p class="rel-desc">Form 1040-NR lines 1a to 11a, Schedule A (Form 1040-NR) with SALT $40,400 and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, full Schedule NEC lines and treaty table, Child Tax Credit, all withholding types, estimated tax with penalties and interest, ITIN, the Form 8843 / 8840 / W-7 / W-8BEN / 8833 / 4868 / 1040-X checklist, CSV 8, a one-page print summary and handover templates — offline HTML, no subscription. General information, not tax advice.</p>
+        <span class="rel-open">See the full planner — $19 →</span>
+      </a>
+      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.<br>Free checker: substantial presence test, 1040-NR tax on one wage figure and one scholarship figure, one Schedule NEC rate, the 15 January 2027 reminder. $19 full planner adds: Schedule A (Form 1040-NR) with SALT $40,400 and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, full Schedule NEC lines and treaty table, Child Tax Credit, all withholding types, estimated tax with penalties and interest, ITIN, Form 8843/8840/W-7/W-8BEN/8833/4868/1040-X checklist, CSV 8, print page, email templates.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="section-kicker">05 · FAQ · NONRESIDENT STATUS · 15 JANUARY 2027 · WHAT CHANGED FOR 2026 · WHAT THIS CHECKER LEAVES OUT</div>
+      <h2 id="faqTitle">Questions about the 2026 Form 1040-NR</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Am I a nonresident alien for 2026?</summary>
+          <p class="faq-answer">You are a nonresident alien if you did not pass the green card test or the substantial presence test. The test is met when you were in the United States at least 31 days in 2026 and your testing days — all of 2026, one-third of 2025 and one-sixth of 2024 — reach 183. Exempt individuals do not count their days: F, J, M or Q students for up to 5 calendar years, J or Q teachers and trainees for 2 of 6 years, A or G visa holders and charitable-event athletes file Form 8843 instead. If you were in the United States fewer than 183 days in 2026 and have a tax home and closer connection in a foreign country, Form 8840 can keep you a nonresident alien. This free checker covers the substantial presence test and the exempt-individual limits; the green card test, closer connection and a dual-status year are in the $19 full planner. General information only — not tax, legal or accounting advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I skip the 15 January 2027 estimated payment?</summary>
+          <p class="faq-answer">Yes, if you file your 2026 Form 1040-NR by 1 February 2027 (Mon, D-37) and pay the entire balance due with the return — the 1040-ES (NR) instructions say you do not have to make the payment due 15 January 2027 in that case. Estimated tax is required in the first place when the tax you expect to owe after withholding is at least $1,000 and your withholding is less than the smaller of 90% of your 2026 tax and 100% of your 2025 tax (110% if your 2025 adjusted gross income was over $150,000). Payments are due 15 April, 15 June and 15 September 2026 and 15 January 2027, or in three installments (one-half, one-quarter, one-quarter) if you have no wages subject to withholding. This checker uses the 90% of 2026 tax safe harbour only; the prior-year test and the penalty and interest calculation are in the full planner.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What changed for 2026?</summary>
+          <p class="faq-answer">New for 2026: a charitable deduction for non-itemizers of up to $1,000 on line 12b ($2,000 married filing jointly); a 0.5% of AGI floor on itemized charitable gifts; the state and local tax cap of $40,400 ($20,200 married filing separately), phased down over $505,000; Schedule 1-A additional deductions on line 13a (qualified tips up to $25,000, overtime up to $12,500 or $25,000 jointly, car loan interest up to $10,000 and the $6,000 senior deduction — a valid Social Security number is required); the section 1062 farmland installment on line 24b; and the new Schedule 3-A. The Child Tax Credit is up to $2,200 per qualifying child and the Additional Child Tax Credit up to $1,700. The nonresident standard deduction is still $0 and the personal exemption is $0.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does this free checker leave out?</summary>
+          <p class="faq-answer">This free checker handles the substantial presence test, the exempt-individual year limits, Form 8843, one U.S. wage figure, one taxable scholarship figure, one Schedule NEC rate on U.S. dividends and one combined interest / royalties figure, the 183-day capital gain rule, Form 1042-S withholding, estimated tax paid and the 15 January 2027 estimated payment. It does not cover Schedule A (Form 1040-NR), the $40,400 SALT cap and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, the full Schedule NEC lines and treaty table, the Child Tax Credit, other withholding types, penalties and interest, ITIN, the green card test and closer connection (Form 8840), a dual-status year, CSV worksheets or a print summary — the $19 full planner adds them. It does not file a return, connect to the IRS or sign anything, and it is general information only — not tax, legal or accounting advice.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-kicker">06 · SOURCES AND METHOD</div>
+      <h2 id="sourcesTitle">Where these numbers come from</h2>
+      <div class="card assume-card">
+        <ul class="assume-list">
+          <li>Tax year — 2026 runs from 1 January to 31 December 2026 and is filed in 2027. 2026 Form 1040-NR, Schedule NEC and Schedule OI were posted on 1 December 2026 and 9 June 2026; the 2026 Instructions for Form 1040-NR are the 10 December 2026 draft (DRAFT — NOT FOR FILING); the latest posted Schedule A (Form 1040-NR) is the 2025 version.</li>
+          <li>Substantial presence test — at least 31 days in 2026 AND 2026 days + 1/3 of 2025 days + 1/6 of 2024 days ≥ 183. Exempt individuals: F, J, M, Q students up to 5 calendar years; J, Q teachers and trainees 2 of 6 years; A or G visa holders. This checker treats the exempt years as the first 5 (or first 2) calendar years on that visa and counts no days in those years; the green card test, closer connection (Form 8840) and a dual-status year are in the full planner.</li>
+          <li>2026 brackets — Single and married filing separately: 10% to $12,400 · 12% to $50,400 · 22% to $105,700 · 24% to $201,775 · 32% to $256,225 · 35% to $640,600 (MFS $384,350) · 37% above. Qualifying surviving spouse (and married filing jointly): 10% to $24,800 · 12% to $100,800 · 22% to $211,400 · 24% to $403,550 · 32% to $512,450 · 35% to $768,700 · 37% above (Rev. Proc. 2025-32).</li>
+          <li>Deductions — a nonresident alien gets no standard deduction and the personal exemption is $0 for 2026; an India student (Article 21(2)) may use $16,100 ($32,200 QSS). 2026 state and local tax cap $40,400 ($20,200 MFS), phase-down 30% of MAGI over $505,000 ($252,000), floor $10,000 ($5,000); 0.5% of AGI floor on itemized charitable gifts; line 12b non-itemizer charity up to $1,000 ($2,000 MFJ); Schedule 1-A line 13a. None of these deductions is applied in this free checker — it uses taxable income = ECI.</li>
+          <li>Schedule NEC — fixed or determinable annual or periodical (FDAP) income: 30% default on U.S.-source dividends, interest, royalties, pensions, real property income and other; columns 10% / 15% / 30% / other. This free checker applies one rate — 30%, or 15% when South Korea is selected — to dividends and to the combined interest / royalties figure. The U.S.–Korea treaty (Articles 12, 13 and 14) sets dividends at 15% (10% for a corporation holding at least 10% of the voting stock), interest at 12% and royalties at 15% (10% for literary, artistic and film royalties); the $19 full planner applies them line by line.</li>
+          <li>183-day capital gain rule — net U.S.-source capital gain of a nonresident present 183 days or more in 2026 is taxed at 30%. Actual days of presence count, including days that are exempt for the substantial presence test. Under 183 days the gain is not taxed unless it is effectively connected with a U.S. trade or business.</li>
+          <li>Scholarship — for a degree candidate only the amount used for room, board and travel (not tuition, required fees and required books) is taxable; it is ECI on Schedule 1, line 8r. F / J / M / Q visa holders: 14% withholding on the taxable non-service part (30% otherwise).</li>
+          <li>Withholding and payments — Form 1042-S box 10 is credited on line 25g; estimated tax paid with Form 1040-ES (NR) is line 26. This free checker takes one 1042-S withholding figure and one estimated-tax-paid figure; W-2, 1099, 8805 and 8288-A withholding are in the full planner.</li>
+          <li>Estimated tax — required when the tax expected after withholding is at least $1,000 and withholding is less than the smaller of 90% of the 2026 tax and 100% of the 2025 tax (110% if 2025 adjusted gross income was over $150,000). Four installments due 15 April, 15 June and 15 September 2026 and 15 January 2027 — or one-half, one-quarter, one-quarter (15 June, 15 September 2026 and 15 January 2027) with no wages subject to withholding. Filing the 2026 Form 1040-NR by 1 February 2027 and paying the entire balance due lets you skip the 15 January 2027 payment. The 2027 first-quarter underpayment rate is 8% a year; the IRS compounds interest daily.</li>
+          <li>Method — exempt status is decided by the visa and the exempt calendar year; counted days are 0 in an exempt year and the actual days otherwise; testing days = counted 2026 + counted 2025 ÷ 3 + counted 2024 ÷ 6, rounded to two decimals. Effectively connected income = U.S. wages + taxable scholarship; ECI tax = the 2026 bracket table on that income (no standard deduction, no adjustments). Schedule NEC tax = dividends × rate + interest / royalties × rate + capital gain × 30% when 2026 days are 183 or more. Total tax = ECI tax + Schedule NEC tax. Balance due (or refund) = total tax − withholding − estimated tax paid. Amounts are rounded half up to the cent.</li>
+          <li>Not in this free checker — Schedule A (Form 1040-NR), SALT cap and charitable floor, line 12b, Schedule 1-A line 13a, QBI, full Schedule NEC lines and treaty table, Child Tax Credit and ACTC, other withholding types, estimated tax penalty and interest, ITIN, State returns, FICA refunds, FBAR / Form 8938, FIRPTA, a dual-status year, CSV worksheets and the print summary (the $19 full planner). General information only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
+        </ul>
+        <p class="src-links">Sources: <a href="https://www.irs.gov/pub/irs-pdf/f1040nr.pdf" rel="noopener">irs.gov — Form 1040-NR (2026): U.S. Nonresident Alien Income Tax Return (PDF)</a> · <a href="https://www.irs.gov/pub/irs-dft/i1040nr--dft.pdf" rel="noopener">irs.gov — Instructions for Form 1040-NR (2026) draft, 10 December 2026 (PDF)</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040nrn.pdf" rel="noopener">irs.gov — Schedule NEC (Form 1040-NR): Tax on Income Not Effectively Connected (PDF)</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040nro.pdf" rel="noopener">irs.gov — Schedule OI (Form 1040-NR): Other Information (PDF)</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040nra.pdf" rel="noopener">irs.gov — Schedule A (Form 1040-NR): Itemized Deductions (PDF)</a> · <a href="https://www.irs.gov/instructions/i1040nr" rel="noopener">irs.gov — Instructions for Form 1040-NR (2025)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040-nr" rel="noopener">irs.gov — About Form 1040-NR</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test" rel="noopener">irs.gov — Substantial Presence Test</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens" rel="noopener">irs.gov — Taxation of Nonresident Aliens</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax" rel="noopener">irs.gov — Nonresident — Figuring your tax</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/effectively-connected-income-eci" rel="noopener">irs.gov — Effectively Connected Income (ECI)</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/fixed-determinable-annual-periodical-fdap-income" rel="noopener">irs.gov — Fixed Determinable Annual Periodical (FDAP) Income</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-students-and-scholars" rel="noopener">irs.gov — Foreign Students and Scholars</a> · <a href="https://www.irs.gov/forms-pubs/about-form-8843" rel="noopener">irs.gov — About Form 8843</a> · <a href="https://www.irs.gov/forms-pubs/about-form-8840" rel="noopener">irs.gov — About Form 8840 (closer connection)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-w-7" rel="noopener">irs.gov — About Form W-7 (ITIN application)</a> · <a href="https://www.irs.gov/individuals/individual-taxpayer-identification-number" rel="noopener">irs.gov — Individual taxpayer identification number (ITIN)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-4868" rel="noopener">irs.gov — About Form 4868 (extension of time to file)</a> · <a href="https://www.irs.gov/pub/irs-pdf/f1040esn.pdf" rel="noopener">irs.gov — Form 1040-ES (NR) 2026: Estimated Tax for U.S. Nonresident Alien Individuals (PDF)</a> · <a href="https://www.irs.gov/publications/p519" rel="noopener">irs.gov — Publication 519, U.S. Tax Guide for Aliens</a> · <a href="https://www.irs.gov/publications/p515" rel="noopener">irs.gov — Publication 515, Withholding of Tax on Nonresident Aliens</a> · <a href="https://www.irs.gov/publications/p901" rel="noopener">irs.gov — Publication 901, U.S. Tax Treaties</a> · <a href="https://www.irs.gov/publications/p505" rel="noopener">irs.gov — Publication 505, Tax Withholding and Estimated Tax</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">irs.gov — Rev. Proc. 2025-32: 2026 inflation-adjusted rate tables and standard deduction (PDF)</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/tax-treaty-tables" rel="noopener">irs.gov — Tax Treaty Tables</a> · <a href="https://www.irs.gov/pub/irs-trty/korea.pdf" rel="noopener">irs.gov — U.S.–Korea Income Tax Treaty (PDF)</a> · <a href="https://www.irs.gov/payments/quarterly-interest-rates" rel="noopener">irs.gov — Quarterly interest rates</a> · <a href="https://www.irs.gov/payments/failure-to-file-penalty" rel="noopener">irs.gov — Failure to file penalty</a> · <a href="https://www.irs.gov/payments/failure-to-pay-penalty" rel="noopener">irs.gov — Failure to pay penalty</a> · <a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit" rel="noopener">irs.gov — Child Tax Credit</a> · <a href="https://www.irs.gov/taxtopics/tc551" rel="noopener">irs.gov — Topic No. 551, Standard deduction</a> · <a href="https://www.irs.gov/taxtopics/tc851" rel="noopener">irs.gov — Topic No. 851, Resident and Nonresident Aliens</a> · <a href="https://www.irs.gov/taxtopics/tc857" rel="noopener">irs.gov — Topic No. 857, Estimated tax penalty</a> · <a href="https://www.irs.gov/instructions/iw8ben" rel="noopener">irs.gov — Instructions for Form W-8BEN</a> · <a href="https://www.irs.gov/instructions/i1042s" rel="noopener">irs.gov — Instructions for Form 1042-S</a> · <a href="https://www.irs.gov/forms-pubs/about-form-8833" rel="noopener">irs.gov — About Form 8833 (treaty-based return position)</a> · <a href="https://www.irs.gov/forms-pubs/about-form-8233" rel="noopener">irs.gov — About Form 8233</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040x" rel="noopener">irs.gov — About Form 1040-X</a> · <a href="https://www.irs.gov/pub/irs-pdf/p55b.pdf" rel="noopener">irs.gov — Publication 55-B, IRS Data Book 2025 (PDF)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/871" rel="noopener">law.cornell.edu — 26 U.S.C. § 871, tax on nonresident alien individuals</a> · <a href="https://www.law.cornell.edu/uscode/text/26/7701" rel="noopener">law.cornell.edu — 26 U.S.C. § 7701(b), resident alien and substantial presence test</a> · <a href="https://www.law.cornell.edu/uscode/text/26/6072" rel="noopener">law.cornell.edu — 26 U.S.C. § 6072(c), time for filing nonresident returns</a> · <a href="https://www.law.cornell.edu/uscode/text/26/164" rel="noopener">law.cornell.edu — 26 U.S.C. § 164(b)(7), state and local tax limitation</a> · <a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-1/subject-group-ECFR4d0d5d1a1b7c0f8/section-1.6081-4" rel="noopener">ecfr.gov — 26 CFR § 1.6081-4, automatic extension of time to file</a></p>
+      </div>
+    </section>
+
+    <section id="related" aria-labelledby="relatedTitle">
+      <div class="section-kicker">07 · RELATED FREE CALCULATORS</div>
+      <h2 id="relatedTitle">Related free calculators</h2>
+      <p class="section-note">Free calculators that pair with this one — browser-side, no sign-up.</p>
+      <div class="rel-grid">
+        <a class="card rel-card" href="../us-expat-feie-lite/">
+          <span class="rel-tag">US · expats · FEIE &amp; foreign tax credit</span>
+          <h3 class="rel-title">U.S. expat — FEIE vs foreign tax credit</h3>
+          <p class="rel-desc">U.S. citizens and green-card holders living abroad: the 2026 foreign earned income exclusion, housing exclusion and foreign tax credit compared.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../schedule-1a-lite/">
+          <span class="rel-tag">US · Schedule 1-A · 2026 tax year</span>
+          <h3 class="rel-title">Schedule 1-A additional deductions</h3>
+          <p class="rel-desc">2026 tips, overtime, car loan interest and the senior deduction — the caps, phase-outs and the valid Social Security number test on line 13a.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+        <a class="card rel-card" href="../us-q4-estimated-tax-lite/">
+          <span class="rel-tag">US · estimated tax · 15 January 2027</span>
+          <h3 class="rel-title">Quarterly estimated tax — Q4 2026</h3>
+          <p class="rel-desc">Safe-harbour check for the fourth 2026 estimated payment due 15 January 2027, the 1 February 2027 skip rule and the underpayment penalty.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div>Free mini checker by LSB Creations · US Nonresident (Form 1040-NR) · 2026 tax year (filed 2027) · 15 January 2027 estimated tax</div>
+      <div>General information only — not tax, legal, or accounting advice. Not affiliated with, or endorsed by the Internal Revenue Service. Sources: IRS Form 1040-NR, Schedule NEC, Schedule OI and Schedule A (Form 1040-NR) 2026; Instructions for Form 1040-NR 2026 draft; Form 1040-ES (NR) 2026; Publication 519, 515, 901 and 505; Rev. Proc. 2025-32; U.S.–Korea income tax treaty; 26 U.S.C. § 871, § 7701(b), § 6072(c), § 164(b)(7). Checked 2026-12-26.</div>
+    </div>
+    <span class="foot-links">
+      <a href="../">All free calculators</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-nonresident-lite" rel="noopener">Full planner · $19</a>
+      <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
+    </span>
+  </div>
+</footer>
+<script>(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     US Nonresident (Form 1040-NR) tax checker — free lite checker (built 2026-12-26).
+     IRS: Form 1040-NR 2026, Schedule NEC / OI 2026, Instructions for Form 1040-NR 2026 draft
+     (10 Dec 2026), Form 1040-ES (NR) 2026, Pub 519 / 515 / 901 / 505, Rev. Proc. 2025-32,
+     U.S.-Korea income tax treaty, 26 U.S.C. 871 / 7701(b) / 6072(c) / 164(b)(7).
+     Free-lite scope: substantial presence test, exempt individual, Form 8843, one wage figure,
+     one scholarship figure, one Schedule NEC rate, the 183-day capital gain rule, 1042-S
+     withholding, estimated tax paid and the 15 January 2027 estimated payment.
+     ------------------------------------------------------------------ */
+  var BRACKETS = {
+    single: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+    mfs:    [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [Infinity, 0.37]],
+    qss:    [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]
+  };
+  var FS_LABEL = { single: 'Single', mfs: 'Married filing separately', qss: 'Qualifying surviving spouse' };
+  var FS_SHORT = { single: 'Single', mfs: 'MFS', qss: 'QSS' };
+  var VISA_LABEL = { student: 'F-1 / J-1 / M-1 / Q-1 student (exempt)', teacher: 'J-1 / Q-1 teacher or trainee', ag: 'A / G visa', other: 'None / other' };
+  var VISA_LIMIT = { student: 5, teacher: 2, ag: 99, other: 0 };
+  var TREATY_LABEL = { none: 'None (30%)', korea: 'South Korea', other: 'Other treaty country' };
+  var TREATY_RATE = { none: 30, korea: 15, other: 30 };
+  var CAPGAIN_RATE = 30, CAPGAIN_DAYS = 183, DE_MINIMIS = 1000, SAFE_PCT = 0.9;
+
+  var MSG_VISA = "Choose your visa or status — F-1 / J-1 / M-1 / Q-1 student, J-1 / Q-1 teacher or trainee, A / G visa, or None / other.";
+  var MSG_EXEMPT_YEAR = "Enter the exempt calendar year for this visa as a whole number from 1 to 99, for example 1.";
+  var MSG_DAYS26 = "Enter days in the U.S. in 2026 as a whole number from 0 to 366, for example 300 (0 if none).";
+  var MSG_DAYS25 = "Enter days in the U.S. in 2025 as a whole number from 0 to 366, for example 0 (0 if none).";
+  var MSG_DAYS24 = "Enter days in the U.S. in 2024 as a whole number from 0 to 366, for example 0 (0 if none).";
+  var MSG_FS = "Choose a filing status — Single, Married filing separately, or Qualifying surviving spouse.";
+  var MSG_TREATY = "Choose a treaty country for FDAP — None (30%), South Korea, or Other treaty country.";
+  var MSG_WAGES = "Enter U.S. wages from Form W-2 as an amount of $0 or more, for example 30000 (0 if none).";
+  var MSG_SCHOLARSHIP = "Enter the taxable scholarship from Form 1042-S as an amount of $0 or more, for example 9000 (0 if none).";
+  var MSG_DIVIDENDS = "Enter U.S. dividends as an amount of $0 or more (0 if none).";
+  var MSG_INTEREST = "Enter U.S. interest and royalties as an amount of $0 or more (0 if none).";
+  var MSG_CAPGAIN = "Enter the U.S.-source capital gain as an amount of $0 or more (0 if none).";
+  var MSG_WITHHELD = "Enter the tax withheld on Form 1042-S as an amount of $0 or more (0 if none).";
+  var MSG_ESTPAID = "Enter the estimated tax paid in 2026 as an amount of $0 or more (0 if none).";
+
+  var FINAL_TEXT = "Not in this free checker: Schedule A (Form 1040-NR) with the $40,400 SALT cap and the 0.5% charitable floor, line 12b, Schedule 1-A line 13a, QBI, the full Schedule NEC lines and treaty table, the Child Tax Credit, all withholding types (W-2, 1099, 8805, 8288-A, 1042-S), the 2026 Form 1040-ES (NR) penalty and interest, ITIN and the Form 8843 / 8840 / W-7 / W-8BEN / 8833 / 4868 / 1040-X checklist, CSV worksheets and the print summary — the $19 full planner adds them. It estimates the 2026 Form 1040-NR for one wage figure, one scholarship figure and one FDAP rate only. General information only — not tax, legal or accounting advice.";
+
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var e = el(id); if (e) e.textContent = v; }
+  function commaNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function r2(x) { return Math.floor(x * 100 + 0.5 + 1e-9) / 100; }
+  function fmtCents(c) {
+    var neg = c < 0; c = Math.abs(c);
+    var d = Math.floor(c / 100), r = c % 100;
+    return (neg ? '-$' : '$') + commaNum(d) + '.' + (r < 10 ? '0' : '') + r;
+  }
+  function m(n) { return fmtCents(Math.floor(n * 100 + 0.5 + 1e-9)); }
+  function f2(n) { return Number(n).toFixed(2); }
+  function parseDays(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[, \u00a0]/g, '');
+    if (!/^\d+$/.test(s)) return null;
+    var v = Number(s);
+    if (!isFinite(v) || v > 366) return null;
+    return v;
+  }
+  function parseAmount(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[$, \u00a0]/g, '');
+    if (s === '') return NaN;
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    var v = Number(s);
+    if (!isFinite(v) || v > 1e9) return NaN;
+    return Math.floor(v * 100 + 0.5 + 1e-9) / 100;
+  }
+  function bracketTax(taxable, fs) {
+    var ti = Math.max(0, taxable), br = BRACKETS[fs], tax = 0, lo = 0, i, hi, cap;
+    for (i = 0; i < br.length; i++) {
+      hi = br[i][0]; cap = (hi === Infinity) ? ti : Math.min(ti, hi);
+      if (cap > lo) tax += (cap - lo) * br[i][1];
+      if (hi === Infinity || ti <= hi) break;
+      lo = hi;
+    }
+    return r2(tax);
+  }
+  function bracketDetail(taxable, fs) {
+    var ti = Math.max(0, taxable), br = BRACKETS[fs], parts = [], lo = 0, i, hi, cap;
+    for (i = 0; i < br.length; i++) {
+      hi = br[i][0]; cap = (hi === Infinity) ? ti : Math.min(ti, hi);
+      if (cap > lo) parts.push(m(cap - lo) + ' at ' + Math.round(br[i][1] * 100) + '% = ' + m((cap - lo) * br[i][1]));
+      if (hi === Infinity || ti <= hi) break;
+      lo = hi;
+    }
+    return parts.length ? parts.join(' + ') : '$0';
+  }
+
+  function calc(inp) {
+    var visa = inp.visa;
+    if (!VISA_LABEL.hasOwnProperty(visa)) return { ok: false, error: MSG_VISA };
+    var eyRaw = String(inp.exemptYear == null ? '' : inp.exemptYear).trim().replace(/[, \u00a0]/g, '');
+    if (!/^\d+$/.test(eyRaw)) return { ok: false, error: MSG_EXEMPT_YEAR };
+    var ey = Number(eyRaw);
+    if (!isFinite(ey) || ey < 1 || ey > 99) return { ok: false, error: MSG_EXEMPT_YEAR };
+    var d26 = parseDays(inp.days2026); if (d26 === null) return { ok: false, error: MSG_DAYS26 };
+    var d25 = parseDays(inp.days2025); if (d25 === null) return { ok: false, error: MSG_DAYS25 };
+    var d24 = parseDays(inp.days2024); if (d24 === null) return { ok: false, error: MSG_DAYS24 };
+    var fs = inp.filingStatus;
+    if (!FS_LABEL.hasOwnProperty(fs)) return { ok: false, error: MSG_FS };
+    var treaty = inp.treaty;
+    if (!TREATY_LABEL.hasOwnProperty(treaty)) return { ok: false, error: MSG_TREATY };
+    var wages = parseAmount(inp.wages); if (!isFinite(wages)) return { ok: false, error: MSG_WAGES };
+    var scholarship = parseAmount(inp.scholarship); if (!isFinite(scholarship)) return { ok: false, error: MSG_SCHOLARSHIP };
+    var dividends = parseAmount(inp.dividends); if (!isFinite(dividends)) return { ok: false, error: MSG_DIVIDENDS };
+    var intRoy = parseAmount(inp.interestRoyalties); if (!isFinite(intRoy)) return { ok: false, error: MSG_INTEREST };
+    var capGain = parseAmount(inp.capitalGain); if (!isFinite(capGain)) return { ok: false, error: MSG_CAPGAIN };
+    var withheld = parseAmount(inp.withheld); if (!isFinite(withheld)) return { ok: false, error: MSG_WITHHELD };
+    var estPaid = parseAmount(inp.estPaid); if (!isFinite(estPaid)) return { ok: false, error: MSG_ESTPAID };
+
+    var limit = VISA_LIMIT[visa];
+    function isExempt(yearNo) { return yearNo >= 1 && yearNo <= limit; }
+    var ex26 = isExempt(ey), ex25 = isExempt(ey - 1), ex24 = isExempt(ey - 2);
+    var c26 = ex26 ? 0 : d26, c25 = ex25 ? 0 : d25, c24 = ex24 ? 0 : d24;
+    var testing = r2(c26 + c25 / 3 + c24 / 6);
+    var meets31 = c26 >= 31;
+    var meetsSPT = meets31 && testing >= 183;
+    var resident = meetsSPT;
+    var form8843 = ex26 && d26 > 0;
+    var cap183 = d26 >= CAPGAIN_DAYS;
+    var withWages = wages > 0;
+    var dueShort = withWages ? '15 Apr 2027' : '15 Jun 2027';
+    var dueWd = withWages ? 'Thu' : 'Tue';
+    var dueD = withWages ? 110 : 171;
+    var extText = withWages ? '15 October 2027 (Fri, D-293)' : '15 December 2027 (Wed, D-354)';
+
+    var eciIncome = r2(wages + scholarship);
+    var taxable = eciIncome;
+    var eciTax = bracketTax(taxable, fs);
+
+    var rate = TREATY_RATE[treaty];
+    var rateTxt = rate + '%';
+    var divTax = r2(dividends * rate / 100);
+    var intTax = r2(intRoy * rate / 100);
+    var cgTaxable = cap183 ? capGain : 0;
+    var cgTax = r2(cgTaxable * CAPGAIN_RATE / 100);
+    var necTax = r2(divTax + intTax + cgTax);
+    var totalTax = r2(eciTax + necTax);
+    var net = r2(totalTax - withheld - estPaid);
+    var balance = net > 0 ? net : 0;
+    var refund = net < 0 ? -net : 0;
+
+    var payments = r2(withheld + estPaid);
+    var safe = r2(totalTax * SAFE_PCT);
+    var owesAtLeast = r2(totalTax - payments) >= DE_MINIMIS;
+    var annualRequired = owesAtLeast ? r2(Math.max(0, safe - withheld)) : 0;
+    var estRequired = owesAtLeast && payments < safe;
+    var shares = withWages ? [0.25, 0.25, 0.25, 0.25] : [0.5, 0.25, 0.25];
+    var nInst = shares.length, i, req, paid, pool = estPaid;
+    var reqs = [], rem = annualRequired, shortfalls = [];
+    for (i = 0; i < nInst; i++) {
+      req = (i === nInst - 1) ? r2(rem) : r2(annualRequired * shares[i]);
+      reqs.push(req); rem = r2(rem - req);
+    }
+    for (i = 0; i < nInst; i++) {
+      paid = Math.min(pool, reqs[i]);
+      pool = r2(pool - paid);
+      shortfalls.push(r2(reqs[i] - paid));
+    }
+    var q4 = shortfalls[nInst - 1];
+
+    var exemptText;
+    if (visa === 'student') exemptText = 'F-1 / J-1 / M-1 / Q-1 student, exempt calendar year ' + ey + ' of 5';
+    else if (visa === 'teacher') exemptText = 'J-1 / Q-1 teacher or trainee, exempt calendar year ' + ey + ' of 2';
+    else if (visa === 'ag') exemptText = 'A / G visa — exempt individual';
+    else exemptText = 'no exempt-individual status';
+
+    var line = VISA_LABEL[visa] + ' · ' + d26 + ' / ' + d25 + ' / ' + d24 + ' days · exempt year ' + ey + ' · ' + FS_LABEL[fs] +
+      ' · wages ' + m(wages) + ' · scholarship ' + m(scholarship) + ' · dividends ' + m(dividends) +
+      ' · interest / royalties ' + m(intRoy) + ' · capital gain ' + m(capGain) +
+      ' · withheld ' + m(withheld) + ' · treaty ' + TREATY_LABEL[treaty] + ' · estimated paid ' + m(estPaid);
+
+    var badge = (resident ? 'Resident alien — Form 1040, not Form 1040-NR' : 'Nonresident alien · Form 1040-NR') +
+      (form8843 ? ' · Form 8843 required' : '');
+    var big = m(net < 0 ? refund : balance);
+    var bigClass = net < 0 ? 'result-big tone-outside' : (net > 0 ? 'result-big tone-inside' : 'result-big');
+
+    var sub = '';
+    if (resident) sub += 'You meet the substantial presence test — file Form 1040, not Form 1040-NR (the figures below use Form 1040-NR rules). ';
+    sub += 'Your 2026 Form 1040-NR ' + (refund > 0 ? 'refund' : 'balance') + ' is ' + m(refund > 0 ? refund : balance) +
+      ' = ECI tax ' + m(eciTax) + ' + Schedule NEC ' + m(necTax) + ' − withholding ' + m(withheld) +
+      (estPaid > 0 ? ' − estimated tax paid ' + m(estPaid) : '') + '.';
+    sub += ' ' + (form8843 ? 'Form 8843 is required.' : 'Form 8843 is not required.');
+    if (q4 > 0) sub += ' The fourth 2026 estimated payment is due 15 January 2027; file by 1 February 2027 and pay in full to skip it.';
+    else if (estRequired) sub += ' The fourth 2026 estimated payment is $0 — your 2026 estimated payments already cover it.';
+    else sub += ' No 2026 estimated tax payment is required: ' + (owesAtLeast ? 'withholding and estimated payments meet the 90% safe harbour.' : 'tax after withholding and estimated payments is under $1,000.');
+
+    var r1;
+    if (ex26) {
+      r1 = 'Substantial presence test: exempt individual — ' + exemptText + ' — so your ' + d26 + ' days in 2026 count as 0. Testing days = counted 2026 ' + c26 + ' + 2025 ' + c25 + ' ÷ 3 + 2024 ' + c24 + ' ÷ 6 = ' + f2(testing) + ' → ' + (meetsSPT ? 'met.' : 'not met (the test needs 183 testing days and 31 counted days in 2026).');
+    } else {
+      r1 = 'Substantial presence test: counted 2026 ' + c26 + ' days + 2025 ' + c25 + ' ÷ 3 + 2024 ' + c24 + ' ÷ 6 = ' + f2(testing) + ' testing days · ' + c26 + ' days in 2026 ' + (meets31 ? '≥ 31' : '< 31') + ' → ' + (meetsSPT ? 'met — resident alien for 2026 (Form 1040, not Form 1040-NR).' : 'not met — nonresident alien for 2026 (Form 1040-NR).');
+    }
+
+    var r2t;
+    if (eciIncome > 0) {
+      r2t = 'Effectively connected income (ECI) ' + m(eciIncome) + ' = U.S. wages ' + m(wages) + ' + taxable scholarship ' + m(scholarship) +
+        '. No standard deduction for a nonresident alien → taxable income ' + m(taxable) + '. 2026 ' + FS_LABEL[fs] +
+        ' brackets: ' + bracketDetail(taxable, fs) + ' → ECI tax ' + m(eciTax) + '.';
+    } else {
+      r2t = 'No effectively connected income (ECI) → ECI tax $0.';
+    }
+
+    var r3 = 'Schedule NEC — fixed or determinable annual or periodical (FDAP) income: dividends ' + m(dividends) + ' × ' + rateTxt + ' = ' + m(divTax) +
+      '; interest / royalties ' + m(intRoy) + ' × ' + rateTxt + ' = ' + m(intTax) + '; ';
+    if (capGain > 0) {
+      if (cap183) r3 += 'U.S.-source capital gain ' + m(capGain) + ' × 30% = ' + m(cgTax) + ' (183-day rule: ' + d26 + ' days in 2026 ≥ 183).';
+      else r3 += 'U.S.-source capital gain ' + m(capGain) + ' is not taxed: ' + d26 + ' days in 2026 is under 183 and the gain is not effectively connected → $0.';
+    } else {
+      r3 += 'no U.S.-source capital gain entered.';
+    }
+    r3 += (treaty === 'none' ? ' No treaty selected → the 30% default rate.'
+      : (treaty === 'korea' ? ' South Korea treaty rate 15% applied (see the note on interest and royalties).'
+        : ' Other treaty country → the 30% default rate (treaty rates differ by country and income type).')) + ' Schedule NEC tax ' + m(necTax) + '.';
+
+    var r4 = 'Total tax ' + m(totalTax) + ' = ECI tax ' + m(eciTax) + ' + Schedule NEC tax ' + m(necTax) + '. Tax withheld ' + m(withheld) + ' (Form 1042-S)' +
+      (estPaid > 0 ? ' + estimated tax paid ' + m(estPaid) : '') + ' → ' + (refund > 0 ? ('refund ' + m(refund)) : ('balance due ' + m(balance))) + '.';
+
+    var r5;
+    if (estRequired) {
+      r5 = '2026 estimated tax (Form 1040-ES (NR)): 90% of ' + m(totalTax) + ' = ' + m(safe) + ' − withholding ' + m(withheld) + ' = ' + m(annualRequired) + ' required. ' +
+        (withWages ? ('4 equal installments of ' + m(reqs[0]) + ' — due 15 Apr, 15 Jun and 15 Sep 2026 and 15 Jan 2027.')
+          : ('3 installments — ' + m(reqs[0]) + ' by 15 Jun 2026, ' + m(reqs[1]) + ' by 15 Sep 2026 and ' + m(reqs[2]) + ' by 15 Jan 2027.')) +
+        ' The fourth 2026 installment due 15 January 2027 is ' + m(q4) + '. ' +
+        (q4 > 0 ? ('File the 2026 Form 1040-NR by 1 February 2027 and pay ' + m(balance) + ' in full to skip it.')
+          : 'Your 2026 estimated payments already cover the fourth installment.');
+    } else if (owesAtLeast) {
+      r5 = '2026 estimated tax: not required — withholding ' + m(withheld) + ' and estimated payments ' + m(estPaid) + ' cover the 90% safe harbour of ' + m(safe) + '.';
+    } else {
+      r5 = '2026 estimated tax: not required — tax after withholding and estimated payments is ' + m(Math.max(0, r2(totalTax - payments))) + ', under the $1,000 threshold.';
+    }
+
+    var r6 = 'File the 2026 Form 1040-NR by ' + dueShort + ' (' + dueWd + ', D-' + dueD + ') ' + (withWages ? 'because you had U.S. wages subject to withholding.' : 'because you had no U.S. wages subject to withholding.') +
+      ' Form 4868 extends the time to file to ' + extText + ' but not the time to pay.' +
+      (form8843 ? ' Form 8843 is required because you are an exempt individual.' : (ex26 ? ' No Form 8843: 0 days in 2026.' : ' Form 8843 is not required.')) +
+      (resident ? ' You meet the substantial presence test → file Form 1040, not Form 1040-NR.' : '');
+
+    var explain = VISA_LABEL[visa] + ' → ' + d26 + ' days in 2026 → ' + (ex26 ? ('exempt individual (' + exemptText + ')') : 'not exempt') +
+      ' → counted ' + c26 + ' days → testing days ' + f2(testing) + ' → ' + (resident ? 'resident alien (Form 1040)' : 'nonresident alien (Form 1040-NR)') +
+      ' → ECI ' + m(eciIncome) + ' → ECI tax ' + m(eciTax) + ' → Schedule NEC ' + m(necTax) + ' → total tax ' + m(totalTax) +
+      ' → less withholding ' + m(withheld) + (estPaid > 0 ? ' and estimated tax paid ' + m(estPaid) : '') +
+      ' → ' + (refund > 0 ? 'refund ' : 'balance due ') + m(refund > 0 ? refund : balance) +
+      ' → 15 January 2027 estimated payment ' + m(q4) + (q4 > 0 ? ' (file by 1 February 2027 and pay in full to skip it)' : '') +
+      ' → file by ' + dueShort + ' (' + dueWd + ', D-' + dueD + ')' + (form8843 ? ' with Form 8843.' : '.');
+
+    var warn = [];
+    if (resident) warn.push('You meet the substantial presence test for 2026 — a resident alien files Form 1040, not Form 1040-NR. This checker still applies Form 1040-NR rules (no standard deduction); a resident can claim the $16,100 standard deduction — see the $19 full planner.');
+    if (!ex26 && (visa === 'student' || visa === 'teacher')) warn.push('Exempt calendar year ' + ey + ' is past the ' + limit + '-year limit for this visa, so the substantial presence test applies.');
+    if (treaty === 'other' && (dividends > 0 || intRoy > 0)) warn.push('Other treaty country: this free checker applies the 30% default rate. Treaty rates depend on the country and the type of income — check IRS Publication 901; the $19 full planner has the treaty table.');
+    if (treaty === 'korea' && intRoy > 0) warn.push('South Korea treaty: this free checker applies one rate (15%) to dividends and to the combined interest / royalties line. Korea interest is 12% and literary, artistic and film royalties are 10% — the $19 full planner applies them line by line.');
+    if (capGain > 0 && !cap183) warn.push('U.S.-source capital gain ' + m(capGain) + ' is not taxed: you were in the U.S. ' + d26 + ' days in 2026 (under 183) and the gain is not effectively connected with a U.S. trade or business.');
+    if (refund > 0) warn.push('Your withholding (' + m(withheld) + ') and estimated payments (' + m(estPaid) + ') are more than your total tax (' + m(totalTax) + ') → refund ' + m(refund) + '.');
+    if (ex26 && d26 === 0) warn.push('You are an exempt individual but entered 0 days in 2026 — no Form 8843 is required without days of presence.');
+    var warnTxt = warn.join(' ');
+
+    var sptNote = 'counted ' + c26 + ' + ' + c25 + ' ÷ 3 + ' + c24 + ' ÷ 6 = ' + f2(testing) + ' · ' +
+      (meetsSPT ? 'met — 183 testing days and 31 days in 2026' : (meets31 ? 'under 183 → not met' : 'under 31 days in 2026 → not met'));
+    var exemptNote = ex26 ? exemptText : (visa === 'other' ? 'None / other — you are not an exempt individual; every day counts'
+      : (visa === 'student' ? 'F-1 / J-1 / M-1 / Q-1 student — exempt calendar year ' + ey + ' is past the 5-year limit; the substantial presence test applies'
+        : (visa === 'teacher' ? 'J-1 / Q-1 teacher or trainee — exempt calendar year ' + ey + ' is past the 2-year limit; the substantial presence test applies'
+          : 'A / G visa — exempt individual')));
+    var note8843 = form8843 ? ('exempt individual with ' + d26 + ' days in 2026 — file Form 8843 even with zero income')
+      : (ex26 ? 'exempt individual but 0 days in 2026 — no Form 8843' : 'not an exempt individual for 2026');
+    var dueNote = withWages ? ('Thu · D-110 · U.S. wages subject to withholding') : ('Tue · D-171 · no U.S. wages subject to withholding');
+    var eciNote = eciIncome > 0 ? ('ECI ' + m(eciIncome) + ' → taxable ' + m(taxable) + ' · ' + FS_SHORT[fs] + ' brackets') : 'no effectively connected income';
+    var necNote = 'dividends ' + m(dividends) + ' × ' + rateTxt + ' + interest / royalties ' + m(intRoy) + ' × ' + rateTxt +
+      (capGain > 0 ? (cap183 ? ' + capital gain ' + m(capGain) + ' × 30%' : ' + capital gain ' + m(capGain) + ' not taxed (< 183 days)') : '');
+    var totalNote = 'ECI tax ' + m(eciTax) + ' + Schedule NEC tax ' + m(necTax);
+    var withheldNote = 'Form 1042-S box 10 withholding';
+    var balNote = (refund > 0 ? 'refund' : 'balance due') + ' · total tax ' + m(totalTax) + ' − withholding ' + m(withheld) + ' − estimated paid ' + m(estPaid);
+    var estNote;
+    if (q4 > 0) {
+      if (withWages) estNote = 'fourth of 4 equal installments of ' + m(reqs[0]) + ' · 90% of ' + m(totalTax) + ' − ' + m(withheld) + ' withheld';
+      else estNote = 'third of 3 installments (' + m(reqs[0]) + ' · ' + m(reqs[1]) + ' · ' + m(reqs[2]) + ') · 90% of ' + m(totalTax) + ' − ' + m(withheld) + ' withheld';
+    } else if (estRequired) {
+      estNote = 'already covered by your 2026 estimated payments of ' + m(estPaid);
+    } else if (owesAtLeast) {
+      estNote = 'not required — withholding and estimated payments cover the 90% safe harbour';
+    } else {
+      estNote = 'not required — tax after withholding is under $1,000';
+    }
+    var skipVal = q4 > 0 ? 'Yes' : 'No';
+    var skipNote = q4 > 0 ? ('file the 2026 Form 1040-NR by 1 Feb 2027 (Mon, D-37) and pay ' + m(balance) + ' in full') : 'no 15 January 2027 payment to skip';
+
+    return {
+      ok: true,
+      badge: badge, badgeClass: 'badge badge-dom', big: big, bigClass: bigClass,
+      sub: sub, line: line, explain: explain, note: FINAL_TEXT, warn: warnTxt,
+      reasons: [r1, r2t, r3, r4, r5, r6],
+      resSPT: f2(testing), resSPTNote: sptNote,
+      resExempt: ex26 ? 'Yes' : 'No', resExemptNote: exemptNote,
+      resStatus: resident ? 'Resident alien' : 'Nonresident alien', resStatusNote: resident ? 'Form 1040, not Form 1040-NR' : 'Form 1040-NR · 2026',
+      res8843: form8843 ? 'Yes' : 'No', res8843Note: note8843,
+      resDueDate: dueShort, resDueDateNote: dueNote,
+      resECI: m(eciTax), resECINote: eciNote,
+      resNEC: m(necTax), resNECNote: necNote,
+      resTotal: m(totalTax), resTotalNote: totalNote,
+      resWithheld: m(withheld), resWithheldNote: withheldNote,
+      resBalance: m(net < 0 ? refund : balance), resBalanceNote: balNote,
+      resEst: m(q4), resEstNote: estNote,
+      resSkip: skipVal, resSkipNote: skipNote,
+      resident: resident, exempt: ex26, form8843: form8843, meets31: meets31, meetsSPT: meetsSPT, cap183: cap183,
+      owesAtLeast: owesAtLeast, estRequired: estRequired, withWages: withWages,
+      counted26: c26, counted25: c25, counted24: c24, testing_days: r2(testing),
+      eci_income: r2(eciIncome), taxable: r2(taxable), eci_tax: r2(eciTax),
+      div_rate: rate, div_tax: r2(divTax), int_tax: r2(intTax), cg_taxable: r2(cgTaxable), cg_tax: r2(cgTax),
+      nec_tax: r2(necTax), total_tax: r2(totalTax), withheld: r2(withheld), est_paid: r2(estPaid),
+      balance: r2(balance), refund: r2(refund), safe: r2(safe), annual_required: r2(annualRequired),
+      q4: r2(q4), installments: reqs
+    };
+  }
+
+  var VALUE_IDS = ['resSPT', 'resSPTNote', 'resExempt', 'resExemptNote', 'resStatus', 'resStatusNote', 'res8843', 'res8843Note',
+    'resDueDate', 'resDueDateNote', 'resECI', 'resECINote', 'resNEC', 'resNECNote', 'resTotal', 'resTotalNote',
+    'resWithheld', 'resWithheldNote', 'resBalance', 'resBalanceNote', 'resEst', 'resEstNote', 'resSkip', 'resSkipNote'];
+
+  function render(r) {
+    var badge = el('resBadge'), big = el('resBig'), warn = el('resWarn');
+    if (!r.ok) {
+      badge.className = 'badge badge-out';
+      big.className = 'result-big';
+      setText('resBadge', 'Check the inputs');
+      setText('resBig', '—');
+      setText('resSub', r.error);
+      setText('resLine', 'Check the inputs');
+      for (var i = 0; i < VALUE_IDS.length; i++) setText(VALUE_IDS[i], '—');
+      setText('resExplain', r.error);
+      setText('resWarn', '');
+      if (warn) { warn.style.display = 'none'; warn.textContent = ''; }
+      var ul = el('resReasons');
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      var li = document.createElement('li');
+      li.textContent = r.error;
+      ul.appendChild(li);
+      return;
+    }
+    badge.className = r.badgeClass;
+    big.className = r.bigClass;
+    setText('resBadge', r.badge);
+    setText('resBig', r.big);
+    setText('resSub', r.sub);
+    setText('resLine', r.line);
+    setText('resExplain', r.explain);
+    for (var k = 0; k < VALUE_IDS.length; k++) setText(VALUE_IDS[k], r[VALUE_IDS[k]]);
+    setText('resWarn', r.warn);
+    if (warn) warn.style.display = r.warn ? '' : 'none';
+    var ul2 = el('resReasons');
+    while (ul2.firstChild) ul2.removeChild(ul2.firstChild);
+    for (var j = 0; j < r.reasons.length; j++) {
+      var item = document.createElement('li');
+      item.textContent = r.reasons[j];
+      ul2.appendChild(item);
+    }
+  }
+
+  var FIELD_IDS = ['days2026', 'days2025', 'days2024', 'visa', 'exemptYear', 'filingStatus', 'treaty',
+    'wages', 'scholarship', 'dividends', 'interestRoyalties', 'capitalGain', 'withheld', 'estPaid'];
+
+  function readForm() {
+    return {
+      days2026: el('days2026').value, days2025: el('days2025').value, days2024: el('days2024').value,
+      visa: el('visa').value, exemptYear: el('exemptYear').value, filingStatus: el('filingStatus').value,
+      treaty: el('treaty').value, wages: el('wages').value, scholarship: el('scholarship').value,
+      dividends: el('dividends').value, interestRoyalties: el('interestRoyalties').value,
+      capitalGain: el('capitalGain').value, withheld: el('withheld').value, estPaid: el('estPaid').value
+    };
+  }
+  function recalc() { render(calc(readForm())); }
+
+  var PRESETS = {
+    student: { days2026: '300', days2025: '0', days2024: '0', visa: 'student', exemptYear: '1', filingStatus: 'single', treaty: 'none',
+      wages: '30,000', scholarship: '9,000', dividends: '2,000', interestRoyalties: '0', capitalGain: '0', withheld: '1,260', estPaid: '0' },
+    h1b: { days2026: '180', days2025: '0', days2024: '0', visa: 'other', exemptYear: '1', filingStatus: 'single', treaty: 'none',
+      wages: '120,000', scholarship: '0', dividends: '0', interestRoyalties: '0', capitalGain: '0', withheld: '0', estPaid: '0' },
+    investor: { days2026: '120', days2025: '0', days2024: '0', visa: 'other', exemptYear: '1', filingStatus: 'single', treaty: 'korea',
+      wages: '0', scholarship: '0', dividends: '10,000', interestRoyalties: '5,000', capitalGain: '0', withheld: '0', estPaid: '0' }
+  };
+
+  function markChip(name) {
+    var chips = document.querySelectorAll('#usNraChips .chip');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-preset') === name);
+    }
+  }
+  function applyPreset(name) {
+    var p = PRESETS[name] || PRESETS.student;
+    for (var k in p) {
+      if (!Object.prototype.hasOwnProperty.call(p, k)) continue;
+      if (el(k)) el(k).value = p[k];
+    }
+    markChip(name);
+    recalc();
+  }
+  var chips = document.querySelectorAll('#usNraChips .chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () { applyPreset(this.getAttribute('data-preset')); });
+  }
+  for (var f = 0; f < FIELD_IDS.length; f++) {
+    var fe = el(FIELD_IDS[f]);
+    if (fe) {
+      fe.addEventListener('input', function () { markChip(null); recalc(); });
+      fe.addEventListener('change', function () { markChip(null); recalc(); });
+    }
+  }
+  el('usNraReset').addEventListener('click', function () { applyPreset('student'); });
+
+  /* UTM pass-through: keep the source of an incoming link on the Gumroad CTAs */
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (!qs.get('utm_source')) return;
+      var links = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var raw = a.getAttribute('href');
+        if (raw.indexOf('lsbcreations.gumroad.com') === -1) continue;
+        var u = new URL(raw);
+        if (u.hostname !== 'lsbcreations.gumroad.com') continue;
+        u.searchParams.set('utm_source', qs.get('utm_source'));
+        if (qs.get('utm_medium')) u.searchParams.set('utm_medium', qs.get('utm_medium'));
+        if (qs.get('utm_campaign')) u.searchParams.set('utm_content', qs.get('utm_campaign') + '__' + a.getAttribute('data-cta'));
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { /* ignore */ }
+  })();
+
+  applyPreset('student');
+  window.__usNraLite = calc;
+  window.__usNraLiteDefault = function () { return PRESETS.student; };
+})();
+</script>
+</body>
+</html>
