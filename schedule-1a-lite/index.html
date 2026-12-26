@@ -223,20 +223,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #resLine{word-break:keep-all}
 #resBig{font-size:clamp(38px,5.2vw,58px)}
 #resTax,#resSaved{font-size:clamp(17px,2vw,22px)}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Schedule 1-A checker — tips, overtime, car loan & senior deductions 2026", "url": "https://lsb20306965-web.github.io/tax-tools/schedule-1a-lite/", "description": "Free 2026 Schedule 1-A checker: filing status, AGI, qualified tips, overtime premium, car loan interest and the number of filers age 65+ → the four OBBBA deductions after caps and MAGI phase-outs, Schedule 1-A line 44 and the 2026 Form 1040 line 13a amount.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Schedule 1-A and what are the four deductions for 2026?","acceptedAnswer":{"@type":"Answer","text":"Schedule 1-A (Form 1040), Additional Deductions, carries four temporary deductions for tax years 2025 through 2028: qualified tips up to $25,000, qualified overtime compensation up to $12,500 ($25,000 on a joint return), qualified passenger vehicle loan interest up to $10,000, and the enhanced deduction for seniors of $6,000 per qualifying individual ($12,000 when both spouses qualify). The total on Schedule 1-A line 44 goes on Form 1040 line 13a for 2026. Each deduction is available whether you itemize or take the standard deduction. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"How do the MAGI phase-outs work?","acceptedAnswer":{"@type":"Answer","text":"Each deduction has its own modified adjusted gross income threshold. Tips and overtime are reduced by $100 for each full $1,000 of MAGI over $150,000 ($300,000 joint). Car loan interest is reduced by $200 for each $1,000 or part of $1,000 over $100,000 ($200,000 joint), rounded up. The senior deduction is reduced by 6% of MAGI over $75,000 ($150,000 joint) per qualifying individual. Most filers have MAGI equal to the AGI on Form 1040 line 11b; add excluded Puerto Rico income, Form 2555 lines 45 and 50, and Form 4563 line 15 if you file them."}},{"@type":"Question","name":"Who qualifies for the tips, overtime, car loan and senior deductions in 2026?","acceptedAnswer":{"@type":"Answer","text":"Tips: workers in an occupation that customarily and regularly received tips on or before December 31, 2024, as listed by the IRS (Treasury Tipped Occupation Codes), with tips reported on Form W-2 box 12 code TP or on Form 4137, 1099-NEC, 1099-MISC or 1099-K; self-employed tips are limited to net business income and specified service trades do not qualify. Overtime: the Fair Labor Standards Act premium part of overtime pay, reported on Form W-2 box 12 code TT for 2026. Car loan: interest on a loan originated after December 31, 2024, secured by a first lien, for a new car, minivan, van, SUV, pickup or motorcycle with final assembly in the United States and a gross vehicle weight rating under 14,000 pounds, used more than 50% for personal purposes, with the vehicle identification number on the return and Form 1098-VLI from the lender. Seniors: born before January 2, 1962, with a valid social security number. Married taxpayers must file jointly for the tips, overtime and senior deductions; the car loan interest deduction has no joint-return requirement."}},{"@type":"Question","name":"Does Schedule 1-A change my AGI, Social Security tax — and what happens to unused deduction?","acceptedAnswer":{"@type":"Answer","text":"No. The four Schedule 1-A deductions reduce taxable income, not adjusted gross income, and they do not reduce Social Security or Medicare tax. They are not refundable: if the deduction takes your taxable income to zero, the unused part expires and does not create a refund. For 2026 the 65-or-older additional standard deduction ($2,050 unmarried, $1,650 each spouse on a joint return) is separate from the $6,000 senior deduction, married taxpayers must file jointly, and the deductions end with tax year 2028. State income tax usually does not follow the federal deduction."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=schedule-1a-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · Schedule 1-A (OBBBA) · 2026 tax year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: SCHEDULE_1A_DEDUCTIONS_PLANNER_URL — the US Schedule 1-A (OBBBA) Deductions Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=schedule-1a-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US Schedule 1-A (OBBBA) Deductions Planner — 2026 Tax Year (2027 Filing) — No Tax on Tips, Overtime, Car Loan Interest &amp; the Enhanced Deduction for Seniors with MAGI Phase-Outs Gumroad product URL (https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner), verified HTTP 200 · is_published=true · US$19 · sku lsmpwy 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -368,14 +386,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full Schedule 1-A (OBBBA) deductions planner — 2026 tax year (2027 filing)</h2>
         <p>The free checker stops at the four caps and phase-outs. The full planner adds the IRS tips occupation catalog (more than 70 occupations, TTOC codes), the self-employed net income limit and SSTB check, the FLSA overtime premium calculator, the car loan eligibility checklist with VIN and Form 1098-VLI, the senior death-year and SSN rules, the 2025 edition, the Form 1040 line 13a/14/15 map, a 2026–2028 phase-out simulator, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: SCHEDULE_1A_DEDUCTIONS_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=schedule-1a-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US Schedule 1-A (OBBBA) Deductions Planner — 2026 Tax Year (2027 Filing) — No Tax on Tips, Overtime, Car Loan Interest &amp; the Enhanced Deduction for Seniors with MAGI Phase-Outs product page (https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">
         <span class="rel-tag">US Schedule 1-A (OBBBA) Deductions Planner · $19 one-time</span>
         <h3 class="rel-title">Full planner and CPA handoff pack</h3>
         <p class="rel-desc">Tips occupation list, FLSA overtime premium, car loan VIN and Form 1098-VLI, seniors $6,000 (born before Jan 2, 1962), caps and MAGI phase-outs, Form 1040 line 13a, 2026–2028 plan, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -469,7 +487,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/schedule-1a-deductions-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=schedule-1a-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
