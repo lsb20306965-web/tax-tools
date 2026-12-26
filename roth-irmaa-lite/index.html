@@ -276,12 +276,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Roth Conversion, Backdoor Pro-Rata & IRMAA Cliff Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/roth-irmaa-lite/", "description": "Free 2026 US Roth conversion checker: pro-rata taxable share under Form 8606, 2026 federal tax on the conversion, and the 2028 Medicare IRMAA cliff set by 2026 MAGI.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can a backdoor Roth be taxable under the pro-rata rule?","acceptedAnswer":{"@type":"Answer","text":"The pro-rata rule (IRC 408(d)(2), Form 8606) looks at every traditional, SEP and SIMPLE IRA you own on December 31, not just the account you convert. Your nontaxable share is total after-tax basis (existing basis plus this year's nondeductible contribution) divided by the December 31 value of all those IRAs plus the conversion. The 2026 IRA contribution limit is $7,500, or $8,600 at age 50 and older. Rolling a pre-tax IRA into a 401(k) before December 31 is the move that can take the taxable share to zero; this page shows that saving against the conversion you enter."}},{"@type":"Question","name":"How is the 2026 federal income tax on the conversion calculated?","acceptedAnswer":{"@type":"Answer","text":"The page applies the 2026 ordinary brackets and standard deduction from Rev. Proc. 2025-32: 10% to $12,400, 12% to $50,400, 22% to $105,700, 24% to $201,775, 32% to $256,225, 35% to $640,600 and 37% above for single filers, with a standard deduction of $16,100 single, $32,200 married filing jointly and $24,150 head of household. The federal tax on the conversion is the difference between the tax on your income and the tax on your income plus the taxable part of the conversion. Only ordinary income and the standard deduction are modelled — no QBI deduction, NIIT, credits, state tax or five-year clock."}},{"@type":"Question","name":"What is the 2028 IRMAA cliff, and which MAGI sets it?","acceptedAnswer":{"@type":"Answer","text":"Medicare sets your 2028 Part B and Part D premiums from the 2026 tax return, a two-year lookback, and your 2026 MAGI includes the taxable part of the conversion. The 2028 rate card is not published yet, so the page uses the 2026 CMS thresholds and add-ons as a planning proxy: single thresholds of $109,000 / $137,000 / $171,000 / $205,000 / $500,000 (joint $218,000 / $274,000 / $342,000 / $410,000 / $750,000) and a Part B standard premium of $202.90 a month. One dollar over a threshold moves you up a tier — the page shows the $1 cliff and the surcharge for one or two enrollees. This is an estimate for planning only, not tax, legal or investment advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/roth-conversion-backdoor-pro-rata-simulator?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=roth-irmaa-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>

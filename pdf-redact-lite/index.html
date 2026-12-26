@@ -305,12 +305,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sensitive-Data Redaction Preview & PII Checker", "url": "https://lsb20306965-web.github.io/tax-tools/pdf-redact-lite/", "description": "Free browser-only checker that finds SSN, EIN, Luhn-checked credit card, email, phone, IBAN, ABA routing and labelled bank account patterns in text and shows a masked preview.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this free PII checker scan for?","acceptedAnswer":{"@type":"Answer","text":"It scans text you paste or load from a local .txt, .csv or .json file for US Social Security numbers (SSA rule), EINs (IRS prefix), credit cards (Luhn check and card prefix), email addresses, phone numbers (US, international and Korean), IBANs (mod-97), ABA routing numbers and labelled bank account numbers. Each match is counted, validated and shown in a masked preview you can copy or save as .txt."}},{"@type":"Question","name":"Does it upload my data, and does it work offline?","acceptedAnswer":{"@type":"Answer","text":"No upload. Everything runs in your browser tab: a local file is read with FileReader on your device, and the page needs no account and makes no upload or network request. It works offline once the page has loaded, and the masked preview and risk score are calculated locally."}},{"@type":"Question","name":"Does it redact my PDF, and does it use OCR?","acceptedAnswer":{"@type":"Answer","text":"No. This free page does not edit PDF files and has no OCR, so scanned or handwritten details and values without one of the supported patterns are not caught. A black box drawn on a PDF leaves the original characters in the text layer, metadata, annotations and form fields; the paid PDF Safeguard app re-renders pages as images and masks pixels to remove them. The scan is a pointer to look closer, not legal, compliance or cybersecurity advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#scan">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/local-pdf-redactor-tool?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=pdf-redact-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE PRIVACY CHECKER</a>

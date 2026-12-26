@@ -210,12 +210,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "無料 確定申告・青色申告 計算機 2026 — 青色申告65万円 vs 白色申告", "url": "https://lsb20306965-web.github.io/tax-tools/jp-kakutei-lite/", "description": "無料の令和8年分（2026年）確定申告シミュレーター。青色申告65万円と白色申告の所得税・復興特別所得税・住民税・実質手取りを比較。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"青色申告65万円と白色申告で、実質手取りはいくら変わりますか？","acceptedAnswer":{"@type":"Answer","text":"売上 ¥6,000,000 − 経費 ¥1,200,000 = 事業所得（控除前）¥4,800,000 の例では、青色申告特別控除 ¥650,000 を引いた課税所得 ¥2,434,000 に所得税 ¥145,900＋復興特別所得税 ¥3,063＋住民税 ¥309,400 がかかり、実質手取りは ¥3,570,948 です。白色申告では特別控除が0円になり手取りは ¥3,384,757 で、差は ¥186,191（所得税・復興・住民税 ¥117,421 と国保 ¥68,770 の合計）になります。"}},{"@type":"Question","name":"所得税・復興特別所得税・住民税はどう計算されていますか？","acceptedAnswer":{"@type":"Answer","text":"令和8年分（2026年）の所得税は、事業所得 ¥4,800,000 − 青色申告特別控除 ¥650,000 − 基礎控除 ¥1,040,000 − 社会保険料控除 ¥675,689（国保 ¥460,649＋国民年金 ¥215,040）＝ 課税所得 ¥2,434,000 に税率を適用して ¥145,900、復興特別所得税はその2.1%の ¥3,063 です。住民税は所得割10%＋均等割5,000円で ¥309,400。課税所得は1,000円未満切捨て、復興特別所得税は1円未満切捨てで計算しています。"}},{"@type":"Question","name":"この無料版の前提と、フル版シミュレーターで変えられる項目は？","acceptedAnswer":{"@type":"Answer","text":"無料版は令和8年分（2026年）のルールで、東京23区（令和8年度・介護分なし）の国民健康保険料＋国民年金 月額17,920円（年215,040円）、個人事業税 第1種 5%（事業主控除290万円）、消費税は免税事業者として0円に固定しています。フル版（¥3,400）では青色申告55万円・10万円・白色との4区分比較、国保の自治体料率、国民年金の前納、個人事業税の業種区分、消費税（本則・簡易・2割特例）、グラフ、CSV出力が使えます。概算であり、正式な税務アドバイスではありません。"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="skip">計算結果へスキップ</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/japan-freelancer-tax-simulator?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=jp-kakutei-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../" data-i18n="brand">LSB CREATIONS <span class="dot">·</span> 無料計算ツール</a>

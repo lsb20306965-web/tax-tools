@@ -204,12 +204,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   *{transition:none !important;animation:none !important}
   html{scroll-behavior:auto}
 }
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MTD for Income Tax Start-Date Checker — Free Mini Checker", "url": "https://lsb20306965-web.github.io/tax-tools/mtd-itsa-lite/", "description": "Free 2027 MTD for Income Tax start-date checker: £30,000 (2025-26) and £20,000 (2026-27) thresholds, joint-ownership share, annualisation and a 12-row sample of HMRC's 218-product software list.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who must use Making Tax Digital for Income Tax from 6 April 2027?","acceptedAnswer":{"@type":"Answer","text":"If your qualifying income for 2025-26 was more than £30,000, you must use MTD for Income Tax from 6 April 2027. Qualifying income is your turnover from self-employment and property before expenses, added together across all your sources; joint owners count only their share, and salary, dividends and pensions are left out. A lower threshold of £20,000 applies for 2026-27, starting 6 April 2028. The test is more than: £30,000 exactly is not in scope, and £30,001 is. In the default example £31,000 is £1,000 over the £30,000 threshold, so the start date is 6 April 2027 — D-102 from 25 December 2026."}},{"@type":"Question","name":"What counts towards qualifying income, and what is left out?","acceptedAnswer":{"@type":"Answer","text":"Add your self-employment turnover and gross property rent before expenses, across every source. If your accounting period is not 12 months, HMRC annualises a sole trade — 6 months at £14,000 becomes £28,000. Joint owners count only their ownership share: half of a £50,000 rental is £25,000. Salary, dividends, a partnership share, State Pension and private pension are not qualifying income and are left out. Qualifying income of £20,000 or less is automatically exempt from MTD for Income Tax, but a Self Assessment tax return is still needed."}},{"@type":"Question","name":"Where does the software list come from, and is this page tax advice?","acceptedAnswer":{"@type":"Answer","text":"The 218 products and the counts come from HMRC's public conf/software-vendors.json at commit 5b0cebe8 (18 December 2026), published under the Apache License 2.0. HMRC does not recommend or endorse any product, and Available and Intended are HMRC's own words. This page shows a 12-row alphabetical sample only — the full kit's directory covers all 218 products. General information only — not tax, legal or accounting advice. Check GOV.UK and HMRC's software finder before you rely on a figure."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/mtd-itsa-readiness-kit?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=mtd-itsa-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>

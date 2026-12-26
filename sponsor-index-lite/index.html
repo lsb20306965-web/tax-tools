@@ -277,6 +277,17 @@ td.act{text-align:right;white-space:nowrap}
 #full-directory .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #full-directory .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--accent)}
 @media (max-width:860px){#full-directory{padding-top:26px}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free SponsorIndex Lite — H-1B Top 50 Sponsors, USCIS FY2023", "url": "https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/", "description": "Free 2026 top 50 H-1B sponsor directory from the USCIS FY2023 H-1B Employer Data Hub: 50,809 approvals, 97.6% approval rate. Search, filter, CSV. Offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the SponsorIndex data come from and what does it cover?","acceptedAnswer":{"@type":"Answer","text":"Every figure is summed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023), retrieved 24 December 2026 (KST), and covers the top 50 employers ranked by total approvals. The export splits rows by NAICS code, Tax ID last four digits, state, city and ZIP, and SponsorIndex sums the four official columns for each employer. One row with a blank employer name (1 approval) is excluded, and the 50th employer has 275 approvals against 272 for the next."}},{"@type":"Question","name":"What do the 50,809 approvals and the 97.6% rate mean?","acceptedAnswer":{"@type":"Answer","text":"Across the top 50 employers, initial and continuing approvals total 50,809 with 1,271 denials — a weighted approval rate of 97.6% (approvals ÷ all decisions), equal to 28.7% of all 176,949 FY2023 approvals. Amazon.com Services LLC ranks first with 4,576 approvals (259 initial and 4,317 continuing), 127 denials and a 97.3% rate. Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial, with the rate rounded to one decimal."}},{"@type":"Question","name":"Are these past approvals a prediction, and is this immigration advice?","acceptedAnswer":{"@type":"Answer","text":"No. Counts are USCIS first decisions on Form I-129 petitions for FY2023 and are not visas issued, current hiring activity or a promise of sponsorship. Affiliated companies that file under separate legal names appear as separate rows, and State is the employer's primary filing state in the USCIS export. This page is an informational directory of public government data — not immigration or legal advice — and because the FY2024–FY2026 bulk links returned 404 on 24 December 2026, the sample stays on FY2023, the latest complete annual file."}}]}</script>
@@ -284,6 +295,13 @@ td.act{text-align:right;white-space:nowrap}
 <body>
 <a class="skip" href="#directory">Skip to the directory</a>
 
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=sponsor-index-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="topbar">
   <div class="wrap">
     <div class="brand">

@@ -217,12 +217,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   *{transition:none !important;animation:none !important}
   html{scroll-behavior:auto}
 }
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "T1135 foreign property checker — free mini checker", "url": "https://lsb20306965-web.github.io/tax-tools/canada-t1135-lite/", "description": "Free 2026 Form T1135 checker: whether a Canadian resident individual, corporation, trust or partnership must file Form T1135 when the total cost amount of specified foreign property was more than C$100,000 at any time in the year, Part A simplified reporting under C$250,000 or Part B detailed reporting at C$250,000 or more, the first-year resident exemption, the 30 April 2027 and 15 June 2027 due dates, the Budget 2026 proposal and the late filing penalties.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to file Form T1135 for 2026?","acceptedAnswer":{"@type":"Answer","text":"If you are a Canadian-resident individual, corporation, trust or certain partnership and the total cost amount of your specified foreign property was more than C$100,000 at any time in 2026, yes. The test uses cost amount (generally the adjusted cost base), not fair market value, and it looks at any point in the year. Form T1135 is due with your 2026 income tax return — 30 April 2027 for most individuals and 15 June 2027 for self-employed individuals. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"My foreign account was below C$100,000 at year-end. Do I still file?","acceptedAnswer":{"@type":"Answer","text":"If the total cost was above C$100,000 at any time in 2026, you must file and report all specified foreign property you held during the year, even if you sold some or all of it before 31 December. The test is more than C$100,000 — exactly C$100,000 is not a filing case. The threshold uses cost amount, not fair market value, so a portfolio that grew in value but cost less than C$100,000 may still be under the test."}},{"@type":"Question","name":"Is it Part A or Part B?","acceptedAnswer":{"@type":"Answer","text":"If the total cost stayed below C$250,000 throughout 2026, you may use Part A (seven property-type check boxes, the top three countries by maximum cost amount, total income and total gain or loss) or choose Part B. If the total cost was C$250,000 or more at any time in the year, Part B detailed tables for all seven categories are required. Exactly C$250,000 is Part B. Part A and Part B are alternatives — file one."}},{"@type":"Question","name":"What does a late Form T1135 cost, and what changes in 2027?","acceptedAnswer":{"@type":"Answer","text":"The CRA lists $25 a day up to 100 days (minimum $100, maximum $2,500) for failing to file; $500 a month up to 24 months (maximum $12,000) for a knowing or grossly negligent failure; $1,000 a month up to 24 months (maximum $24,000) after a demand; 5% of the cost after 24 months; and the greater of $24,000 or 5% for a false statement or omission. Budget 2026 proposes a C$200,000 threshold and a simplified limit of less than C$500,000 for tax years ending after 2026, but the proposal is not law and your 2026 return still uses C$100,000 and C$250,000."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/canada-t1135-foreign-property-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=canada-t1135-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>

@@ -267,12 +267,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solo 401(k) vs SEP-IRA vs Defined Benefit Checker — Free Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/solo-401k-lite/", "description": "Free 2026 US calculator: Solo 401(k) $24,500 deferral and $72,000 total limit vs SEP-IRA and a cash balance estimate, S-Corp 25% of W-2 vs Schedule C 20%, catch-up by age and federal tax saved.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the 2026 contribution limits for a Solo 401(k), SEP-IRA and cash balance plan?","acceptedAnswer":{"@type":"Answer","text":"From IRS Notice 2025-67 and IR-2025-111: the 2026 elective deferral is $24,500, the 415(c) annual additions limit is $72,000, the catch-up is $8,000 at age 50 and older and the super catch-up is $11,250 at ages 60–63 (paid on top of the 415(c) limit), the compensation limit is $360,000, the 415(b) annual benefit limit is $290,000 and the Social Security wage base is $184,500. A SEP-IRA takes employer money only, while a Solo 401(k) adds the $24,500 employee deferral, so the gap equals the deferral until the 415(c) limit binds. The cash balance line is a third-party actuarial estimate, not an IRS limit."}},{"@type":"Question","name":"Why is the employer contribution 20% for a Schedule C owner and 25% for an S-Corp?","acceptedAnswer":{"@type":"Answer","text":"A Schedule C sole proprietor pays self-employment tax first: net earnings are 92.35% of profit, 12.4% Social Security runs to $184,500 and 2.9% Medicare applies to all net earnings, and half of that tax is deductible. Plan compensation is profit less that half, so the employer contribution is 20% of it. For an S-Corp the base is the W-2 salary paid to the owner and the rate is 25%, capped at the $360,000 compensation limit. The employee deferral comes out of the same pay and does not shrink the employer base."}},{"@type":"Question","name":"What does the free check leave out, and is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"The free checker prices 2026 federal income tax only, using the Rev. Proc. 2025-32 brackets and standard deduction, with no QBI deduction, state tax, credits, itemized deductions, NIIT or capital gains. It does not model the Mega Backdoor 415(c) stack, the Roth catch-up rule, the QBI adjustment or the full Schedule C vs S-Corp comparison, and the cash balance figure needs an enrolled actuary with a plan document. A cash balance plan held alongside profit sharing keeps profit sharing to 6% of pay under IRC 404(a)(7)(C)(iii). The result is an estimate for planning only, not tax, legal or actuarial advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/solo-401k-sep-ira-defined-benefit-optimizer?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=solo-401k-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>

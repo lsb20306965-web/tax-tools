@@ -206,12 +206,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--outside)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free 2026 German Freiberufler Tax Mini Calculator", "url": "https://lsb20306965-web.github.io/tax-tools/german-freiberufler-lite/", "description": "Free 2026 calculator for German Freiberufler: enter revenue, expenses and health cover to see your EÜR profit, Einkommensteuer, Soli and yearly take-home in one number.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator get from €110,000 revenue to the €60,524 take-home?","acceptedAnswer":{"@type":"Answer","text":"EÜR profit is revenue minus cash-basis expenses — €110,000 − €16,000 = €94,000. After €7,956 of Vorsorge and allowances the zvE is €86,044. The 2026 § 32a tariff gives €25,002 of Einkommensteuer plus €554 Solidaritätszuschlag, €25,556 in all. Deducting the €7,920 of health and long-term care premiums (KV + PV) leaves €60,524 for the year."}},{"@type":"Question","name":"What assumptions does the free German Freiberufler calculator make?","acceptedAnswer":{"@type":"Answer","text":"It is a single filer on the 2026 § 32a EStG tariff, with no church tax and no joint filing (Splitting). Health and long-term care premiums you enter are treated as fully deductible basic cover under § 10 EStG, and the €36 Sonderausgaben-Pauschbetrag applies automatically. Standard VAT at 19% is shown on a net basis and the small-business (Kleinunternehmer) rule is not applied; there is no pension or other Vorsorge, no other special expenses and no other income. EÜR profit is revenue minus expenses on a cash basis, and VAT is a pass-through, not part of profit."}},{"@type":"Question","name":"What does the full €24 simulator add, and is this formal tax advice?","acceptedAnswer":{"@type":"Answer","text":"The full €24 simulator adds the complete deduction chain with the €2,800 and €30,826 Vorsorge caps, joint filing, church tax at 8% or 9%, the Soli Milderungszone, § 19 UStG Kleinunternehmer checks at €25,000 and €100,000, 19% and 7% VAT with input VAT, other income, a what-if profit of +€10,000, charts and CSV export. This free preview is an estimate for general information only — not formal tax advice. German rates and rules can change, so check your own figure with a qualified Steuerberater before filing."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/german-freiberufler-tax-simulator?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=german-freiberufler-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CALCULATOR</a>
