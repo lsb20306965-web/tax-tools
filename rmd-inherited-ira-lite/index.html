@@ -224,20 +224,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #resBig{font-size:clamp(38px,5.2vw,58px)}
 #resRule{font-size:clamp(17px,2vw,22px);line-height:1.15}
 #resFactor,#resDue{font-size:clamp(17px,2vw,22px)}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Inherited IRA 10-year rule & RMD checker — deadline, 2026 RMD & 25% penalty", "url": "https://lsb20306965-web.github.io/tax-tools/rmd-inherited-ira-lite/", "description": "Free 2026 inherited IRA and RMD checker: who you are, birth year, year of death, before or after the required beginning date and the December 31 balance → the 10-year rule, annual RMDs, life expectancy or the 5-year rule, the deadline, the 2026 RMD from Table I or Table III and the 25% / 10% Form 5329 penalty.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to take an RMD for 2026 from my own IRA?","acceptedAnswer":{"@type":"Answer","text":"If you own a traditional IRA and you reached the applicable age in 2026 or earlier — 73 if you were born 1951 through 1958, or 75 if you were born in 1960 or later — a 2026 RMD is due by December 31, 2026. If you turned 73 in 2026, you may delay your first RMD to April 1, 2027, but then a second RMD is due by December 31, 2027. Divide the December 31, 2025 balance by the Uniform Lifetime Table (Table III) factor for your age in 2026: 73 → 26.5, 75 → 24.6, 80 → 20.2. Roth IRAs have no lifetime RMD for the owner. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"I inherited an IRA. Is it the 10-year rule — and do I also take an annual RMD?","acceptedAnswer":{"@type":"Answer","text":"For an owner who died after 2019, most individual beneficiaries who are not eligible designated beneficiaries must empty the IRA by December 31 of the year containing the 10th anniversary of the death (death in 2020 → December 31, 2030; death in 2024 → December 31, 2034). If the owner died before the required beginning date, no annual RMD is required in years 1–9. If the owner died on or after the required beginning date, annual RMDs are also due in years 1–9 under the final regulations (T.D. 10001): use the longer of your Single Life Table (Table I) factor — the year-after-death factor reduced by 1 each year — or the owner's remaining life expectancy. An estate, charity or non-qualifying trust uses the 5-year rule after a pre-RBD death, or the owner's remaining life expectancy after a post-RBD death."}},{"@type":"Question","name":"What is the 25% / 10% Form 5329 penalty if I miss an RMD?","acceptedAnswer":{"@type":"Answer","text":"The excise tax under section 4974 is 25% of the amount you should have taken but did not, reduced to 10% if you take the missing amount and file during the correction window. For a 2026 failure the window ends December 31, 2028, unless the IRS mails a deficiency notice or the tax is assessed sooner. Report it on Form 5329, Part IX, lines 52a–55, and carry line 55 to Schedule 2 (Form 1040), line 18. If the shortfall was due to reasonable error, attach a statement and write “RC” next to the line — the IRS decides whether to waive it."}},{"@type":"Question","name":"What are the 2026 and 2027 QCD limits — and what can a surviving spouse do?","acceptedAnswer":{"@type":"Answer","text":"A qualified charitable distribution counts toward your RMD and is excluded from income. The limit is $111,000 in 2026 and $114,000 in 2027 (a one-time split-interest election is capped at $55,000 and $57,000), you must be 70½ or older, and a direct trustee-to-charity transfer can be made from an inherited IRA. A surviving spouse beneficiary may treat the inherited IRA as their own (then Table III applies), roll it over into their own IRA or an employer plan, remain a beneficiary using Table I, or elect the 10-year rule if the owner died before the required beginning date. If the spouse is the sole beneficiary and does not take a required distribution by December 31 of a year it is due, the spouse is treated as the owner."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=rmd-inherited-ira-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · Inherited IRA &amp; RMD · 2026 tax year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: RMD_INHERITED_IRA_PLANNER_URL — the US Inherited IRA 10-Year Rule & RMD Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=rmd-inherited-ira-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US Inherited IRA 10-Year Rule &amp; RMD Planner — 2026 Tax Year (2027 Filing) — Beneficiary Deadlines, Annual RMDs, Spouse Options, QCD &amp; the 25% / 10% Form 5329 Penalty Gumroad product URL (https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner), verified HTTP 200 · is_published=true · US$19 · sku ekcqxs 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -443,14 +461,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full Inherited IRA &amp; RMD planner — 2026 tax year (2027 filing)</h2>
         <p>The free checker stops at the rule, the deadline and a quick estimate. The full planner adds IRS Table I, Table II and Table III, every beneficiary type (EDB, minor child to 21, trust conditions, non-individual, successor beneficiary), the annual RMD calculator, a 10-year schedule with 2026 federal tax, the penalty and correction planner with the Form 5329 Part IX line map, QCD and spouse options, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: RMD_INHERITED_IRA_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=rmd-inherited-ira-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US Inherited IRA 10-Year Rule &amp; RMD Planner — 2026 Tax Year (2027 Filing) — Beneficiary Deadlines, Annual RMDs, Spouse Options, QCD &amp; the 25% / 10% Form 5329 Penalty product page (https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">
         <span class="rel-tag">US Inherited IRA 10-Year Rule &amp; RMD Planner · $19 one-time</span>
         <h3 class="rel-title">Full planner and CPA handoff pack</h3>
         <p class="rel-desc">10-year rule vs annual RMDs, Dec 31 deadlines, 2026 RMD from full IRS tables, 25% / 10% Form 5329 penalty and correction window, QCD 2026 $111,000 / 2027 $114,000, 10-year schedule, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -539,7 +557,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/rmd-inherited-ira-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=rmd-inherited-ira-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>

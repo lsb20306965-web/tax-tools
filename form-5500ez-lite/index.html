@@ -224,20 +224,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #resBig{font-size:clamp(38px,5.2vw,58px)}
 #resFiling{font-size:clamp(17px,2vw,22px);line-height:1.15}
 #resDue,#resExt{font-size:clamp(17px,2vw,22px)}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Form 5500-EZ checker — $250,000 test, July 31 deadline & penalty", "url": "https://lsb20306965-web.github.io/tax-tools/form-5500ez-lite/", "description": "Free 2026 Form 5500-EZ checker: the $250,000 combined year-end asset test for one-participant plans, the final-year return, the July 31 → Aug 2, 2027 due date, Form 5558 to Oct 15, 2027, the $250-a-day penalty up to $150,000 and the $500 relief fee.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to file Form 5500-EZ for 2026?","acceptedAnswer":{"@type":"Answer","text":"You must file Form 5500-EZ when your plan is a one-participant plan and the total assets of all one-participant plans your business maintains at the end of the plan year are more than $250,000 — or when 2026 is the final plan year, even if the total is $250,000 or less. A one-participant plan covers only you (or you and your spouse) while you own the whole business, or partners and their spouses only; an S corporation 2% shareholder is treated as a partner, and an ESOP is excluded. Exactly $250,000 does not exceed the threshold. If the plan is not a one-participant plan, file Form 5500-SF (if eligible) or Form 5500 instead. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"When is Form 5500-EZ due for the 2026 plan year?","acceptedAnswer":{"@type":"Answer","text":"Form 5500-EZ is due by the last day of the 7th month after the plan year ends — July 31 for a calendar-year plan. July 31, 2027 is a Saturday, so the 2026 calendar-year deadline is Monday, August 2, 2027. A due date on a Saturday, Sunday or legal holiday moves to the next business day. Form 5558 filed on or before the normal due date gives one extension of up to 2.5 months — October 15, 2027 for a calendar-year plan. An automatic extension may apply when the plan year and the employer tax year are the same, the employer got an income tax return extension later than the normal Form 5500-EZ due date, and a copy of the extension is kept in the plan records (for example September 15, 2027 for an 1120-S or 1065 filer, October 15, 2027 for a 1040 filer)."}},{"@type":"Question","name":"What is the penalty for filing Form 5500-EZ late?","acceptedAnswer":{"@type":"Answer","text":"The penalty is $250 a day, up to $150,000 per plan year (26 U.S.C. 6652(e)), checked from the due date to the filing date. Each delinquent plan year has its own cap. The IRS penalty relief program under Rev. Proc. 2015-32 charges $500 per delinquent return, $1,000 for two, and $1,500 for three or more returns for the same plan. Relief requires a paper Form 5500-EZ with box D on Part I, Form 14704 attached to the oldest delinquent return, and a check payable to the United States Treasury with the EIN and plan number. A plan that has received a CP 283 notice for that year is not eligible; CP 403 and CP 406 notices do not disqualify you. DOL DFVC is not available for Form 5500-EZ, and an EFAST2 filing is not treated as filed under the relief program."}},{"@type":"Question","name":"Do I have to file Form 5500-EZ electronically?","acceptedAnswer":{"@type":"Answer","text":"If you are required to file at least 10 returns of any type with the IRS during the calendar year that includes the first day of the plan year — including W-2 and 1099 information returns and income tax, employment tax and excise tax returns — you must file Form 5500-EZ electronically through EFAST2, and a paper return is considered not filed. If you file 9 or fewer returns, paper is allowed. EFAST2 IFILE is free, and you sign in with Login.gov. An undue economic hardship waiver under Rev. Proc. 2023-31 is requested year by year."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=form-5500ez-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · Form 5500-EZ · Solo 401(k) · 2026 plan year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: FORM_5500EZ_PLANNER_URL — the US Form 5500-EZ Solo 401(k) Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=form-5500ez-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US Form 5500-EZ Solo 401(k) Planner — 2026 Plan Year (2027 Filing) — $250,000 Threshold, Final-Year Return, Form 5558 Extension &amp; Penalty Relief Gumroad product URL (https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner), verified HTTP 200 · is_published=true · US$19 · sku stzclck 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -430,14 +448,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full Form 5500-EZ planner — 2026 plan year (2027 filing)</h2>
         <p>The free checker stops at the $250,000 test and the due date. The full planner adds the full one-participant test (partners, 2% S-corp shareholders, ESOP, foreign plans, multiple plans), the deadline and extension calendar (fiscal year, short plan year, Form 5558, automatic extension), the penalty and relief planner ($250/day, $150,000 cap, $500–$1,500 relief, CP 283 / CP 403 / CP 406, reasonable cause), the Form 5500-EZ line map Parts I–V, the 2026 contribution limits, the e-file decision, the final-year checklist, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: FORM_5500EZ_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=form-5500ez-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US Form 5500-EZ Solo 401(k) Planner — 2026 Plan Year (2027 Filing) — $250,000 Threshold, Final-Year Return, Form 5558 Extension &amp; Penalty Relief product page (https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">
         <span class="rel-tag">US Form 5500-EZ Solo 401(k) Planner · $19 one-time</span>
         <h3 class="rel-title">Full planner and CPA handoff pack</h3>
         <p class="rel-desc">One-participant eligibility, $250,000 combined asset test, July 31 → Aug 2, 2027 deadline, Form 5558 to Oct 15, penalty and relief planner, Form 5500-EZ line map, 2026 limits, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -520,7 +538,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/form-5500ez-solo-401k-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=form-5500ez-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
