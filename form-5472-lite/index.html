@@ -688,6 +688,30 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       else { badge = 'NO FORM 5472 REQUIRED · NO REPORTABLE TRANSACTION'; sub = 'No reportable transaction in Part IV, Part V or Part VI for 2026 — no Form 5472 is required. A contribution, distribution or fee paid by the owner in 2026 would change this.'; }
     }
 
+    var entityLine = entity === 'de' ? 'FOREIGN-OWNED U.S. DE'
+      : entity === 'corp25' ? '25% FOREIGN-OWNED U.S. CORP'
+      : entity === 'foreign_corp' ? 'FOREIGN CORP · U.S. TRADE OR BUSINESS'
+      : entity === 'us_owned' ? 'U.S.-OWNED LLC OR CORP'
+      : 'ENTITY TYPE NOT SURE';
+    var resLine;
+    if (code === 'required') {
+      var partNums = [];
+      if (p4) partNums.push('IV');
+      if (p5) partNums.push('V');
+      if (p6) partNums.push('VI');
+      var txLine = partNums.length > 1 ? 'PARTS ' + partNums.join(' + ') + ' TRANSACTIONS' : 'PART ' + partNums[0] + ' TRANSACTION';
+      resLine = '2026 TAX YEAR · ' + entityLine + ' · ' + txLine;
+    } else if (code === 'confirm') {
+      if (why === 'de_partial') resLine = '2026 TAX YEAR · NOT WHOLLY FOREIGN-OWNED · CONFIRM OWNERSHIP WITH PREPARER';
+      else if (why === 'us_only') resLine = '2026 TAX YEAR · U.S. RELATED PARTY ONLY · CONFIRM WITH A PREPARER';
+      else resLine = '2026 TAX YEAR · ENTITY TYPE NOT SURE · CONFIRM WITH A PREPARER';
+    } else {
+      if (why === 'us_owned') resLine = '2026 TAX YEAR · U.S.-OWNED LLC OR CORP · NO FORM 5472 REQUIRED';
+      else if (why === 'under_25') resLine = '2026 TAX YEAR · UNDER THE 25% LINE · NO FORM 5472 REQUIRED';
+      else if (why === 'not_reporting') resLine = '2026 TAX YEAR · NOT A REPORTING CORPORATION · NO FORM 5472 REQUIRED';
+      else resLine = '2026 TAX YEAR · ' + entityLine + ' · NO REPORTABLE TRANSACTION';
+    }
+
     var r = { ok: true, entity: entity, pct: pct, isDe: isDe, deValid: deValid, is25: is25, line2: line2, line3: line3,
       p4: p4, p5: p5, p6: p6, us: us, p5C: p5C, reportable: reportable, reporting: reporting,
       code: code, why: why, formLabel: formLabel };
@@ -707,7 +731,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     return {
       ok: true,
       entity: entity, pct: pct, deValid: deValid, is25: is25, line2: line2, p5C: p5C, p5: p5, code: code, why: why,
-      resBadge: badge, resBig: big, resSub: sub, resExplain: explain, reasons: reasons,
+      resBadge: badge, resBig: big, resSub: sub, resLine: resLine, resExplain: explain, reasons: reasons,
       badgeClass: badgeClass, bigClass: bigClass,
       resStatus: status, resStatusNote: statusNote,
       resPartV: p5 ? fmtMoneyC(p5C) : '$0', resPartVNote: partVNote,
@@ -757,6 +781,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       setText('resBadge', 'CHECK THE INPUTS');
       setText('resBig', '—');
       setText('resSub', r.error);
+      setText('resLine', 'CHECK THE INPUTS');
       for (var i = 0; i < VAL_VALUE_IDS.length; i++) setText(VAL_VALUE_IDS[i], '—');
       for (var j = 0; j < VAL_NOTE_IDS.length; j++) setText(VAL_NOTE_IDS[j], 'check the inputs');
       setText('resExplain', r.error);
@@ -770,6 +795,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     setText('resBadge', r.resBadge);
     setText('resBig', r.resBig);
     setText('resSub', r.resSub);
+    setText('resLine', r.resLine);
     setText('resStatus', r.resStatus);
     setText('resStatusNote', r.resStatusNote);
     setText('resPartV', r.resPartV);

@@ -440,6 +440,12 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <p class="rel-desc">2025 AGI, 2026 income and withholding → the Q4 minimum due 15 January 2027 under the 90% / 110% test.</p>
           <span class="rel-open">Open free calculator →</span>
         </a>
+        <a class="card rel-card" href="../us-form-1041-lite/">
+          <span class="rel-tag">US · Form 1041 estates &amp; trusts · 2026 tax year</span>
+          <h3 class="rel-title">Form 1041 DNI &amp; trust tax checker — $16,000 top bracket, NIIT &amp; 65-day election</h3>
+          <p class="rel-desc">DNI, income distribution deduction, 2026 brackets at $16,000, NIIT, the March 6, 2027 65-day deadline and the new §68 2/37 limit.</p>
+          <span class="rel-open">Open free checker →</span>
+        </a>
       </div>
     </section>
   </div>
@@ -623,6 +629,16 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     var list = el('resReasons');
     var note = el('resNote');
     var expatNote = el('resExpat');
+    function clearDeadlines(dueNote) {
+      setText('resDue', '—');
+      setText('resDueNote', dueNote);
+      setText('resOverseas', '—');
+      setText('resOverseasNote', '—');
+      setText('resExt', '—');
+      setText('resExtNote', '—');
+      setText('res3520a', '—');
+      setText('res3520aNote', '—');
+    }
     function setReasons(arr) {
       if (!list) return;
       while (list.firstChild) list.removeChild(list.firstChild);
@@ -684,6 +700,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       big.className = 'result-big';
       setText('resBadge', 'NO FORM 3520 · NOT A U.S. PERSON');
       setText('resSub', 'Form 3520 is filed by U.S. persons — a non-U.S. person generally does not file one.');
+      clearDeadlines('not a Form 3520 deadline');
       setText('resExplain', 'You answered that you are not a U.S. person. Form 3520 is filed by U.S. persons — U.S. citizens and residents, domestic trusts, estates, partnerships and corporations. A non-U.S. person generally does not file Form 3520, but the executor of a U.S. decedent reports a reportable event even when not a U.S. person. ' + amountsSentence(r) + ' Confirm your status with a preparer.');
       return;
     }
@@ -699,6 +716,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         big.className = 'result-big tone-outside';
         setText('resBadge', 'NO FORM 3520 TRIGGER · CONFIRM STATUS');
         setText('resSub', 'No filing trigger was found. If you are a U.S. person, no Form 3520 is required for 2026 on these answers.');
+        clearDeadlines('no filing trigger found');
         setText('resExplain', 'You answered that you are not sure whether you are a U.S. person. The answers entered show no filing trigger. If you are a U.S. person, no Form 3520 is required for 2026 on these answers; a non-U.S. person generally does not file Form 3520. ' + amountsSentence(r) + ' Confirm your status with a preparer.');
       }
       return;
@@ -719,6 +737,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       setText('resBadge', 'NO FORM 3520 REQUIRED · WITHIN THRESHOLDS');
     }
     setText('resSub', cleanSub(r));
+    clearDeadlines('not required for 2026');
     setText('resExplain', 'You answered as a U.S. person. ' + amountsSentence(r) + ' No Form 3520 is required for 2026 on these answers. A foreign trust distribution, ownership under sections 671–679 or a transfer to a foreign trust would still require Parts I–III; a gift over $100,000 or a foreign corporation or partnership gift over $20,573 would require Part IV.');
   }
 

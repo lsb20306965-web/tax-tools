@@ -267,6 +267,16 @@ td.act{text-align:right;white-space:nowrap}
 #related .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
 #related .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--accent)}
 @media (max-width:860px){#related .rel-grid{grid-template-columns:1fr}}
+/* Full-directory CTA — live Gumroad patch 2026-12-26 (additive only; mirrors #related card styling under SponsorIndex tokens) */
+#full-directory{padding-top:34px}
+#full-directory .rel-card{display:flex;flex-direction:column;gap:7px;padding:16px 17px;min-width:0;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+#full-directory .rel-card:hover{transform:translateY(-2px);border-top-color:var(--accent-ink);box-shadow:0 14px 34px -18px rgba(11,37,69,.38)}
+#full-directory .rel-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#full-directory .rel-tag{font-family:ui-monospace,Consolas,'Liberation Mono',monospace;font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-ink);line-height:1.35}
+#full-directory .rel-title{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:18px;font-weight:700;line-height:1.16;letter-spacing:-.012em;color:var(--ink);margin:0}
+#full-directory .rel-desc{font-size:12.8px;line-height:1.48;color:var(--ink-2);margin:0}
+#full-directory .rel-open{margin-top:auto;padding-top:4px;font-weight:700;font-size:12.5px;color:var(--accent)}
+@media (max-width:860px){#full-directory{padding-top:26px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free SponsorIndex Lite — H-1B Top 50 Sponsors, USCIS FY2023", "url": "https://lsb20306965-web.github.io/tax-tools/sponsor-index-lite/", "description": "Free 2026 top 50 H-1B sponsor directory from the USCIS FY2023 H-1B Employer Data Hub: 50,809 approvals, 97.6% approval rate. Search, filter, CSV. Offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the SponsorIndex data come from and what does it cover?","acceptedAnswer":{"@type":"Answer","text":"Every figure is summed from the official USCIS H-1B Employer Data Hub annual export for fiscal year 2023 (1 October 2022 – 30 September 2023), retrieved 24 December 2026 (KST), and covers the top 50 employers ranked by total approvals. The export splits rows by NAICS code, Tax ID last four digits, state, city and ZIP, and SponsorIndex sums the four official columns for each employer. One row with a blank employer name (1 approval) is excluded, and the 50th employer has 275 approvals against 272 for the next."}},{"@type":"Question","name":"What do the 50,809 approvals and the 97.6% rate mean?","acceptedAnswer":{"@type":"Answer","text":"Across the top 50 employers, initial and continuing approvals total 50,809 with 1,271 denials — a weighted approval rate of 97.6% (approvals ÷ all decisions), equal to 28.7% of all 176,949 FY2023 approvals. Amazon.com Services LLC ranks first with 4,576 approvals (259 initial and 4,317 continuing), 127 denials and a 97.3% rate. Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial, with the rate rounded to one decimal."}},{"@type":"Question","name":"Are these past approvals a prediction, and is this immigration advice?","acceptedAnswer":{"@type":"Answer","text":"No. Counts are USCIS first decisions on Form I-129 petitions for FY2023 and are not visas issued, current hiring activity or a promise of sponsorship. Affiliated companies that file under separate legal names appear as separate rows, and State is the employer's primary filing state in the USCIS export. This page is an informational directory of public government data — not immigration or legal advice — and because the FY2024–FY2026 bulk links returned 404 on 24 December 2026, the sample stays on FY2023, the latest complete annual file."}}]}</script>
@@ -284,6 +294,7 @@ td.act{text-align:right;white-space:nowrap}
     <nav class="topbar-links" aria-label="More free tools">
       <a class="topbar-link" href="../">← All free tools</a>
       <a class="topbar-link" href="../eaa-readiness-lite/">EAA Readiness Lite</a>
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=sponsor-index-lite">Full directory · $29</a>
     </nav>
     <div class="topbar-badges">
       <span class="badge badge-src">Official source: USCIS H-1B Employer Data Hub · FY2023</span>
@@ -407,6 +418,20 @@ td.act{text-align:right;white-space:nowrap}
       </div>
     </div>
     <p class="table-note">Approvals = Initial Approval + Continuing Approval; denials = Initial Denial + Continuing Denial; rate = approvals ÷ all decisions, rounded to one decimal. USCIS describes each count as workers approved or denied on Form I-129 first decisions — not visas issued. “State” is the employer’s primary filing state in the USCIS export (the mailing-address state on Form I-129, by approval volume), not necessarily where a worker would be located. Affiliated companies that file under separate legal names appear as separate rows (for example, three Amazon entities).</p>
+  <!-- CTA-LIVE: live SponsorIndex H-1B Sponsor Directory &amp; 2027 Cap-Selection Planner — Core (2027 Edition) Gumroad product URL (https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory), verified HTTP 200 · is_published=true · US$29 2026-12-26. All three data-cta links (topbar · upgrade-card · footer-link) use the standard tax-tools/cta UTM. -->
+  <section id="full-directory" aria-labelledby="fullDirTitle">
+    <div class="section-head">
+      <h2 id="fullDirTitle">The full SponsorIndex — 28,061 employers, 2027 cap edition</h2>
+      <p>The free sample stops at the top 50. The full directory covers every named employer in the FY2023 export, adds a four-employer compare view, a watchlist, the wage-weighted selection estimator and the 2027 cap-season calendar and fee worksheet. One offline HTML file. US$29 one-time.</p>
+    </div>
+    <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=sponsor-index-lite">
+      <span class="rel-tag">SponsorIndex 2027 Edition · US$29 one-time</span>
+      <h3 class="rel-title">Get the full H-1B sponsor directory</h3>
+      <p class="rel-desc">All 28,061 employers in the official USCIS FY2023 export, a four-employer compare view, a watchlist template, the wage-weighted selection estimator and the 2027 cap-season fee worksheet — offline HTML workbench, 7 CSV files and an 8-page PDF quickstart, no subscription. 7-day money-back guarantee. Not immigration or legal advice.</p>
+      <span class="rel-open">Get the full directory — $29 →</span>
+    </a>
+  </section>
+
   <section id="faq" aria-labelledby="faqTitle">
     <div class="section-head">
       <h2 id="faqTitle">Questions about the data source, the 50,809 approvals and past-count limits</h2>
@@ -480,7 +505,7 @@ td.act{text-align:right;white-space:nowrap}
     </div>
     <div class="footer-bottom">
       <span>SponsorIndex Lite · H-1B sponsor directory sample · Data year FY2023 · Snapshot 24 December 2026</span>
-      <span><a href="../">All free tools</a></span>
+      <span><a href="../">All free tools</a> · <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=sponsor-index-lite">Shop</a></span>
       <span>Not immigration or legal advice</span>
     </div>
   </div>

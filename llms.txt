@@ -30,6 +30,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [Inherited IRA & RMD checker — 10-year rule, deadline & 25% penalty](https://lsb20306965-web.github.io/tax-tools/rmd-inherited-ira-lite/): inherited an IRA after 2019 or turning 73 in 2026 → the rule (10-year rule, annual RMDs, life expectancy, 5-year rule), the December 31 deadline, the 2026 RMD and the 25% / 10% Form 5329 penalty.
 - [Schedule 1-A checker — tips, overtime, car loan & senior deductions](https://lsb20306965-web.github.io/tax-tools/schedule-1a-lite/): tips, overtime pay, a car loan or age 65+ in 2026 → the four Schedule 1-A deductions after caps and MAGI phase-outs ($25,000 / $12,500 / $10,000 / $6,000), the December 31, 2026 year end, and your Form 1040 line 13a amount.
 - [Social Security taxability checker — provisional income, 50% / 85% & 2026 Form 1040 line 6b](https://lsb20306965-web.github.io/tax-tools/social-security-taxability-lite/): how much of your 2026 Social Security is taxable → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, the 0% / 50% / 85% lines, the tax torpedo, Roth conversion room, and what goes on Form 1040 lines 6a and 6b.
+- [SALT cap & itemized deduction checker — $40,400 cap, phase-down & 2026 Schedule A line 5e](https://lsb20306965-web.github.io/tax-tools/us-salt-cap-lite/): how much of your 2026 state and local taxes is deductible → the $40,400 cap ($20,200 MFS), the 30% phase-down over $505,000 ($252,500 MFS), the $10,000 floor, Schedule A lines 5a–5e, itemized vs standard, and 2026 federal tax.
+- [Form 1041 DNI & trust tax checker — $16,000 top bracket, NIIT & 2026 65-day election](https://lsb20306965-web.github.io/tax-tools/us-form-1041-lite/): what is your trust's or estate's 2026 DNI → income distribution deduction, 37% bracket at $16,000, NIIT, the March 6, 2027 65-day deadline, and the new §68 2/37 limit.
 
 ## United Kingdom — 2026/27
 
@@ -37,6 +39,7 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [CGT, crypto & ISA allowance](https://lsb20306965-web.github.io/tax-tools/uk-cgt-isa-lite/): One share or crypto sale and a SIPP → CGT at 18% / 24% after the £3,000 allowance, the £100,000 Personal Allowance trap and the £20,000 ISA limit.
 - [VAT threshold & Flat Rate Scheme checker](https://lsb20306965-web.github.io/tax-tools/uk-vat-threshold-lite/): Rolling 12-month and next-30-day turnover → the £90,000 VAT registration test and deadline, the £88,000 deregistration line, and whether the £150,000 Flat Rate Scheme beats standard VAT.
 - [MTD for Income Tax — start-date checker 2027](https://lsb20306965-web.github.io/tax-tools/mtd-itsa-lite/): 2025-26 and 2026-27 turnover from self-employment and property → whether you start 6 April 2027 or 6 April 2028, joint-ownership share and annualisation, the £30,000 / £20,000 thresholds and a 12-row sample of HMRC's 218-product software list.
+- [UK Self Assessment 2025/26 tax checker](https://lsb20306965-web.github.io/tax-tools/uk-self-assessment-lite/): 2025/26 SA100 income, tax bands, Class 4 NIC, the 30 December 2026 tax-code deadline, what you owe by 31 January 2027 including the first payment on account, and the 31 July 2027 second payment.
 
 ## Europe — 2026
 
@@ -110,6 +113,8 @@ The hub is a single static site at https://lsb20306965-web.github.io/tax-tools/ 
 - [2026/27 UK VAT Threshold, Flat Rate & Cross-Border VAT Simulator](https://lsbcreations.gumroad.com/l/uk-vat-threshold-frs-simulator) — £22
 - [2026 US 1099-K Fee & Payout Reconciliation Simulator](https://lsbcreations.gumroad.com/l/us-1099k-payment-fee-reconciliation-simulator) — $29
 - [EAA Accessibility Statement & WCAG 2.2 Readiness Kit — Core (2026/27 Edition)](https://lsbcreations.gumroad.com/l/eaa-accessibility-wcag22-readiness-kit) — $39
+- [SponsorIndex H-1B Sponsor Directory & 2027 Cap-Selection Planner — Core (2027 Edition)](https://lsbcreations.gumroad.com/l/sponsorindex-h1b-sponsor-directory) — $29
+- [MTD for Income Tax 2027 Readiness Kit & HMRC Software Directory — Core (2027 Edition)](https://lsbcreations.gumroad.com/l/mtd-itsa-readiness-kit) — £19
 
 ## Notes
 
