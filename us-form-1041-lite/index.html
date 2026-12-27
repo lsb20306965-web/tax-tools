@@ -229,20 +229,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .field-label .unit{min-width:0;overflow-wrap:anywhere}
 .row-2 .field:last-child{margin-bottom:13px}
 @media (max-width:480px){.masthead-meta{justify-content:flex-start}.pill{white-space:normal}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Form 1041 DNI & trust tax checker — $16,000 top bracket, NIIT & 2026 65-day election", "url": "https://lsb20306965-web.github.io/tax-tools/us-form-1041-lite/", "description": "Free 2026 Form 1041 checker: entity type, taxable interest, ordinary and qualified dividends, net capital gain, one deduction line, tax-exempt interest, the distribution to beneficiaries and other AGI income → DNI, income distribution deduction, exemption, taxable income, the 2026 federal income tax at the $16,000 top bracket, the 3.8% NIIT, total tax and the March 6, 2027 65-day deadline.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is distributable net income (DNI) for a 2026 trust or estate?","acceptedAnswer":{"@type":"Answer","text":"DNI is the ceiling on how much a trust or estate can deduct for what it distributes to beneficiaries (26 U.S.C. section 643). On Schedule B it is line 7: line 1 adjusted total income (Form 1041 line 17) plus line 2 adjusted tax-exempt interest, plus line 3 capital gain attributable to income, plus line 4 and line 5 Schedule A charitable items, minus line 6 (the page 1 line 4 capital gain treated as corpus). In the example above a complex trust with $60,000 of interest has line 1 of $60,000, no tax-exempt interest and no capital gain, so DNI is $60,000. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"What are the 2026 Form 1041 brackets, and what does a trust pay at $16,000?","acceptedAnswer":{"@type":"Answer","text":"The 2026 estate and trust brackets are 10% to $3,300, 24% to $11,700 ($330 + 24%), 35% to $16,000 ($2,346 + 35%) and 37% above $16,000 ($3,851 + 37%) — from 26 U.S.C. section 1(e) and Rev. Proc. 2025-32. Qualified dividends and net capital gain are taxed at 0% up to $3,300, 15% to $16,250 and 20% above. The 3.8% net investment income tax applies above $16,000 of adjusted total income ($125,000 for a bankruptcy estate), so the top marginal rate is 40.8%. The exemption on line 21 is $600 for a decedent's estate and a bankruptcy estate, $300 for a simple trust, $100 for a complex trust or ESBT and $5,300 for a qualified disability trust. AMT (Schedule I) has a $31,400 exemption phased out at 50% of AMTI over $104,800 and fully gone at $167,600, with 26% and 28% rates above $244,500."}},{"@type":"Question","name":"What is the new section 68 2/37 limit on 2026 Form 1041 line 16?","acceptedAnswer":{"@type":"Answer","text":"For 2026 section 68 limits itemized deductions by 2/37 of the lesser of those deductions or the excess of taxable income (before the limit and increased by those deductions) over the $16,000 start of the 37% bracket. The 2026 Form 1041 line 16 asks you to subtract an itemized deduction limitation amount. 2026 instructions not yet posted — two views of §68: the Form 1041 line 16 wording applies the limit to lines 10–15b only, while the JCT Blue Book (JCS-1-26) footnote 102 reads it to include the section 642(b) exemption and the sections 651/661 distribution deduction. The free checker above uses the line 16 view; the full planner shows both views side by side."}},{"@type":"Question","name":"What is the 65-day election deadline for 2026, and what does the free checker leave out?","acceptedAnswer":{"@type":"Answer","text":"A complex trust or a decedent's estate can elect under section 663(b) to treat distributions made in the first 65 days of 2027 — January 1 through March 6, 2027 (Sat) — as made on December 31, 2026. The election is made on Form 1041 (question 6) by the due date including extensions and cannot be revoked; a section 643(g) Form 1041-T election is also due March 6, 2027. This free checker gives DNI, the income distribution deduction, the exemption, taxable income, the 2026 federal income tax, the NIIT and the total tax for one set of inputs. It does not calculate AMT (Schedule I), QBI (line 20), the estate tax deduction (line 19), credits, the Schedule A charitable allocation, Schedule K-1 allocations per beneficiary, the 65-day election comparison, Form 1041-T, Form 1041-ES estimated tax or state tax — the full planner adds them. General information only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/us-form-1041-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=us-form-1041-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · Form 1041 estates &amp; trusts · 2026 tax year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: US_FORM_1041_PLANNER_URL — the US Form 1041 Estates & Trusts Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/us-form-1041-planner returned 404 on 2026-12-26). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/us-form-1041-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=us-form-1041-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US Form 1041 Estates &amp; Trusts Income Tax Planner — 2026 Tax Year (2027 Filing) — Distributable Net Income, Income Distribution Deduction, $16,000 Top Bracket, NIIT 3.8%, §68 2/37 Limit, 65-Day Election &amp; 1041-ES Estimated Tax Gumroad product URL (https://lsbcreations.gumroad.com/l/us-form-1041-planner), verified HTTP 200 · is_published=true · US$19 · sku bfkyzau 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/us-form-1041-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -435,14 +453,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full Form 1041 estates &amp; trusts planner — 2026 tax year (2027 filing)</h2>
         <p>The free checker stops at one screen. The full planner adds Form 1041 lines 1–17, the Schedule A charitable deduction, the new §68 2/37 limit in two views (line 16 and the JCT Blue Book footnote 102 reading), all 15 lines of Schedule B, Schedule K-1 boxes 1–14 for each beneficiary, Schedule G tax with NIIT, AMT and QBI, the 65-day election comparison through March 6, 2027, Form 1041-T, Form 1041-ES estimated tax and safe harbor, the 2027 path, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: US_FORM_1041_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/us-form-1041-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=us-form-1041-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US Form 1041 Estates &amp; Trusts Income Tax Planner — 2026 Tax Year (2027 Filing) — Distributable Net Income, Income Distribution Deduction, $16,000 Top Bracket, NIIT 3.8%, §68 2/37 Limit, 65-Day Election &amp; 1041-ES Estimated Tax product page (https://lsbcreations.gumroad.com/l/us-form-1041-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/us-form-1041-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">
         <span class="rel-tag">US Form 1041 Estates &amp; Trusts Planner · $19 one-time</span>
         <h3 class="rel-title">Full Form 1041 planner and CPA handoff pack</h3>
         <p class="rel-desc">DNI, the income distribution deduction, 2026 brackets at $16,000, NIIT, AMT, the new §68 2/37 limit in two views, Schedule K-1, the 65-day election by March 6, 2027, Form 1041-T, 1041-ES, the 2027 path, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -523,7 +541,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/us-form-1041-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-form-1041-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
