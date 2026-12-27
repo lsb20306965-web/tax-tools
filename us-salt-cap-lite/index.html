@@ -224,20 +224,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #resBig{font-size:clamp(38px,5.2vw,58px)}
 #resTax,#resCap,#res5e{font-size:clamp(17px,2vw,22px)}
 @media (max-width:480px){.masthead-meta{justify-content:flex-start}.pill{white-space:normal}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SALT cap & itemized deduction checker — $40,400 cap, phase-down & 2026 Schedule A line 5e", "url": "https://lsb20306965-web.github.io/tax-tools/us-salt-cap-lite/", "description": "Free 2026 SALT deduction checker: state and local taxes paid, AGI, section 911/931/933 excluded income and other itemized deductions → MAGI, the $40,400 cap ($20,200 MFS) after the 30% phase-down over $505,000, Schedule A line 5e, itemized vs standard and a 2026 federal income tax estimate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 2026 SALT cap and how does the 30% phase-down work?","acceptedAnswer":{"@type":"Answer","text":"For 2026 the state and local tax (SALT) deduction is capped at $40,400 — $20,200 if married filing separately. The cap is reduced by 30% of modified adjusted gross income (MAGI) over $505,000 ($252,500 if married filing separately) but is never reduced below $10,000 ($5,000 if married filing separately). MAGI is AGI (Form 1040 line 11b) plus amounts excluded under sections 911, 931 and 933. The cap reaches the floor at $606,333.33 of MAGI ($353,833.33 if married filing separately). The limit is $40,000 for 2025, $40,804 for 2027 under the 101% rule and returns to $10,000 for taxable years beginning after 2029. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"How do I find my 2026 SALT deduction on Schedule A line 5e?","acceptedAnswer":{"@type":"Answer","text":"Add your state and local income taxes (or general sales taxes — choose one, not both) on line 5a, real property taxes on line 5b and personal property taxes on line 5c to get line 5d. Line 5e is the smaller of line 5d or the 2026 SALT limit after the phase-down. Foreign real property taxes are not deductible, and foreign income taxes or taxes paid in carrying on a trade or business belong on line 6 (other taxes), outside the cap; line 7 is line 5e plus line 6. Prepaid property tax counts only if paid this year and assessed before January 1, 2027."}},{"@type":"Question","name":"What else changes on the 2026 Schedule A — section 68, the 0.5% charitable floor and line 12f?","acceptedAnswer":{"@type":"Answer","text":"Three rules start in 2026. Section 68 reduces itemized deductions by 2/37 of the lesser of your itemized deductions or the amount by which taxable income before itemized deductions, increased by the itemized deductions, exceeds the start of the 37% bracket ($640,600 single or head of household, $768,700 married filing jointly, $384,350 married filing separately for 2026). Charitable contributions are allowed only to the extent they exceed 0.5% of your contribution base (usually AGI). And a taxpayer who does not itemize can claim a new Form 1040 line 12f deduction of up to $1,000 ($2,000 married filing jointly) for cash gifts only — it is lost if you itemize, and donor-advised fund gifts, non-cash gifts and carryovers do not qualify. The 2026 standard deduction is $16,100 single or married filing separately, $32,200 married filing jointly or qualifying surviving spouse, and $24,150 head of household."}},{"@type":"Question","name":"Does this free checker decide itemize vs standard, and what is left to the full planner?","acceptedAnswer":{"@type":"Answer","text":"It gives a simplified decision: itemized deductions = Schedule A line 5e plus the other itemized amount you enter, compared with the base 2026 standard deduction, then taxable income and a 2026 federal income tax estimate. It does not calculate the 5a–5d tax-by-tax lines or the sales tax election, the section 911 / 931 / 933 exclusion breakdown, the section 68 2/37 limit, the 0.5% charitable floor, the $1,000 / $2,000 non-itemizer gift (line 12f), the age-65 addition, the dependent standard deduction, the $6,000 senior deduction, state tax, credits or the 2027–2030 cap path. Those are in the full planner. General information only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/us-salt-cap-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=us-salt-cap-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · SALT cap &amp; itemized deductions · 2026 tax year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: US_SALT_CAP_PLANNER_URL — the US SALT Cap & Itemized Deduction Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/us-salt-cap-planner returned 404 on 2026-12-26). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/us-salt-cap-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=us-salt-cap-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US SALT Cap &amp; Itemized Deduction Planner — 2026 Tax Year (2027 Filing) — $40,400 Cap, 30% Phase-Down Over $505,000, §68 2/37 Limit, 0.5% Charitable Floor, Schedule A Line 5e &amp; 1040-ES Safe Harbor Gumroad product URL (https://lsbcreations.gumroad.com/l/us-salt-cap-planner), verified HTTP 200 · is_published=true · US$19 · sku pijdgr 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/us-salt-cap-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -394,14 +412,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full SALT cap &amp; itemized deduction planner — 2026 tax year (2027 filing)</h2>
         <p>The free checker stops at one screen. The full planner adds the line-by-line Schedule A tax entry (5a–5e, 6, 7), the 10-line SALT worksheet with the MAGI add-backs and the married-filing-separately half calculation, the §68 2/37 limit, the 0.5% charitable floor, the $1,000/$2,000 non-itemizer gift (line 12f), the phase-down marginal rate and MAGI recovery, year-end moves before December 31, the 2027–2030 cap path, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: US_SALT_CAP_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/us-salt-cap-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=us-salt-cap-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US SALT Cap &amp; Itemized Deduction Planner — 2026 Tax Year (2027 Filing) — $40,400 Cap, 30% Phase-Down Over $505,000, §68 2/37 Limit, 0.5% Charitable Floor, Schedule A Line 5e &amp; 1040-ES Safe Harbor product page (https://lsbcreations.gumroad.com/l/us-salt-cap-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/us-salt-cap-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">
         <span class="rel-tag">US SALT Cap &amp; Itemized Deduction Planner · $19 one-time</span>
         <h3 class="rel-title">Full planner and CPA handoff pack</h3>
         <p class="rel-desc">The $40,400 SALT cap ($20,200 MFS), the 30% phase-down over $505,000, the $10,000 floor, Schedule A lines 5a–5e and 17, §68 2/37, the 0.5% charitable floor, line 12f $1,000/$2,000, itemize vs standard, the 45.5% phase-down marginal rate, year-end moves, the 2027–2030 path, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -482,7 +500,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/us-salt-cap-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=us-salt-cap-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
