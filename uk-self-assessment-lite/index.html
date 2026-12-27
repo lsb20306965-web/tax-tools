@@ -232,20 +232,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 .checkline input{flex:0 0 auto}
 .checkline span{min-width:0}
 @media (max-width:480px){.masthead-meta{justify-content:flex-start}.pill{white-space:normal}}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK Self Assessment 2025/26 tax checker — income tax, Class 4, payments on account & 31 January 2027", "url": "https://lsb20306965-web.github.io/tax-tools/uk-self-assessment-lite/", "description": "Free 2025/26 UK Self Assessment checker: employment, self-employment profit, UK property profit, savings interest, dividends, relief-at-source pension, Gift Aid, PAYE tax paid, student loan plan, Child Benefit and Winter Fuel Payment → 2025/26 income tax, Class 4 NIC, student loan, simplified Child Benefit charge, total tax, the 30 December 2026 tax-code deadline, what you pay on 31 January 2027 including the first 2026/27 payment on account, and the 31 July 2027 second payment.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I pay on 31 January 2027?","acceptedAnswer":{"@type":"Answer","text":"The 31 January 2027 payment is your 2025/26 balance (income tax, Class 4 NIC, student loan and any Child Benefit or Winter Fuel Payment charge, less the tax you already paid through PAYE) plus the first 2026/27 payment on account, if one is due. If your 2025/26 income tax plus Class 4 NIC, after tax taken at source, is £1,000 or more and less than 20% of it was collected at source, each payment on account is half of that amount. In the example above: £13,888.60 balance + £6,944.30 first payment on account = £20,832.90. The online return and payment are due by 11:59pm on Sunday 31 January 2027. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"Why is a payment on account added to my 31 January 2027 bill?","acceptedAnswer":{"@type":"Answer","text":"Payments on account are advance payments towards your 2026/27 tax bill. HMRC asks for them when your 2025/26 income tax plus Class 4 NIC, after tax taken at source, is £1,000 or more and less than 80% was taxed at source. The first payment is half of that 2025/26 figure and is due on 31 January 2027; the second half is due on 31 July 2027. Capital Gains Tax, student loan repayments and Class 2 NIC are not included in the payments on account. If you expect your 2026/27 income to be lower, you can ask HMRC to reduce the payments (form SA303) — the full planner covers that."}},{"@type":"Question","name":"What is the 30 December 2026 tax-code deadline?","acceptedAnswer":{"@type":"Answer","text":"Your 2025/26 return is due online by 11:59pm on Sunday 31 January 2027. If you file online by 11:59pm on Wednesday 30 December 2026 (D-4), HMRC can collect the tax through your PAYE tax code for 2027/28 — up to £3,000 — instead of a payment. Filing by 30 December does not change the payment due date: anything not collected through the tax code is still due by 31 January 2027. The paper deadline (31 October 2026) and the new-registration deadline (5 October 2026) have passed. Filing late brings a £100 penalty, then £10 a day after three months (up to £900)."}},{"@type":"Question","name":"What does this free checker leave out?","acceptedAnswer":{"@type":"Answer","text":"This free checker estimates 2025/26 income tax, Class 4 NIC, a simplified Child Benefit charge, student loan repayment, the Winter Fuel Payment charge and the 2026/27 payments on account for England, Wales, Northern Ireland and Scotland. It does not cover the SA100 box-by-box map, multiple employments, the full SA103S/F or SA105, the Personal Allowance taper above £100,000, blind person's allowance, Marriage Allowance, trading and property allowances, the finance cost reducer, the annual allowance charge, Capital Gains Tax, 2026/27 and 2027/28 rates, SA303, interest and penalties, CSV worksheets or the print summary — the £19 full planner adds them. It does not file a return, connect to HMRC or sign anything, and it is general information only — not tax, legal or accounting advice."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/uk-self-assessment-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=uk-self-assessment-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">UK · Self Assessment 2025/26 · due 31 January 2027</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: UK_SELF_ASSESSMENT_PLANNER_URL — the UK Self Assessment 2025/26 Tax Return Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/uk-self-assessment-planner returned 404 on 2026-12-26; paid #50 is still building). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/uk-self-assessment-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=uk-self-assessment-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">Planner · £19</a>
+      <!-- CTA-LIVE: live UK Self Assessment 2025/26 Tax Return Planner — 2026 Filing (due 31 January 2027) — SA100 Box Map, SA110 Income Tax, Class 4 NIC, HICBC, Winter Fuel Payment Charge, Student Loans, CGT &amp; Payments on Account Gumroad product URL (https://lsbcreations.gumroad.com/l/uk-self-assessment-planner), verified HTTP 200 · is_published=true · £19 GBP · sku csjjs 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/uk-self-assessment-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">Planner · £19</a>
     </nav>
   </div>
 </header>
@@ -474,14 +492,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full UK Self Assessment 2025/26 planner — 2026 filing (due 31 January 2027)</h2>
         <p>The free checker stops at one screen. The full planner adds the SA100 box-by-box map, the full SA103S/F and SA105, the Personal Allowance taper and reliefs (blind person's allowance, Marriage Allowance, trading and property allowances, the finance cost reducer, the annual allowance charge), the Child Benefit charge and student loan in full detail (including 2026/27 Plan 5 and PAYE student loan deductions), Capital Gains Tax (SA108), the Scotland and England/Wales/NI comparison, 2026/27 and 2027/28 previews, payments on account reduction (SA303), late-payment interest and penalties, CSV 8 worksheets, a one-page print summary and 6 handover email templates. Offline HTML, one file. £19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: UK_SELF_ASSESSMENT_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/uk-self-assessment-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=uk-self-assessment-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live UK Self Assessment 2025/26 Tax Return Planner — 2026 Filing (due 31 January 2027) — SA100 Box Map, SA110 Income Tax, Class 4 NIC, HICBC, Winter Fuel Payment Charge, Student Loans, CGT &amp; Payments on Account product page (https://lsbcreations.gumroad.com/l/uk-self-assessment-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · £19 GBP 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/uk-self-assessment-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">
         <span class="rel-tag">UK Self Assessment 2025/26 Tax Return Planner · £19 one-time</span>
         <h3 class="rel-title">Full UK Self Assessment 2025/26 planner — 2026 filing</h3>
         <p class="rel-desc">SA100 box-by-box map, full SA103S/F and SA105, Personal Allowance taper and reliefs, full Child Benefit charge and student loan, Capital Gains Tax, 2026/27 and 2027/28 previews, SA303, CSV 8, one-page print summary and handover templates — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — £19 →</span>
+        <span class="rel-open">Get the full planner — £19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.<br>Free checker: 2025/26 income tax, Class 4 NIC, payments on account, simplified Child Benefit charge, student loan and Winter Fuel Payment charge. The £19 full planner adds: SA100 box map, full SA103/105, Personal Allowance taper and reliefs, full Child Benefit charge and student loan detail (including 2026/27 Plan 5), CGT, 2026/27 and 2027/28, CSV 8, print page, email templates.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time £19.<br>Free checker: 2025/26 income tax, Class 4 NIC, payments on account, simplified Child Benefit charge, student loan and Winter Fuel Payment charge. The £19 full planner adds: SA100 box map, full SA103/105, Personal Allowance taper and reliefs, full Child Benefit charge and student loan detail (including 2026/27 Plan 5), CGT, 2026/27 and 2027/28, CSV 8, print page, email templates.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -563,7 +581,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">Full planner · £19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/uk-self-assessment-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=uk-self-assessment-lite" rel="noopener">Full planner · £19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
