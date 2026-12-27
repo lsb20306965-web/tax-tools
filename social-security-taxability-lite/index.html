@@ -223,20 +223,38 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 #resLine{word-break:keep-all}
 #resBig{font-size:clamp(38px,5.2vw,58px)}
 #resTax,#resCap{font-size:clamp(17px,2vw,22px)}
+/* FIRST20 launch banner (2026-12-26) — additive; nothing above is changed */
+.f20-banner{background:var(--inside,#A8472A);color:#FCF8F0;border-bottom:1px solid #8B3A21}
+.f20-banner-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:9px;width:100%;padding:8px 24px;color:inherit;text-decoration:none;font:600 12.5px/1.4 var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif);letter-spacing:.005em;text-align:center}
+.f20-banner-in::after{content:"\2192";flex:none;font-size:14px;line-height:1;transition:transform .12s}
+.f20-code{display:inline-flex;align-items:center;flex:none;font-family:var(--mono,ui-monospace,'SF Mono',Menlo,Consolas,monospace);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1;color:var(--ink,#14212B);background:var(--gold-soft,#F6E9C8);border:1px solid #E3CF96;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.f20-msg{white-space:nowrap}
+.f20-banner-in:hover .f20-msg{text-decoration:underline;text-underline-offset:3px}
+.f20-banner-in:hover::after{transform:translateX(2px)}
+.f20-banner-in:focus-visible{outline:3px solid var(--gold-soft,#F6E9C8);outline-offset:-3px}
+@media (max-width:560px){.f20-banner-in{padding:7px 8px;gap:5px;font-size:clamp(9px,2.6vw,10px);letter-spacing:0}.f20-banner-in::after{display:none}.f20-code{font-size:clamp(8.5px,2.3vw,10px);padding:3px 6px;letter-spacing:.08em}}
+@media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Security taxability checker — provisional income, 50% / 85% & 2026 Form 1040 line 6b", "url": "https://lsb20306965-web.github.io/tax-tools/social-security-taxability-lite/", "description": "Free 2026 Social Security taxability checker: SSA-1099 box 5 benefits, other income, tax-exempt interest and Schedule 1 adjustments → provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, the 0% / 50% / 85% lines, taxable benefits on Form 1040 line 6b, AGI and a 2026 federal income tax estimate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is provisional income and how is it calculated for 2026?","acceptedAnswer":{"@type":"Answer","text":"Provisional income is one-half of your Social Security benefits plus your other income (Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7a and 8), plus tax-exempt interest from line 2a, minus the Schedule 1 adjustments on lines 11 through 20, 23 and 25 — student loan interest on line 21 is not subtracted. Benefits are the total of box 5 on your Forms SSA-1099 and RRB-1099 Tier 1. The standard deduction, the age-65 addition and the senior deduction do not enter provisional income. General information only — not tax, legal or accounting advice."}},{"@type":"Question","name":"How much of my Social Security is taxable in 2026 — 0%, 50% or 85%?","acceptedAnswer":{"@type":"Answer","text":"With provisional income at or below the base amount ($25,000 single, head of household or qualifying surviving spouse; $32,000 married filing jointly), none of your benefits is taxable. Over the base amount but not over the adjusted base amount ($34,000 / $44,000), the taxable amount is the smaller of 50% of your benefits or 50% of provisional income over the base amount. Over the adjusted base amount, it is the smaller of 85% of your benefits or 85% of the excess over the adjusted base amount plus the smaller of 50% of benefits or 50% of the $9,000 / $12,000 gap. The amount goes on Form 1040 line 6b. These thresholds are fixed by 26 U.S.C. section 86 and are not indexed for inflation."}},{"@type":"Question","name":"What is new on the 2026 Form 1040 for Social Security?","acceptedAnswer":{"@type":"Answer","text":"Form 1040 (2026) has line 6a for Social Security benefits and line 6b for the taxable amount, plus two new checkboxes: line 6c for a lump-sum election under section 86(e) when benefits for an earlier year were paid in 2026, and line 6d for a married taxpayer filing separately who lived apart from their spouse the entire year. A married taxpayer filing separately who lived with a spouse at any time during the year has a $0 base amount — that branch is in the full planner. Publication 915 (2026) was released November 13, 2026, and Form 1040 is due April 15, 2027."}},{"@type":"Question","name":"Does this checker include the tax torpedo, the senior deduction or Roth conversions?","acceptedAnswer":{"@type":"Answer","text":"No. This free checker stops at one screen: provisional income, the 0% / 50% / 85% lines, the 85% cap, Form 1040 line 6b, AGI, taxable income after the base standard deduction, a 2026 federal income tax estimate and the effective rate. The tax torpedo table, Roth conversion room, Form W-4V (7% / 10% / 12% / 22%) withholding and Form 1040-ES safe harbor, the lump-sum election worksheets, the married-filing-separately branches and the 2026 senior deduction calculation are in the full planner. The page explains how the torpedo and the senior deduction interact but does not calculate them."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
+<!-- FIRST20 launch banner — same design/copy as the hub banner (13d55b7); UTM only, the code is text, no auto-apply param -->
+<aside class="f20-banner" aria-label="FIRST20 launch offer">
+  <a class="f20-banner-in" href="https://lsbcreations.gumroad.com/l/social-security-taxability-planner?utm_source=github_pages&amp;utm_medium=tool_banner&amp;utm_campaign=first20_2026_12&amp;utm_content=social-security-taxability-lite" rel="noopener">
+    <span class="f20-code">FIRST20</span>
+    <span class="f20-msg">· 20% off single tools · excludes $49/$59 bundles · ends Jan 31</span>
+  </a>
+</aside>
 <header class="masthead">
   <div class="wrap masthead-in">
     <a class="brand" href="../">LSB CREATIONS <span class="dot">·</span> FREE CHECKER</a>
     <nav class="masthead-meta" aria-label="Planner and page information">
       <span class="pill">US · Social Security taxability · 2026 tax year</span>
       <span class="pill pill-strong">Free · no sign-up</span>
-      <!-- CTA-SWAP: SOCIAL_SECURITY_TAXABILITY_PLANNER_URL — the US Social Security Taxability & Provisional Income Planner product page is not live on Gumroad yet (https://lsbcreations.gumroad.com/l/social-security-taxability-planner returned 404 on 2026-12-25). All three CTAs (topbar, upgrade-card, footer-link) point at the LSB Creations store root with the standard UTM. When the product page is live, swap each href to https://lsbcreations.gumroad.com/l/social-security-taxability-planner and keep utm_source=tax-tools, utm_medium=cta and utm_campaign=social-security-taxability-lite. -->
-      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Planner · $19</a>
+      <!-- CTA-LIVE: live US Social Security Taxability &amp; Provisional Income Planner — 2026 Tax Year (2027 Filing) — How Much of Your Social Security Is Taxable (0% / 50% / 85%), the Tax Torpedo, Roth Conversion &amp; Withholding Plan Gumroad product URL (https://lsbcreations.gumroad.com/l/social-security-taxability-planner), verified HTTP 200 · is_published=true · US$19 · sku itianx 2026-12-27. All three data-cta links (topbar · upgrade-card · footer-link) now point to the live product URL with the standard tax-tools/cta UTM. -->
+      <a class="topbar-link" data-cta="topbar" href="https://lsbcreations.gumroad.com/l/social-security-taxability-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Planner · $19</a>
     </nav>
   </div>
 </header>
@@ -369,14 +387,14 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
         <h2 id="plannerTitle">Full Social Security taxability &amp; provisional income planner — 2026 tax year (2027 filing)</h2>
         <p>The free checker stops at one screen. The full planner adds the 18-line worksheet, the married-filing-separately branches, exclusions and Schedule 1 line-by-line adjustments, the lump-sum election worksheets 2–4, the tax torpedo and marginal-rate table, Roth conversion room, Form W-4V / W-4 / W-4P withholding and Form 1040-ES safe harbor, the 2026 senior deduction interplay, CSV 8 and a one-page CPA handoff. Offline HTML, one file. $19 one-time.</p>
       </div>
-      <!-- CTA-SWAP: SOCIAL_SECURITY_TAXABILITY_PLANNER_URL — swap this href (and the topbar and footer-link hrefs) from the store root to https://lsbcreations.gumroad.com/l/social-security-taxability-planner when the Planner product page is live, keeping utm_source=tax-tools, utm_medium=cta and utm_campaign=social-security-taxability-lite. -->
-      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">
+      <!-- CTA-LIVE: upgrade-card CTA opens the live US Social Security Taxability &amp; Provisional Income Planner — 2026 Tax Year (2027 Filing) — How Much of Your Social Security Is Taxable (0% / 50% / 85%), the Tax Torpedo, Roth Conversion &amp; Withholding Plan product page (https://lsbcreations.gumroad.com/l/social-security-taxability-planner) with the standard tax-tools/cta UTM; verified HTTP 200 · is_published=true · US$19 2026-12-27. -->
+      <a class="card rel-card" data-cta="upgrade-card" href="https://lsbcreations.gumroad.com/l/social-security-taxability-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">
         <span class="rel-tag">US Social Security Taxability &amp; Provisional Income Planner · $19 one-time</span>
         <h3 class="rel-title">Full planner and CPA handoff pack</h3>
         <p class="rel-desc">Provisional income, the $25,000 / $32,000 base and $34,000 / $44,000 adjusted base, the 0% / 50% / 85% lines, the tax torpedo (40.7% at 22%), Roth conversion room, W-4V (7/10/12/22%) and 1040-ES safe harbor, lump-sum election, 2026 senior deduction, CSV 8, one-page handoff — offline HTML, no subscription. General information, not tax advice.</p>
-        <span class="rel-open">See the full planner — $19 →</span>
+        <span class="rel-open">Get the full planner — $19 →</span>
       </a>
-      <p class="cta-note">The full planner is coming soon on Gumroad. The link opens the LSB Creations store; the three planner links on this page will switch to the product page when it is live.</p>
+      <p class="cta-note">The button opens the Planner on Gumroad. One-time $19.</p>
     </section>
 
     <section id="faq" aria-labelledby="faqTitle">
@@ -463,7 +481,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     </div>
     <span class="foot-links">
       <a href="../">All free calculators</a>
-      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Full planner · $19</a>
+      <a data-cta="footer-link" href="https://lsbcreations.gumroad.com/l/social-security-taxability-planner?utm_source=tax-tools&amp;utm_medium=cta&amp;utm_campaign=social-security-taxability-lite" rel="noopener">Full planner · $19</a>
       <a href="https://lsbcreations.gumroad.com" rel="noopener">Store</a>
     </span>
   </div>
