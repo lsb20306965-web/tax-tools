@@ -217,7 +217,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
 @media (max-width:340px){.f20-banner-in{flex-wrap:wrap;row-gap:2px}.f20-msg{white-space:normal}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MTD for Income Tax Start-Date Checker — Free Mini Checker", "url": "https://lsb20306965-web.github.io/tax-tools/mtd-itsa-lite/", "description": "Free 2027 MTD for Income Tax start-date checker: £30,000 (2025-26) and £20,000 (2026-27) thresholds, joint-ownership share, annualisation and a 12-row sample of HMRC's 218-product software list.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (modern browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "LSB Creations"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who must use Making Tax Digital for Income Tax from 6 April 2027?","acceptedAnswer":{"@type":"Answer","text":"If your qualifying income for 2025-26 was more than £30,000, you must use MTD for Income Tax from 6 April 2027. Qualifying income is your turnover from self-employment and property before expenses, added together across all your sources; joint owners count only their share, and salary, dividends and pensions are left out. A lower threshold of £20,000 applies for 2026-27, starting 6 April 2028. The test is more than: £30,000 exactly is not in scope, and £30,001 is. In the default example £31,000 is £1,000 over the £30,000 threshold, so the start date is 6 April 2027 — D-102 from 25 December 2026."}},{"@type":"Question","name":"What counts towards qualifying income, and what is left out?","acceptedAnswer":{"@type":"Answer","text":"Add your self-employment turnover and gross property rent before expenses, across every source. If your accounting period is not 12 months, HMRC annualises a sole trade — 6 months at £14,000 becomes £28,000. Joint owners count only their ownership share: half of a £50,000 rental is £25,000. Salary, dividends, a partnership share, State Pension and private pension are not qualifying income and are left out. Qualifying income of £20,000 or less is automatically exempt from MTD for Income Tax, but a Self Assessment tax return is still needed."}},{"@type":"Question","name":"Where does the software list come from, and is this page tax advice?","acceptedAnswer":{"@type":"Answer","text":"The 218 products and the counts come from HMRC's public conf/software-vendors.json at commit 5b0cebe8 (18 December 2026), published under the Apache License 2.0. HMRC does not recommend or endorse any product, and Available and Intended are HMRC's own words. This page shows a 12-row alphabetical sample only — the full kit's directory covers all 218 products. General information only — not tax, legal or accounting advice. Check GOV.UK and HMRC's software finder before you rely on a figure."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who must use Making Tax Digital for Income Tax from 6 April 2027?","acceptedAnswer":{"@type":"Answer","text":"If your qualifying income for 2025-26 was more than £30,000, you must use MTD for Income Tax from 6 April 2027. Qualifying income is your turnover from self-employment and property before expenses, added together across all your sources; joint owners count only their share, and salary, dividends and pensions are left out. A lower threshold of £20,000 applies for 2026-27, starting 6 April 2028. The test is more than: £30,000 exactly is not in scope, and £30,001 is. In the default example £31,000 is £1,000 over the £30,000 threshold, so the start date is 6 April 2027."}},{"@type":"Question","name":"What counts towards qualifying income, and what is left out?","acceptedAnswer":{"@type":"Answer","text":"Add your self-employment turnover and gross property rent before expenses, across every source. If your accounting period is not 12 months, HMRC annualises a sole trade — 6 months at £14,000 becomes £28,000. Joint owners count only their ownership share: half of a £50,000 rental is £25,000. Salary, dividends, a partnership share, State Pension and private pension are not qualifying income and are left out. Qualifying income of £20,000 or less is automatically exempt from MTD for Income Tax, but a Self Assessment tax return is still needed."}},{"@type":"Question","name":"Where does the software list come from, and is this page tax advice?","acceptedAnswer":{"@type":"Answer","text":"The 218 products and the counts come from HMRC's public conf/software-vendors.json at commit 5b0cebe8 (18 December 2026), published under the Apache License 2.0. HMRC does not recommend or endorse any product, and Available and Intended are HMRC's own words. This page shows a 12-row alphabetical sample only — the full kit's directory covers all 218 products. General information only — not tax, legal or accounting advice. Check GOV.UK and HMRC's software finder before you rely on a figure."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the checker</a>
@@ -288,10 +288,10 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <div class="result-big" id="resQi">£31,000</div>
           <p class="result-sub" id="resSub">£1,000 over the £30,000 threshold — you start 6 April 2027.</p>
           <div class="mini-grid">
-            <div class="mini mini-neutral"><span class="mini-label">Start date</span><span class="mini-value" id="resStart">6 April 2027</span><span class="mini-sub" id="resStartNote">D-102 from 25 December 2026</span></div>
+            <div class="mini mini-neutral"><span class="mini-label">Start date</span><span class="mini-value" id="resStart">6 April 2027</span><span class="mini-sub" id="resStartNote"></span></div>
             <div class="mini mini-gold"><span class="mini-label">Threshold · 2025-26</span><span class="mini-value" id="resThreshold">£30,000</span><span class="mini-sub">more than this amount</span></div>
             <div class="mini mini-inside"><span class="mini-label">Over / under</span><span class="mini-value" id="resGap">£1,000 over</span><span class="mini-sub" id="resPct">103.3% of the threshold</span></div>
-            <div class="mini mini-outside"><span class="mini-label">Days from 25 Dec 2026</span><span class="mini-value" id="resDday">D-102</span><span class="mini-sub">to the start date</span></div>
+            <div class="mini mini-outside"><span class="mini-label">Days to the start date</span><span class="mini-value" id="resDday"></span><span class="mini-sub">to the start date</span></div>
           </div>
           <p class="explain" id="resExplain">Self-employment £31,000 + UK property £0 (100% share) = £31,000 qualifying income. That is £1,000 more than the £30,000 2025-26 threshold — in scope from 6 April 2027.</p>
           <p class="exempt" id="resExempt" hidden>Qualifying income of £20,000 or less is automatically exempt from MTD for Income Tax. An exemption does not remove the need to file a Self Assessment tax return.</p>
@@ -327,12 +327,12 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       <div class="card table-card">
         <div class="tbl-scroll">
           <table class="lim-table">
-            <caption class="tbl-cap">Thresholds from GOV.UK guidance checked on 25 December 2026. Days are counted from 25 December 2026.</caption>
-            <thead><tr><th>Tax year used to test qualifying income</th><th>Threshold (more than)</th><th>MTD for Income Tax starts</th><th>Days from 25 Dec 2026</th></tr></thead>
+            <caption class="tbl-cap">Thresholds from GOV.UK guidance checked on 25 December 2026.</caption>
+            <thead><tr><th>Tax year used to test qualifying income</th><th>Threshold (more than)</th><th>MTD for Income Tax starts</th></tr></thead>
             <tbody>
-              <tr><td>2024-25 <span>the 2026 cohort — already started</span></td><td>£50,000</td><td>6 April 2026</td><td>D+263</td></tr>
-              <tr><td>2025-26 <span>the 2027 cohort</span></td><td class="is-hi">£30,000</td><td>6 April 2027</td><td class="is-hi">D-102</td></tr>
-              <tr><td>2026-27 <span>the 2028 cohort</span></td><td>£20,000</td><td>6 April 2028</td><td>D-468</td></tr>
+              <tr><td>2024-25 <span>the 2026 cohort — already started</span></td><td>£50,000</td><td>6 April 2026</td></tr>
+              <tr><td>2025-26 <span>the 2027 cohort</span></td><td class="is-hi">£30,000</td><td>6 April 2027</td></tr>
+              <tr><td>2026-27 <span>the 2028 cohort</span></td><td>£20,000</td><td>6 April 2028</td></tr>
             </tbody>
           </table>
         </div>
@@ -399,7 +399,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       <div class="faq-list">
         <details class="faq-item">
           <summary>Who must use Making Tax Digital for Income Tax from 6 April 2027?</summary>
-          <p class="faq-answer">If your qualifying income for 2025-26 was more than £30,000, you must use MTD for Income Tax from 6 April 2027. Qualifying income is your turnover from self-employment and property before expenses, added together across all your sources; joint owners count only their share, and salary, dividends and pensions are left out. A lower threshold of £20,000 applies for 2026-27, starting 6 April 2028. The test is more than: £30,000 exactly is not in scope, and £30,001 is. In the default example £31,000 is £1,000 over the £30,000 threshold, so the start date is 6 April 2027 — D-102 from 25 December 2026.</p>
+          <p class="faq-answer">If your qualifying income for 2025-26 was more than £30,000, you must use MTD for Income Tax from 6 April 2027. Qualifying income is your turnover from self-employment and property before expenses, added together across all your sources; joint owners count only their share, and salary, dividends and pensions are left out. A lower threshold of £20,000 applies for 2026-27, starting 6 April 2028. The test is more than: £30,000 exactly is not in scope, and £30,001 is. In the default example £31,000 is £1,000 over the £30,000 threshold, so the start date is 6 April 2027.</p>
         </details>
         <details class="faq-item">
           <summary>What counts towards qualifying income, and what is left out?</summary>
@@ -421,7 +421,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
           <li>Qualifying income = self-employment turnover before expenses, annualised to 12 months when you tick annualise (HMRC annualises a sole trade whose accounting period is not 12 months), plus gross UK property rent × your ownership share. The test is "more than": exactly the threshold is not in scope.</li>
           <li>£20,000 automatic exemption: qualifying income of £20,000 or less is automatically exempt from MTD for Income Tax — GOV.UK "Find out if you can get an exemption from Making Tax Digital for Income Tax". An exemption does not remove the need to file a Self Assessment tax return.</li>
           <li>Software list data: HMRC's conf/software-vendors.json at commit 5b0cebe8, dated 18 December 2026 (lastUpdated field 2025-09-19), published under the Apache License 2.0. The counts and the 12-row A–Z sample come directly from that file. HMRC does not recommend or endorse any product.</li>
-          <li>Days (D-day) are counted from 25 December 2026. Days before that date are shown with D+.</li>
+          <li>Days (D-day) are counted from today’s US Eastern date. Days before today are shown with D+.</li>
           <li>Not in this free checker: exemption categories beyond the £20,000 limit, overseas property, the four-quarter timetable, penalties and interest, and the full 218-product directory with filters and comparison. General information only — not tax, legal or accounting advice. Nothing you type is uploaded; the page makes no network requests.</li>
         </ul>
         <p class="src-links">Sources: <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" rel="noopener">GOV.UK — find out if and when you need to use MTD for Income Tax</a> · <a href="https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax" rel="noopener">GOV.UK — work out your qualifying income</a> · <a href="https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax" rel="noopener">GOV.UK — exemptions</a> · <a href="https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/" rel="noopener">HMRC software finder</a> · <a href="https://raw.githubusercontent.com/hmrc/income-tax-software-choices-frontend/5b0cebe8/conf/software-vendors.json" rel="noopener">HMRC software-vendors.json (commit 5b0cebe8)</a></p>
@@ -488,7 +488,21 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
     '2025-26': { thresholdC: 3000000, start: '6 April 2027', startISO: '2027-04-06' },
     '2026-27': { thresholdC: 2000000, start: '6 April 2028', startISO: '2028-04-06' }
   };
-  var ASOF_UTC = Date.UTC(2026, 11, 25);
+  function todayEt() {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      var o = {};
+      for (var i = 0; i < p.length; i++) o[p[i].type] = p[i].value;
+      return { y: Number(o.year), m: Number(o.month), d: Number(o.day) };
+    } catch (e) {
+      var n = new Date();
+      return { y: n.getUTCFullYear(), m: n.getUTCMonth() + 1, d: n.getUTCDate() };
+    }
+  }
+  var ASOF = todayEt();
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var ASOF_TEXT = MONTHS_SHORT[ASOF.m - 1] + ' ' + ASOF.d + ', ' + ASOF.y;
+  var ASOF_UTC = Date.UTC(ASOF.y, ASOF.m - 1, ASOF.d);
   var EXEMPT_C = 2000000;
 
   function el(id) { return document.getElementById(id); }
@@ -531,7 +545,13 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
   function ddayStr(n) {
     if (n > 0) return 'D-' + n;
     if (n < 0) return 'D+' + (-n);
-    return 'D-0';
+    return 'D-' + n;
+  }
+  function ddayPhrase(n) {
+    if (n > 30) return 'D-' + n + ' from ' + ASOF_TEXT;
+    if (n > 0) return 'D-' + n + ' · due soon';
+    if (n === 0) return 'due today';
+    return 'D+' + (-n) + ' — due date passed';
   }
 
   function calc(inp) {
@@ -601,7 +621,7 @@ footer{margin-top:40px;border-top:1px solid var(--rule);padding:20px 0 28px;font
       setText('resBadge', 'IN SCOPE FOR MTD FOR INCOME TAX');
       setText('resSub', fmtMoneyC(r.diff) + ' over the ' + T + ' threshold — you start ' + r.start + '.');
       setText('resStart', r.start);
-      setText('resStartNote', ddayStr(r.days) + ' from 25 December 2026');
+      setText('resStartNote', ddayPhrase(r.days));
       setText('resGap', fmtMoneyC(r.diff) + ' over');
       setText('resDday', ddayStr(r.days));
       setText('resExplain', 'Self-employment ' + fmtMoneyC(r.s1c + r.s2c) + ' + UK property ' + fmtMoneyC(r.propc) +
